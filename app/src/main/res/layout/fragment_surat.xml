@@ -12,13 +12,15 @@
         android:layout_width="51dp"
         android:layout_height="48dp"
         android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
         android:autofillHints="1"
         android:ems="3"
+        android:hint="No"
         android:inputType="numberDecimal"
         android:minHeight="48dp"
         android:text=""
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView"
+        app:layout_constraintTop_toTopOf="parent"
         tools:ignore="SpeakableTextPresentCheck" />
 
     <EditText
@@ -28,6 +30,7 @@
         android:layout_marginStart="10dp"
         android:autofillHints="Al-Fatihah"
         android:ems="15"
+        android:hint="Nama Surat"
         android:inputType="textPersonName"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/etNoSurat"
@@ -62,23 +65,5 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnNmSurat" />
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="7dp"
-        android:text="Nomor"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Nama Surat"
-        app:layout_constraintStart_toStartOf="@+id/etNamaSurat"
-        app:layout_constraintTop_toTopOf="@+id/textView" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

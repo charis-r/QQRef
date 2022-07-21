@@ -9,39 +9,35 @@
 
     <!-- TODO: Update blank fragment layout -->
 
-    <TextView
-        android:text="Pencarian: (mis 1:4 atau Al-Fatihah:4"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/tvPencarian"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="21dp"
-        android:layout_marginStart="20dp"/>
-
     <EditText
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:inputType="textPersonName"
-        android:text="1:4"
-        android:ems="10"
         android:id="@+id/etPencarian"
-        app:layout_constraintStart_toStartOf="@+id/tvPencarian"
-        android:layout_marginTop="5dp"
-        app:layout_constraintTop_toBottomOf="@+id/tvPencarian"/>
+        android:layout_width="212dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ems="10"
+        android:hint="11:4 or Hud:4 or 11:4-5 or 11:4,6"
+        android:inputType="textPersonName"
+        android:lines="2"
+        android:scrollbars="horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout_editor_absoluteX="20dp" />
 
     <ListView
         android:id="@+id/ayahsListView"
         android:layout_width="fill_parent"
         android:layout_height="0dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="5dp"
         android:divider="#3F51B5"
         android:dividerHeight="1dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="100dp"
+        android:scrollbarAlwaysDrawHorizontalTrack="true"
+        android:scrollbarSize="14dp"
+        android:scrollbarStyle="outsideInset"
+        android:smoothScrollbar="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="5dp"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etPencarian" />
 
     <Button
         android:text="Go"
