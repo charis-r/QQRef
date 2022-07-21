@@ -29,6 +29,7 @@ private const val ARG_PARAM2 = "param2"
 class SuratFragment : Fragment() {
     private var _binding: FragmentSuratBinding? = null
     private var noSurat: Int = 0
+    //var context: MainActivity? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -47,14 +48,14 @@ class SuratFragment : Fragment() {
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as MainActivity
-        Quran.loadNamaSurats(context.assets)
+        Quran.loadNamaSurats(context!!.assets)
 
         val ayahList = binding.ayahsListView
         if(noSurat >0 && noSurat <=114) {
             val suratInfo = Quran.quran.suratInfos!!.data[noSurat -1]
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
-            val aList = Quran.loadAyahsList(context.assets, query)
+            val aList = Quran.loadAyahsList(context!!.assets, query)
             if(!(aList[0].suraID == 1 || aList[0].suraID == 9 )) {
                 val b = Ayat(
                     0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
@@ -64,11 +65,37 @@ class SuratFragment : Fragment() {
                 aList.add(0, b)
             }
 
-            val ayahAdapter = AyatListAdapter(context, aList)
+            val ayahAdapter = AyatListAdapter(context!!, aList)
             ayahList.adapter = ayahAdapter
         }
 
         return root
+    }
+
+
+    fun displaySurat(no:Int){
+        noSurat = no
+        val context = context as MainActivity
+        Quran.loadNamaSurats(context!!.assets)
+
+        val ayahList = binding.ayahsListView
+        if(noSurat >0 && noSurat <=114) {
+            val suratInfo = Quran.quran.suratInfos!!.data[noSurat -1]
+            val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
+
+            val aList = Quran.loadAyahsList(context!!.assets, query)
+            if(!(aList[0].suraID == 1 || aList[0].suraID == 9 )) {
+                val b = Ayat(
+                    0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                    0, 0, 0,
+                    "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+                )
+                aList.add(0, b)
+            }
+
+            val ayahAdapter = AyatListAdapter(context!!, aList)
+            ayahList.adapter = ayahAdapter
+        }
     }
 
     companion object {
@@ -95,5 +122,10 @@ class SuratFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    fun gotoSurat(position: Int) {
+        Toast.makeText(context, "Pilih surat $position", Toast.LENGTH_LONG).show()
+        displaySurat(position + 1)
     }
 }

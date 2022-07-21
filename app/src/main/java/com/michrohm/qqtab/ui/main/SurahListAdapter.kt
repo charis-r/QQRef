@@ -44,6 +44,8 @@ class SurahListAdapter(
         tvNamaSurat.text = "${suratInfo.suratName}\n${suratInfo.suratTerjemahan}"
         tvSuratInfo.text = "${suratInfo.countAyat} ayat\nJuz:${suratInfo.juz}"
 
+
+
         return convertView
     }
 

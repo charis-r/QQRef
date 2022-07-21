@@ -23,7 +23,6 @@ private const val ARG_PARAM2 = "param2"
  * create an instance of this fragment.
  */
 class AyatFragment : Fragment() {
-    private lateinit var pageViewModel: PageViewModel
     private var _binding: FragmentAyatBinding? = null
 
     // This property is only valid between onCreateView and
@@ -32,9 +31,7 @@ class AyatFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pageViewModel = ViewModelProvider(this).get(PageViewModel::class.java).apply {
-            setIndex(arguments?.getInt(ARG_SECTION_NUMBER) ?: 1)
-        }
+
     }
 
     override fun onCreateView(

@@ -1,16 +1,19 @@
 package com.michrohm.qqtab.ui.main
 
+import android.R
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.Toast
+import android.widget.*
+import android.widget.AdapterView.OnItemClickListener
 import androidx.fragment.app.Fragment
+import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.SuratInfo
 import com.michrohm.qqtab.databinding.FragmentDaftarSuratBinding
+
 
 /**
  * A placeholder fragment containing a simple view.
@@ -92,6 +95,14 @@ class DaftarSuratFragment : Fragment() {
 
         }
 
+//        suratList.setOnItemClickListener(suratList.onItemClickListener, it, view, position: Int, id -&gt;
+//            Toast.makeText(this, "You Clicked:"+" "+position,Toast.LENGTH_SHORT).show()
+//        }
+
+        suratList.choiceMode = ListView.CHOICE_MODE_SINGLE
+        suratList.onItemClickListener = context
+
+
         return root
     }
 
@@ -127,4 +138,5 @@ class DaftarSuratFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
 }

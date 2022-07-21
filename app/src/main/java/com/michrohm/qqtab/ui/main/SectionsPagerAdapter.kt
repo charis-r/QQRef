@@ -19,12 +19,15 @@ private val TAB_TITLES = arrayOf(
 class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
     FragmentPagerAdapter(fm) {
 
+    var selected = 114
+
     override fun getItem(position: Int): Fragment {
         // getItem is called to instantiate the fragment for the given page.
         // Return a PlaceholderFragment (defined as a static inner class below).
+
         when(position){
             0 -> return DaftarSuratFragment.newInstance(10)
-            1 -> return SuratFragment.newInstance(114)
+            1 -> return SuratFragment.newInstance(selected)
             else -> return AyatFragment.newInstance(position + 1)
         }
     }
