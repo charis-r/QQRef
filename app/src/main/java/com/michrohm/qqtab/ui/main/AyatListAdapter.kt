@@ -13,7 +13,7 @@ import com.michrohm.qqtab.R
 
 class AyatListAdapter(
     private val context: Context,
-    private val ayahs: List<Ayat>) : BaseAdapter() {
+    private val ayahs: ArrayList<Ayat>) : BaseAdapter() {
 
     override fun getCount(): Int {
         return ayahs.count()
@@ -39,8 +39,12 @@ class AyatListAdapter(
         val tvLabelAyat = convertView!!.findViewById(R.id.tvLabelAyat) as TextView
         val tvArabic = convertView.findViewById(R.id.tvArabic) as TextView
         val tvTranslation = convertView.findViewById(R.id.tvTranslation) as TextView
-
-        tvLabelAyat.text = "${Quran.getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
+        if(ayah.suraID == 0) {
+            tvLabelAyat.text = ""
+        }else {
+            tvLabelAyat.text =
+                "${Quran.getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
+        }
         tvArabic.text = ayah.ayaText
         tvTranslation.text = ayah.translationAyaText
 

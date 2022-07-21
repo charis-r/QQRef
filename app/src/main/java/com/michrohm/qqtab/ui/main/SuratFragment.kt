@@ -7,17 +7,28 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.databinding.FragmentAyatBinding
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
+import kotlinx.coroutines.flow.merge
+import java.util.ArrayList
+
+
+// TODO: Rename parameter arguments, choose names that match
+// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+private const val ARG_PARAM1 = "param1"
+private const val ARG_PARAM2 = "param2"
 
 /**
- * A placeholder fragment containing a simple view.
+ * A simple [Fragment] subclass.
+ * Use the [AyatFragment.newInstance] factory method to
+ * create an instance of this fragment.
  */
 class SuratFragment : Fragment() {
-
-    private lateinit var pageViewModel: PageViewModel
     private var _binding: FragmentSuratBinding? = null
+    private var noSurat: Int = 0
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -25,9 +36,7 @@ class SuratFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pageViewModel = ViewModelProvider(this).get(PageViewModel::class.java).apply {
-            setIndex(arguments?.getInt(ARG_SECTION_NUMBER) ?: 1)
-        }
+        noSurat = arguments?.getInt(SuratFragment.ARG_SECTION_NUMBER) ?: 1
     }
 
     override fun onCreateView(
@@ -37,57 +46,26 @@ class SuratFragment : Fragment() {
 
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
         val root = binding.root
-
         val context = context as MainActivity
-
         Quran.loadNamaSurats(context.assets)
-        val custAdapter = SurahListAdapter(context, Quran.quran)
 
-        val suratList = binding!!.simpleListView
-        suratList.setAdapter(custAdapter)
+        val ayahList = binding.ayahsListView
+        if(noSurat >0 && noSurat <=114) {
+            val suratInfo = Quran.quran.suratInfos!!.data[noSurat -1]
+            val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
-        val etNoSurat = binding!!.etNoSurat
-        val etNamaSurat = binding!!.etNamaSurat
-
-        binding!!.btnNmSurat.setOnClickListener {
-            val query = etNoSurat.text.toString()
-            try {
-                val selectedIndex = Integer.parseInt(query) - 1
-                if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
-                    etNamaSurat.setText(Quran.quran.suratInfos!!.data[selectedIndex].suratName)
-                    suratList.setSelection(selectedIndex)
-                    suratList.setItemChecked(selectedIndex, true)
-                } else
-                    Toast.makeText(
-                        context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
-                        Toast.LENGTH_LONG
-                    ).show()
-            } catch (ex: Exception) {
-                Toast.makeText(
-                    context, "Query Error. ${ex.message}",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-
-        binding.btnNoSurat.setOnClickListener {
-            val namaSurat = etNamaSurat.text.toString()
-            val surahInfo = Quran.getMostSimilar(namaSurat)
-
-            if (surahInfo != null) {
-                etNoSurat.setText(surahInfo.id.toString())
-                etNamaSurat.setText(surahInfo.suratName)
-                binding.simpleListView.setSelection(surahInfo.id - 1)
-                binding.simpleListView.setItemChecked(surahInfo.id - 1, true)
-            } else {
-                etNoSurat.setText("")
-                Toast.makeText(
-                    context,
-                    "Query Error nama surat $namaSurat tidak ditemukan",
-                    Toast.LENGTH_LONG
-                ).show()
+            val aList = Quran.loadAyahsList(context.assets, query)
+            if(!(aList[0].suraID == 1 || aList[0].suraID == 9 )) {
+                val b = Ayat(
+                    0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                    0, 0, 0,
+                    "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+                )
+                aList.add(0, b)
             }
 
+            val ayahAdapter = AyatListAdapter(context, aList)
+            ayahList.adapter = ayahAdapter
         }
 
         return root

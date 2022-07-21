@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/constraintLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.main.DaftarSuratFragment">
+
+    <EditText
+        android:id="@+id/etNoSurat"
+        android:layout_width="51dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:autofillHints="1"
+        android:ems="3"
+        android:hint="No"
+        android:inputType="numberDecimal"
+        android:minHeight="48dp"
+        android:text=""
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="SpeakableTextPresentCheck" />
+
+    <EditText
+        android:id="@+id/etNamaSurat"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:autofillHints="Al-Fatihah"
+        android:ems="15"
+        android:hint="Nama Surat"
+        android:inputType="textPersonName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/etNoSurat"
+        app:layout_constraintTop_toTopOf="@+id/etNoSurat"
+        tools:ignore="SpeakableTextPresentCheck" />
+
+    <Button
+        android:id="@+id/btnNmSurat"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:text="\u25b6"
+        app:layout_constraintStart_toStartOf="@+id/etNoSurat"
+        app:layout_constraintTop_toBottomOf="@+id/etNoSurat" />
+
+    <Button
+        android:id="@+id/btnNoSurat"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:text="\u25c0"
+        app:layout_constraintStart_toStartOf="@+id/etNamaSurat"
+        app:layout_constraintTop_toBottomOf="@+id/etNamaSurat" />
+
+    <ListView
+        android:id="@+id/simpleListView"
+        android:layout_width="fill_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="5dp"
+        android:divider="#3F51B5"
+        android:dividerHeight="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnNmSurat" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

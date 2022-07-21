@@ -1,8 +1,9 @@
 <resources>
     <string name="app_name">QuickQur\'anRef</string>
     <string name="long_app_name">Quick Qur\'an Ref</string>
-    <string name="tab_text_1">Surat</string>
-    <string name="tab_text_2">Ayat</string>
+    <string name="tab_text_1">Daftar Surat</string>
+    <string name="tab_text_2">Surat</string>
+    <string name="tab_text_3">Pilih Ayat</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
