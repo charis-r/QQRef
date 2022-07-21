@@ -33,18 +33,19 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
     override fun onItemClick(p0: AdapterView<*>?, p1: View?, position: Int, p3: Long) {
-        Toast.makeText(
-            this,
-            "Position $position clicked",
-            Toast.LENGTH_LONG
-        ).show()
+
         try {
             val ad = binding.viewPager.adapter as SectionsPagerAdapter
             ad.selected = position
+
+            //initialize fragment
             binding.viewPager.currentItem = 1
 
+            //get the fragment
             var tag = "android:switcher:" + R.id.view_pager + ":" + 1
             val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
+
+            //update view
             f2.gotoSurat(position)
         }catch (e: Exception){
             Toast.makeText(

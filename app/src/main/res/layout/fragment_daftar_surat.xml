@@ -66,4 +66,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnNmSurat" />
 
+    <Button
+        android:id="@+id/btnNoNamaSurat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="200dp"
+        android:text="Nomor == Nama Surat"
+        app:layout_constraintStart_toStartOf="@+id/btnNmSurat"
+        app:layout_constraintTop_toBottomOf="@+id/etNoSurat" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

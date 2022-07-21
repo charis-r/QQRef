@@ -12,16 +12,6 @@ import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
 
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [AyatFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class AyatFragment : Fragment() {
     private var _binding: FragmentAyatBinding? = null
 
@@ -60,16 +50,9 @@ class AyatFragment : Fragment() {
     }
 
     companion object {
-        /**
-         * The fragment argument representing the section number for this
-         * fragment.
-         */
+
         private const val ARG_SECTION_NUMBER = "section_number"
 
-        /**
-         * Returns a new instance of this fragment for the given section
-         * number.
-         */
         @JvmStatic
         fun newInstance(sectionNumber: Int): AyatFragment {
             return AyatFragment().apply {

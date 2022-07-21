@@ -1,14 +1,12 @@
 package com.michrohm.qqtab.ui.main
 
-import android.R
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.OnTouchListener
 import android.view.ViewGroup
 import android.widget.*
-import android.widget.AdapterView.OnItemClickListener
 import androidx.fragment.app.Fragment
-import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.SuratInfo
@@ -25,9 +23,11 @@ class DaftarSuratFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+
     private var noSurat: Int = 0
     private lateinit var etNoSurat: EditText
     private lateinit var etNamaSurat: EditText
+    private lateinit var evalue: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,7 +53,30 @@ class DaftarSuratFragment : Fragment() {
         etNoSurat = binding!!.etNoSurat
         etNamaSurat = binding!!.etNamaSurat
 
-        if(noSurat >0 && noSurat <=114) {
+        etNoSurat.setOnTouchListener { arg0, arg1 ->
+            evalue = "NO"
+            false
+        }
+
+        etNamaSurat.setOnTouchListener { arg0, arg1 ->
+            evalue = "NAMA"
+            false
+        }
+
+        binding!!.btnNoNamaSurat.setOnClickListener {
+            Toast.makeText(
+                context, "Last focus $evalue",
+                Toast.LENGTH_LONG
+            ).show()
+            if(evalue == "NO") {
+                nomor2nama()
+            }else {
+                nama2nomor()
+            }
+        }
+
+
+        if (noSurat > 0 && noSurat <= 114) {
             val suratInfo = Quran.quran.suratInfos!!.data[noSurat]
             setSelection(suratInfo)
         }
@@ -92,18 +115,48 @@ class DaftarSuratFragment : Fragment() {
                     Toast.LENGTH_LONG
                 ).show()
             }
-
         }
-
-//        suratList.setOnItemClickListener(suratList.onItemClickListener, it, view, position: Int, id -&gt;
-//            Toast.makeText(this, "You Clicked:"+" "+position,Toast.LENGTH_SHORT).show()
-//        }
 
         suratList.choiceMode = ListView.CHOICE_MODE_SINGLE
         suratList.onItemClickListener = context
 
-
         return root
+    }
+
+    fun nomor2nama() {
+        val query = etNoSurat.text.toString()
+        try {
+            val selectedIndex = Integer.parseInt(query) - 1
+            if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
+                val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
+                setSelection(suratInfo)
+            } else
+                Toast.makeText(
+                    context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
+                    Toast.LENGTH_LONG
+                ).show()
+        } catch (ex: Exception) {
+            Toast.makeText(
+                context, "Query Error. ${ex.message}",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    fun nama2nomor() {
+        val namaSurat = etNamaSurat.text.toString()
+        val suratInfo = Quran.getMostSimilar(namaSurat)
+
+        if (suratInfo != null) {
+            setSelection(suratInfo)
+        } else {
+            etNoSurat.setText("")
+            Toast.makeText(
+                context,
+                "Query Error nama surat $namaSurat tidak ditemukan",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     fun setSelection(suratInfo: SuratInfo) {
@@ -114,16 +167,9 @@ class DaftarSuratFragment : Fragment() {
     }
 
     companion object {
-        /**
-         * The fragment argument representing the section number for this
-         * fragment.
-         */
+
         private const val ARG_SECTION_NUMBER = "section_number"
 
-        /**
-         * Returns a new instance of this fragment for the given section
-         * number.
-         */
         @JvmStatic
         fun newInstance(noSurat: Int): DaftarSuratFragment {
             return DaftarSuratFragment().apply {

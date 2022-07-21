@@ -35,7 +35,6 @@ class SurahListAdapter(
 
         val suratInfo =  getItem(i) as com.michrohm.qqtab.SuratInfo
 
-
         val tvNoSurat = convertView!!.findViewById(R.id.tvNoSurat) as TextView
         val tvNamaSurat = convertView.findViewById(R.id.tvNamaSurat) as TextView
         val tvSuratInfo = convertView.findViewById(R.id.tvSuratInfo) as TextView
@@ -43,8 +42,6 @@ class SurahListAdapter(
         tvNoSurat.text = suratInfo.id.toString()
         tvNamaSurat.text = "${suratInfo.suratName}\n${suratInfo.suratTerjemahan}"
         tvSuratInfo.text = "${suratInfo.countAyat} ayat\nJuz:${suratInfo.juz}"
-
-
 
         return convertView
     }
