@@ -9,7 +9,7 @@
 
     <TextView
         android:id="@+id/tvNoSurat"
-        android:layout_width="25dp"
+        android:layout_width="30dp"
         android:layout_height="wrap_content"
         android:text="123"
         app:layout_constraintStart_toStartOf="parent"

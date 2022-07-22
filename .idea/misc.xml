@@ -5,13 +5,14 @@
       <map>
         <entry key="app/src/main/res/font/uthmanic.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.1038500506585613" />
-        <entry key="app/src/main/res/layout/ayahs_listview.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/ayahs_listview.xml" value="0.22" />
         <entry key="app/src/main/res/layout/fragment_ayat.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_ayat2.xml" value="0.1038500506585613" />
         <entry key="app/src/main/res/layout/fragment_daftar_surat.xml" value="0.22" />
         <entry key="app/src/main/res/layout/fragment_main.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_surat.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout.xml" value="0.1038500506585613" />
+        <entry key="app/src/main/res/layout/surahs_listview.xml" value="0.33" />
       </map>
     </option>
   </component>
