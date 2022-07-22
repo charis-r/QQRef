@@ -115,11 +115,6 @@ class DaftarSuratFragment : Fragment() {
     }
 
     fun setSelection(suratInfo: SuratInfo) {
-        Toast.makeText(
-            context,
-            "suratInfo.id ${suratInfo.id}",
-            Toast.LENGTH_LONG
-        ).show()
         etNoSurat.setText(suratInfo.id.toString())
         etNamaSurat.setText(suratInfo.suratName)
         binding.simpleListView.setSelection(suratInfo.id - 1)

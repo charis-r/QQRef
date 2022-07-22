@@ -11,16 +11,21 @@
 
     <EditText
         android:id="@+id/etPencarian"
-        android:layout_width="212dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="11:4 or Hud:4 or 11:4-5 or 11:4,6 tanda; untuk beda surat"
         android:ems="10"
-        android:hint="11:4 or Hud:4 or 11:4-5 or 11:4,6"
-        android:inputType="textPersonName"
-        android:lines="2"
+        android:gravity="top"
+        android:hint="11:4 or Hud:4 or 11:4-5 or 11:4,6 or 1:2; 3:5"
+        android:inputType="textMultiLine"
+        android:minLines="2"
         android:scrollbars="horizontal"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="20dp" />
+        app:layout_constraintEnd_toStartOf="@+id/btnGo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ListView
         android:id="@+id/ayahsListView"
@@ -40,11 +45,13 @@
         app:layout_constraintTop_toBottomOf="@+id/etPencarian" />
 
     <Button
-        android:text="Go"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:id="@+id/btnGo"
-        app:layout_constraintStart_toEndOf="@+id/etPencarian"
-        app:layout_constraintBottom_toBottomOf="@+id/etPencarian"
-        android:layout_marginStart="5dp"/>
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="10dp"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
+        android:text="Go"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/etPencarian" />
 </androidx.constraintlayout.widget.ConstraintLayout>
