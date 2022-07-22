@@ -1,18 +1,14 @@
 package com.michrohm.qqtab
 
 import android.os.Bundle
-import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.tabs.TabLayout
-import androidx.viewpager.widget.ViewPager
-import androidx.appcompat.app.AppCompatActivity
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Toast
-import com.michrohm.qqtab.ui.main.SectionsPagerAdapter
+import androidx.appcompat.app.AppCompatActivity
+import androidx.viewpager.widget.ViewPager
+import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqtab.databinding.ActivityMainBinding
+import com.michrohm.qqtab.ui.main.SectionsPagerAdapter
 import com.michrohm.qqtab.ui.main.SuratFragment
 
 class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
@@ -42,7 +38,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             binding.viewPager.currentItem = 1
 
             //get the fragment
-            var tag = "android:switcher:" + R.id.view_pager + ":" + 1
+            val tag = "android:switcher:" + R.id.view_pager + ":" + 1
             val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
 
             //update view

@@ -31,11 +31,11 @@ class Quran private constructor() {
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
-            for (s in slist) aList.addAll(process_surat(assets, s))
+            for (s in slist) aList.addAll(processSurat(assets, s))
             return aList
         }
 
-        fun process_surat(assets: AssetManager, s: String): List<Ayat> {
+        private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
             val sStr = s.substring(0, end)
@@ -83,37 +83,37 @@ class Quran private constructor() {
                     suratInfo = s
                 }
             }
-            if (similarity >= 0.6 && suratInfo != null) {
-                return suratInfo
+            return if (similarity >= 0.6 && suratInfo != null) {
+                suratInfo
             } else {
-                return null
+                null
             }
         }
 
-        fun getLevenshteinDistance(X: String, Y: String): Int {
+        private fun getLevenshteinDistance(X: String, Y: String): Int {
             val m = X.length
             val n = Y.length
-            val T = Array(m + 1) { IntArray(n + 1) }
+            val t = Array(m + 1) { IntArray(n + 1) }
             for (i in 1..m) {
-                T[i][0] = i
+                t[i][0] = i
             }
             for (j in 1..n) {
-                T[0][j] = j
+                t[0][j] = j
             }
             var cost: Int
             for (i in 1..m) {
                 for (j in 1..n) {
                     cost = if (X[i - 1] == Y[j - 1]) 0 else 1
-                    T[i][j] = min(
-                        min(T[i - 1][j] + 1, T[i][j - 1] + 1),
-                        T[i - 1][j - 1] + cost
+                    t[i][j] = min(
+                        min(t[i - 1][j] + 1, t[i][j - 1] + 1),
+                        t[i - 1][j - 1] + cost
                     )
                 }
             }
-            return T[m][n]
+            return t[m][n]
         }
 
-        fun findSimilarity(x: String?, y: String?): Double {
+        private fun findSimilarity(x: String?, y: String?): Double {
             require(!(x == null || y == null)) { "Strings should not be null" }
 
             val maxLength = max(x.length, y.length)

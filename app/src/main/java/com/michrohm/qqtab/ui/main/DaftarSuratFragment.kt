@@ -3,9 +3,9 @@ package com.michrohm.qqtab.ui.main
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.view.View.OnTouchListener
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.EditText
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
@@ -37,7 +37,7 @@ class DaftarSuratFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
 
         _binding = FragmentDaftarSuratBinding.inflate(inflater, container, false)
         val root = binding.root
@@ -47,25 +47,70 @@ class DaftarSuratFragment : Fragment() {
         Quran.loadNamaSurats(context.assets)
         val custAdapter = SurahListAdapter(context, Quran.quran)
 
-        val suratList = binding!!.simpleListView
-        suratList.setAdapter(custAdapter)
+        val suratList = binding.simpleListView
+        suratList.adapter = custAdapter
         //suratList.choiceMode = ListView.CHOICE_MODE_SINGLE
         suratList.onItemClickListener = context
 
-        etNoSurat = binding!!.etNoSurat
-        etNamaSurat = binding!!.etNamaSurat
+        etNoSurat = binding.etNoSurat
+        etNamaSurat = binding.etNamaSurat
 
-        etNoSurat.setOnTouchListener { arg0, arg1 ->
+        etNoSurat.setOnTouchListener { _, _ ->
             evalue = "NO"
             false
         }
 
-        etNamaSurat.setOnTouchListener { arg0, arg1 ->
+        etNamaSurat.setOnTouchListener { _, _ ->
             evalue = "NAMA"
             false
         }
 
-        binding!!.btnNoNamaSurat.setOnClickListener {
+        fun setSelection(suratInfo: SuratInfo) {
+            etNoSurat.setText(suratInfo.id.toString())
+            etNamaSurat.setText(suratInfo.suratName)
+            binding.simpleListView.setSelection(suratInfo.id - 1)
+            binding.simpleListView.setItemChecked(suratInfo.id - 1, true)
+        }
+
+        fun nama2nomor() {
+            val namaSurat = etNamaSurat.text.toString()
+            val suratInfo = Quran.getMostSimilar(namaSurat)
+
+            if (suratInfo != null) {
+                setSelection(suratInfo)
+                noSurat = suratInfo.id
+            } else {
+                etNoSurat.setText("")
+                Toast.makeText(
+                    context,
+                    "Query Error nama surat $namaSurat tidak ditemukan",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+        fun nomor2nama() {
+            val query = etNoSurat.text.toString()
+            try {
+                val selectedIndex = Integer.parseInt(query) - 1
+                if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
+                    val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
+                    noSurat = suratInfo.id
+                    setSelection(suratInfo)
+                } else
+                    Toast.makeText(
+                        context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
+                        Toast.LENGTH_LONG
+                    ).show()
+            } catch (ex: Exception) {
+                Toast.makeText(
+                    context, "Query Error. ${ex.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+        binding.btnNoNamaSurat.setOnClickListener {
             if (evalue == "NO") {
                 nomor2nama()
             } else {
@@ -73,52 +118,8 @@ class DaftarSuratFragment : Fragment() {
             }
         }
 
+
         return root
-    }
-
-    fun nomor2nama() {
-        val query = etNoSurat.text.toString()
-        try {
-            val selectedIndex = Integer.parseInt(query) - 1
-            if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
-                val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
-                noSurat = suratInfo.id
-                setSelection(suratInfo)
-            } else
-                Toast.makeText(
-                    context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
-                    Toast.LENGTH_LONG
-                ).show()
-        } catch (ex: Exception) {
-            Toast.makeText(
-                context, "Query Error. ${ex.message}",
-                Toast.LENGTH_LONG
-            ).show()
-        }
-    }
-
-    fun nama2nomor() {
-        val namaSurat = etNamaSurat.text.toString()
-        val suratInfo = Quran.getMostSimilar(namaSurat)
-
-        if (suratInfo != null) {
-            setSelection(suratInfo)
-            noSurat = suratInfo.id
-        } else {
-            etNoSurat.setText("")
-            Toast.makeText(
-                context,
-                "Query Error nama surat $namaSurat tidak ditemukan",
-                Toast.LENGTH_LONG
-            ).show()
-        }
-    }
-
-    fun setSelection(suratInfo: SuratInfo) {
-        etNoSurat.setText(suratInfo.id.toString())
-        etNamaSurat.setText(suratInfo.suratName)
-        binding.simpleListView.setSelection(suratInfo.id - 1)
-        binding.simpleListView.setItemChecked(suratInfo.id - 1, true)
     }
 
     companion object {

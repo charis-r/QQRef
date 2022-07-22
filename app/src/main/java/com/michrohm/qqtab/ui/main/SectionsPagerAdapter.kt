@@ -25,14 +25,14 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
         // getItem is called to instantiate the fragment for the given page.
         // Return a PlaceholderFragment (defined as a static inner class below).
 
-        when(position){
-            0 -> return DaftarSuratFragment.newInstance(1)
-            1 -> return SuratFragment.newInstance(selected)
-            else -> return AyatFragment.newInstance(position + 1)
+        return when(position){
+            0 -> DaftarSuratFragment.newInstance(1)
+            1 -> SuratFragment.newInstance(selected)
+            else -> AyatFragment.newInstance(position + 1)
         }
     }
 
-    override fun getPageTitle(position: Int): CharSequence? {
+    override fun getPageTitle(position: Int): CharSequence {
         return context.resources.getString(TAB_TITLES[position])
     }
 

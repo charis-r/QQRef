@@ -4,15 +4,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
 
 
 class AyatFragment : Fragment() {
+
+    private var query: String = ""
+    private lateinit var etPencarian: EditText
+
     private var _binding: FragmentAyatBinding? = null
 
     // This property is only valid between onCreateView and
@@ -21,33 +25,55 @@ class AyatFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        if (savedInstanceState != null) {
+            query = savedInstanceState.getString("QUERY_KEY","")
+        }
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
 
         _binding = FragmentAyatBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as MainActivity
         Quran.loadNamaSurats(context.assets)
 
-        val etPencarian = binding.etPencarian
-        val ayahList = binding.ayahsListView
+        etPencarian = binding.etPencarian
 
-        binding.btnGo.setOnClickListener {
+        fun displayAyats(q:String) {
             try {
-                val aList = Quran.loadAyahsList(context.assets, etPencarian.text.toString().replace(" ", ""))
+                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
-                ayahList.adapter = ayahAdapter
+                binding.ayahsListView.adapter = ayahAdapter
+                query = q
             } catch (ex: Exception) {
                 Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
             }
         }
+
+        binding.btnGo.setOnClickListener {
+            try {
+                displayAyats(etPencarian.text.toString())
+            } catch (ex: Exception) {
+                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
+            }
+        }
+
+        if(query != "") {
+            //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
+            displayAyats(query)
+        }
         return root
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("QUERY_KEY",query)
+
+    }
+
 
     companion object {
 

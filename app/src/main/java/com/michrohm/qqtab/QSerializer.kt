@@ -9,7 +9,6 @@ import com.beust.klaxon.*
 private val klaxon = Klaxon()
 
 data class Ayats(val data: List<Ayat>) {
-    fun toJson() = klaxon.toJsonString(this)
 
     companion object {
         fun fromJson(json: String) = klaxon.parse<Ayats>(json)
@@ -43,7 +42,6 @@ data class SuratInfos (
     val msg: String,
     val data: List<SuratInfo>
 ) {
-    fun toJson() = klaxon.toJsonString(this)
 
     companion object {
         fun fromJson(json: String) = klaxon.parse<SuratInfos>(json)

@@ -4,16 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
-import com.michrohm.qqtab.databinding.FragmentAyatBinding
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
-import kotlinx.coroutines.flow.merge
-import java.util.ArrayList
 
 
 class SuratFragment : Fragment() {
@@ -26,34 +21,33 @@ class SuratFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        noSurat = arguments?.getInt(SuratFragment.ARG_SECTION_NUMBER) ?: 1
+        noSurat = arguments?.getInt(ARG_SECTION_NUMBER) ?: 1
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
 
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
         val root = binding.root
-        val context = context as MainActivity
         displaySurat(noSurat)
 
         return root
     }
 
 
-    fun displaySurat(no:Int){
+    private fun displaySurat(no:Int){
         noSurat = no
         val context = context as MainActivity
-        Quran.loadNamaSurats(context!!.assets)
+        Quran.loadNamaSurats(context.assets)
 
         val ayahList = binding.ayahsListView
-        if(noSurat >0 && noSurat <=114) {
+        if(noSurat in 1..114) {
             val suratInfo = Quran.quran.suratInfos!!.data[no -1]
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
-            val aList = Quran.loadAyahsList(context!!.assets, query)
+            val aList = Quran.loadAyahsList(context.assets, query)
             if(!(aList[0].suraID == 1 || aList[0].suraID == 9 )) {
                 val b = Ayat(
                     0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
@@ -63,7 +57,7 @@ class SuratFragment : Fragment() {
                 aList.add(0, b)
             }
 
-            val ayahAdapter = AyatListAdapter(context!!, aList)
+            val ayahAdapter = AyatListAdapter(context, aList)
             ayahList.adapter = ayahAdapter
         }
     }
