@@ -55,47 +55,6 @@ class DaftarSuratFragment : Fragment() {
         etNoSurat = binding!!.etNoSurat
         etNamaSurat = binding!!.etNamaSurat
 
-        binding!!.btnNmSurat.setOnClickListener {
-            val query = etNoSurat.text.toString()
-            try {
-                val selectedIndex = Integer.parseInt(query) - 1
-                Toast.makeText(
-                    context, "selectedIndex $selectedIndex",
-                    Toast.LENGTH_LONG
-                ).show()
-                if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
-                    val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
-                    setSelection(suratInfo)
-                } else
-                    Toast.makeText(
-                        context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
-                        Toast.LENGTH_LONG
-                    ).show()
-            } catch (ex: Exception) {
-                Toast.makeText(
-                    context, "Query Error. ${ex.message}",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-
-        binding.btnNoSurat.setOnClickListener {
-            val namaSurat = etNamaSurat.text.toString()
-            val suratInfo = Quran.getMostSimilar(namaSurat)
-
-            if (suratInfo != null) {
-                setSelection(suratInfo)
-            } else {
-                etNoSurat.setText("")
-                Toast.makeText(
-                    context,
-                    "Query Error nama surat $namaSurat tidak ditemukan",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-
-        }
-/*
         etNoSurat.setOnTouchListener { arg0, arg1 ->
             evalue = "NO"
             false
@@ -112,13 +71,7 @@ class DaftarSuratFragment : Fragment() {
             } else {
                 nama2nomor()
             }
-            if (noSurat > 0 && noSurat <= 114) {
-                val suratInfo = Quran.quran.suratInfos!!.data[noSurat]
-                setSelection(suratInfo)
-            }
         }
-
- */
 
         return root
     }
@@ -129,8 +82,8 @@ class DaftarSuratFragment : Fragment() {
             val selectedIndex = Integer.parseInt(query) - 1
             if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
                 val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
-                noSurat = selectedIndex +1
-                //setSelection(suratInfo)
+                noSurat = suratInfo.id
+                setSelection(suratInfo)
             } else
                 Toast.makeText(
                     context, "Query Error nomor surat $query. Nomor surat harus antara 1- 114",
@@ -162,6 +115,11 @@ class DaftarSuratFragment : Fragment() {
     }
 
     fun setSelection(suratInfo: SuratInfo) {
+        Toast.makeText(
+            context,
+            "suratInfo.id ${suratInfo.id}",
+            Toast.LENGTH_LONG
+        ).show()
         etNoSurat.setText(suratInfo.id.toString())
         etNamaSurat.setText(suratInfo.suratName)
         binding.simpleListView.setSelection(suratInfo.id - 1)

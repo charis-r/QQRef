@@ -26,53 +26,39 @@
     <EditText
         android:id="@+id/etNamaSurat"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:autofillHints="Al-Fatihah"
-        android:ems="15"
+        android:ems="13"
         android:hint="Nama Surat"
         android:inputType="textPersonName"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/etNoSurat"
+        app:layout_constraintStart_toEndOf="@+id/btnNoNamaSurat"
         app:layout_constraintTop_toTopOf="@+id/etNoSurat"
         tools:ignore="SpeakableTextPresentCheck" />
-
-    <Button
-        android:id="@+id/btnNmSurat"
-        android:layout_width="48dp"
-        android:layout_height="wrap_content"
-        android:text="\u25b6"
-        app:layout_constraintStart_toStartOf="@+id/etNoSurat"
-        app:layout_constraintTop_toBottomOf="@+id/etNoSurat" />
-
-    <Button
-        android:id="@+id/btnNoSurat"
-        android:layout_width="48dp"
-        android:layout_height="wrap_content"
-        android:text="\u25c0"
-        app:layout_constraintStart_toStartOf="@+id/etNamaSurat"
-        app:layout_constraintTop_toBottomOf="@+id/etNamaSurat" />
 
     <ListView
         android:id="@+id/simpleListView"
         android:layout_width="fill_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="5dp"
+        android:layout_marginEnd="10dp"
         android:divider="#3F51B5"
         android:dividerHeight="1dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnNmSurat" />
+        app:layout_constraintTop_toBottomOf="@+id/etNoSurat" />
 
     <Button
         android:id="@+id/btnNoNamaSurat"
-        android:layout_width="wrap_content"
+        android:layout_width="60dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="200dp"
-        android:text="Nomor == Nama Surat"
-        app:layout_constraintStart_toStartOf="@+id/btnNmSurat"
-        app:layout_constraintTop_toBottomOf="@+id/etNoSurat" />
+        android:layout_marginStart="10dp"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
+        android:text="\u25C0\u25B6"
+        app:layout_constraintStart_toEndOf="@+id/etNoSurat"
+        app:layout_constraintTop_toTopOf="@+id/etNoSurat" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
