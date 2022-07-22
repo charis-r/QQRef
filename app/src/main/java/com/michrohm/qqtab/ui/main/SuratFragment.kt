@@ -31,13 +31,13 @@ class SuratFragment : Fragment() {
 
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
         val root = binding.root
-        displaySurat(noSurat)
+        displaySurat(noSurat,1)
 
         return root
     }
 
 
-    private fun displaySurat(no:Int){
+    private fun displaySurat(no:Int, noAyat: Int){
         noSurat = no
         val context = context as MainActivity
         Quran.loadNamaSurats(context.assets)
@@ -59,6 +59,9 @@ class SuratFragment : Fragment() {
 
             val ayahAdapter = AyatListAdapter(context, aList)
             ayahList.adapter = ayahAdapter
+            ayahList.setSelection(noAyat-1)
+            ayahList.setItemChecked(noAyat-1, true)
+
         }
     }
 
@@ -81,8 +84,8 @@ class SuratFragment : Fragment() {
         _binding = null
     }
 
-    fun gotoSurat(position: Int) {
+    fun gotoSurat(noSurat: Int, noAyat:Int) {
         //Toast.makeText(context, "Pilih surat $position", Toast.LENGTH_LONG).show()
-        displaySurat(position + 1)
+        displaySurat(noSurat, noAyat)
     }
 }

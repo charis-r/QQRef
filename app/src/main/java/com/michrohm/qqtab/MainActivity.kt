@@ -28,27 +28,42 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         tabs.setupWithViewPager(viewPager)
     }
 
-    override fun onItemClick(p0: AdapterView<*>?, p1: View?, position: Int, p3: Long) {
+    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+        var item = parent?.getAdapter()?.getItem(position)
+        /*Toast.makeText(
+            this,
+            "kokom ${item?.toString()}",
+            Toast.LENGTH_LONG
+        ).show()*/
 
-        try {
-            val ad = binding.viewPager.adapter as SectionsPagerAdapter
-            ad.selected = position
+        fun jumpToSurat(noSurat: Int, noAyat: Int) {
+            try {
+                val ad = binding.viewPager.adapter as SectionsPagerAdapter
+                ad.selected = position
+                //adapterview.get
+                //initialize fragment
+                binding.viewPager.currentItem = 1
 
-            //initialize fragment
-            binding.viewPager.currentItem = 1
+                //get the fragment
+                val tag = "android:switcher:" + R.id.view_pager + ":" + 1
+                val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
 
-            //get the fragment
-            val tag = "android:switcher:" + R.id.view_pager + ":" + 1
-            val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
+                //update view
+                f2.gotoSurat(noSurat, noAyat)
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    e.message,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
 
-            //update view
-            f2.gotoSurat(position)
-        }catch (e: Exception){
-            Toast.makeText(
-                this,
-                e.message,
-                Toast.LENGTH_LONG
-            ).show()
+        if(item is SuratInfo) {
+            jumpToSurat(position + 1,1)
+        }else if(item is Ayat) {
+            val ayat = item as Ayat
+            jumpToSurat(ayat.suraID, ayat.ayaNumber+1)
         }
     }
 

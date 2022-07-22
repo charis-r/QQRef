@@ -42,6 +42,8 @@ class AyatFragment : Fragment() {
 
         etPencarian = binding.etPencarian
 
+        binding.ayahsListView.onItemClickListener = context
+
         fun displayAyats(q:String) {
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
