@@ -1,6 +1,7 @@
 package com.michrohm.qqtab.ui.main
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,7 +27,7 @@ class AyatFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState != null) {
-            query = savedInstanceState.getString("QUERY_KEY","")
+            query = savedInstanceState.getString("QUERY_KEY", "")
         }
     }
 
@@ -44,7 +45,7 @@ class AyatFragment : Fragment() {
 
         binding.ayahsListView.onItemClickListener = context
 
-        fun displayAyats(q:String) {
+        fun displayAyats(q: String) {
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
@@ -56,14 +57,18 @@ class AyatFragment : Fragment() {
         }
 
         binding.btnGo.setOnClickListener {
-            try {
-                displayAyats(etPencarian.text.toString())
-            } catch (ex: Exception) {
-                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
-            }
+            displayAyats(etPencarian.text.toString())
         }
 
-        if(query != "") {
+        etPencarian.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                displayAyats(etPencarian.text.toString())
+                return@OnKeyListener false
+            }
+            false
+        })
+
+        if (query != "") {
             //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
             displayAyats(query)
         }
@@ -72,7 +77,7 @@ class AyatFragment : Fragment() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putString("QUERY_KEY",query)
+        outState.putString("QUERY_KEY", query)
 
     }
 

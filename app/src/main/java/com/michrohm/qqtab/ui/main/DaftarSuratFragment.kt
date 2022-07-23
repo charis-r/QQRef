@@ -1,6 +1,7 @@
 package com.michrohm.qqtab.ui.main
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -54,6 +55,7 @@ class DaftarSuratFragment : Fragment() {
 
         etNoSurat = binding.etNoSurat
         etNamaSurat = binding.etNamaSurat
+
 
         etNoSurat.setOnTouchListener { _, _ ->
             evalue = "NO"
@@ -117,6 +119,23 @@ class DaftarSuratFragment : Fragment() {
                 nama2nomor()
             }
         }
+
+        etNoSurat.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                nomor2nama()
+                return@OnKeyListener false
+            }
+            false
+        })
+
+        etNamaSurat.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                nama2nomor()
+                return@OnKeyListener false
+            }
+            false
+        })
+
 
         return root
     }
