@@ -28,9 +28,9 @@ class AyatListAdapter(
     }
 
     @SuppressLint("SetTextI18n")
-    override fun getView(i: Int, convertView: View?, viewGroup:ViewGroup?): View {
+    override fun getView(i: Int, cv: View?, viewGroup:ViewGroup?): View {
 
-        var convertView: View? = convertView
+        var convertView: View? = cv
         if (convertView == null)
             convertView = LayoutInflater.from(context).inflate(R.layout.ayahs_listview, viewGroup, false)
 

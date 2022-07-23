@@ -62,7 +62,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         if(item is SuratInfo) {
             jumpToSurat(position + 1,1)
         }else if(item is Ayat) {
-            val ayat = item as Ayat
+            val ayat = item
             jumpToSurat(ayat.suraID, ayat.ayaNumber+1)
         }
     }

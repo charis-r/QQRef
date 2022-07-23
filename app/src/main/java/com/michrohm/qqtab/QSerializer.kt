@@ -4,66 +4,71 @@
 
 package com.michrohm.qqtab
 
-import com.beust.klaxon.*
+import kotlinx.serialization.*
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
-private val klaxon = Klaxon()
 
+@Serializable
 data class Ayats(val data: List<Ayat>) {
 
     companion object {
-        fun fromJson(json: String) = klaxon.parse<Ayats>(json)
+        fun fromJson(json: String) = Json.decodeFromString<Ayats>(json)
     }
 }
 
+@Serializable
 data class Ayat(
-    @Json(name = "aya_id")
+    @SerialName("aya_id")
     val ayaID: Int,
 
-    @Json(name = "aya_number")
+    @SerialName("aya_number")
     val ayaNumber: Int,
 
-    @Json(name = "aya_text")
+    @SerialName("aya_text")
     val ayaText: String,
 
-    @Json(name = "sura_id")
+    @SerialName("sura_id")
     val suraID: Int,
 
-    @Json(name = "juz_id")
+    @SerialName("juz_id")
     val juzID: Int,
 
-    @Json(name = "page_number")
+    @SerialName("page_number")
     val pageNumber: Int,
 
-    @Json(name = "translation_aya_text")
+    @SerialName("translation_aya_text")
     val translationAyaText: String
 )
 
+@Serializable
 data class SuratInfos (
     val msg: String,
     val data: List<SuratInfo>
 ) {
 
     companion object {
-        fun fromJson(json: String) = klaxon.parse<SuratInfos>(json)
+        fun fromJson(json: String) = Json.decodeFromString<SuratInfos>(json)
     }
 }
 
+@Serializable
 data class SuratInfo (
     val id: Int,
 
-    @Json(name = "surat_name")
+    @SerialName("surat_name")
     val suratName: String,
 
-    @Json(name = "surat_text")
+    @SerialName("surat_text")
     val suratText: String,
 
-    @Json(name = "surat_terjemahan")
+    @SerialName("surat_terjemahan")
     val suratTerjemahan: String,
 
-    @Json(name = "count_ayat")
+    @SerialName("count_ayat")
     val countAyat: Int,
 
-    @Json(name = "Juz")
+    @SerialName("Juz")
     val juz: String
 )
 
