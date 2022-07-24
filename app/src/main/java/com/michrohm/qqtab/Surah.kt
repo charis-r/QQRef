@@ -63,8 +63,8 @@ class Quran private constructor() {
                     if (arange.count() > 1) {
                         val r1 = arange[0].toInt()
                         val r2 = arange[1].toInt()
-                        for (r in r1..r2) aList.add(ayats!!.data[r - 1])
-                    } else aList.add(ayats!!.data[a.toInt() - 1])
+                        for (r in r1..r2) aList.add(ayats.data[r - 1])
+                    } else aList.add(ayats.data[a.toInt() - 1])
                 }
             } catch (ioException: IOException) {
                 ioException.printStackTrace()

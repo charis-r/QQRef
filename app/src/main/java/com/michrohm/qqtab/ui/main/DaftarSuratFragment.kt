@@ -120,7 +120,7 @@ class DaftarSuratFragment : Fragment() {
             }
         }
 
-        etNoSurat.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+        etNoSurat.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 nomor2nama()
                 return@OnKeyListener false
@@ -128,7 +128,7 @@ class DaftarSuratFragment : Fragment() {
             false
         })
 
-        etNamaSurat.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+        etNamaSurat.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 nama2nomor()
                 return@OnKeyListener false

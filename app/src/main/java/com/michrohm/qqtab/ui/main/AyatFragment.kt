@@ -60,7 +60,7 @@ class AyatFragment : Fragment() {
             displayAyats(etPencarian.text.toString())
         }
 
-        etPencarian.setOnKeyListener(View.OnKeyListener { v, keyCode, event ->
+        etPencarian.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 displayAyats(etPencarian.text.toString())
                 return@OnKeyListener false
