@@ -8,9 +8,7 @@
         android:id="@+id/tvArabic"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
         android:fontFamily="@font/msuighur"
         android:text="مٰلِكِ يَوْمِ الدِّيْنِۗ ٤"
         android:textAppearance="@style/TextAppearance.AppCompat.Display1"
@@ -19,16 +17,14 @@
         app:layout_constraintTop_toBottomOf="@+id/tvLabelAyat" />
 
     <TextView
-            android:text="Yang Maha Pengasih lagi Maha Penyayang,"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:id="@+id/tvTranslation"
-            app:layout_constraintTop_toBottomOf="@+id/tvArabic"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="10dp"
-            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-            android:layout_marginEnd="10dp"
-            app:layout_constraintEnd_toEndOf="parent"/>
+        android:id="@+id/tvTranslation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Yang Maha Pengasih lagi Maha Penyayang,"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvArabic" />
 
     <TextView
             android:text="Al-Fatehah(1):4"
