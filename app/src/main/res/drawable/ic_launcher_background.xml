@@ -4,13 +4,13 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <group android:scaleX="0.36"
-      android:scaleY="0.36">
+  <group android:scaleX="0.2109375"
+      android:scaleY="0.2109375">
     <path
-        android:pathData="M1.75,36.54h297.83v261.78h-297.83z"
+        android:pathData="M0,0h512v512h-512z"
         android:strokeWidth="0"
         android:fillColor="#6200ee"
         android:strokeColor="#00000000"
-        android:fillAlpha="0.93333334"/>
+        android:fillAlpha="0.933333"/>
   </group>
 </vector>
