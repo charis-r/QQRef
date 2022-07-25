@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        var item = parent?.getAdapter()?.getItem(position)
+        val item = parent?.adapter?.getItem(position)
         /*Toast.makeText(
             this,
             "kokom ${item?.toString()}",
