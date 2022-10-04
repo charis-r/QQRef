@@ -61,6 +61,7 @@
         android:foreground="@android:drawable/stat_notify_sync_noanim"
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
+        app:backgroundTint="@color/purple_700"
         app:layout_constraintStart_toEndOf="@+id/etNoSurat"
         app:layout_constraintTop_toTopOf="@+id/etNoSurat" />
 

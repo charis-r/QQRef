@@ -4,6 +4,7 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/ic_biarrow.xml" value="0.1205" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_launcher_foreground.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_quick.xml" value="0.1205" />
@@ -11,11 +12,11 @@
         <entry key="app/src/main/res/drawable/ic_quick_quran.xml" value="0.1205" />
         <entry key="app/src/main/res/drawable/ic_quran_majeed_icon_png_14.xml" value="0.1" />
         <entry key="app/src/main/res/font/uthmanic.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.42962962962962964" />
         <entry key="app/src/main/res/layout/ayahs_listview.xml" value="0.35233160621761656" />
         <entry key="app/src/main/res/layout/fragment_ayat.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_ayat2.xml" value="0.1038500506585613" />
-        <entry key="app/src/main/res/layout/fragment_daftar_surat.xml" value="0.75" />
+        <entry key="app/src/main/res/layout/fragment_daftar_surat.xml" value="0.16321243523316062" />
         <entry key="app/src/main/res/layout/fragment_main.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_surat.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout.xml" value="0.1038500506585613" />

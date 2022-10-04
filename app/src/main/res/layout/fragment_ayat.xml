@@ -55,6 +55,7 @@
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
         android:text="Go"
+        app:backgroundTint="@color/purple_700"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/etPencarian" />
 </androidx.constraintlayout.widget.ConstraintLayout>
