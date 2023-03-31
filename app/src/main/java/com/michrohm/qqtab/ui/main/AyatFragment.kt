@@ -1,15 +1,14 @@
 package com.michrohm.qqtab.ui.main
 
 import android.os.Bundle
-import android.view.KeyEvent
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.widget.EditText
+import android.widget.ListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
 
 
@@ -17,6 +16,7 @@ class AyatFragment : Fragment() {
 
     private var query: String = ""
     private lateinit var etPencarian: EditText
+    private lateinit var ayahsListView: ListView
 
     private var _binding: FragmentAyatBinding? = null
 
@@ -29,6 +29,7 @@ class AyatFragment : Fragment() {
         if (savedInstanceState != null) {
             query = savedInstanceState.getString("QUERY_KEY", "")
         }
+
     }
 
     override fun onCreateView(
@@ -44,7 +45,7 @@ class AyatFragment : Fragment() {
         etPencarian = binding.etPencarian
 
         binding.ayahsListView.onItemClickListener = context
-
+        registerForContextMenu(binding.ayahsListView)
         fun displayAyats(q: String) {
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
@@ -80,6 +81,18 @@ class AyatFragment : Fragment() {
         outState.putString("QUERY_KEY", query)
 
     }
+
+    override fun onCreateContextMenu(
+        menu: ContextMenu,
+        v: View,
+        menuInfo: ContextMenu.ContextMenuInfo?
+    ) {
+        super.onCreateContextMenu(menu, v, menuInfo)
+        val context = context as MainActivity
+        val inflater = context.menuInflater
+        inflater.inflate(R.menu.ayat_menu, menu)
+    }
+
 
 
     companion object {
