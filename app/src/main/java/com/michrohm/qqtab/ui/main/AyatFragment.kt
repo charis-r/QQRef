@@ -2,6 +2,7 @@ package com.michrohm.qqtab.ui.main
 
 import android.os.Bundle
 import android.view.*
+import android.widget.AdapterView
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.Toast
@@ -45,6 +46,7 @@ class AyatFragment : Fragment() {
         etPencarian = binding.etPencarian
 
         binding.ayahsListView.onItemClickListener = context
+
         registerForContextMenu(binding.ayahsListView)
         fun displayAyats(q: String) {
             try {

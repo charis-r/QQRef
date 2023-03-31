@@ -5,8 +5,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.view.*
+import android.widget.AdapterView.AdapterContextMenuInfo
 import android.widget.Toast
-import androidx.core.content.ContextCompat.getSystemService
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.MainActivity
@@ -32,8 +32,8 @@ class SuratFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
+        //binding.ayahsListView.onItemClickListener = context
         registerForContextMenu(binding.ayahsListView)
         val root = binding.root
         displaySurat(noSurat,1)
@@ -83,9 +83,17 @@ class SuratFragment : Fragment() {
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
         val context = context as MainActivity
+        val listView = binding.ayahsListView
+        val menuinfo = item.menuInfo as AdapterContextMenuInfo
+        val selectpos = menuinfo.position //position in the adapter
+        val obj = listView.getItemAtPosition(selectpos)
+        var ayat: Ayat? = null
+        if (obj is Ayat) {
+            ayat = obj
+        }
         if (item.title == "Copy") {
-            val clipboardManager = context!!.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clipData = ClipData.newPlainText("text", "kokom")
+            val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clipData = ClipData.newPlainText("text", ayat!!.translationAyaText)
             clipboardManager.setPrimaryClip(clipData)
             Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
         } else if (item.title === "Bookmarks") {
