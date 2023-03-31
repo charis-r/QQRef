@@ -1,5 +1,8 @@
 package com.michrohm.qqtab.ui.main
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.view.*
 import android.widget.AdapterView
@@ -7,10 +10,9 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.MainActivity
-import com.michrohm.qqtab.Quran
-import com.michrohm.qqtab.R
+import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
+import java.util.ArrayList
 
 
 class AyatFragment : Fragment() {
@@ -18,6 +20,7 @@ class AyatFragment : Fragment() {
     private var query: String = ""
     private lateinit var etPencarian: EditText
     private lateinit var ayahsListView: ListView
+    lateinit var aList: ArrayList<Ayat>
 
     private var _binding: FragmentAyatBinding? = null
 
@@ -30,7 +33,6 @@ class AyatFragment : Fragment() {
         if (savedInstanceState != null) {
             query = savedInstanceState.getString("QUERY_KEY", "")
         }
-
     }
 
     override fun onCreateView(
@@ -45,14 +47,12 @@ class AyatFragment : Fragment() {
 
         etPencarian = binding.etPencarian
 
-        binding.ayahsListView.onItemClickListener = context
-
-        registerForContextMenu(binding.ayahsListView)
+        binding.ayahsListView2.onItemClickListener = context
         fun displayAyats(q: String) {
             try {
-                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
+                aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
-                binding.ayahsListView.adapter = ayahAdapter
+                binding.ayahsListView2.adapter = ayahAdapter
                 query = q
             } catch (ex: Exception) {
                 Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
@@ -75,6 +75,8 @@ class AyatFragment : Fragment() {
             //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
             displayAyats(query)
         }
+        registerForContextMenu(binding.ayahsListView2)
+        binding.ayahsListView2.setOnCreateContextMenuListener(this);
         return root
     }
 
@@ -93,6 +95,31 @@ class AyatFragment : Fragment() {
         val context = context as MainActivity
         val inflater = context.menuInflater
         inflater.inflate(R.menu.ayat_menu, menu)
+    }
+
+
+    override fun onContextItemSelected(item: MenuItem): Boolean {
+        val context = context as MainActivity
+        val listView = binding.ayahsListView2
+        val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo
+        val selectpos = menuinfo.position //position in the adapter
+        val obj = listView.getItemAtPosition(selectpos)
+        var ayat: Ayat? = null
+        if (obj is Ayat) {
+            ayat = obj
+        }
+        if (item.title == "Copy") {
+            val txt = "${ayat!!.ayaText}\r\n" +
+                    "${ayat!!.translationAyaText}\r\n" +
+                    "(${Quran.getNamaSurat(ayat!!.suraID)} ${ayat!!.suraID}:${ayat!!.ayaNumber})"
+            val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clipData = ClipData.newPlainText("text", txt)
+            clipboardManager.setPrimaryClip(clipData)
+            Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
+        } else if (item.title === "Bookmarks") {
+
+        }
+        return true
     }
 
 
@@ -115,4 +142,5 @@ class AyatFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
 }

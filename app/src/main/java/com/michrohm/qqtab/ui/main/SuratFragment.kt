@@ -33,7 +33,6 @@ class SuratFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentSuratBinding.inflate(inflater, container, false)
-        //binding.ayahsListView.onItemClickListener = context
         registerForContextMenu(binding.ayahsListView)
         val root = binding.root
         displaySurat(noSurat,1)
@@ -81,7 +80,10 @@ class SuratFragment : Fragment() {
         inflater.inflate(R.menu.ayat_menu, menu)
     }
 
+
     override fun onContextItemSelected(item: MenuItem): Boolean {
+        if (!getUserVisibleHint()) return false
+
         val context = context as MainActivity
         val listView = binding.ayahsListView
         val menuinfo = item.menuInfo as AdapterContextMenuInfo
@@ -92,8 +94,11 @@ class SuratFragment : Fragment() {
             ayat = obj
         }
         if (item.title == "Copy") {
+            val txt = "${ayat!!.ayaText}\r\n" +
+                    "${ayat!!.translationAyaText}\r\n" +
+                    "(${Quran.getNamaSurat(ayat!!.suraID)} ${ayat!!.suraID}:${ayat!!.ayaNumber})"
             val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clipData = ClipData.newPlainText("text", ayat!!.translationAyaText)
+            val clipData = ClipData.newPlainText("text", txt)
             clipboardManager.setPrimaryClip(clipData)
             Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
         } else if (item.title === "Bookmarks") {
@@ -101,6 +106,7 @@ class SuratFragment : Fragment() {
         }
         return true
     }
+
 
 
     companion object {
