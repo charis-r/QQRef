@@ -19,8 +19,6 @@ class AyatFragment : Fragment() {
 
     private var query: String = ""
     private lateinit var etPencarian: EditText
-    private lateinit var ayahsListView: ListView
-    lateinit var aList: ArrayList<Ayat>
 
     private var _binding: FragmentAyatBinding? = null
 
@@ -50,7 +48,7 @@ class AyatFragment : Fragment() {
         binding.ayahsListView2.onItemClickListener = context
         fun displayAyats(q: String) {
             try {
-                aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
+                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
                 binding.ayahsListView2.adapter = ayahAdapter
                 query = q
@@ -105,21 +103,23 @@ class AyatFragment : Fragment() {
         val selectpos = menuinfo.position //position in the adapter
         val obj = listView.getItemAtPosition(selectpos)
         var ayat: Ayat? = null
-        if (obj is Ayat) {
+        if (obj is Ayat && obj !=null) {
             ayat = obj
+            if (item.title == "Copy") {
+                val txt = "${ayat.ayaText}\r\n" +
+                        "${ayat.translationAyaText}\r\n" +
+                        "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
+                val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val clipData = ClipData.newPlainText("text", txt)
+                clipboardManager.setPrimaryClip(clipData)
+                Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
+                return true
+            } else if (item.title === "Bookmarks") {
+                return true
+            }
         }
-        if (item.title == "Copy") {
-            val txt = "${ayat!!.ayaText}\r\n" +
-                    "${ayat!!.translationAyaText}\r\n" +
-                    "(${Quran.getNamaSurat(ayat!!.suraID)} ${ayat!!.suraID}:${ayat!!.ayaNumber})"
-            val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clipData = ClipData.newPlainText("text", txt)
-            clipboardManager.setPrimaryClip(clipData)
-            Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
-        } else if (item.title === "Bookmarks") {
 
-        }
-        return true
+        return false
     }
 
 
