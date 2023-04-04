@@ -1,6 +1,8 @@
 package com.michrohm.qqtab
 
+import android.content.Context
 import android.content.res.AssetManager
+import java.io.File
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -10,6 +12,9 @@ class Quran private constructor() {
     var suratInfos: SuratInfos? = null
 
     companion object {
+        var bookMarks: String = ""
+        const val bookmarkFile = "bookmarks.txt"
+
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
@@ -121,5 +126,30 @@ class Quran private constructor() {
                 (maxLength * 1.0 - getLevenshteinDistance(x, y)) / maxLength * 1.0
             } else 1.0
         }
+
+        fun loadBookmarks(context: Context) {
+            try{
+                bookMarks = context.openFileInput(bookmarkFile).bufferedReader().readText()
+                return
+            } catch (ex: Exception){
+                return
+            }
+
+        }
+
+
+        fun addBookmark(ayat: Ayat) {
+            if(Quran.bookMarks.isNullOrBlank()){
+                Quran.bookMarks = "${ayat.suraID}:${ayat.ayaNumber}"
+            } else {
+                Quran.bookMarks += ";${ayat.suraID}:${ayat.ayaNumber}"
+            }
+        }
+
+        fun saveBookmarks(context: MainActivity) {
+            context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
+                it.write(bookMarks.toByteArray())
+        }
     }
+}
 }

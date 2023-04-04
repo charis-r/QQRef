@@ -103,6 +103,7 @@ class AyatFragment : Fragment() {
         val selectpos = menuinfo.position //position in the adapter
         val obj = listView.getItemAtPosition(selectpos)
         var ayat: Ayat? = null
+
         if (obj is Ayat && obj !=null) {
             ayat = obj
             if (item.title == "Copy") {
@@ -114,7 +115,14 @@ class AyatFragment : Fragment() {
                 clipboardManager.setPrimaryClip(clipData)
                 Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
                 return true
-            } else if (item.title === "Bookmarks") {
+            } else if (item.title == "Bookmark") {
+                if(Quran.bookMarks.isNullOrBlank()) {
+                    Quran.loadBookmarks(context)
+                }
+                Quran.addBookmark(ayat)
+                Quran.saveBookmarks(context)
+                Toast.makeText(context, "Bookmarked", Toast.LENGTH_LONG).show()
+
                 return true
             }
         }

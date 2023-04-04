@@ -51,7 +51,12 @@ class BookmarkFragment : Fragment() {
                 Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
             }
         }
-        displayAyats("2:1;3:4;5:7")
+        if(Quran.bookMarks.isNullOrBlank()) {
+            Quran.loadBookmarks(context)
+        }
+        if(!Quran.bookMarks.isNullOrBlank()) {
+            displayAyats(Quran.bookMarks!!)
+        }
         return root
     }
 
