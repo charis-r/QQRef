@@ -137,16 +137,19 @@ class Quran private constructor() {
 
         }
 
-        fun addBookmark(ayat: String) {
+        fun addBookmark(ayat: String):Boolean {
             if(Quran.bookMarks.isNullOrBlank()){
                 Quran.bookMarks = ayat
-            } else {
+            } else if(Quran.bookMarks.indexOf(ayat)<0){
                 Quran.bookMarks += ";${ayat}"
+            } else {
+                return false
             }
+            return true
         }
 
-        fun addBookmark(ayat: Ayat) {
-            addBookmark("${ayat.suraID}:${ayat.ayaNumber}")
+        fun addBookmark(ayat: Ayat): Boolean {
+            return addBookmark("${ayat.suraID}:${ayat.ayaNumber}")
         }
 
         fun saveBookmarks(context: MainActivity) {
@@ -154,6 +157,30 @@ class Quran private constructor() {
                 it.write(bookMarks.toByteArray())
         }
     }
+
+        fun clearBookmarks(context: MainActivity) {
+            bookMarks = ""
+            context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
+                it.write(bookMarks.toByteArray())
+            }
+        }
+
+        fun deleteBookmark(context: MainActivity, ayatStr: String) {
+            bookMarks = bookMarks.replace(ayatStr,"")
+                .replace(";;",";")
+
+            if(bookMarks.length >1 && bookMarks.get(0) == ';') {
+                bookMarks = bookMarks.substring(1)
+            }
+
+            if(bookMarks.length >1 && bookMarks.get(bookMarks.length -1) == ';') {
+                bookMarks = bookMarks.substring(0, bookMarks.length -1)
+            }
+
+            context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
+                it.write(bookMarks.toByteArray())
+            }
+        }
 
     }
 }

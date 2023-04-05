@@ -46,9 +46,12 @@ class BookmarkDlgFragment : DialogFragment() {
             if(Quran.bookMarks.isNullOrBlank()) {
                 Quran.loadBookmarks(context)
             }
-            Quran.addBookmark(ayatParam)
-            Quran.saveBookmarks(context)
-            Toast.makeText(context, "Bookmarked", Toast.LENGTH_LONG).show()
+            if(Quran.addBookmark(ayatParam)) {
+                Quran.saveBookmarks(context)
+                Toast.makeText(context, "Bookmark ditambahkan", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
+            }
 
             dialog?.dismiss()
         }

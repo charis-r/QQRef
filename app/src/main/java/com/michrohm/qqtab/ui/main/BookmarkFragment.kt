@@ -1,17 +1,12 @@
 package com.michrohm.qqtab.ui.main
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.*
 import android.widget.AdapterView
-import android.widget.EditText
-import android.widget.ListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.*
-import com.michrohm.qqtab.databinding.FragmentAyatBinding
 import com.michrohm.qqtab.databinding.FragmentBookmarkBinding
 import java.util.ArrayList
 
@@ -42,24 +37,55 @@ class BookmarkFragment : Fragment() {
         val context = context as MainActivity
         Quran.loadNamaSurats(context.assets)
 
-        fun displayAyats(q: String) {
-            try {
-                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
-                val ayahAdapter = AyatListAdapter(context, aList)
-                binding.bookmarkListView.adapter = ayahAdapter
-            } catch (ex: Exception) {
-                Toast.makeText(context, "Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
-            }
+        displayBookmarks(context)
+
+        binding.bookmarkListView.onItemClickListener = context
+        binding.btnBookmarksMenu.setOnClickListener {
+            val builder = AlertDialog.Builder(context)
+            builder.setMessage("Anda yakin hapus semua bookmarks?")
+                .setCancelable(false)
+                .setPositiveButton("Ya") { dialog, id ->
+                    Quran.clearBookmarks(context)
+                    clearBookmarks(context)
+                    Toast.makeText(context, "Bookmarks deleted.", Toast.LENGTH_LONG).show()
+                }
+                .setNegativeButton("Tidak") { dialog, id ->
+                    dialog.dismiss()
+                }
+            val alert = builder.create()
+            alert.show()
         }
+
+        registerForContextMenu(binding.bookmarkListView)
+        binding.bookmarkListView.setOnCreateContextMenuListener(this)
+
+        return root
+    }
+
+    fun clearBookmarks(context: MainActivity) {
+        try {
+            val aList = ArrayList<Ayat>()
+            val ayahAdapter = AyatListAdapter(context, aList)
+            binding.bookmarkListView.adapter = ayahAdapter
+        } catch (ex: Exception) {
+            Toast.makeText(context, "Clear Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun displayBookmarks(context: MainActivity) {
+        clearBookmarks(context)
         if(Quran.bookMarks.isNullOrBlank()) {
             Quran.loadBookmarks(context)
         }
         if(!Quran.bookMarks.isNullOrBlank()) {
-            displayAyats(Quran.bookMarks)
+            try {
+                val aList = Quran.loadAyahsList(context.assets, Quran.bookMarks.replace(" ", ""))
+                val ayahAdapter = AyatListAdapter(context, aList)
+                binding.bookmarkListView.adapter = ayahAdapter
+            } catch (ex: Exception) {
+                Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
+            }
         }
-        binding.bookmarkListView.onItemClickListener = context
-
-        return root
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -75,7 +101,7 @@ class BookmarkFragment : Fragment() {
         super.onCreateContextMenu(menu, v, menuInfo)
         val context = context as MainActivity
         val inflater = context.menuInflater
-        inflater.inflate(R.menu.ayat_menu, menu)
+        inflater.inflate(R.menu.bookmark_menu, menu)
     }
 
 
@@ -88,16 +114,13 @@ class BookmarkFragment : Fragment() {
         var ayat: Ayat? = null
         if (obj is Ayat && obj !=null) {
             ayat = obj
-            if (item.title == "Copy") {
-                val txt = "${ayat.ayaText}\r\n" +
-                        "${ayat.translationAyaText}\r\n" +
-                        "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
-                val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                val clipData = ClipData.newPlainText("text", txt)
-                clipboardManager.setPrimaryClip(clipData)
-                Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
+            val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
+            if (item.itemId == R.id.mnHapusBookmark) {
+                Quran.deleteBookmark(context, ayatStr)
+                displayBookmarks(context)
+                Toast.makeText(context, "Bookmark ${ayatStr} deleted", Toast.LENGTH_LONG).show()
                 return true
-            } else if (item.title === "Bookmarks") {
+            } else if (item.itemId == R.id.mnEditBookmark) {
                 return true
             }
         }

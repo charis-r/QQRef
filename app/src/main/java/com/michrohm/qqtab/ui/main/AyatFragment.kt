@@ -74,7 +74,7 @@ class AyatFragment : Fragment() {
             displayAyats(query)
         }
         registerForContextMenu(binding.ayahsListView2)
-        binding.ayahsListView2.setOnCreateContextMenuListener(this);
+        binding.ayahsListView2.setOnCreateContextMenuListener(this)
         return root
     }
 
