@@ -137,13 +137,16 @@ class Quran private constructor() {
 
         }
 
+        fun addBookmark(ayat: String) {
+            if(Quran.bookMarks.isNullOrBlank()){
+                Quran.bookMarks = ayat
+            } else {
+                Quran.bookMarks += ";${ayat}"
+            }
+        }
 
         fun addBookmark(ayat: Ayat) {
-            if(Quran.bookMarks.isNullOrBlank()){
-                Quran.bookMarks = "${ayat.suraID}:${ayat.ayaNumber}"
-            } else {
-                Quran.bookMarks += ";${ayat.suraID}:${ayat.ayaNumber}"
-            }
+            addBookmark("${ayat.suraID}:${ayat.ayaNumber}")
         }
 
         fun saveBookmarks(context: MainActivity) {
@@ -151,5 +154,6 @@ class Quran private constructor() {
                 it.write(bookMarks.toByteArray())
         }
     }
-}
+
+    }
 }

@@ -104,14 +104,7 @@ class SuratFragment : Fragment() {
                 clipboardManager.setPrimaryClip(clipData)
                 Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
             } else if (item.title == "Bookmark") {
-                if (Quran.bookMarks.isNullOrBlank()) {
-                    Quran.loadBookmarks(context)
-                }
-
-                Quran.addBookmark(ayat)
-
-                Quran.saveBookmarks(context)
-                Toast.makeText(context, "Bookmarked", Toast.LENGTH_LONG).show()
+                BookmarkDlgFragment.newInstance(ayat).show(context.supportFragmentManager, "BookmarkDlg")
             }
         }
         return true

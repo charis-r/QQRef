@@ -28,7 +28,8 @@
         android:scrollbars="horizontal"
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="TouchTargetSizeCheck,EditableContentDescCheck" />
 
     <ListView
         android:id="@+id/ayahsListView2"
