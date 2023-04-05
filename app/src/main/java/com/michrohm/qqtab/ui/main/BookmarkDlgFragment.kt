@@ -6,16 +6,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentTransaction
 import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
-import com.michrohm.qqtab.databinding.FragmentBookmarkDlgBinding
-import com.michrohm.qqtab.databinding.FragmentSuratBinding
 
 class BookmarkDlgFragment : DialogFragment() {
 
@@ -48,7 +46,10 @@ class BookmarkDlgFragment : DialogFragment() {
             }
             if(Quran.addBookmark(ayatParam)) {
                 Quran.saveBookmarks(context)
-                Toast.makeText(context, "Bookmark ditambahkan", Toast.LENGTH_LONG).show()
+                val tag = "android:switcher:" + R.id.view_pager + ":" + 3
+                var frg = context.getSupportFragmentManager().findFragmentByTag(tag) as BookmarkFragment
+                frg.displayBookmarks(context)
+                Toast.makeText(context, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }

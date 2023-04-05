@@ -41,8 +41,6 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             try {
                 val ad = binding.viewPager.adapter as SectionsPagerAdapter
                 ad.selected = position
-                //adapterview.get
-                //initialize fragment
                 binding.viewPager.currentItem = 1
 
                 //get the fragment
