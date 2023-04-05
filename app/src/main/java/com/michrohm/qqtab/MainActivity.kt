@@ -1,6 +1,7 @@
 package com.michrohm.qqtab
 
 import android.os.Bundle
+import android.view.ContextMenu
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Toast
@@ -34,7 +35,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             this,
             "kokom ${item?.toString()}",
             Toast.LENGTH_LONG
-        ).show()*/
+        ).show() */
 
         fun jumpToSurat(noSurat: Int, noAyat: Int) {
             try {
@@ -59,13 +60,11 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         }
 
-        if(item is SuratInfo) {
-            jumpToSurat(position + 1,1)
-        }else if(item is Ayat) {
+        if (item is SuratInfo) {
+            jumpToSurat(position + 1, 1)
+        } else if (item is Ayat) {
             val ayat = item
-            jumpToSurat(ayat.suraID, ayat.ayaNumber+1)
+            jumpToSurat(ayat.suraID, ayat.ayaNumber + 1)
         }
     }
-
-
 }

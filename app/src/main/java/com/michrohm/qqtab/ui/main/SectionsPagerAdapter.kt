@@ -30,7 +30,7 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
             0 -> DaftarSuratFragment.newInstance(1)
             1 -> SuratFragment.newInstance(selected)
             2 -> AyatFragment.newInstance(position + 1)
-            else -> AyatFragment.newInstance(position + 1)
+            else -> BookmarkFragment.newInstance(position + 1)
         }
     }
 
