@@ -17,6 +17,7 @@ import java.util.ArrayList
 
 
 class BookmarkFragment : Fragment() {
+    private var query: String = ""
 
     private var _binding: FragmentBookmarkBinding? = null
 
@@ -27,7 +28,7 @@ class BookmarkFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState != null) {
-            //query = savedInstanceState.getString("QUERY_KEY", "")
+            query = savedInstanceState.getString("QUERY_KEY", "")
         }
     }
 
@@ -41,29 +42,29 @@ class BookmarkFragment : Fragment() {
         val context = context as MainActivity
         Quran.loadNamaSurats(context.assets)
 
-        binding.bookmarkListView.onItemClickListener = context
         fun displayAyats(q: String) {
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
                 binding.bookmarkListView.adapter = ayahAdapter
             } catch (ex: Exception) {
-                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
             }
         }
         if(Quran.bookMarks.isNullOrBlank()) {
             Quran.loadBookmarks(context)
         }
         if(!Quran.bookMarks.isNullOrBlank()) {
-            displayAyats(Quran.bookMarks!!)
+            displayAyats(Quran.bookMarks)
         }
+        binding.bookmarkListView.onItemClickListener = context
+
         return root
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        //outState.putString("QUERY_KEY", query)
-
+        outState.putString("QUERY_KEY", query)
     }
 
     override fun onCreateContextMenu(
