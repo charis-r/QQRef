@@ -123,7 +123,7 @@ class SuratFragment : Fragment() {
 
         if (bookmarkFragment != null) {
             bookmarkFragment.displayBookmarks(context)
-            Toast.makeText(context, Quran.bookMarks, Toast.LENGTH_LONG).show()
+            //Toast.makeText(context, Quran.bookMarks, Toast.LENGTH_LONG).show()
         } else {
             Toast.makeText(context, "bookmarkFragment = null", Toast.LENGTH_LONG).show()
         }
