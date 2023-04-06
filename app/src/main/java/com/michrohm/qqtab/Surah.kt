@@ -9,24 +9,24 @@ import kotlin.math.max
 import kotlin.math.min
 
 class Quran private constructor() {
-    var suratInfos: SuratInfos? = null
 
     companion object {
-        var bookMarks: String = ""
-        const val bookmarkFile = "bookmarks.txt"
+        var suratInfos: SuratInfos? = null
 
+        var bookMarks: String = ""
+        val bookmarkFile = "bookmarks.txt"
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
-            return quran.suratInfos!!.data[no - 1].suratName
+            return suratInfos!!.data[no - 1].suratName
         }
 
         fun loadNamaSurats(assets: AssetManager) {
 
-            if (this.quran.suratInfos == null) {
+            if (suratInfos == null) {
                 val jsonString =
                     assets.open("daftar_surat.json").bufferedReader().use { it.readText() }
-                this.quran.suratInfos = SuratInfos.fromJson(jsonString)
+                suratInfos = SuratInfos.fromJson(jsonString)
             }
         }
 
@@ -81,7 +81,7 @@ class Quran private constructor() {
             val namaSurat = nmSrt.lowercase(Locale.getDefault())
             var similarity = 0.0
             var suratInfo: SuratInfo? = null
-            for (s in quran.suratInfos!!.data) {
+            for (s in suratInfos!!.data) {
                 val sim = findSimilarity(namaSurat, s.suratName.lowercase(Locale.getDefault()))
                 if (sim > similarity) {
                     similarity = sim
@@ -138,10 +138,10 @@ class Quran private constructor() {
         }
 
         fun addBookmark(ayat: String):Boolean {
-            if(Quran.bookMarks.isNullOrBlank()){
-                Quran.bookMarks = ayat
-            } else if(Quran.bookMarks.indexOf(ayat)<0){
-                Quran.bookMarks += ";${ayat}"
+            if(bookMarks.isNullOrBlank()){
+                bookMarks = ayat
+            } else if(bookMarks.indexOf(ayat)<0){
+                bookMarks += ";${ayat}"
             } else {
                 return false
             }
@@ -155,8 +155,8 @@ class Quran private constructor() {
         fun saveBookmarks(context: MainActivity) {
             context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
                 it.write(bookMarks.toByteArray())
+            }
         }
-    }
 
         fun clearBookmarks(context: MainActivity) {
             bookMarks = ""
@@ -181,6 +181,5 @@ class Quran private constructor() {
                 it.write(bookMarks.toByteArray())
             }
         }
-
     }
 }

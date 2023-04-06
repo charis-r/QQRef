@@ -71,9 +71,14 @@ class BookmarkFragment : Fragment() {
             Toast.makeText(context, "Clear Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
         }
     }
+    fun refreshBookmark(context: MainActivity, q: String) {
+        val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
+        val ayahAdapter = AyatListAdapter(context, aList)
+        binding.bookmarkListView.adapter = ayahAdapter
+    }
 
     fun displayBookmarks(context: MainActivity) {
-        clearBookmarks(context)
+        //clearBookmarks(context)
         if(Quran.bookMarks.isNullOrBlank()) {
             Quran.loadBookmarks(context)
         }

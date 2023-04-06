@@ -1,18 +1,16 @@
 package com.michrohm.qqtab.ui.main
 
+import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.view.*
-import android.widget.AdapterView
-import android.widget.EditText
-import android.widget.ListView
-import android.widget.Toast
+import android.widget.*
 import androidx.fragment.app.Fragment
+import androidx.viewpager.widget.ViewPager
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
-import java.util.ArrayList
 
 
 class AyatFragment : Fragment() {
@@ -103,9 +101,12 @@ class AyatFragment : Fragment() {
         val selectpos = menuinfo.position //position in the adapter
         val obj = listView.getItemAtPosition(selectpos)
         var ayat: Ayat? = null
-
-        if (obj is Ayat && obj !=null) {
+        if (obj is Ayat) {
             ayat = obj
+        }
+        if (ayat != null) {
+        val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
+
             if (item.itemId == R.id.miCopy) {
                 val txt = "${ayat.ayaText}\r\n" +
                         "${ayat.translationAyaText}\r\n" +
@@ -116,14 +117,51 @@ class AyatFragment : Fragment() {
                 Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
                 return true
             } else if (item.itemId == R.id.miBookmark) {
-                BookmarkDlgFragment.newInstance(ayat).show(context.supportFragmentManager, "BookmarkDlg")
+                showBookmarkDlg(ayatStr,context)
                 return true
             }
         }
-
         return false
     }
 
+    fun refreshBookmark(){
+        val context = context as MainActivity
+        val tag = "android:switcher:" + R.id.view_pager + ":" + 3
+        val fm = context.getSupportFragmentManager()
+        var bookmarkFragment: BookmarkFragment? = fm.findFragmentByTag(tag) as BookmarkFragment
+
+        if (bookmarkFragment != null) {
+            bookmarkFragment.displayBookmarks(context)
+            Toast.makeText(context, Quran.bookMarks, Toast.LENGTH_LONG).show()
+        } else {
+            Toast.makeText(context, "bookmarkFragment = null", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun showBookmarkDlg(ayatStr: String, context: MainActivity) {
+        val builder = AlertDialog.Builder(context)
+        val inflater = layoutInflater
+        builder.setTitle("Bookmark")
+        val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
+        val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
+        ayatText.setText(ayatStr)
+        val editText  = dialogLayout.findViewById<EditText>(R.id.etBookmarkDesc)
+
+        builder.setView(dialogLayout)
+        builder.setPositiveButton("OK") { dialogInterface, i ->
+            if(Quran.bookMarks.isNullOrBlank()) {
+                Quran.loadBookmarks(context)
+            }
+            if(Quran.addBookmark(ayatStr)) {
+                Quran.saveBookmarks(context)
+                //Toast.makeText(context, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
+            }
+            refreshBookmark()
+        }
+        builder.show()
+    }
 
 
     companion object {

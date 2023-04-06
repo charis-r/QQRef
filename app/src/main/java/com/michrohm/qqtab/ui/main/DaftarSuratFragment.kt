@@ -95,8 +95,8 @@ class DaftarSuratFragment : Fragment() {
             val query = etNoSurat.text.toString()
             try {
                 val selectedIndex = Integer.parseInt(query) - 1
-                if (selectedIndex < Quran.quran.suratInfos!!.data.count()) {
-                    val suratInfo = Quran.quran.suratInfos!!.data[selectedIndex]
+                if (selectedIndex < Quran.suratInfos!!.data.count()) {
+                    val suratInfo = Quran.suratInfos!!.data[selectedIndex]
                     noSurat = suratInfo.id
                     setSelection(suratInfo)
                 } else
