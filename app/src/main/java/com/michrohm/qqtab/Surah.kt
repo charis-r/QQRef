@@ -170,11 +170,11 @@ class Quran private constructor() {
                 .replace(";;",";")
 
             if(bookMarks.length >1 && bookMarks.get(0) == ';') {
-                bookMarks = bookMarks.substring(1)
+                bookMarks = bookMarks.drop(1)
             }
 
             if(bookMarks.length >1 && bookMarks.get(bookMarks.length -1) == ';') {
-                bookMarks = bookMarks.substring(0, bookMarks.length -1)
+                bookMarks = bookMarks.dropLast(1)
             }
 
             context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
