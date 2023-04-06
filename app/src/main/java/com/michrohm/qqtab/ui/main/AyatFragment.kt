@@ -124,20 +124,6 @@ class AyatFragment : Fragment() {
         return false
     }
 
-    fun refreshBookmark(){
-        val context = context as MainActivity
-        val tag = "android:switcher:" + R.id.view_pager + ":" + 3
-        val fm = context.getSupportFragmentManager()
-        var bookmarkFragment: BookmarkFragment? = fm.findFragmentByTag(tag) as BookmarkFragment
-
-        if (bookmarkFragment != null) {
-            bookmarkFragment.displayBookmarks(context)
-            //Toast.makeText(context, Quran.bookMarks, Toast.LENGTH_LONG).show()
-        } else {
-            Toast.makeText(context, "bookmarkFragment = null", Toast.LENGTH_LONG).show()
-        }
-    }
-
     fun showBookmarkDlg(ayatStr: String, context: MainActivity) {
         val builder = AlertDialog.Builder(context)
         val inflater = layoutInflater
@@ -159,7 +145,6 @@ class AyatFragment : Fragment() {
                 Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
             context.jumpToBookmark()
-            refreshBookmark()
         }
         builder.show()
     }
