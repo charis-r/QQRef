@@ -149,6 +149,7 @@ class SuratFragment : Fragment() {
             } else {
                 Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
+            context.jumpToBookmark()
             refreshBookmark()
         }
         builder.show()
