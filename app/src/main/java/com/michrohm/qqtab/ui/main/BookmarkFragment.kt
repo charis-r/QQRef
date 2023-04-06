@@ -115,12 +115,12 @@ class BookmarkFragment : Fragment() {
         if (obj is Ayat && obj !=null) {
             ayat = obj
             val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
-            if (item.itemId == R.id.mnHapusBookmark) {
+            if (item.itemId == R.id.miHapusBookmark) {
                 Quran.deleteBookmark(context, ayatStr)
                 displayBookmarks(context)
                 Toast.makeText(context, "Bookmark ${ayatStr} deleted", Toast.LENGTH_LONG).show()
                 return true
-            } else if (item.itemId == R.id.mnEditBookmark) {
+            } else if (item.itemId == R.id.miEditBookmark) {
                 return true
             }
         }

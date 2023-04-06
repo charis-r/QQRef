@@ -106,7 +106,7 @@ class AyatFragment : Fragment() {
 
         if (obj is Ayat && obj !=null) {
             ayat = obj
-            if (item.title == "Copy") {
+            if (item.itemId == R.id.miCopy) {
                 val txt = "${ayat.ayaText}\r\n" +
                         "${ayat.translationAyaText}\r\n" +
                         "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
@@ -115,7 +115,7 @@ class AyatFragment : Fragment() {
                 clipboardManager.setPrimaryClip(clipData)
                 Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
                 return true
-            } else if (item.title == "Bookmark") {
+            } else if (item.itemId == R.id.miBookmark) {
                 BookmarkDlgFragment.newInstance(ayat).show(context.supportFragmentManager, "BookmarkDlg")
                 return true
             }

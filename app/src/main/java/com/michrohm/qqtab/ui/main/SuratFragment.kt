@@ -13,6 +13,7 @@ import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
+import com.michrohm.qqtab.databinding.FragmentSuratBinding.*
 
 
 class SuratFragment : Fragment() {
@@ -32,7 +33,7 @@ class SuratFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentSuratBinding.inflate(inflater, container, false)
+        _binding = inflate(inflater, container, false)
         registerForContextMenu(binding.ayahsListView)
         val root = binding.root
         displaySurat(noSurat, 1)
@@ -94,7 +95,7 @@ class SuratFragment : Fragment() {
             ayat = obj
         }
         if (ayat != null) {
-            if (item.title == "Copy") {
+            if (item.itemId == R.id.miCopy) {
                 val txt = "${ayat!!.ayaText}\r\n" +
                         "${ayat!!.translationAyaText}\r\n" +
                         "(${Quran.getNamaSurat(ayat!!.suraID)} ${ayat!!.suraID}:${ayat!!.ayaNumber})"
@@ -103,7 +104,7 @@ class SuratFragment : Fragment() {
                 val clipData = ClipData.newPlainText("text", txt)
                 clipboardManager.setPrimaryClip(clipData)
                 Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
-            } else if (item.title == "Bookmark") {
+            } else if (item.itemId == R.id.miBookmark) {
                 BookmarkDlgFragment.newInstance(ayat).show(context.supportFragmentManager, "BookmarkDlg")
             }
         }
