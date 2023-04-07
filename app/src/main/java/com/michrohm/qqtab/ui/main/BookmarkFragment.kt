@@ -130,13 +130,11 @@ class BookmarkFragment : Fragment() {
 
     companion object {
 
-        private const val ARG_SECTION_NUMBER = "section_number"
-
         @JvmStatic
-        fun newInstance(sectionNumber: Int): BookmarkFragment {
+        fun newInstance(): BookmarkFragment {
             return BookmarkFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(ARG_SECTION_NUMBER, sectionNumber)
+                    //putInt(ARG_SECTION_NUMBER, sectionNumber)
                 }
             }
         }

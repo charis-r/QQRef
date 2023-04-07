@@ -1,5 +1,6 @@
 package com.michrohm.qqtab.ui.main
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.LayoutInflater
@@ -35,6 +36,7 @@ class DaftarSuratFragment : Fragment() {
         noSurat = arguments?.getInt(ARG_SECTION_NUMBER) ?: 1
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?

@@ -100,13 +100,11 @@ class AyatFragment : Fragment() {
 
     companion object {
 
-        private const val ARG_SECTION_NUMBER = "section_number"
-
         @JvmStatic
-        fun newInstance(sectionNumber: Int): AyatFragment {
+        fun newInstance(): AyatFragment {
             return AyatFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(ARG_SECTION_NUMBER, sectionNumber)
+                    //putInt(ARG_SECTION_NUMBER, sectionNumber)
                 }
             }
         }
