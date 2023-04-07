@@ -60,12 +60,6 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
         val item = parent?.adapter?.getItem(position)
-        /*Toast.makeText(
-            this,
-            "kokom ${item?.toString()}",
-            Toast.LENGTH_LONG
-        ).show() */
-
         fun jumpToSurat(noSurat: Int, noAyat: Int) {
             try {
                 val ad = binding.viewPager.adapter as SectionsPagerAdapter
