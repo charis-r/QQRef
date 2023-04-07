@@ -1,10 +1,13 @@
 package com.michrohm.qqtab
 
+import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
-import android.view.ContextMenu
+import android.view.MenuItem
 import android.view.View
-import android.widget.AdapterView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
@@ -19,8 +22,11 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        val context: Context = this
         binding = ActivityMainBinding.inflate(layoutInflater)
+
+        Thread.setDefaultUncaughtExceptionHandler(CrashHandler(context))
+
         setContentView(binding.root)
 
         val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
@@ -88,4 +94,58 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             jumpToSurat(ayat.suraID, ayat.ayaNumber + 1)
         }
     }
+
+    fun showBookmarkDlg(ayatStr: String) {
+        val builder = AlertDialog.Builder(this)
+        val inflater = layoutInflater
+        val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
+        val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
+        ayatText.text = ayatStr
+
+        builder.setView(dialogLayout)
+        builder.setPositiveButton("OK") { _, i ->
+            if (Quran.bookMarks.isBlank()) {
+                Quran.loadBookmarks(this)
+            }
+            if (Quran.addBookmark(ayatStr)) {
+                Quran.saveBookmarks(this)
+                Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
+            }
+            jumpToBookmark()
+        }
+        builder.show()
+    }
+
+    fun copyAyatToClipboard(ayat: Ayat) {
+        val txt = "${ayat.ayaText}\r\n" +
+                "${ayat.translationAyaText}\r\n" +
+                "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
+        val clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clipData = ClipData.newPlainText("text", txt)
+        clipboardManager.setPrimaryClip(clipData)
+        Toast.makeText(this, "text copied to clipboard", Toast.LENGTH_LONG).show()
+    }
+
+    fun processItemSelected(listView: ListView, item: MenuItem): Boolean {
+        val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo
+        val selectpos = menuinfo.position //position in the adapter
+        try {
+            val ayat = listView.getItemAtPosition(selectpos) as Ayat
+            val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
+
+            if (item.itemId == R.id.miCopy) {
+                copyAyatToClipboard(ayat)
+                return true
+            } else if (item.itemId == R.id.miBookmark) {
+                showBookmarkDlg(ayatStr)
+                return true
+            }
+        } catch (ex: Exception) {
+            //Toast.makeText(this, ex.message, Toast.LENGTH_LONG).show()
+        }
+        return false
+    }
+
 }

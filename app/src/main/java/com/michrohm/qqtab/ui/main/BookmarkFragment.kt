@@ -44,12 +44,12 @@ class BookmarkFragment : Fragment() {
             val builder = AlertDialog.Builder(context)
             builder.setMessage("Anda yakin hapus semua bookmarks?")
                 .setCancelable(false)
-                .setPositiveButton("Ya") { dialog, id ->
+                .setPositiveButton("Ya") { _, _ ->
                     Quran.clearBookmarks(context)
                     clearBookmarks(context)
                     Toast.makeText(context, "Bookmarks deleted.", Toast.LENGTH_LONG).show()
                 }
-                .setNegativeButton("Tidak") { dialog, id ->
+                .setNegativeButton("Tidak") { dialog, _ ->
                     dialog.dismiss()
                 }
             val alert = builder.create()
@@ -62,7 +62,7 @@ class BookmarkFragment : Fragment() {
         return root
     }
 
-    fun clearBookmarks(context: MainActivity) {
+    private fun clearBookmarks(context: MainActivity) {
         try {
             val aList = ArrayList<Ayat>()
             val ayahAdapter = AyatListAdapter(context, aList)
@@ -71,18 +71,13 @@ class BookmarkFragment : Fragment() {
             Toast.makeText(context, "Clear Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
         }
     }
-    fun refreshBookmark(context: MainActivity, q: String) {
-        val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
-        val ayahAdapter = AyatListAdapter(context, aList)
-        binding.bookmarkListView.adapter = ayahAdapter
-    }
 
     fun displayBookmarks(context: MainActivity) {
         //clearBookmarks(context)
-        if(Quran.bookMarks.isNullOrBlank()) {
+        if (Quran.bookMarks.isBlank()) {
             Quran.loadBookmarks(context)
         }
-        if(!Quran.bookMarks.isNullOrBlank()) {
+        if (Quran.bookMarks.isNotBlank()) {
             try {
                 val aList = Quran.loadAyahsList(context.assets, Quran.bookMarks.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList)
@@ -113,23 +108,23 @@ class BookmarkFragment : Fragment() {
     override fun onContextItemSelected(item: MenuItem): Boolean {
         val context = context as MainActivity
         val listView = binding.bookmarkListView
-        val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo
-        val selectpos = menuinfo.position //position in the adapter
-        val obj = listView.getItemAtPosition(selectpos)
-        var ayat: Ayat? = null
-        if (obj is Ayat && obj !=null) {
-            ayat = obj
+        try {
+            val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo
+            val selectpos = menuinfo.position //position in the adapter
+            val ayat = listView.getItemAtPosition(selectpos) as Ayat
             val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
             if (item.itemId == R.id.miHapusBookmark) {
                 Quran.deleteBookmark(context, ayatStr)
+                clearBookmarks(context)
                 displayBookmarks(context)
-                Toast.makeText(context, "Bookmark ${ayatStr} deleted", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "Bookmark $ayatStr deleted", Toast.LENGTH_LONG).show()
                 return true
             } else if (item.itemId == R.id.miEditBookmark) {
                 return true
             }
+        } catch(ex: Exception) {
+            Toast.makeText(context, "Error ${ex.message}", Toast.LENGTH_LONG).show()
         }
-
         return false
     }
 

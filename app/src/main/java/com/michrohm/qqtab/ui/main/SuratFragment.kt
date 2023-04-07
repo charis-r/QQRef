@@ -1,22 +1,14 @@
 package com.michrohm.qqtab.ui.main
 
-import android.app.AlertDialog
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.os.Bundle
 import android.view.*
-import android.widget.AdapterView.AdapterContextMenuInfo
-import android.widget.EditText
-import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.MainActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
-import com.michrohm.qqtab.databinding.FragmentSuratBinding.*
+import com.michrohm.qqtab.databinding.FragmentSuratBinding.inflate
 
 
 class SuratFragment : Fragment() {
@@ -84,62 +76,10 @@ class SuratFragment : Fragment() {
         inflater.inflate(R.menu.ayat_menu, menu)
     }
 
-
     override fun onContextItemSelected(item: MenuItem): Boolean {
-        if (!getUserVisibleHint()) return false
-
         val context = context as MainActivity
-        val listView = binding.ayahsListView
-        val menuinfo = item.menuInfo as AdapterContextMenuInfo
-        val selectpos = menuinfo.position //position in the adapter
-        val obj = listView.getItemAtPosition(selectpos)
-        var ayat: Ayat? = null
-        if (obj is Ayat) {
-            ayat = obj
-        }
-        if (ayat != null) {
-            val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
-            if (item.itemId == R.id.miCopy) {
-                val txt = "${ayat!!.ayaText}\r\n" +
-                        "${ayat!!.translationAyaText}\r\n" +
-                        "(${Quran.getNamaSurat(ayat!!.suraID)} ${ayat!!.suraID}:${ayat!!.ayaNumber})"
-                val clipboardManager =
-                    context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                val clipData = ClipData.newPlainText("text", txt)
-                clipboardManager.setPrimaryClip(clipData)
-                Toast.makeText(context, "text copied to clipboard", Toast.LENGTH_LONG).show()
-            } else if (item.itemId == R.id.miBookmark) {
-                showBookmarkDlg(ayatStr,context)
-            }
-        }
-        return true
+        return context.processItemSelected(binding.ayahsListView, item)
     }
-
-    fun showBookmarkDlg(ayatStr: String, context: MainActivity) {
-        val builder = AlertDialog.Builder(context)
-        val inflater = layoutInflater
-        builder.setTitle("Bookmark")
-        val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
-        val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
-        ayatText.setText(ayatStr)
-        val editText  = dialogLayout.findViewById<EditText>(R.id.etBookmarkDesc)
-
-        builder.setView(dialogLayout)
-        builder.setPositiveButton("OK") { dialogInterface, i ->
-            if(Quran.bookMarks.isNullOrBlank()) {
-                Quran.loadBookmarks(context)
-            }
-            if(Quran.addBookmark(ayatStr)) {
-                Quran.saveBookmarks(context)
-                Toast.makeText(context, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
-            } else {
-                Toast.makeText(context, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
-            }
-            context.jumpToBookmark()
-        }
-        builder.show()
-    }
-
 
     companion object {
 
