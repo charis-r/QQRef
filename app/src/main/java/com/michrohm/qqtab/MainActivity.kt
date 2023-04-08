@@ -101,8 +101,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             if (Quran.bookMarks.isBlank()) {
                 Quran.loadBookmarks(this)
             }
-            if (Quran.addBookmark(ayatStr)) {
-                Quran.saveBookmarks(this)
+            if (Quran.addBookmark(this,ayatStr)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
