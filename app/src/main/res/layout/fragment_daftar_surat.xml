@@ -55,13 +55,15 @@
 
     <Button
         android:id="@+id/btnNoNamaSurat"
+        style="@style/Widget.AppCompat.Button.Borderless.Colored"
         android:layout_width="48dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:foreground="@android:drawable/stat_notify_sync_noanim"
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
-        app:backgroundTint="@color/purple_700"
+        app:icon="@android:drawable/stat_notify_sync"
+        app:iconSize="40dp"
+        app:iconTint="@color/purple_200"
         app:layout_constraintStart_toEndOf="@+id/etNoSurat"
         app:layout_constraintTop_toTopOf="@+id/etNoSurat" />
 
