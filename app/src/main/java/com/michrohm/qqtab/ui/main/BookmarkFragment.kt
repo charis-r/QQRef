@@ -78,8 +78,8 @@ class BookmarkFragment : Fragment() {
             Quran.loadBookmarks(context)
         }
             try {
-                val ayahAdapter = AyatListAdapter(context, Quran.bookmarksListToAyatList())
-                binding.bookmarkListView.adapter = ayahAdapter
+                val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
+                binding.bookmarkListView.adapter = bookmarkAdapter
             } catch (ex: Exception) {
                 //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
             }

@@ -7,20 +7,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import com.michrohm.qqtab.Ayat
-import com.michrohm.qqtab.Quran
-import com.michrohm.qqtab.R
+import com.michrohm.qqtab.*
+import com.michrohm.qqtab.ui.custom.AccordionLayout
+import com.michrohm.qqtab.ui.custom.TitleAccordionElement
 
 class BookmarkListAdapter(
     private val context: Context,
-    private val ayahs: ArrayList<Ayat>) : BaseAdapter() {
+    private val bookmarks: Bookmarks
+) : BaseAdapter() {
 
     override fun getCount(): Int {
-        return ayahs.count()
+        return bookmarks.data.count()
     }
 
     override fun getItem(i: Int): Any {
-        return ayahs[i]
+        return bookmarks.data[i]
     }
 
     override fun getItemId(i: Int): Long {
@@ -32,21 +33,25 @@ class BookmarkListAdapter(
 
         var convertView: View? = cv
         if (convertView == null)
-            convertView = LayoutInflater.from(context).inflate(R.layout.ayahs_listview, viewGroup, false)
+            convertView = LayoutInflater.from(context).inflate(R.layout.bookmarks_listview, viewGroup, false)
 
-        val ayah =  getItem(i) as Ayat
+        val bm =  getItem(i) as Bookmark
 
-        val tvLabelAyat = convertView!!.findViewById(R.id.tvLabelAyat) as TextView
-        val tvArabic = convertView.findViewById(R.id.tvArabic) as TextView
-        val tvTranslation = convertView.findViewById(R.id.tvTranslation) as TextView
-        if(ayah.suraID == 0) {
-            tvLabelAyat.text = ""
-        }else {
-            tvLabelAyat.text =
-                "${Quran.getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
+        convertView!!.findViewById<AccordionLayout>(R.id.accordion).addCustomViews(
+            arrayListOf( AyatView(context, bm))
+            )
+        if(bm !=null) {
+            var tvLabelAyat = if (bm.ayat.suraID == 0) {
+                ""
+            } else {
+                "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"
+            }
+            val title = "${bm.description} $tvLabelAyat"
+            val detail = "${bm.ayat.ayaText}\n${bm.ayat.translationAyaText}"
+            convertView.findViewById<TextView>(R.id.title).text = title
+            //convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
+            convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
         }
-        tvArabic.text = ayah.ayaText
-        tvTranslation.text = ayah.translationAyaText
 
         return convertView
     }
