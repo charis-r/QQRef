@@ -72,3 +72,23 @@ data class SuratInfo (
     val juz: String
 )
 
+@Serializable
+data class Bookmark(
+    @SerialName("description")
+    val description: String,
+
+    @SerialName("ayat")
+    val ayat: Ayat
+)
+
+@Serializable
+data class Bookmarks (
+    val data: List<Bookmark>
+) {
+
+    companion object {
+        fun fromJson(json: String) = Json.decodeFromString<Bookmarks>(json)
+        fun toJson(bookmarks:Bookmarks) = Json.encodeToString(bookmarks)
+    }
+}
+
