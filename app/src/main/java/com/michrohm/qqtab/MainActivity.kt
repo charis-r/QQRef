@@ -1,5 +1,6 @@
 package com.michrohm.qqtab
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -88,19 +89,20 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         }
     }
 
-    private fun showBookmarkDlg(ayatStr: String) {
+    @SuppressLint("SetTextI18n")
+    private fun showBookmarkDlg(ayat: Ayat) {
         val builder = AlertDialog.Builder(this)
         val inflater = layoutInflater
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
-        ayatText.text = ayatStr
+        val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
+        ayatText.text = "${ayat.suraID}:${ayat.ayaNumber}"
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
-            if (Quran.bookMarks.isBlank()) {
-                Quran.loadBookmarks(this)
-            }
-            if (Quran.addBookmark(this,ayatStr)) {
+            val bookmark = Bookmark(descText.text.toString(),ayat)
+            val cn = Quran.bookmarksList!!.data!!.count()
+            if (Quran.addBookmark(this,bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
@@ -131,7 +133,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 copyAyatToClipboard(ayat)
                 return true
             } else if (item.itemId == R.id.miBookmark) {
-                showBookmarkDlg(ayatStr)
+                showBookmarkDlg(ayat)
                 return true
             }
         } catch (ex: Exception) {

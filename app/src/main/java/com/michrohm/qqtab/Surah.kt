@@ -5,6 +5,8 @@ import android.content.res.AssetManager
 import java.io.File
 import java.io.IOException
 import java.util.*
+import java.util.function.Predicate
+import kotlin.collections.ArrayList
 import kotlin.math.max
 import kotlin.math.min
 
@@ -14,7 +16,9 @@ class Quran private constructor() {
         var suratInfos: SuratInfos? = null
 
         var bookMarks: String = ""
+        var bookmarksList = Bookmarks(ArrayList<Bookmark>())
         val bookmarkFile = "bookmarks.txt"
+        val bookmarkFileJson = "bookmarks.json"
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
@@ -127,54 +131,68 @@ class Quran private constructor() {
             } else 1.0
         }
 
+        fun isBookmarksBlank(): Boolean {
+            return bookmarksList.data.count() == 0
+        }
+
+        fun initBookmarks() {
+            bookmarksList = Bookmarks(ArrayList<Bookmark>())
+        }
+
         fun loadBookmarks(context: Context) {
             try{
-                bookMarks = context.openFileInput(bookmarkFile).bufferedReader().readText()
+                val bookmarksStr = context.openFileInput(bookmarkFileJson).bufferedReader().readText()
+                bookmarksList = Bookmarks.fromJson(bookmarksStr)
                 return
             } catch (ex: Exception){
+                initBookmarks()
                 return
             }
         }
 
-        fun addBookmark(context: MainActivity,ayat: String):Boolean {
-            if(bookMarks.isNullOrBlank()){
-                bookMarks = ayat
-            } else if(bookMarks.indexOf(ayat)<0){
-                bookMarks += ";${ayat}"
-            } else {
+        fun addBookmark(context: MainActivity,bookmark: Bookmark):Boolean {
+            val cn = bookmarksList!!.data!!.count()
+            if(cn == null) {
+                initBookmarks()
+            }
+            val ayat = bookmark.ayat
+            if(bookmarksList.data.find { i ->
+                (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)} != null) {
                 return false
             }
+            bookmarksList.data.add(bookmark)
             saveBookmarks(context)
             return true
         }
 
-        fun addBookmark(context: MainActivity, ayat: Ayat): Boolean {
-            return addBookmark(context,"${ayat.suraID}:${ayat.ayaNumber}")
-        }
-
         private fun saveBookmarks(context: MainActivity) {
-            context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
-                it.write(bookMarks.toByteArray())
+            val bookmarksStr = Bookmarks.toJson(bookmarksList)
+            context.openFileOutput(bookmarkFileJson, Context.MODE_PRIVATE).use {
+                it.write(bookmarksStr.toByteArray())
             }
         }
+
+        fun bookmarksListToAyatList(): ArrayList<Ayat> {
+            val aList = ArrayList<Ayat>()
+            bookmarksList.data.forEach {
+                aList.add(it.ayat)
+            }
+            return  aList
+        }
+
 
         fun clearBookmarks(context: MainActivity) {
-            bookMarks = ""
+            bookmarksList.data.clear()
             saveBookmarks(context)
         }
 
-        fun deleteBookmark(context: MainActivity, ayatStr: String) {
-            bookMarks = bookMarks.replace(ayatStr,"")
-                .replace(";;",";")
-
-            if(bookMarks.length >1 && bookMarks.get(0) == ';') {
-                bookMarks = bookMarks.drop(1)
+        fun deleteBookmark(context: MainActivity, ayat: Ayat) {
+            val bm = bookmarksList.data.find {
+                x -> x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
             }
-
-            if(bookMarks.length >1 && bookMarks.get(bookMarks.length -1) == ';') {
-                bookMarks = bookMarks.dropLast(1)
-            }
+            bookmarksList.data.remove(bm)
             saveBookmarks(context)
         }
+
     }
 }

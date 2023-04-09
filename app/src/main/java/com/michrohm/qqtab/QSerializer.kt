@@ -83,7 +83,7 @@ data class Bookmark(
 
 @Serializable
 data class Bookmarks (
-    val data: List<Bookmark>
+    val data: ArrayList<Bookmark>
 ) {
 
     companion object {

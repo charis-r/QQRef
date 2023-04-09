@@ -74,18 +74,15 @@ class BookmarkFragment : Fragment() {
 
     fun displayBookmarks(context: MainActivity) {
         //clearBookmarks(context)
-        if (Quran.bookMarks.isBlank()) {
+        if (Quran.isBookmarksBlank()) {
             Quran.loadBookmarks(context)
         }
-        if (Quran.bookMarks.isNotBlank()) {
             try {
-                val aList = Quran.loadAyahsList(context.assets, Quran.bookMarks.replace(" ", ""))
-                val ayahAdapter = AyatListAdapter(context, aList)
+                val ayahAdapter = AyatListAdapter(context, Quran.bookmarksListToAyatList())
                 binding.bookmarkListView.adapter = ayahAdapter
             } catch (ex: Exception) {
                 //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
             }
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -114,7 +111,7 @@ class BookmarkFragment : Fragment() {
             val ayat = listView.getItemAtPosition(selectpos) as Ayat
             val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
             if (item.itemId == R.id.miHapusBookmark) {
-                Quran.deleteBookmark(context, ayatStr)
+                Quran.deleteBookmark(context, ayat)
                 clearBookmarks(context)
                 displayBookmarks(context)
                 Toast.makeText(context, "Bookmark $ayatStr deleted", Toast.LENGTH_LONG).show()
