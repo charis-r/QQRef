@@ -2,11 +2,8 @@ package com.michrohm.qqtab
 
 import android.content.Context
 import android.content.res.AssetManager
-import java.io.File
 import java.io.IOException
 import java.util.*
-import java.util.function.Predicate
-import kotlin.collections.ArrayList
 import kotlin.math.max
 import kotlin.math.min
 
@@ -15,9 +12,7 @@ class Quran private constructor() {
     companion object {
         var suratInfos: SuratInfos? = null
 
-        var bookMarks: String = ""
-        var bookmarksList = Bookmarks(ArrayList<Bookmark>())
-        val bookmarkFile = "bookmarks.txt"
+        var bookmarksList = Bookmarks(ArrayList())
         val bookmarkFileJson = "bookmarks.json"
         val quran = Quran()
 
@@ -92,7 +87,7 @@ class Quran private constructor() {
                     suratInfo = s
                 }
             }
-            return if (similarity >= 0.6 && suratInfo != null) {
+            return if (similarity >= 0.6 ) {
                 suratInfo
             } else {
                 null
@@ -136,7 +131,7 @@ class Quran private constructor() {
         }
 
         fun initBookmarks() {
-            bookmarksList = Bookmarks(ArrayList<Bookmark>())
+            bookmarksList = Bookmarks(ArrayList())
         }
 
         fun loadBookmarks(context: Context) {
@@ -151,10 +146,6 @@ class Quran private constructor() {
         }
 
         fun addBookmark(context: MainActivity,bookmark: Bookmark):Boolean {
-            val cn = bookmarksList!!.data!!.count()
-            if(cn == null) {
-                initBookmarks()
-            }
             val ayat = bookmark.ayat
             if(bookmarksList.data.find { i ->
                 (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)} != null) {
