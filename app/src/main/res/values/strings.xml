@@ -25,4 +25,7 @@
     <string name="description_label">Deskripsi</string>
     <string name="bookmark_label">Bookmark</string>
     <string name="delete_all">Hapus semua</string>
+    <string name="long_description">description</string>
+    <string name="test_description">test description</string>
+    <string name="test_layout">test layout</string>
 </resources>

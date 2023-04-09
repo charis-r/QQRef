@@ -152,7 +152,7 @@ class Quran private constructor() {
             return addBookmark(context,"${ayat.suraID}:${ayat.ayaNumber}")
         }
 
-        fun saveBookmarks(context: MainActivity) {
+        private fun saveBookmarks(context: MainActivity) {
             context.openFileOutput(bookmarkFile, Context.MODE_PRIVATE).use {
                 it.write(bookMarks.toByteArray())
             }

@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         tabs.setupWithViewPager(viewPager)
     }
 
-    fun jumpToBookmark() {
+    private fun jumpToBookmark() {
         try {
             val ad = binding.viewPager.adapter as SectionsPagerAdapter
             ad.selected = 4
@@ -84,12 +84,11 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         if (item is SuratInfo) {
             jumpToSurat(position + 1, 1)
         } else if (item is Ayat) {
-            val ayat = item
-            jumpToSurat(ayat.suraID, ayat.ayaNumber + 1)
+            jumpToSurat(item.suraID, item.ayaNumber + 1)
         }
     }
 
-    fun showBookmarkDlg(ayatStr: String) {
+    private fun showBookmarkDlg(ayatStr: String) {
         val builder = AlertDialog.Builder(this)
         val inflater = layoutInflater
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
@@ -97,7 +96,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         ayatText.text = ayatStr
 
         builder.setView(dialogLayout)
-        builder.setPositiveButton("OK") { _, i ->
+        builder.setPositiveButton("OK") { _, _ ->
             if (Quran.bookMarks.isBlank()) {
                 Quran.loadBookmarks(this)
             }
@@ -111,7 +110,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.show()
     }
 
-    fun copyAyatToClipboard(ayat: Ayat) {
+    private fun copyAyatToClipboard(ayat: Ayat) {
         val txt = "${ayat.ayaText}\r\n" +
                 "${ayat.translationAyaText}\r\n" +
                 "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
