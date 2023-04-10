@@ -29,29 +29,31 @@ class BookmarkListAdapter(
     }
 
     @SuppressLint("SetTextI18n")
-    override fun getView(i: Int, cv: View?, viewGroup:ViewGroup?): View {
+    override fun getView(i: Int, cv: View?, viewGroup: ViewGroup?): View {
 
         var convertView: View? = cv
         if (convertView == null)
-            convertView = LayoutInflater.from(context).inflate(R.layout.bookmarks_listview, viewGroup, false)
+            convertView =
+                LayoutInflater.from(context).inflate(R.layout.bookmarks_listview, viewGroup, false)
 
-        val bm =  getItem(i) as Bookmark
+        val bm = getItem(i) as Bookmark
 
         convertView!!.findViewById<AccordionLayout>(R.id.accordion).addCustomViews(
-            arrayListOf( AyatView(context, bm))
-            )
-        if(bm !=null) {
+            arrayListOf(AyatView(context, bm))
+        )
+
+        if (bm != null) {
             var tvLabelAyat = if (bm.ayat.suraID == 0) {
                 ""
             } else {
                 "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"
             }
             val title = "${bm.description} $tvLabelAyat"
-            val detail = "${bm.ayat.ayaText}\n${bm.ayat.translationAyaText}"
             convertView.findViewById<TextView>(R.id.title).text = title
-            //convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
+            convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
             convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
         }
+
 
         return convertView
     }
