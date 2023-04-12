@@ -34,7 +34,7 @@
         android:textAllCaps="false"
         app:icon="@android:drawable/ic_menu_delete"
         app:iconSize="40dp"
-        app:iconTint="@color/purple_200"
+        app:iconTint="@color/green_500"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

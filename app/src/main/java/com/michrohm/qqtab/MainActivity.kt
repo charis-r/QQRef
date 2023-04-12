@@ -103,7 +103,6 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(),ayat)
-            val cn = Quran.bookmarksList!!.data!!.count()
             if (Quran.addBookmark(this,bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
@@ -127,7 +126,6 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(),bm.ayat)
-            val cn = Quran.bookmarksList!!.data!!.count()
             if (Quran.editBookmark(this,bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
@@ -153,7 +151,6 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val selectpos = menuinfo.position //position in the adapter
         try {
             val ayat = listView.getItemAtPosition(selectpos) as Ayat
-            val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
 
             if (item.itemId == R.id.miCopy) {
                 copyAyatToClipboard(ayat)

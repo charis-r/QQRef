@@ -38,23 +38,23 @@ class BookmarkListAdapter(
 
         val bm = getItem(i) as Bookmark
         val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
-        if(acv.viewList.count()==0) {
+        if (acv.viewList.count() == 0) {
             acv.addCustomView(AyatView(context, bm))
         }
 
-        if (bm != null) {
-            var tvLabelAyat = if (bm.ayat.suraID == 0) {
-                ""
-            } else {
-                "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"
-            }
-            val title = "${bm.description} \u2192 $tvLabelAyat"
-            convertView.findViewById<TextView>(R.id.title).text = title
-            convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
-            convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
+
+        var tvLabelAyat = if (bm.ayat.suraID == 0) {
+            ""
+        } else {
+            "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"
         }
-        if(i % 2 ==0) {
-            convertView.setBackgroundColor(Color.argb(128,0, 64,0));
+        val title = "${bm.description} \u2192 $tvLabelAyat"
+        convertView.findViewById<TextView>(R.id.title).text = title
+        convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
+        convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
+
+        if (i % 2 == 0) {
+            convertView.setBackgroundColor(Color.argb(128, 0, 64, 0));
         }
 
         return convertView
