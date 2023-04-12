@@ -12,7 +12,7 @@ import androidx.annotation.RequiresApi
 class AccordionLayout: LinearLayout, OnExpandableViewClickListener {
 
     /**List of views added to the Accordion*/
-    private val viewList = arrayListOf<ExpandableView>()
+    val viewList = arrayListOf<ExpandableView>()
 
     constructor(context: Context) : super(context) { init() }
 
@@ -55,6 +55,10 @@ class AccordionLayout: LinearLayout, OnExpandableViewClickListener {
         viewList.forEach { if (it != expandableView && it.isExpanded()) it.collapse() }
         if (!expandableView.isExpanded()) expandableView.expand()
         else expandableView.collapse()
+    }
+
+    fun clearViews() {
+        viewList.clear()
     }
 
 }

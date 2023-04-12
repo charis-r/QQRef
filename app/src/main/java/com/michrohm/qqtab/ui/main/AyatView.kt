@@ -3,6 +3,7 @@ package com.michrohm.qqtab.ui.main
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.ImageView
+import android.widget.TextView
 import com.michrohm.qqtab.Bookmark
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.ui.custom.ExpandableView

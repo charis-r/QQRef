@@ -37,10 +37,11 @@ class BookmarkListAdapter(
                 LayoutInflater.from(context).inflate(R.layout.bookmarks_listview, viewGroup, false)
 
         val bm = getItem(i) as Bookmark
-
-        convertView!!.findViewById<AccordionLayout>(R.id.accordion).addCustomViews(
-            arrayListOf(AyatView(context, bm))
-        )
+        val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
+        if(acv.viewList.count()==0) {
+            acv.addCustomView(AyatView(context, bm))
+        }
+        //val av = AyatView(context, bm)
 
         if (bm != null) {
             var tvLabelAyat = if (bm.ayat.suraID == 0) {
@@ -53,8 +54,6 @@ class BookmarkListAdapter(
             convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
             convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
         }
-
-
         return convertView
     }
 

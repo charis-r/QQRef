@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:text="@string/test_layout"
+            android:text="@string/title"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             />
 
@@ -48,22 +48,12 @@
             android:layout_height="wrap_content">
 
             <TextView
-                android:id="@+id/tvLabelAyat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Al-Fatehah(1):4"
-                android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                app:layout_constraintStart_toStartOf="parent" />
-
-
-            <TextView
                 android:id="@+id/tvArabic"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/lpmq"
                 android:text="مٰلِكِ يَوْمِ الدِّيْنِۗ ٤"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvLabelAyat" />
