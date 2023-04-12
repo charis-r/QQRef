@@ -127,7 +127,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(),bm.ayat)
             if (Quran.editBookmark(this,bookmark)) {
-                Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Bookmark updated ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
