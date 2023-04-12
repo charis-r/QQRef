@@ -75,7 +75,7 @@ data class SuratInfo (
 @Serializable
 data class Bookmark(
     @SerialName("description")
-    val description: String,
+    var description: String,
 
     @SerialName("ayat")
     val ayat: Ayat

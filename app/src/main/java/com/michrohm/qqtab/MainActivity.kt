@@ -114,6 +114,29 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.show()
     }
 
+    @SuppressLint("SetTextI18n")
+    fun showEditBookmarkDlg(bm: Bookmark) {
+        val builder = AlertDialog.Builder(this)
+        val inflater = layoutInflater
+        val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
+        val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
+        val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
+        ayatText.text = "${bm.ayat.suraID}:${bm.ayat.ayaNumber}"
+
+        builder.setView(dialogLayout)
+        builder.setPositiveButton("OK") { _, _ ->
+            val bookmark = Bookmark(descText.text.toString(),bm.ayat)
+            val cn = Quran.bookmarksList!!.data!!.count()
+            if (Quran.editBookmark(this,bookmark)) {
+                Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
+            }
+            jumpToBookmark()
+        }
+        builder.show()
+    }
+
     private fun copyAyatToClipboard(ayat: Ayat) {
         val txt = "${ayat.ayaText}\r\n" +
                 "${ayat.translationAyaText}\r\n" +

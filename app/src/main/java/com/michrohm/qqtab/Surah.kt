@@ -185,5 +185,17 @@ class Quran private constructor() {
             saveBookmarks(context)
         }
 
+        fun editBookmark(context: MainActivity, bm: Bookmark): Boolean {
+            var theBm = bookmarksList.data.find {
+                    x -> x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
+            }
+            if(theBm != null) {
+                theBm.description = bm.description
+                saveBookmarks(context)
+                return true
+            }
+            return false
+        }
+
     }
 }

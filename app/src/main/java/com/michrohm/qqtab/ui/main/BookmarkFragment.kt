@@ -117,6 +117,7 @@ class BookmarkFragment : Fragment() {
                 Toast.makeText(context, "Bookmark $ayatStr deleted", Toast.LENGTH_LONG).show()
                 return true
             } else if (item.itemId == R.id.miEditBookmark) {
+                context.showEditBookmarkDlg(bm)
                 return true
             }
         } catch(ex: Exception) {
