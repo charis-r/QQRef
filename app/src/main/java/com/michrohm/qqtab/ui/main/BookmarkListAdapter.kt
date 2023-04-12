@@ -2,6 +2,7 @@ package com.michrohm.qqtab.ui.main
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,7 +10,6 @@ import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.ui.custom.AccordionLayout
-import com.michrohm.qqtab.ui.custom.TitleAccordionElement
 
 class BookmarkListAdapter(
     private val context: Context,
@@ -34,7 +34,7 @@ class BookmarkListAdapter(
         var convertView: View? = cv
         if (convertView == null)
             convertView =
-                LayoutInflater.from(context).inflate(R.layout.bookmarks_listview, viewGroup, false)
+                LayoutInflater.from(context).inflate(R.layout.bookmarks_list_item, viewGroup, false)
 
         val bm = getItem(i) as Bookmark
         val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
@@ -54,6 +54,10 @@ class BookmarkListAdapter(
             convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
             convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
         }
+        if(i % 2 ==0) {
+            convertView.setBackgroundColor(Color.argb(128,0, 64,0));
+        }
+
         return convertView
     }
 
