@@ -7,7 +7,7 @@ import android.widget.AdapterView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.*
-import com.michrohm.qqtab.databinding.FragmentBookmarkBinding
+import com.michrohm.qqtab.databinding.*
 
 
 class BookmarkFragment : Fragment() {
@@ -107,7 +107,8 @@ class BookmarkFragment : Fragment() {
         try {
             val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo
             val selectpos = menuinfo.position //position in the adapter
-            val ayat = listView.getItemAtPosition(selectpos) as Ayat
+            val bm = listView.getItemAtPosition(selectpos) as Bookmark
+            val ayat = bm.ayat
             val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
             if (item.itemId == R.id.miHapusBookmark) {
                 Quran.deleteBookmark(context, ayat)

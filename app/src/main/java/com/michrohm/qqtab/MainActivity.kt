@@ -86,6 +86,8 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             jumpToSurat(position + 1, 1)
         } else if (item is Ayat) {
             jumpToSurat(item.suraID, item.ayaNumber + 1)
+        } else if (item is Bookmark) {
+            jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
         }
     }
 
