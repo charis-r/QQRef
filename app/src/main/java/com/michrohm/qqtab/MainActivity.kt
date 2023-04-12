@@ -122,6 +122,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
         val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
         ayatText.text = "${bm.ayat.suraID}:${bm.ayat.ayaNumber}"
+        descText.text = bm.description
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->

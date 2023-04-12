@@ -2,6 +2,7 @@ package com.michrohm.qqtab.ui.main
 
 import android.app.AlertDialog
 import android.os.Bundle
+import android.os.Parcelable
 import android.view.*
 import android.widget.AdapterView
 import android.widget.Toast
@@ -63,7 +64,6 @@ class BookmarkFragment : Fragment() {
 
     private fun clearBookmarks(context: MainActivity) {
         try {
-            //val aList = ArrayList<Ayat>()
             val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
             binding.bookmarkListView.setAdapter(bookmarkAdapter)
         } catch (ex: Exception) {
@@ -77,8 +77,12 @@ class BookmarkFragment : Fragment() {
             Quran.loadBookmarks(context)
         }
             try {
+                val state: Parcelable? = binding.bookmarkListView.onSaveInstanceState()
                 val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
                 binding.bookmarkListView.setAdapter(bookmarkAdapter)
+                if(state !=null){
+                    binding.bookmarkListView.onRestoreInstanceState(state)
+                }
             } catch (ex: Exception) {
                 //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
             }
