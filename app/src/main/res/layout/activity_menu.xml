@@ -30,10 +30,10 @@
                 android:contentDescription="@string/app_name"
                 android:cropToPadding="true"
                 android:src="@drawable/ic_quran_majeed_icon_png_14"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="DuplicateSpeakableTextCheck" />
             <TextView
                 android:id="@+id/tvLblQqref"
                 android:layout_width="wrap_content"
