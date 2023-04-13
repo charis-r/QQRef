@@ -5,7 +5,7 @@
     android:id="@+id/constraintLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.main.AyatFragment">
+    tools:context=".quran.ui.main.AyatFragment">
 
 
     <EditText
@@ -14,10 +14,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_marginEnd="5dp"
-        android:contentDescription="11:4 or Hud:4 or 11:4-5 or 11:4,6 tanda; untuk beda surat"
         android:ems="10"
         android:gravity="top"
-        android:hint="11:4 or Hud:4 or 11:4-5 or 11:4,6 or 1:2; 3:5"
+        android:hint="@string/query_options"
         android:inputType="textPersonName"
         android:minLines="2"
         android:scrollbarAlwaysDrawHorizontalTrack="true"
@@ -27,7 +26,8 @@
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="TouchTargetSizeCheck,EditableContentDescCheck" />
+        tools:ignore="ContentDescription,EditableContentDescCheck,TouchTargetSizeCheck"
+        android:autofillHints="" />
 
     <ListView
         android:id="@+id/ayahsListView2"
@@ -53,7 +53,7 @@
         android:layout_height="wrap_content"
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
-        android:text="Go"
+        android:text="@string/go_label"
         app:icon="@android:drawable/ic_menu_send"
         app:iconSize="40dp"
         app:iconTint="@color/green_500"

@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.*
-import com.michrohm.qqtab.ui.custom.AccordionLayout
+import com.michrohm.qqtab.quran.ui.custom.AccordionLayout
 
 class BookmarkListAdapter(
     private val context: Context,
@@ -43,7 +43,7 @@ class BookmarkListAdapter(
         }
 
 
-        var tvLabelAyat = if (bm.ayat.suraID == 0) {
+        val tvLabelAyat = if (bm.ayat.suraID == 0) {
             ""
         } else {
             "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"

@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.annotation.SuppressLint
 import android.content.Context

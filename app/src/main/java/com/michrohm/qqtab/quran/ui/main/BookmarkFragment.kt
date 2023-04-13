@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.*
+import com.michrohm.qqtab.quran.QuranActivity
 
 
 class BookmarkFragment : Fragment() {
@@ -34,7 +35,7 @@ class BookmarkFragment : Fragment() {
 
         _binding = FragmentBookmarkBinding.inflate(inflater, container, false)
         val root = binding.root
-        val context = context as MainActivity
+        val context = context as QuranActivity
         Quran.loadNamaSurats(context.assets)
 
         displayBookmarks(context)
@@ -62,7 +63,7 @@ class BookmarkFragment : Fragment() {
         return root
     }
 
-    private fun clearBookmarks(context: MainActivity) {
+    private fun clearBookmarks(context: QuranActivity) {
         try {
             val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
             binding.bookmarkListView.setAdapter(bookmarkAdapter)
@@ -71,7 +72,7 @@ class BookmarkFragment : Fragment() {
         }
     }
 
-    fun displayBookmarks(context: MainActivity) {
+    fun displayBookmarks(context: QuranActivity) {
         //clearBookmarks(context)
         if (Quran.isBookmarksBlank()) {
             Quran.loadBookmarks(context)
@@ -99,14 +100,14 @@ class BookmarkFragment : Fragment() {
         menuInfo: ContextMenu.ContextMenuInfo?
     ) {
         super.onCreateContextMenu(menu, v, menuInfo)
-        val context = context as MainActivity
+        val context = context as QuranActivity
         val inflater = context.menuInflater
         inflater.inflate(R.menu.bookmark_menu, menu)
     }
 
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
-        val context = context as MainActivity
+        val context = context as QuranActivity
         val listView = binding.bookmarkListView
         try {
             val menuinfo = item.menuInfo as AdapterView.AdapterContextMenuInfo

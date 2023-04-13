@@ -4,10 +4,8 @@ import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.AttributeSet
-import android.view.View
-import com.michrohm.qqtab.databinding.ActivityMainBinding
 import com.michrohm.qqtab.databinding.ActivityMenuBinding
+import com.michrohm.qqtab.quran.QuranActivity
 
 class MenuActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMenuBinding
@@ -18,7 +16,7 @@ class MenuActivity : AppCompatActivity() {
         val context: Context = this
         binding = ActivityMenuBinding.inflate(layoutInflater)
         binding.btnQqref.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, QuranActivity::class.java)
             intent.putExtra("key", "")
             startActivity(intent)
         }

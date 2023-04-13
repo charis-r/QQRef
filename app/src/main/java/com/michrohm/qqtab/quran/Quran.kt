@@ -2,6 +2,7 @@ package com.michrohm.qqtab
 
 import android.content.Context
 import android.content.res.AssetManager
+import com.michrohm.qqtab.quran.QuranActivity
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -13,7 +14,7 @@ class Quran private constructor() {
         var suratInfos: SuratInfos? = null
 
         var bookmarksList = Bookmarks(ArrayList())
-        val bookmarkFileJson = "bookmarks.json"
+        private const val bookmarkFileJson = "bookmarks.json"
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
@@ -145,7 +146,7 @@ class Quran private constructor() {
             }
         }
 
-        fun addBookmark(context: MainActivity,bookmark: Bookmark):Boolean {
+        fun addBookmark(context: QuranActivity, bookmark: Bookmark):Boolean {
             val ayat = bookmark.ayat
             if(bookmarksList.data.find { i ->
                 (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)} != null) {
@@ -156,28 +157,20 @@ class Quran private constructor() {
             return true
         }
 
-        private fun saveBookmarks(context: MainActivity) {
+        private fun saveBookmarks(context: QuranActivity) {
             val bookmarksStr = Bookmarks.toJson(bookmarksList)
             context.openFileOutput(bookmarkFileJson, Context.MODE_PRIVATE).use {
                 it.write(bookmarksStr.toByteArray())
             }
         }
 
-        fun bookmarksListToAyatList(): ArrayList<Ayat> {
-            val aList = ArrayList<Ayat>()
-            bookmarksList.data.forEach {
-                aList.add(it.ayat)
-            }
-            return  aList
-        }
 
-
-        fun clearBookmarks(context: MainActivity) {
+        fun clearBookmarks(context: QuranActivity) {
             bookmarksList.data.clear()
             saveBookmarks(context)
         }
 
-        fun deleteBookmark(context: MainActivity, ayat: Ayat) {
+        fun deleteBookmark(context: QuranActivity, ayat: Ayat) {
             val bm = bookmarksList.data.find {
                 x -> x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
             }
@@ -185,8 +178,8 @@ class Quran private constructor() {
             saveBookmarks(context)
         }
 
-        fun editBookmark(context: MainActivity, bm: Bookmark): Boolean {
-            var theBm = bookmarksList.data.find {
+        fun editBookmark(context: QuranActivity, bm: Bookmark): Boolean {
+            val theBm = bookmarksList.data.find {
                     x -> x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
             }
             if(theBm != null) {

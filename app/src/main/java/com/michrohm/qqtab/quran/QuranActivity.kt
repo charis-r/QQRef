@@ -1,4 +1,4 @@
-package com.michrohm.qqtab
+package com.michrohm.qqtab.quran
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -12,19 +12,20 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
-import com.michrohm.qqtab.databinding.ActivityMainBinding
-import com.michrohm.qqtab.ui.main.BookmarkFragment
-import com.michrohm.qqtab.ui.main.SectionsPagerAdapter
-import com.michrohm.qqtab.ui.main.SuratFragment
+import com.michrohm.qqtab.*
+import com.michrohm.qqtab.databinding.ActivityQuranBinding
+import com.michrohm.qqtab.quran.ui.main.BookmarkFragment
+import com.michrohm.qqtab.quran.ui.main.SectionsPagerAdapter
+import com.michrohm.qqtab.quran.ui.main.SuratFragment
 
-class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
+class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
-    private lateinit var binding: ActivityMainBinding
+    private lateinit var binding: ActivityQuranBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val context: Context = this
-        binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityQuranBinding.inflate(layoutInflater)
 
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler(context))
 
@@ -37,49 +38,45 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         tabs.setupWithViewPager(viewPager)
     }
 
-    private fun jumpToBookmark() {
-        try {
+    private fun jumpToBookmark() = try {
+        val ad = binding.viewPager.adapter as SectionsPagerAdapter
+        ad.selected = 4
+        binding.viewPager.currentItem = 3
+
+        //get the fragment
+        val tag = "android:switcher:" + R.id.view_pager + ":" + 3
+        val f2 = supportFragmentManager.findFragmentByTag(tag) as BookmarkFragment
+
+        //update view
+        f2.displayBookmarks(this)
+    } catch (e: Exception) {
+        Toast.makeText(
+            this,
+            e.message,
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
+
+    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+        val item = parent?.adapter?.getItem(position)
+        fun jumpToSurat(noSurat: Int, noAyat: Int) = try {
             val ad = binding.viewPager.adapter as SectionsPagerAdapter
-            ad.selected = 4
-            binding.viewPager.currentItem = 3
+            ad.selected = position
+            binding.viewPager.currentItem = 1
 
             //get the fragment
-            val tag = "android:switcher:" + R.id.view_pager + ":" + 3
-            val f2 = supportFragmentManager.findFragmentByTag(tag) as BookmarkFragment
+            val tag = "android:switcher:${R.id.view_pager}:1"
+            val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
 
             //update view
-            f2.displayBookmarks(this)
+            f2.gotoSurat(noSurat, noAyat)
         } catch (e: Exception) {
             Toast.makeText(
                 this,
                 e.message,
                 Toast.LENGTH_LONG
             ).show()
-        }
-    }
-
-
-    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        val item = parent?.adapter?.getItem(position)
-        fun jumpToSurat(noSurat: Int, noAyat: Int) {
-            try {
-                val ad = binding.viewPager.adapter as SectionsPagerAdapter
-                ad.selected = position
-                binding.viewPager.currentItem = 1
-
-                //get the fragment
-                val tag = "android:switcher:" + R.id.view_pager + ":" + 1
-                val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
-
-                //update view
-                f2.gotoSurat(noSurat, noAyat)
-            } catch (e: Exception) {
-                Toast.makeText(
-                    this,
-                    e.message,
-                    Toast.LENGTH_LONG
-                ).show()
-            }
         }
 
         if (item is SuratInfo) {
@@ -103,7 +100,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(),ayat)
-            if (Quran.addBookmark(this,bookmark)) {
+            if (Quran.addBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
@@ -126,7 +123,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(),bm.ayat)
-            if (Quran.editBookmark(this,bookmark)) {
+            if (Quran.editBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark updated ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
@@ -140,7 +137,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val txt = "${ayat.ayaText}\r\n" +
                 "${ayat.translationAyaText}\r\n" +
                 "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
-        val clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         val clipData = ClipData.newPlainText("text", txt)
         clipboardManager.setPrimaryClip(clipData)
         Toast.makeText(this, "text copied to clipboard", Toast.LENGTH_LONG).show()

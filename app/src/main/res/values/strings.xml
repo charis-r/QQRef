@@ -30,4 +30,8 @@
     <string name="title_activity_menu">MenuActivity</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
+    <string name="query_options">11:4 or Hud:4 or 11:4-5 or 11:4,6 tanda; untuk beda surat</string>
+    <string name="go_label">Go</string>
+    <string name="nomor_hint">No</string>
+    <string name="nama_surat_hint">Nama Surat</string>
 </resources>

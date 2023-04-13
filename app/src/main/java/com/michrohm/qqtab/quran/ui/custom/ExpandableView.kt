@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.custom
+package com.michrohm.qqtab.quran.ui.custom
 
 import android.animation.LayoutTransition
 import android.content.Context

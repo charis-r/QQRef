@@ -1,12 +1,11 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.ImageView
-import android.widget.TextView
 import com.michrohm.qqtab.Bookmark
 import com.michrohm.qqtab.R
-import com.michrohm.qqtab.ui.custom.ExpandableView
+import com.michrohm.qqtab.quran.ui.custom.ExpandableView
 
 open class AyatView(context: Context) : ExpandableView(context) {
     private lateinit var bm : Bookmark

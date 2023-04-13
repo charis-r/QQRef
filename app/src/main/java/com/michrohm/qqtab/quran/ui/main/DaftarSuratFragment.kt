@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.MainActivity
+import com.michrohm.qqtab.quran.QuranActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.SuratInfo
 import com.michrohm.qqtab.databinding.FragmentDaftarSuratBinding
@@ -45,10 +45,10 @@ class DaftarSuratFragment : Fragment() {
         _binding = FragmentDaftarSuratBinding.inflate(inflater, container, false)
         val root = binding.root
 
-        val context = context as MainActivity
+        val context = context as QuranActivity
 
         Quran.loadNamaSurats(context.assets)
-        val custAdapter = SurahListAdapter(context, Quran.quran)
+        val custAdapter = SurahListAdapter(context)
 
         val suratList = binding.simpleListView
         suratList.adapter = custAdapter

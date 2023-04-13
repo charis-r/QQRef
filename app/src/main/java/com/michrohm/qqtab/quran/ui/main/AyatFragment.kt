@@ -1,11 +1,11 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.os.Bundle
 import android.view.*
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.MainActivity
+import com.michrohm.qqtab.quran.QuranActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
@@ -36,7 +36,7 @@ class AyatFragment : Fragment() {
 
         _binding = FragmentAyatBinding.inflate(inflater, container, false)
         val root = binding.root
-        val context = context as MainActivity
+        val context = context as QuranActivity
         Quran.loadNamaSurats(context.assets)
 
         etPencarian = binding.etPencarian
@@ -86,14 +86,14 @@ class AyatFragment : Fragment() {
         menuInfo: ContextMenu.ContextMenuInfo?
     ) {
         super.onCreateContextMenu(menu, v, menuInfo)
-        val context = context as MainActivity
+        val context = context as QuranActivity
         val inflater = context.menuInflater
         inflater.inflate(R.menu.ayat_menu, menu)
     }
 
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
-        val context = context as MainActivity
+        val context = context as QuranActivity
         return context.processItemSelected(binding.ayahsListView2, item)
     }
 

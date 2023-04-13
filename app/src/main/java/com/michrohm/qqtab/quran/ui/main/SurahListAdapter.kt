@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.ui.main
+package com.michrohm.qqtab.quran.ui.main
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -11,8 +11,8 @@ import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 
 class SurahListAdapter(
-    private val context: Context,
-    private val quran: Quran) : BaseAdapter() {
+    private val context: Context
+) : BaseAdapter() {
 
     override fun getCount(): Int {
         return Quran.suratInfos!!.data.size
