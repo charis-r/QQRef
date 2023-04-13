@@ -13,6 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.QQTab"
         tools:targetApi="31">
+
         <activity
             android:name=".MenuActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
@@ -24,14 +25,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".quran.QuranActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
-            android:theme="@style/Theme.QQTab.NoActionBar">
+            android:theme="@style/Theme.QQTab.NoActionBar"></activity>
 
-        </activity>
+        <activity
+            android:name=".asmaulhusna.AsmaActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:theme="@style/Theme.QQTab.NoActionBar"></activity>
+
     </application>
 
 </manifest>
