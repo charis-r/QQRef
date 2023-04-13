@@ -46,10 +46,12 @@ class AsmaListAdapter(
         convertView.findViewById<TextView>(R.id.title).text = title
         convertView.findViewById<TextView>(R.id.tvArabic).text = asma.arab
         convertView.findViewById<TextView>(R.id.tvTranslation).text = asma.arti
-
+/*
         if (i % 2 == 0) {
             convertView.setBackgroundColor(Color.argb(128, 0, 64, 0))
         }
+
+ */
 
         return convertView
     }
