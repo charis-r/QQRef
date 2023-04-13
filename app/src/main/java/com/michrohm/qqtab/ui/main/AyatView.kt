@@ -11,9 +11,7 @@ import com.michrohm.qqtab.ui.custom.ExpandableView
 open class AyatView(context: Context) : ExpandableView(context) {
     private lateinit var bm : Bookmark
 
-    constructor(context: Context,attrs: AttributeSet ):this(context) {
-
-    }
+    constructor(context: Context,attrs: AttributeSet ):this(context)
     constructor(context: Context, bookmark: Bookmark) : this(context) {
         this.bm = bookmark
     }

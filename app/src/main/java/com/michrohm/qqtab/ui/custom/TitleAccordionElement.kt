@@ -10,9 +10,7 @@ open class TitleAccordionElement(context: Context) : ExpandableView(context) {
     var title : String = ""
     var longDescription : String = ""
 
-    constructor(context: Context,attrs: AttributeSet ):this(context) {
-
-    }
+    constructor(context: Context,attrs: AttributeSet ):this(context)
     constructor(context: Context, title: String,longDescription : String) : this(context) {
         this.title = title
         this.longDescription = longDescription

@@ -54,7 +54,7 @@ class BookmarkListAdapter(
         convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
 
         if (i % 2 == 0) {
-            convertView.setBackgroundColor(Color.argb(128, 0, 64, 0));
+            convertView.setBackgroundColor(Color.argb(128, 0, 64, 0))
         }
 
         return convertView
