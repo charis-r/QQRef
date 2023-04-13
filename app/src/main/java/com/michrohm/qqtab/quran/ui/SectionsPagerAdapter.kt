@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui.main
+package com.michrohm.qqtab.quran.ui
 
 import android.content.Context
 import androidx.fragment.app.Fragment

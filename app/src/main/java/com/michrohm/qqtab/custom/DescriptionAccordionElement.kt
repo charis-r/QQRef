@@ -1,26 +1,28 @@
-package com.michrohm.qqtab.quran.ui.custom
+package com.michrohm.qqtab.custom
 
 import android.content.Context
-import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.TextView
 import com.michrohm.qqtab.R
 
-open class TitleAccordionElement(context: Context) : ExpandableView(context) {
+open class DescriptionAccordionElement(context: Context) : ExpandableView(context) {
     var title : String = ""
+    var description : String = ""
     var longDescription : String = ""
 
-    constructor(context: Context,attrs: AttributeSet ):this(context)
-    constructor(context: Context, title: String,longDescription : String) : this(context) {
+
+    constructor(context: Context, title: String, description : String, longDescription : String) : this(context) {
         this.title = title
+        this.description = description
         this.longDescription = longDescription
     }
-    override fun getLayoutResId(): Int = R.layout.title_layout
+    override fun getLayoutResId(): Int = R.layout.title_description_layout
     override fun getRootViewId() : Int = R.id.parent
     override fun getExpandableViewId(): Int = R.id.expandable
     override fun getClickableViewId(): Int = R.id.root
     override fun onExpandableViewAdded(view: ExpandableView) {
         view.findViewById<TextView>(R.id.title).text = title
+        view.findViewById<TextView>(R.id.description).text = description
         view.findViewById<TextView>(R.id.longDescription).text = longDescription
     }
 

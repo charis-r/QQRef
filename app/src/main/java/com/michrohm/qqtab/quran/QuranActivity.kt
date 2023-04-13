@@ -14,9 +14,9 @@ import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.ActivityQuranBinding
-import com.michrohm.qqtab.quran.ui.main.BookmarkFragment
-import com.michrohm.qqtab.quran.ui.main.SectionsPagerAdapter
-import com.michrohm.qqtab.quran.ui.main.SuratFragment
+import com.michrohm.qqtab.quran.ui.BookmarkFragment
+import com.michrohm.qqtab.quran.ui.SectionsPagerAdapter
+import com.michrohm.qqtab.quran.ui.SuratFragment
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 

@@ -2,14 +2,14 @@ package com.michrohm.qqtab.asmaulhusna
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.*
-import com.michrohm.qqtab.quran.ui.custom.AccordionLayout
+import com.michrohm.qqtab.custom.AccordionLayout
+import com.michrohm.qqtab.custom.AccordionListView
 
 class AsmaListAdapter(
     private val context: Context,
@@ -38,8 +38,8 @@ class AsmaListAdapter(
 
         val asma = getItem(i) as Asma
         val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
-        if (acv.viewList.count() == 0) {
-            acv.addCustomView(AsmaView(context))
+        if (acv.viewList.isEmpty()) {
+            acv.addCustomView(AccordionListView(context, R.layout.asma_layout))
         }
 
         val title = "${asma.no} \u2192 ${asma.latin}"

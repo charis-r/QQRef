@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui.custom
+package com.michrohm.qqtab.custom
 
 import android.content.Context
 import android.widget.ImageView

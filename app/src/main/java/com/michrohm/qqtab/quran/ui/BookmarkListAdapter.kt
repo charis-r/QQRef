@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui.main
+package com.michrohm.qqtab.quran.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -9,7 +9,8 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.*
-import com.michrohm.qqtab.quran.ui.custom.AccordionLayout
+import com.michrohm.qqtab.custom.AccordionListView
+import com.michrohm.qqtab.custom.AccordionLayout
 
 class BookmarkListAdapter(
     private val context: Context,
@@ -38,8 +39,8 @@ class BookmarkListAdapter(
 
         val bm = getItem(i) as Bookmark
         val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
-        if (acv.viewList.count() == 0) {
-            acv.addCustomView(AyatView(context, bm))
+        if (acv.viewList.isEmpty()) {
+            acv.addCustomView(AccordionListView(context, R.layout.ayat_layout))
         }
 
 

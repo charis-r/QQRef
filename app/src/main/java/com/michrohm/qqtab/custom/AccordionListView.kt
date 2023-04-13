@@ -1,13 +1,12 @@
-package com.michrohm.qqtab.asmaulhusna
+package com.michrohm.qqtab.custom
 
 import android.content.Context
 import android.widget.ImageView
 import com.michrohm.qqtab.R
-import com.michrohm.qqtab.quran.ui.custom.ExpandableView
 
-open class AsmaView (context: Context) : ExpandableView(context) {
-
-    override fun getLayoutResId(): Int = R.layout.asma_layout
+open class AccordionListView (context: Context, resId: Int) : ExpandableView(context) {
+    val resId = resId
+    override fun getLayoutResId(): Int = resId
     override fun getRootViewId() : Int = R.id.parent
     override fun getExpandableViewId(): Int = R.id.expandable
     override fun getClickableViewId(): Int = R.id.root

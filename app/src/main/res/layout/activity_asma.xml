@@ -49,7 +49,9 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
+        android:layout_marginTop="10dp"
         android:layout_marginEnd="5dp"
+        android:autofillHints=""
         android:ems="10"
         android:gravity="top"
         android:hint="Ar-Rahman"
@@ -62,8 +64,7 @@
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout2"
-        tools:ignore="ContentDescription,EditableContentDescCheck,TouchTargetSizeCheck"
-        android:autofillHints="" />
+        tools:ignore="ContentDescription,EditableContentDescCheck,TouchTargetSizeCheck" />
 
     <Button
         android:id="@+id/btnGo"
