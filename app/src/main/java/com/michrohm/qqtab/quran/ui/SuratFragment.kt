@@ -2,6 +2,7 @@ package com.michrohm.qqtab.quran.ui
 
 import android.os.Bundle
 import android.view.*
+import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.Ayat
 import com.michrohm.qqtab.quran.QuranActivity
@@ -74,6 +75,9 @@ class SuratFragment : Fragment() {
         val context = context as QuranActivity
         val inflater = context.menuInflater
         inflater.inflate(R.menu.ayat_menu, menu)
+        menu.forEach {
+            it.setOnMenuItemClickListener { onContextItemSelected(it) }
+        }
     }
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
