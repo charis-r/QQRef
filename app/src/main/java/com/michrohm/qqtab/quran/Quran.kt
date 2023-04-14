@@ -118,7 +118,7 @@ class Quran private constructor() {
             return t[m][n]
         }
 
-        private fun findSimilarity(x: String?, y: String?): Double {
+        fun findSimilarity(x: String?, y: String?): Double {
             require(!(x == null || y == null)) { "Strings should not be null" }
 
             val maxLength = max(x.length, y.length)
