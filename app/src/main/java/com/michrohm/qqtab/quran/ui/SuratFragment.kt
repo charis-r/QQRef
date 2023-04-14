@@ -30,7 +30,10 @@ class SuratFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = inflate(inflater, container, false)
+
         registerForContextMenu(binding.ayahsListView)
+        binding.ayahsListView.setOnCreateContextMenuListener(this)
+
         val root = binding.root
         displaySurat(noSurat, 1)
 
