@@ -10,7 +10,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/appBarLayout2"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="70dp"
         android:background="@color/green_700"
         android:theme="@style/Theme.QQTab.AppBarOverlay"
         app:layout_constraintEnd_toEndOf="parent"
@@ -34,13 +34,13 @@
 
         <ImageView
             android:id="@+id/imageView5"
-            android:layout_width="60dp"
+            android:layout_width="55dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:scaleType="fitXY"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_quran_majeed_icon_png_14"
+            app:srcCompat="@drawable/asma"
             tools:ignore="ContentDescription" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -61,6 +61,7 @@
         android:scrollbarSize="10dp"
         android:scrollbarStyle="outsideOverlay"
         android:scrollbars="horizontal"
+        android:textColorHint="#00695C"
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout2"
@@ -74,6 +75,7 @@
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
         android:text="@string/go_label"
+        android:textColor="#33691E"
         app:icon="@android:drawable/ic_menu_send"
         app:iconSize="40dp"
         app:iconTint="@color/green_500"
