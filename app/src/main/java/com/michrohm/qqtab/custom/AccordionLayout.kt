@@ -1,11 +1,9 @@
 package com.michrohm.qqtab.custom
 
 import android.content.Context
-import android.os.Build
 import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
-import androidx.annotation.RequiresApi
 
 /**Vertical accordion layout
  * Allows adding ExpandableViews and handles the state of the views on click*/
@@ -20,9 +18,6 @@ class AccordionLayout: LinearLayout, OnExpandableViewClickListener {
 
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) { init() }
 
-    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context, attrs, defStyleAttr, defStyleRes) { init() }
-
     /**Initializes the layout. Defines its orientation*/
     private fun init() { orientation = VERTICAL }
 
@@ -33,10 +28,6 @@ class AccordionLayout: LinearLayout, OnExpandableViewClickListener {
         if (child is ExpandableView) super.addView(child)
         else throw InvalidViewAdded("You can only add ExpandableViews to the AccordionLayout")
     }
-
-    /**Add views to the accordion
-     * @param views - list of ExpandableViews to add in the accordion*/
-    fun addCustomViews(views : List<ExpandableView>) = views.forEach { addCustomView(it) }
 
     /**Adds a single view to the accordion
      * @param view - ExpandableView to add in the accordion*/
@@ -55,10 +46,6 @@ class AccordionLayout: LinearLayout, OnExpandableViewClickListener {
         viewList.forEach { if (it != expandableView && it.isExpanded()) it.collapse() }
         if (!expandableView.isExpanded()) expandableView.expand()
         else expandableView.collapse()
-    }
-
-    fun clearViews() {
-        viewList.clear()
     }
 
 }

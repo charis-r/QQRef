@@ -5,9 +5,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 
-class AsmaData {
-}
-
 @Serializable
 data class Asmas(val data: ArrayList<Asma>) {
 

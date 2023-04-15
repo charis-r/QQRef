@@ -2,11 +2,9 @@ package com.michrohm.qqtab.custom
 
 import android.animation.LayoutTransition
 import android.content.Context
-import android.os.Build
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 
 /**Defines the base functionalities that an ExpandableView should implement*/
@@ -22,10 +20,6 @@ abstract class ExpandableView : ConstraintLayout {
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
 
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
-
-    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context, attrs, defStyleAttr, defStyleRes)
-
 
     /**Adds click listener for the Expandable view
      * @param onClickListener - listener for the click event*/

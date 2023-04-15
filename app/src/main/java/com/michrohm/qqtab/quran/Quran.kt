@@ -2,7 +2,7 @@ package com.michrohm.qqtab
 
 import android.content.Context
 import android.content.res.AssetManager
-import com.michrohm.qqtab.quran.QuranActivity
+import com.michrohm.qqtab.quran.*
 import java.io.IOException
 import java.util.*
 import kotlin.math.max

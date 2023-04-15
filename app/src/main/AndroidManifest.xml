@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.michrohm.qqtab">
+    package="com.michrohm.qqtab"
+    android:installLocation="auto">
 
     <application
         android:allowBackup="true"
@@ -21,7 +22,6 @@
             android:theme="@style/Theme.QQTab.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -29,13 +29,13 @@
             android:name=".quran.QuranActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
-            android:theme="@style/Theme.QQTab.NoActionBar"></activity>
+            android:theme="@style/Theme.QQTab.NoActionBar" />
 
         <activity
             android:name=".asmaulhusna.AsmaActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
-            android:theme="@style/Theme.QQTab.NoActionBar"></activity>
+            android:theme="@style/Theme.QQTab.NoActionBar" />
 
     </application>
 

@@ -24,10 +24,9 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val context: Context = this
         binding = ActivityQuranBinding.inflate(layoutInflater)
 
-        Thread.setDefaultUncaughtExceptionHandler(CrashHandler(context))
+        Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
 
         setContentView(binding.root)
 
@@ -79,12 +78,16 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             ).show()
         }
 
-        if (item is SuratInfo) {
-            jumpToSurat(position + 1, 1)
-        } else if (item is Ayat) {
-            jumpToSurat(item.suraID, item.ayaNumber + 1)
-        } else if (item is Bookmark) {
-            jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
+        when (item) {
+            is SuratInfo -> {
+                jumpToSurat(position + 1, 1)
+            }
+            is Ayat -> {
+                jumpToSurat(item.suraID, item.ayaNumber + 1)
+            }
+            is Bookmark -> {
+                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
+            }
         }
     }
 

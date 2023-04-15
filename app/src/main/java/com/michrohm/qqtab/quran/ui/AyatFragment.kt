@@ -5,12 +5,11 @@ import android.view.*
 import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
-import androidx.core.view.get
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.quran.QuranActivity
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
+import com.michrohm.qqtab.quran.QuranActivity
 
 
 class AyatFragment : Fragment() {
@@ -91,7 +90,7 @@ class AyatFragment : Fragment() {
         val context = context as QuranActivity
         val inflater = context.menuInflater
         inflater.inflate(R.menu.ayat_menu, menu)
-        menu.forEach {
+        menu.forEach { it ->
             it.setOnMenuItemClickListener { onContextItemSelected(it) }
         }
     }

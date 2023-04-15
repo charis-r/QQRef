@@ -11,6 +11,8 @@ import android.widget.TextView
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.custom.AccordionListView
 import com.michrohm.qqtab.custom.AccordionLayout
+import com.michrohm.qqtab.quran.Bookmark
+import com.michrohm.qqtab.quran.Bookmarks
 
 class BookmarkListAdapter(
     private val context: Context,
@@ -38,7 +40,7 @@ class BookmarkListAdapter(
                 LayoutInflater.from(context).inflate(R.layout.bookmarks_list_item, viewGroup, false)
 
         val bm = getItem(i) as Bookmark
-        val acv = convertView!!.findViewById<AccordionLayout>(R.id.accordion) as AccordionLayout
+        val acv = convertView!!.findViewById(R.id.accordion) as AccordionLayout
         if (acv.viewList.isEmpty()) {
             acv.addCustomView(AccordionListView(context, R.layout.ayat_layout))
         }

@@ -2,7 +2,7 @@
 //
 //   val welcome4 = Welcome4.fromJson(jsonString)
 
-package com.michrohm.qqtab
+package com.michrohm.qqtab.quran
 
 import kotlinx.serialization.*
 import kotlinx.serialization.Serializable
@@ -88,7 +88,7 @@ data class Bookmarks (
 
     companion object {
         fun fromJson(json: String) = Json.decodeFromString<Bookmarks>(json)
-        fun toJson(bookmarks:Bookmarks) = Json.encodeToString(bookmarks)
+        fun toJson(bookmarks: Bookmarks) = Json.encodeToString(bookmarks)
     }
 }
 

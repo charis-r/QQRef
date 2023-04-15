@@ -1,11 +1,12 @@
 package com.michrohm.qqtab.custom
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.widget.ImageView
 import com.michrohm.qqtab.R
 
-open class AccordionListView (context: Context, resId: Int) : ExpandableView(context) {
-    val resId = resId
+@SuppressLint("ViewConstructor")
+open class AccordionListView (context: Context, private val resId: Int) : ExpandableView(context) {
     override fun getLayoutResId(): Int = resId
     override fun getRootViewId() : Int = R.id.parent
     override fun getExpandableViewId(): Int = R.id.expandable

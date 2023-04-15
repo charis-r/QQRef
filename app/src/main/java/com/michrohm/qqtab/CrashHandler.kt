@@ -1,12 +1,11 @@
 package com.michrohm.qqtab
 
-import android.content.Context
 import android.util.Log
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.system.exitProcess
 
-class CrashHandler(context: Context) : Thread.UncaughtExceptionHandler {
+class CrashHandler : Thread.UncaughtExceptionHandler {
 
     private val errorMessage = StringBuilder()
     private val softwareInfo = StringBuilder()

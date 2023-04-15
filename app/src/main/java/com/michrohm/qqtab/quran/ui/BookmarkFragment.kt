@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.*
+import com.michrohm.qqtab.quran.Bookmark
 import com.michrohm.qqtab.quran.QuranActivity
 
 
@@ -66,7 +67,7 @@ class BookmarkFragment : Fragment() {
     private fun clearBookmarks(context: QuranActivity) {
         try {
             val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
-            binding.bookmarkListView.setAdapter(bookmarkAdapter)
+            binding.bookmarkListView.adapter = bookmarkAdapter
         } catch (ex: Exception) {
             Toast.makeText(context, "Clear Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -80,7 +81,7 @@ class BookmarkFragment : Fragment() {
             try {
                 val state: Parcelable? = binding.bookmarkListView.onSaveInstanceState()
                 val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
-                binding.bookmarkListView.setAdapter(bookmarkAdapter)
+                binding.bookmarkListView.adapter = bookmarkAdapter
                 if(state !=null){
                     binding.bookmarkListView.onRestoreInstanceState(state)
                 }

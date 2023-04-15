@@ -1,11 +1,12 @@
 package com.michrohm.qqtab.custom
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.michrohm.qqtab.R
 
-open class LauncherButton(context: Context, resId: Int) : ConstraintLayout(context) {
-    val resId = resId
+@SuppressLint("ViewConstructor")
+open class LauncherButton(context: Context, private val resId: Int) : ConstraintLayout(context) {
     fun getLayoutResId(): Int = resId
     fun getRootViewId() : Int = R.id.parent
 }

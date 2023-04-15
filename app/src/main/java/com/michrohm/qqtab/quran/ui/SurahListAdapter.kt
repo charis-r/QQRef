@@ -9,6 +9,7 @@ import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
+import com.michrohm.qqtab.quran.SuratInfo
 
 class SurahListAdapter(
     private val context: Context
@@ -33,7 +34,7 @@ class SurahListAdapter(
             convertView = LayoutInflater.from(context).inflate(R.layout.surahs_listview, viewGroup, false)
         }
 
-        val suratInfo =  getItem(i) as com.michrohm.qqtab.SuratInfo
+        val suratInfo =  getItem(i) as SuratInfo
 
         val tvNoSurat = convertView!!.findViewById(R.id.tvNoSurat) as TextView
         val tvNamaSurat = convertView.findViewById(R.id.tvNamaSurat) as TextView
