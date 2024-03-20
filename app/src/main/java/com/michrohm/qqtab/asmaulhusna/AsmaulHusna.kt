@@ -10,9 +10,9 @@ class AsmaulHusna private constructor() {
         var asmas = Asmas(ArrayList<Asma>())
 
 
-        fun getAsma(no: Int): Asma {
-            return asmas.data[no - 1]
-        }
+//        fun getAsma(no: Int): Asma {
+//            return asmas.data[no - 1]
+//        }
 
         fun loadAsmas(assets: AssetManager) {
 

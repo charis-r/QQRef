@@ -21,5 +21,4 @@
 
     <style name="Theme.QQTab.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <style name="Theme.QQTab.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>

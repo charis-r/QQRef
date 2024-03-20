@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Quick Qur\'an Ref</string>
     <string name="long_app_name">Quick Qur\'an Ref</string>
     <string name="tab_text_1">Daftar Surat</string>
@@ -8,31 +8,20 @@
     <string name="bookmark">Bookmark</string>
     <string name="copy">Copy</string>
     <!-- Strings related to login -->
-    <string name="prompt_email">Email</string>
-    <string name="prompt_password">Password</string>
-    <string name="action_sign_in">Sign in or register</string>
-    <string name="action_sign_in_short">Sign in</string>
-    <string name="welcome">"Welcome!"</string>
-    <string name="invalid_username">Not a valid username</string>
-    <string name="invalid_password">Password must be >5 characters</string>
-    <string name="login_failed">"Login failed"</string>
     <string name="hapus">Hapus</string>
     <string name="edit">Edit</string>
     <string name="last_read">Last read</string>
     <string name="ayat_label">Ayat</string>
     <string name="description_label">Deskripsi</string>
     <string name="bookmark_label">Bookmark</string>
-    <string name="delete_all">Hapus semua</string>
-    <string name="long_description">description</string>
-    <string name="test_description">test description</string>
-    <string name="test_layout">test layout</string>
     <string name="title">title dummy</string>
-    <string name="title_activity_menu">MenuActivity</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
-    <string name="query_options">11:4 or Hud:4 or 11:4-5 or 11:4,6 tanda; untuk beda surat</string>
+    <string name="query_options" tools:ignore="TypographyDashes">11:4 or Hud:4 or 11:4-5 or 11:4,6 tanda; untuk beda surat</string>
     <string name="go_label">Go</string>
     <string name="nomor_hint">No</string>
     <string name="nama_surat_hint">Nama Surat</string>
-    <string name="asma_ul_husna">Asma\'ul Husna</string>
+    <string name="namasurat_dummy">Ar-Rahman</string>
+    <string name="asmaul_husna">Asmaul\n Husna</string>
+    <string name="arabic_text_dummy">مٰلِكِ يَوْمِ الدِّيْنِۗ ٤</string>
+    <string name="terjemahan_hint">Yang Maha Pengasih lagi Maha Penyayang,</string>
+    <string name="labelayat_dummy">Al-Fatehah(1):4</string>
 </resources>

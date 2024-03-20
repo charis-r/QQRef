@@ -40,7 +40,7 @@ class BookmarkListAdapter(
                 LayoutInflater.from(context).inflate(R.layout.bookmarks_list_item, viewGroup, false)
 
         val bm = getItem(i) as Bookmark
-        val acv = convertView!!.findViewById(R.id.accordion) as AccordionLayout
+        val acv: AccordionLayout = convertView!!.findViewById(R.id.accordion)
         if (acv.viewList.isEmpty()) {
             acv.addCustomView(AccordionListView(context, R.layout.ayat_layout))
         }

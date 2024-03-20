@@ -40,7 +40,6 @@
                 tools:ignore="DuplicateSpeakableTextCheck" />
 
             <TextView
-                android:id="@+id/tvLblQqref"
                 android:layout_width="80dp"
                 android:layout_height="wrap_content"
                 android:text="@string/long_app_name"
@@ -72,11 +71,10 @@
                 tools:ignore="DuplicateSpeakableTextCheck" />
 
             <TextView
-                android:id="@+id/tvLblAsma"
                 android:layout_width="80dp"
                 android:layout_height="wrap_content"
                 android:maxLines="2"
-                android:text="Asmaul\n Husna"
+                android:text="@string/asmaul_husna"
                 android:textAlignment="center"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

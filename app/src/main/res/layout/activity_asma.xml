@@ -18,21 +18,8 @@
         app:layout_constraintTop_toTopOf="parent">
 
 
-        <TextView
-            android:id="@+id/title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:minHeight="?actionBarSize"
-            android:padding="@dimen/appbar_padding"
-            android:text="@string/asma_ul_husna"
-            android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
-            app:layout_constraintBottom_toTopOf="@+id/tabs"
-            app:layout_constraintStart_toEndOf="@+id/imageView5"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
 
-        <ImageView
+    <ImageView
             android:id="@+id/imageView5"
             android:layout_width="55dp"
             android:layout_height="55dp"
@@ -55,7 +42,7 @@
         android:autofillHints=""
         android:ems="10"
         android:gravity="top"
-        android:hint="Ar-Rahman"
+        android:hint="@string/namasurat_dummy"
         android:inputType="textPersonName"
         android:minLines="2"
         android:scrollbarAlwaysDrawHorizontalTrack="true"
@@ -66,7 +53,7 @@
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout2"
-        tools:ignore="ContentDescription,EditableContentDescCheck,TouchTargetSizeCheck" />
+        tools:ignore="ContentDescription,EditableContentDescCheck,TouchTargetSizeCheck,VisualLintTextFieldSize" />
 
     <Button
         android:id="@+id/btnGo"
@@ -76,12 +63,13 @@
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
         android:text="@string/go_label"
-        android:textColor="#33691E"
+        android:textColor="#F8FAF7"
         app:icon="@android:drawable/ic_menu_send"
         app:iconSize="40dp"
         app:iconTint="@color/green_500"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/etPencarian" />
+        app:layout_constraintTop_toTopOf="@+id/etPencarian"
+        tools:ignore="TextContrastCheck,TextContrastCheck" />
 
     <ListView
         android:id="@+id/asmaListView"

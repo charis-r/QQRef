@@ -85,13 +85,13 @@ abstract class ExpandableView : ConstraintLayout {
 
     }
 
-    fun setClickableViewColor(clickableViewColor: Int) {
-        this.clickableViewColor = clickableViewColor
-    }
+//    fun setClickableViewColor(clickableViewColor: Int) {
+//        this.clickableViewColor = clickableViewColor
+//    }
 
-    fun setExpandableViewColor(expandableViewColor: Int) {
-        this.expandableViewColor = expandableViewColor
-    }
+//    fun setExpandableViewColor(expandableViewColor: Int) {
+//        this.expandableViewColor = expandableViewColor
+//    }
 }
 
 interface OnExpandableViewClickListener {

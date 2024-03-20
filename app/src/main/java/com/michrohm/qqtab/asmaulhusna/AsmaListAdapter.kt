@@ -37,7 +37,7 @@ class AsmaListAdapter(
                 LayoutInflater.from(context).inflate(R.layout.bookmarks_list_item, viewGroup, false)
 
         val asma = getItem(i) as Asma
-        val acv = convertView!!.findViewById(R.id.accordion) as AccordionLayout
+        val acv: AccordionLayout = convertView!!.findViewById(R.id.accordion)
         if (acv.viewList.isEmpty()) {
             acv.addCustomView(AccordionListView(context, R.layout.asma_layout))
         }

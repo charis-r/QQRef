@@ -69,7 +69,7 @@ class AsmaActivity : AppCompatActivity() {
             binding.asmaListView.setItemChecked(no - 1, true)
             val v = getViewByPosition(no - 1, binding.asmaListView)
             if (v != null) {
-                val av = v.findViewById(R.id.accordion) as AccordionLayout
+                val av: AccordionLayout = v.findViewById(R.id.accordion)
                 if(!av.viewList[0].isExpanded()) {
                     av.viewList[0].expand()
                 }

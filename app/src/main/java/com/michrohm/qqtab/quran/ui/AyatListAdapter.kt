@@ -36,9 +36,9 @@ class AyatListAdapter(
 
         val ayah =  getItem(i) as Ayat
 
-        val tvLabelAyat = convertView!!.findViewById(R.id.tvLabelAyat) as TextView
-        val tvArabic = convertView.findViewById(R.id.tvArabic) as TextView
-        val tvTranslation = convertView.findViewById(R.id.tvTranslation) as TextView
+        val tvLabelAyat: TextView = convertView!!.findViewById(R.id.tvLabelAyat)
+        val tvArabic: TextView = convertView.findViewById(R.id.tvArabic)
+        val tvTranslation: TextView = convertView.findViewById(R.id.tvTranslation)
         if(ayah.suraID == 0) {
             tvLabelAyat.text = ""
         }else {

@@ -14,7 +14,7 @@ class Quran private constructor() {
         var suratInfos: SuratInfos? = null
 
         var bookmarksList = Bookmarks(ArrayList())
-        private const val bookmarkFileJson = "bookmarks.json"
+        private val bookmarkFileJson = "bookmarks.json"
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
@@ -95,9 +95,9 @@ class Quran private constructor() {
             }
         }
 
-        private fun getLevenshteinDistance(X: String, Y: String): Int {
-            val m = X.length
-            val n = Y.length
+        private fun getLevenshteinDistance(x: String, y: String): Int {
+            val m = x.length
+            val n = y.length
             val t = Array(m + 1) { IntArray(n + 1) }
             for (i in 1..m) {
                 t[i][0] = i
@@ -108,7 +108,7 @@ class Quran private constructor() {
             var cost: Int
             for (i in 1..m) {
                 for (j in 1..n) {
-                    cost = if (X[i - 1] == Y[j - 1]) 0 else 1
+                    cost = if (x[i - 1] == y[j - 1]) 0 else 1
                     t[i][j] = min(
                         min(t[i - 1][j] + 1, t[i][j - 1] + 1),
                         t[i - 1][j - 1] + cost
@@ -128,10 +128,10 @@ class Quran private constructor() {
         }
 
         fun isBookmarksBlank(): Boolean {
-            return bookmarksList.data.count() == 0
+            return bookmarksList.data.isEmpty()
         }
 
-        fun initBookmarks() {
+        private fun initBookmarks() {
             bookmarksList = Bookmarks(ArrayList())
         }
 
@@ -195,7 +195,7 @@ class Quran private constructor() {
             var anum = ""
             val latnum = no.toString()
             for (n in latnum){
-                var i = n.code - '0'.code
+                val i = n.code - '0'.code
                 anum += numbers[i].toString()
             }
             return anum
