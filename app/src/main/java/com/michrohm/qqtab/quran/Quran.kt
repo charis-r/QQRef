@@ -190,5 +190,16 @@ class Quran private constructor() {
             return false
         }
 
+        fun lattoarnum(no: Int):String {
+            val numbers = "۰۱۲۳۴۵۶۷۸۹"
+            var anum = ""
+            val latnum = no.toString()
+            for (n in latnum){
+                var i = n.code - '0'.code
+                anum += numbers[i].toString()
+            }
+            return anum
+        }
+
     }
 }

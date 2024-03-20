@@ -9,7 +9,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:fontFamily="@font/lpmq"
-        android:lineSpacingExtra="14sp"
+        android:lineSpacingExtra="12sp"
         android:text="مٰلِكِ يَوْمِ الدِّيْنِۗ ٤"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         app:layout_constraintEnd_toEndOf="parent"
@@ -27,12 +27,12 @@
         app:layout_constraintTop_toBottomOf="@+id/tvArabic" />
 
     <TextView
-            android:text="Al-Fatehah(1):4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/tvLabelAyat"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="10dp"
-            android:textAppearance="@style/TextAppearance.AppCompat.Small"/>
+        android:id="@+id/tvLabelAyat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:text="Al-Fatehah(1):4"
+        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

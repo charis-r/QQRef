@@ -53,7 +53,10 @@ class BookmarkListAdapter(
         }
         val title = "${bm.description} \u2192 $tvLabelAyat"
         convertView.findViewById<TextView>(R.id.title).text = title
-        convertView.findViewById<TextView>(R.id.tvArabic).text = bm.ayat.ayaText
+        var arnum = ""
+        if(bm.ayat.ayaNumber > 0)
+            arnum = "(${Quran.lattoarnum(bm.ayat.ayaNumber)})"
+        convertView.findViewById<TextView>(R.id.tvArabic).text = "${bm.ayat.ayaText}${arnum}"
         convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
 
         if (i % 2 == 0) {
@@ -62,5 +65,4 @@ class BookmarkListAdapter(
 
         return convertView
     }
-
 }

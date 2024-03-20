@@ -45,10 +45,12 @@ class AyatListAdapter(
             tvLabelAyat.text =
                 "${Quran.getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
         }
-        tvArabic.text = ayah.ayaText
+        var arnum = ""
+        if(ayah.ayaNumber > 0)
+            arnum = "(${Quran.lattoarnum(ayah.ayaNumber)})"
+        tvArabic.text = "${ayah.ayaText}${arnum}"
         tvTranslation.text = ayah.translationAyaText
 
         return convertView
     }
-
 }

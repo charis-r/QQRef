@@ -4,15 +4,19 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
-import com.michrohm.qqtab.*
+import com.michrohm.qqtab.CrashHandler
+import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.ActivityQuranBinding
 import com.michrohm.qqtab.quran.ui.BookmarkFragment
 import com.michrohm.qqtab.quran.ui.SectionsPagerAdapter
@@ -137,7 +141,11 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
     private fun copyAyatToClipboard(ayat: Ayat) {
-        val txt = "${ayat.ayaText}\r\n" +
+        var arnum = ""
+        if(ayat.ayaNumber > 0)
+            arnum = "(${Quran.lattoarnum(ayat.ayaNumber)})"
+
+        val txt = "${ayat.ayaText}${arnum}\r\n" +
                 "${ayat.translationAyaText}\r\n" +
                 "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
         val clipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
