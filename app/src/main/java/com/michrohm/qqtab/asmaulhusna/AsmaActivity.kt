@@ -8,7 +8,7 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.michrohm.qqtab.CrashHandler
-import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.custom.AccordionLayout
 import com.michrohm.qqtab.databinding.ActivityAsmaBinding

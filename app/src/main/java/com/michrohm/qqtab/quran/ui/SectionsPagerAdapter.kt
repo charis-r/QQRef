@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package com.michrohm.qqtab.quran.ui
 
 import android.content.Context

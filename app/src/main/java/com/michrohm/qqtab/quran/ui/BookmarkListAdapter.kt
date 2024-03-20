@@ -13,6 +13,7 @@ import com.michrohm.qqtab.custom.AccordionListView
 import com.michrohm.qqtab.custom.AccordionLayout
 import com.michrohm.qqtab.quran.Bookmark
 import com.michrohm.qqtab.quran.Bookmarks
+import com.michrohm.qqtab.quran.Quran
 
 class BookmarkListAdapter(
     private val context: Context,

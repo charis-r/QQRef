@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.*
 import com.michrohm.qqtab.databinding.*
 import com.michrohm.qqtab.quran.Bookmark
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.QuranActivity
 
 

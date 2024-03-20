@@ -15,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqtab.CrashHandler
-import com.michrohm.qqtab.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.ActivityQuranBinding
 import com.michrohm.qqtab.quran.ui.BookmarkFragment

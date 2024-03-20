@@ -10,7 +10,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.quran.QuranActivity
-import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.SuratInfo
 import com.michrohm.qqtab.databinding.FragmentDaftarSuratBinding
 

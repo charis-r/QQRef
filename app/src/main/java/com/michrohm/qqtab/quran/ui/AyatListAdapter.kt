@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqtab.quran.Ayat
-import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.R
 
 class AyatListAdapter(

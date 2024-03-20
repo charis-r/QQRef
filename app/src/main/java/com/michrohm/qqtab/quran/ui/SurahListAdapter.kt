@@ -7,7 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.quran.SuratInfo
 

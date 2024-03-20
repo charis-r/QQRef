@@ -6,7 +6,7 @@ import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.quran.Ayat
 import com.michrohm.qqtab.quran.QuranActivity
-import com.michrohm.qqtab.Quran
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
 import com.michrohm.qqtab.databinding.FragmentSuratBinding.inflate
