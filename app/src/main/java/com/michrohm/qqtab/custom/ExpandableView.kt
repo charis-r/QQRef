@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.constraintlayout.widget.ConstraintLayout
 
 /**Defines the base functionalities that an ExpandableView should implement*/
-@Suppress("EmptyMethod", "unused")
+@Suppress("EmptyMethod")
 abstract class ExpandableView : ConstraintLayout {
 
     private var clickableViewColor: Int = -1

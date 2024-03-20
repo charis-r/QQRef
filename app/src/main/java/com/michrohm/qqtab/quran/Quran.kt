@@ -13,7 +13,7 @@ class Quran private constructor() {
         var suratInfos: SuratInfos? = null
 
         var bookmarksList = Bookmarks(ArrayList())
-        private val bookmarkFileJson = "bookmarks.json"
+        private const val BOOKMARKFILE = "bookmarks.json"
         val quran = Quran()
 
         fun getNamaSurat(no: Int): String {
@@ -136,7 +136,7 @@ class Quran private constructor() {
 
         fun loadBookmarks(context: Context) {
             try{
-                val bookmarksStr = context.openFileInput(bookmarkFileJson).bufferedReader().readText()
+                val bookmarksStr = context.openFileInput(BOOKMARKFILE).bufferedReader().readText()
                 bookmarksList = Bookmarks.fromJson(bookmarksStr)
                 return
             } catch (ex: Exception){
@@ -158,7 +158,7 @@ class Quran private constructor() {
 
         private fun saveBookmarks(context: QuranActivity) {
             val bookmarksStr = Bookmarks.toJson(bookmarksList)
-            context.openFileOutput(bookmarkFileJson, Context.MODE_PRIVATE).use {
+            context.openFileOutput(BOOKMARKFILE, Context.MODE_PRIVATE).use {
                 it.write(bookmarksStr.toByteArray())
             }
         }
