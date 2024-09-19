@@ -6,9 +6,9 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
+import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.QuranActivity
 
 
@@ -44,9 +44,10 @@ class AyatFragment : Fragment() {
 
         binding.ayahsListView2.onItemClickListener = context
         fun displayAyats(q: String) {
+            val isbw: Boolean = binding.swPerkata2.isChecked()
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
-                val ayahAdapter = AyatListAdapter(context, aList)
+                val ayahAdapter = AyatListAdapter(context, aList,isbw)
                 binding.ayahsListView2.adapter = ayahAdapter
                 query = q
             } catch (ex: Exception) {
@@ -72,6 +73,10 @@ class AyatFragment : Fragment() {
         }
         registerForContextMenu(binding.ayahsListView2)
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
+
+        binding.swPerkata2.setOnCheckedChangeListener ({ _ , isChecked ->
+            displayAyats(etPencarian.text.toString())
+        })
         return root
     }
 
