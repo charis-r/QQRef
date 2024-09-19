@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
+import android.util.Log
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentSuratBinding
 import com.michrohm.qqtab.databinding.FragmentSuratBinding.inflate
@@ -39,7 +40,15 @@ class SuratFragment : Fragment() {
         registerForContextMenu(binding.ayahsListView)
         binding.ayahsListView.setOnCreateContextMenuListener(this)
         binding.swPerkata1.setOnCheckedChangeListener ({ _ , isChecked ->
-            displaySurat(noSurat, 1)
+            val lv = binding.ayahsListView
+            try {
+                var topItem = lv.adapter.getItem(lv.getFirstVisiblePosition()) as Ayat
+                val noAyat = topItem.ayaNumber
+
+                displaySurat(noSurat, noAyat + 1)
+            } catch (ex: Exception){
+                Log.d("msg", ex.message!!.toString())
+            }
         })
 
         val root = binding.root

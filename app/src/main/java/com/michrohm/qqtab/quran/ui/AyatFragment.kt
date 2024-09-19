@@ -8,6 +8,7 @@ import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
+import com.michrohm.qqtab.quran.Ayat
 import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.QuranActivity
 
@@ -75,7 +76,11 @@ class AyatFragment : Fragment() {
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
 
         binding.swPerkata2.setOnCheckedChangeListener ({ _ , isChecked ->
+            val lv = binding.ayahsListView2
+            var topItem = lv.getFirstVisiblePosition()
             displayAyats(etPencarian.text.toString())
+            lv.setSelection(topItem)
+            lv.setItemChecked(topItem, true)
         })
         return root
     }
