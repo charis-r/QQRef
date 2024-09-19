@@ -21,11 +21,12 @@ android {
         minSdk 17
         //noinspection OldTargetApi
         targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName '3.0'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.debug
+        versionNameSuffix '0'
     }
 
     buildTypes {
