@@ -1,26 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".quran.ui.SuratFragment">
+    android:layout_height="match_parent">
 
     <ListView
         android:id="@+id/ayahsListView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="5dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:layout_marginEnd="5dp"
-        android:divider="#3F51B5"
+        android:divider="#3f51b5"
         android:dividerHeight="1dp"
+        android:layoutDirection="rtl"
         android:scrollbarAlwaysDrawHorizontalTrack="true"
         android:scrollbarStyle="outsideInset"
         android:smoothScrollbar="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/sw_perkata1" />
 
+    <Switch
+        android:id="@+id/sw_perkata1"
+        android:layout_width="104dp"
+        android:layout_height="31dp"
+        android:text="Perkata"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -30,3 +30,4 @@ class MenuActivity : AppCompatActivity() {
     }
 
 }
+

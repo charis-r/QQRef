@@ -59,7 +59,7 @@ class Quran private constructor() {
 
             try {
                 val jsonString =
-                    assets.open("${noSurat}.json").bufferedReader().use { it.readText() }
+                    assets.open("${noSurat}a.json").bufferedReader().use { it.readText() }
                 val ayats = Ayats.fromJson(jsonString)
                 val akoma = sAyat.split(",")
                 for (a in akoma) {

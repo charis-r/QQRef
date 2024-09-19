@@ -4,8 +4,10 @@
 
 package com.michrohm.qqtab.quran
 
-import kotlinx.serialization.*
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 
@@ -38,7 +40,10 @@ data class Ayat(
     val pageNumber: Int,
 
     @SerialName("translation_aya_text")
-    val translationAyaText: String
+    val translationAyaText: String,
+
+    @SerialName("words")
+    val words: ArrayList<byword> = ArrayList<byword>()
 )
 
 @Serializable
@@ -73,6 +78,27 @@ data class SuratInfo (
 )
 
 @Serializable
+data class byword(
+
+    @SerialName("_id")
+    val _id:Int = 0,
+
+    @SerialName("verse_id")
+    val verse_id: Int = 0,
+
+    @SerialName("words_id")
+    val words_id: Int = 0,
+
+    @SerialName("words_ar")
+    val words_ar: String? = null,
+
+    @SerialName("translate_indo")
+    val translate_indo: String? = null,
+
+)
+
+
+    @Serializable
 data class Bookmark(
     @SerialName("description")
     var description: String,
