@@ -42,7 +42,7 @@ class SuratFragment : Fragment() {
         binding.swPerkata1.setOnCheckedChangeListener ({ _ , isChecked ->
             val lv = binding.ayahsListView
             try {
-                var topItem = lv.adapter.getItem(lv.getFirstVisiblePosition()) as Ayat
+                val topItem = lv.adapter.getItem(lv.getFirstVisiblePosition()) as Ayat
                 val noAyat = topItem.ayaNumber
                 displaySurat(noSurat, noAyat + 1)
             } catch (ex: Exception){
