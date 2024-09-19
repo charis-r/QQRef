@@ -15,7 +15,7 @@ import com.michrohm.qqtab.databinding.FragmentSuratBinding.inflate
 import com.michrohm.qqtab.quran.Ayat
 import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.QuranActivity
-import com.michrohm.qqtab.quran.byword
+import com.michrohm.qqtab.quran.Byword
 
 
 class SuratFragment : Fragment() {
@@ -39,16 +39,16 @@ class SuratFragment : Fragment() {
 
         registerForContextMenu(binding.ayahsListView)
         binding.ayahsListView.setOnCreateContextMenuListener(this)
-        binding.swPerkata1.setOnCheckedChangeListener ({ _ , isChecked ->
+        binding.swPerkata1.setOnCheckedChangeListener { _, _ ->
             val lv = binding.ayahsListView
             try {
-                val topItem = lv.adapter.getItem(lv.getFirstVisiblePosition()) as Ayat
+                val topItem = lv.adapter.getItem(lv.firstVisiblePosition) as Ayat
                 val noAyat = topItem.ayaNumber
                 displaySurat(noSurat, noAyat + 1)
-            } catch (ex: Exception){
+            } catch (ex: Exception) {
                 Log.d("msg", ex.message!!.toString())
             }
-        })
+        }
 
         val root = binding.root
         displaySurat(noSurat, 1)
@@ -58,7 +58,7 @@ class SuratFragment : Fragment() {
 
     private fun displaySurat(no: Int, noAyat: Int) {
         noSurat = no
-        val isbw: Boolean = _binding!!.swPerkata1.isChecked()
+        val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity
         Quran.loadNamaSurats(context.assets)
 
@@ -69,8 +69,8 @@ class SuratFragment : Fragment() {
 
             val aList = Quran.loadAyahsList(context.assets, query)
             if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
-                val byword = byword(0, 0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "")
-                val words: ArrayList<byword> = ArrayList<byword>()
+                val byword = Byword(0, 0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "")
+                val words: ArrayList<Byword> = ArrayList()
                 words.add(byword)
                 aList.add(
                     0,

@@ -1,14 +1,18 @@
 package com.michrohm.qqtab.quran.ui
 
 import android.os.Bundle
-import android.view.*
+import android.view.ContextMenu
+import android.view.KeyEvent
+import android.view.LayoutInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqtab.R
 import com.michrohm.qqtab.databinding.FragmentAyatBinding
-import com.michrohm.qqtab.quran.Ayat
 import com.michrohm.qqtab.quran.Quran
 import com.michrohm.qqtab.quran.QuranActivity
 
@@ -45,7 +49,7 @@ class AyatFragment : Fragment() {
 
         binding.ayahsListView2.onItemClickListener = context
         fun displayAyats(q: String) {
-            val isbw: Boolean = binding.swPerkata2.isChecked()
+            val isbw: Boolean = binding.swPerkata2.isChecked
             try {
                 val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
                 val ayahAdapter = AyatListAdapter(context, aList,isbw)
@@ -75,13 +79,13 @@ class AyatFragment : Fragment() {
         registerForContextMenu(binding.ayahsListView2)
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
 
-        binding.swPerkata2.setOnCheckedChangeListener ({ _ , isChecked ->
+        binding.swPerkata2.setOnCheckedChangeListener { _, _ ->
             val lv = binding.ayahsListView2
-            var topItem = lv.getFirstVisiblePosition()
+            val topItem = lv.firstVisiblePosition
             displayAyats(etPencarian.text.toString())
             lv.setSelection(topItem)
             lv.setItemChecked(topItem, true)
-        })
+        }
         return root
     }
 

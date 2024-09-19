@@ -43,7 +43,7 @@ data class Ayat(
     val translationAyaText: String,
 
     @SerialName("words")
-    val words: ArrayList<byword> = ArrayList<byword>()
+    val words: ArrayList<Byword> = ArrayList()
 )
 
 @Serializable
@@ -78,10 +78,10 @@ data class SuratInfo (
 )
 
 @Serializable
-data class byword(
+data class Byword(
 
     @SerialName("_id")
-    val _id:Int = 0,
+    val id:Int = 0,
 
     @SerialName("verse_id")
     val verse_id: Int = 0,
@@ -95,7 +95,7 @@ data class byword(
     @SerialName("translate_indo")
     val translate_indo: String? = null,
 
-)
+    )
 
 
     @Serializable
