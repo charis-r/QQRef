@@ -26,4 +26,11 @@
     <string name="labelayat_dummy">Al-Fatehah(1):4</string>
     <string name="perkata">Per kata</string>
     <string name="ar_text_dummy">استان</string>
+    <string name="AppName">QQRef</string>
+    <string name="AppDesc">Quick Qur\'an Reference</string>
+    <string name="qqref_icon">QQRef Icon</string>
+    <string name="versionText">Version:</string>
+    <string name="authorText">Author: Charis Rohmadi</string>
+    <string name="VersionText2">"Version: "</string>
+    <string name="versionWithNumber">Version: %1$s</string>
 </resources>
