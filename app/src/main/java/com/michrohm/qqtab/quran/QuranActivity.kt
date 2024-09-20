@@ -160,7 +160,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val inflater = layoutInflater
         val dialogLayout = inflater.inflate(R.layout.dialog_about, null)
         val versionText = dialogLayout.findViewById<TextView>(R.id.versionText)
-        versionText.text = "Version: "
+        versionText.text = getString(R.string.versionText)
 
         val packageManager = this.packageManager
         val packageName = this.packageName
@@ -169,7 +169,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         } else {
             packageManager.getPackageInfo(packageName, 0)
         }
-        versionText.text = "Version: ${packageInfo.versionName}"
+        versionText.text = getString(R.string.versionWithNumber, packageInfo.versionName)
 
         builder.setView(dialogLayout)
         builder.show()
