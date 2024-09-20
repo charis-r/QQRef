@@ -40,8 +40,8 @@
 
     <Switch
         android:id="@+id/sw_perkata2"
-        android:layout_width="106dp"
-        android:layout_height="51dp"
+        android:layout_width="112dp"
+        android:layout_height="40dp"
         android:text="@string/perkata"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnGo" />
