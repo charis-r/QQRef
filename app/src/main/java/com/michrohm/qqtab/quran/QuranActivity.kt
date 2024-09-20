@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
@@ -38,6 +40,18 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         viewPager.adapter = sectionsPagerAdapter
         val tabs: TabLayout = binding.tabs
         tabs.setupWithViewPager(viewPager)
+
+        binding.imageView5.setOnClickListener {
+            try {
+                this.showAboutDlg()
+            } catch (ex: Exception) {
+                Toast.makeText(
+                    this,
+                    ex.message,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     private fun jumpToBookmark() = try {
@@ -85,9 +99,11 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             is SuratInfo -> {
                 jumpToSurat(position + 1, 1)
             }
+
             is Ayat -> {
                 jumpToSurat(item.suraID, item.ayaNumber + 1)
             }
+
             is Bookmark -> {
                 jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
             }
@@ -105,7 +121,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
-            val bookmark = Bookmark(descText.text.toString(),ayat)
+            val bookmark = Bookmark(descText.text.toString(), ayat)
             if (Quran.addBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
@@ -128,7 +144,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
-            val bookmark = Bookmark(descText.text.toString(),bm.ayat)
+            val bookmark = Bookmark(descText.text.toString(), bm.ayat)
             if (Quran.editBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark updated ", Toast.LENGTH_LONG).show()
             } else {
@@ -139,9 +155,29 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         builder.show()
     }
 
+    private fun showAboutDlg() {
+        val builder = AlertDialog.Builder(this)
+        val inflater = layoutInflater
+        val dialogLayout = inflater.inflate(R.layout.dialog_about, null)
+        val versionText = dialogLayout.findViewById<TextView>(R.id.versionText)
+        versionText.text = "Version: "
+
+        val packageManager = this.packageManager
+        val packageName = this.packageName
+        val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            packageManager.getPackageInfo(packageName, 0)
+        }
+        versionText.text = "Version: ${packageInfo.versionName}"
+
+        builder.setView(dialogLayout)
+        builder.show()
+    }
+
     private fun copyAyatToClipboard(ayat: Ayat) {
         var arnum = ""
-        if(ayat.ayaNumber > 0)
+        if (ayat.ayaNumber > 0)
             arnum = "(${Quran.lattoarnum(ayat.ayaNumber)})"
 
         val txt = "${ayat.ayaText}${arnum}\r\n" +
