@@ -17,7 +17,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.michrohm.qqtab"
+        applicationId 'com.michrohm.qqref'
         minSdk 17
         //noinspection OldTargetApi
         targetSdk 33
@@ -52,7 +52,7 @@ android {
             }
         }
     }
-    namespace 'com.michrohm.qqtab'
+    namespace 'com.michrohm.qqref'
     lint {
         abortOnError false
         checkReleaseBuilds false

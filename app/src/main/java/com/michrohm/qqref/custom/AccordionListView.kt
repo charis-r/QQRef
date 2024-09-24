@@ -1,9 +1,9 @@
-package com.michrohm.qqtab.custom
+package com.michrohm.qqref.custom
 
 import android.annotation.SuppressLint
 import android.content.Context
 import android.widget.ImageView
-import com.michrohm.qqtab.R
+import com.michrohm.qqref.R
 
 @SuppressLint("ViewConstructor")
 open class AccordionListView (context: Context, private val resId: Int) : ExpandableView(context) {

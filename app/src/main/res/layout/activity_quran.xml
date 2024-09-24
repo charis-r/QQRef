@@ -5,14 +5,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#30338500"
-    tools:context=".quran.QuranActivity">
+    tools:context="com.michrohm.qqref.quran.QuranActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/appBarLayout2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/green_700"
-        android:theme="@style/Theme.QQTab.AppBarOverlay"
+        android:theme="@style/Theme.qqref.AppBarOverlay"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">

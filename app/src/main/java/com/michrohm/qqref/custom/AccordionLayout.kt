@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.custom
+package com.michrohm.qqref.custom
 
 import android.content.Context
 import android.util.AttributeSet

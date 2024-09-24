@@ -1,4 +1,4 @@
-package com.michrohm.qqtab
+package com.michrohm.qqref
 
 import android.util.Log
 import java.io.PrintWriter

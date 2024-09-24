@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran
+package com.michrohm.qqref.quran
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -16,12 +16,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
-import com.michrohm.qqtab.CrashHandler
-import com.michrohm.qqtab.R
-import com.michrohm.qqtab.databinding.ActivityQuranBinding
-import com.michrohm.qqtab.quran.ui.BookmarkFragment
-import com.michrohm.qqtab.quran.ui.SectionsPagerAdapter
-import com.michrohm.qqtab.quran.ui.SuratFragment
+import com.michrohm.qqref.CrashHandler
+import com.michrohm.qqref.R
+import com.michrohm.qqref.databinding.ActivityQuranBinding
+import com.michrohm.qqref.quran.ui.BookmarkFragment
+import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
+import com.michrohm.qqref.quran.ui.SuratFragment
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 

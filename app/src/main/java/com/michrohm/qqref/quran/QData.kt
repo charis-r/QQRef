@@ -2,7 +2,7 @@
 //
 //   val welcome4 = Welcome4.fromJson(jsonString)
 
-package com.michrohm.qqtab.quran
+package com.michrohm.qqref.quran
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

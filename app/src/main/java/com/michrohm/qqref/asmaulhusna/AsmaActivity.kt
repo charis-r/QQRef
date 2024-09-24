@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.asmaulhusna
+package com.michrohm.qqref.asmaulhusna
 
 import android.content.Context
 import android.os.Bundle
@@ -7,11 +7,11 @@ import android.view.View
 import android.widget.ListView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.michrohm.qqtab.CrashHandler
-import com.michrohm.qqtab.quran.Quran
-import com.michrohm.qqtab.R
-import com.michrohm.qqtab.custom.AccordionLayout
-import com.michrohm.qqtab.databinding.ActivityAsmaBinding
+import com.michrohm.qqref.CrashHandler
+import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.R
+import com.michrohm.qqref.custom.AccordionLayout
+import com.michrohm.qqref.databinding.ActivityAsmaBinding
 
 class AsmaActivity : AppCompatActivity() {
     val context: Context = this

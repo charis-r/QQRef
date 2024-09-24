@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui
+package com.michrohm.qqref.quran.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -8,12 +8,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import com.michrohm.qqtab.*
-import com.michrohm.qqtab.custom.AccordionListView
-import com.michrohm.qqtab.custom.AccordionLayout
-import com.michrohm.qqtab.quran.Bookmark
-import com.michrohm.qqtab.quran.Bookmarks
-import com.michrohm.qqtab.quran.Quran
+import com.michrohm.qqref.*
+import com.michrohm.qqref.custom.AccordionListView
+import com.michrohm.qqref.custom.AccordionLayout
+import com.michrohm.qqref.quran.Bookmark
+import com.michrohm.qqref.quran.Bookmarks
+import com.michrohm.qqref.quran.Quran
 
 class BookmarkListAdapter(
     private val context: Context,

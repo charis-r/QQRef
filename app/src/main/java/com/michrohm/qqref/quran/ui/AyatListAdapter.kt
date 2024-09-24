@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui
+package com.michrohm.qqref.quran.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -10,11 +10,11 @@ import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
-import com.michrohm.qqtab.R
-import com.michrohm.qqtab.quran.Ayat
-import com.michrohm.qqtab.quran.Quran.Companion.getNamaSurat
-import com.michrohm.qqtab.quran.Quran.Companion.lattoarnum
-import com.michrohm.qqtab.quran.Byword
+import com.michrohm.qqref.R
+import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
+import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
+import com.michrohm.qqref.quran.Byword
 import kotlin.jvm.internal.Intrinsics
 
 class AyatListAdapter(
@@ -57,7 +57,7 @@ class AyatListAdapter(
         val item = getItem(i)
         Intrinsics.checkNotNull(
             item,
-            "null cannot be cast to non-null type com.michrohm.qqtab.quran.Ayat"
+            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
         )
         val ayah = item as Ayat
         Intrinsics.checkNotNull(convertView)
@@ -99,7 +99,7 @@ class AyatListAdapter(
         val item = getItem(i)
         Intrinsics.checkNotNull(
             item,
-            "null cannot be cast to non-null type com.michrohm.qqtab.quran.Ayat"
+            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
         )
         val ayah = item as Ayat
         Intrinsics.checkNotNull(convertView)

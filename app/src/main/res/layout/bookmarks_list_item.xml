@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <com.michrohm.qqtab.custom.AccordionLayout
+    <com.michrohm.qqref.custom.AccordionLayout
         android:id="@+id/accordion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -12,6 +12,6 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-    </com.michrohm.qqtab.custom.AccordionLayout>
+    </com.michrohm.qqref.custom.AccordionLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
