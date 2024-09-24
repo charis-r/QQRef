@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.asmaulhusna
+package com.michrohm.qqref.asmaulhusna
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -7,9 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import com.michrohm.qqtab.*
-import com.michrohm.qqtab.custom.AccordionLayout
-import com.michrohm.qqtab.custom.AccordionListView
+import com.michrohm.qqref.*
+import com.michrohm.qqref.custom.AccordionLayout
+import com.michrohm.qqref.custom.AccordionListView
 
 class AsmaListAdapter(
     private val context: Context,

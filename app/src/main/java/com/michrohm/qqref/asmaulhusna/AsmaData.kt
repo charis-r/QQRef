@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.asmaulhusna
+package com.michrohm.qqref.asmaulhusna
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

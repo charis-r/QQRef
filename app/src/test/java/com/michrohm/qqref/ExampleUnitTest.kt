@@ -1,4 +1,4 @@
-package com.michrohm.qqtab
+package com.michrohm.qqref
 
 import org.junit.Test
 

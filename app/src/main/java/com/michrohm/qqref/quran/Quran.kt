@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran
+package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager

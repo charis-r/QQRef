@@ -1,11 +1,11 @@
-package com.michrohm.qqtab
+package com.michrohm.qqref
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.michrohm.qqtab.asmaulhusna.AsmaActivity
-import com.michrohm.qqtab.databinding.ActivityMenuBinding
-import com.michrohm.qqtab.quran.QuranActivity
+import com.michrohm.qqref.asmaulhusna.AsmaActivity
+import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.databinding.ActivityMenuBinding
 
 class MenuActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMenuBinding

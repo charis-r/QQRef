@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui
+package com.michrohm.qqref.quran.ui
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -7,11 +7,11 @@ import android.view.*
 import android.widget.AdapterView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.*
-import com.michrohm.qqtab.databinding.*
-import com.michrohm.qqtab.quran.Bookmark
-import com.michrohm.qqtab.quran.Quran
-import com.michrohm.qqtab.quran.QuranActivity
+import com.michrohm.qqref.*
+import com.michrohm.qqref.databinding.*
+import com.michrohm.qqref.quran.Bookmark
+import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.quran.QuranActivity
 
 
 class BookmarkFragment : Fragment() {
@@ -80,7 +80,7 @@ class BookmarkFragment : Fragment() {
             Quran.loadBookmarks(context)
         }
             try {
-                val state: Parcelable? = binding.bookmarkListView.onSaveInstanceState()
+                val state = binding.bookmarkListView.onSaveInstanceState()
                 val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
                 binding.bookmarkListView.adapter = bookmarkAdapter
                 if(state !=null){

@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui
+package com.michrohm.qqref.quran.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -7,9 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import com.michrohm.qqtab.quran.Quran
-import com.michrohm.qqtab.R
-import com.michrohm.qqtab.quran.SuratInfo
+import com.michrohm.qqref.R
+import com.michrohm.qqref.quran.SuratInfo
+import com.michrohm.qqref.quran.Quran
 
 class SurahListAdapter(
     private val context: Context

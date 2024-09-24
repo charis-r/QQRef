@@ -1,4 +1,4 @@
-package com.michrohm.qqtab.quran.ui
+package com.michrohm.qqref.quran.ui
 
 import android.os.Bundle
 import android.view.ContextMenu
@@ -11,10 +11,10 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
-import com.michrohm.qqtab.R
-import com.michrohm.qqtab.databinding.FragmentAyatBinding
-import com.michrohm.qqtab.quran.Quran
-import com.michrohm.qqtab.quran.QuranActivity
+import com.michrohm.qqref.R
+import com.michrohm.qqref.databinding.FragmentAyatBinding
+import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.quran.QuranActivity
 
 
 class AyatFragment : Fragment() {
