@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqref.R
+import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentAyatBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
@@ -71,6 +72,11 @@ class AyatFragment : Fragment() {
             }
             false
         })
+
+        etPencarian.onDrawableEndClick {
+            // TODO clear action
+            etPencarian.setText("")
+        }
 
         if (query != "") {
             //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
@@ -133,4 +139,7 @@ class AyatFragment : Fragment() {
         _binding = null
     }
 
+
+
 }
+
