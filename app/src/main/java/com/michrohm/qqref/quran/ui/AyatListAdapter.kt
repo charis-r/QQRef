@@ -16,7 +16,6 @@ import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Byword
-import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
 import kotlin.jvm.internal.Intrinsics
@@ -124,9 +123,11 @@ class AyatListAdapter(
                     id,
                     Byword(
                         w.id,
+                        w.surah_id,
                         w.verse_id,
-                        w.words_pos,
-                        w.words_ar + arnum,
+                        w.words_id,
+                        words_ar = w.words_ar + arnum,
+                        w.words_root,
                         w.translate_indo
                     ),
                     cl,

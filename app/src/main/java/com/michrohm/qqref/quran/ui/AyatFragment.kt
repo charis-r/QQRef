@@ -44,8 +44,12 @@ class AyatFragment : Fragment() {
         _binding = FragmentAyatBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as QuranActivity
-        Quran.loadNamaSurats(context.assets)
-        Quran.loadRootWords(context.assets)
+        try {
+            Quran.loadNamaSurats(context.assets)
+            Quran.loadRootWords(context.assets)
+        }catch (ex:Exception){
+            Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
+        }
 
         etPencarian = binding.etPencarian
 

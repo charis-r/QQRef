@@ -1,6 +1,8 @@
 package com.michrohm.qqref.rootletters
 
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
@@ -11,14 +13,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.michrohm.qqref.R
-import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.quran.Quran.Companion.loadRootAyahsList
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
     lateinit var etRootLetersQ:EditText
     lateinit var txtRootLettersHeader:TextView
     lateinit var lvRootLettersAyahs:ListView
+    lateinit var txtRootLettersCount:TextView
+    var qry:String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,19 +38,39 @@ class RootLettersActivity : AppCompatActivity() {
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
-         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
+        lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
+        txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
 
-        Quran.loadNamaSurats(this.assets)
+        //Quran.loadNamaSurats(this.assets)
         try {
             Quran.loadRootWords(this.assets)
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
 
-        loadRootAyahsList("ا د م")
+
+       if(intent != null && intent.hasExtra("qry")){
+            qry = intent.getStringExtra("qry")
+        } else if(qry.isNullOrEmpty()){
+            qry = "ا د م"
+        }
+        etRootLetersQ.setText(qry)
+        loadRootAyahsList(qry!!)
 
         btnRootLettersQ.setOnClickListener {
             loadRootAyahsList(etRootLetersQ.text.toString())
+        }
+
+        etRootLetersQ.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                loadRootAyahsList(etRootLetersQ.text.toString())
+                return@OnKeyListener false
+            }
+            false
+        })
+
+        etRootLetersQ.onDrawableEndClick {
+            etRootLetersQ.setText("")
         }
     }
 
@@ -53,6 +78,7 @@ class RootLettersActivity : AppCompatActivity() {
         txtRootLettersHeader.text = etRootLetersQ.text
         val aList = Quran.loadRootAyahsList(qry)
         txtRootLettersHeader.text = qry
+        txtRootLettersCount.text = "Ditemukan: " + aList.size.toString()
 
         val adapter = RootWordListAdapter(this, aList)
         lvRootLettersAyahs.adapter = adapter

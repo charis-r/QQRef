@@ -60,6 +60,16 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etRootLetersQ" />
 
+    <TextView
+        android:id="@+id/txtRootLettersCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Ditemukan: 0"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersHeader" />
+
     <ListView
         android:id="@+id/lvRootLettersAyahs"
         android:layout_width="match_parent"
@@ -74,6 +84,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersHeader" />
+        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersCount" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

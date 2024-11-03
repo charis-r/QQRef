@@ -61,8 +61,9 @@ class SuratFragment : Fragment() {
         noSurat = no
         val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity
-        Quran.loadNamaSurats(context.assets)
+
         try {
+            Quran.loadNamaSurats(context.assets)
             Quran.loadRootWords(context.assets)
         }catch (ex: Exception){
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
@@ -76,7 +77,14 @@ class SuratFragment : Fragment() {
 
             val aList = Quran.loadAyahsList(context.assets, query)
             if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
-                val byword = Byword(0, 0, 0, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "")
+                val byword = Byword(
+                    id=0,
+                    surah_id = 0,
+                    verse_id = 0,
+                    words_id =0 ,
+                    words_ar = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                    words_root = "",
+                    translate_indo = "")
                 val words: ArrayList<Byword> = ArrayList()
                 words.add(byword)
                 aList.add(

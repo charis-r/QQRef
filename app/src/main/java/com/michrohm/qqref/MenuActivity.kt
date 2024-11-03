@@ -27,6 +27,7 @@ import android.text.style.TabStopSpan
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.graphics.set
+import com.michrohm.qqref.rootletters.RootLettersActivity
 import java.util.Calendar
 
 
@@ -48,61 +49,68 @@ class MenuActivity : AppCompatActivity() {
             intent.putExtra("key", "")
             startActivity(intent)
         }
+
+        binding.btnRoot.setOnClickListener {
+            val intent = Intent(this, RootLettersActivity::class.java)
+            intent.putExtra("qry", "ر ح م")
+            startActivity(intent)
+        }
+
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
         setContentView(binding.root)
 
         val txtInfo = findViewById<TextView>(R.id.txtInfo)
 
-        val LOCATION_PERMISSION_REQUEST_CODE = 10
-        ActivityCompat.requestPermissions(
-            this,
-            arrayOf(
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
-            ),
-            LOCATION_PERMISSION_REQUEST_CODE
-        )
-
-        val fusedLocationClient =
-            com.google.android.gms.location.LocationServices
-                .getFusedLocationProviderClient(this)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (ActivityCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-                ) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                txtInfo.text = azan(-6.874582561695224, 107.63819846669999)
-                return
-            }
-
-            fusedLocationClient.lastLocation
-                .addOnSuccessListener { location: android.location.Location? ->
-                    // Got last known location. In some rare situations this can be null.
-                    if (location != null) {
-                        val latitude = location.latitude
-                        val longitude = location.longitude
-                        txtInfo.text = azan(latitude, longitude)
-                    } else {
-
-                        val text = azan(-6.874582561695224, 107.63819846669999)
-                        val spannable = SpannableString(text)
-                        val tabStops = intArrayOf(800) // Pixel positions for tab stops
-
-                        for (i in tabStops.indices) {
-                            spannable.setSpan(
-                                TabStopSpan.Standard(tabStops[i]), 0,
-                                text.length,
-                                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                            )
-                        }
-                        txtInfo.text = text
-
+//        val LOCATION_PERMISSION_REQUEST_CODE = 10
+//        ActivityCompat.requestPermissions(
+//            this,
+//            arrayOf(
+//                Manifest.permission.ACCESS_FINE_LOCATION,
+//                Manifest.permission.ACCESS_COARSE_LOCATION
+//            ),
+//            LOCATION_PERMISSION_REQUEST_CODE
+//        )
+//
+//        val fusedLocationClient =
+//            com.google.android.gms.location.LocationServices
+//                .getFusedLocationProviderClient(this)
+//
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+//            if (ActivityCompat.checkSelfPermission(
+//                    this,
+//                    Manifest.permission.ACCESS_FINE_LOCATION
+//                ) != PackageManager.PERMISSION_GRANTED &&
+//                ActivityCompat.checkSelfPermission(
+//                    this,
+//                    Manifest.permission.ACCESS_COARSE_LOCATION
+//                ) != PackageManager.PERMISSION_GRANTED
+//            ) {
+//                txtInfo.text = azan(-6.874582561695224, 107.63819846669999)
+//                return
+//            }
+//
+//            fusedLocationClient.lastLocation
+//                .addOnSuccessListener { location: android.location.Location? ->
+//                    // Got last known location. In some rare situations this can be null.
+//                    if (location != null) {
+//                        val latitude = location.latitude
+//                        val longitude = location.longitude
+//                        txtInfo.text = azan(latitude, longitude)
+//                    } else {
+//
+//                        val text = azan(-6.874582561695224, 107.63819846669999)
+//                        val spannable = SpannableString(text)
+//                        val tabStops = intArrayOf(800) // Pixel positions for tab stops
+//
+//                        for (i in tabStops.indices) {
+//                            spannable.setSpan(
+//                                TabStopSpan.Standard(tabStops[i]), 0,
+//                                text.length,
+//                                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+//                            )
+//                        }
+//                        txtInfo.text = text
+//
 //                        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
 //                        val intent = Intent(this, MenuActivity::class.java)
 //                        val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
@@ -116,11 +124,12 @@ class MenuActivity : AppCompatActivity() {
 //                            calendar.timeInMillis,
 //                            pendingIntent
 //                        )
-                    }
-                }
-        } else {
-            TODO("VERSION.SDK_INT < M")
-        }
+//                    }
+//                }
+//        } else {
+//            TODO("VERSION.SDK_INT < M")
+//        }
+//    }
     }
 
     fun azan(latitude: Double, longitude: Double): String {
@@ -162,6 +171,5 @@ class MenuActivity : AppCompatActivity() {
         sb.appendLine("Isya ${getString(R.string.tab)} ${prayerTimes.ishaa()}")
         return sb.toString()
     }
-
 }
 
