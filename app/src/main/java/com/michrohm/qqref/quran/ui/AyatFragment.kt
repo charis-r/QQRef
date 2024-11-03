@@ -45,6 +45,7 @@ class AyatFragment : Fragment() {
         val root = binding.root
         val context = context as QuranActivity
         Quran.loadNamaSurats(context.assets)
+        Quran.loadRootWords(context.assets)
 
         etPencarian = binding.etPencarian
 
@@ -74,7 +75,6 @@ class AyatFragment : Fragment() {
         })
 
         etPencarian.onDrawableEndClick {
-            // TODO clear action
             etPencarian.setText("")
         }
 

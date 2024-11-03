@@ -47,6 +47,54 @@ data class Ayat(
 )
 
 @Serializable
+data class Byword(
+
+    @SerialName("_id")
+    val id:Int = 0,
+
+    @SerialName("verse_id")
+    val verse_id: Int = 0,
+
+    @SerialName("words_id")
+    val words_pos: Int = 0,
+
+    @SerialName("words_ar")
+    val words_ar: String? = null,
+
+    @SerialName("words_root")
+    val words_root: String? = null,
+
+    @SerialName("translate_indo")
+    val translate_indo: String? = null,
+
+    )
+
+@Serializable
+data class RootWord(
+    @SerialName("id")
+    var id: Int= 0,
+
+    @SerialName("arabic")
+    var arabic: String?= null,
+
+    @SerialName("transliteration")
+    var transliteration: String?= null,
+
+    @SerialName("root_letters")
+    var root_letters : String?= null,
+
+    @SerialName("surah_ayah")
+    var surah_ayah : String?= null,
+
+    @SerialName("position")
+    var position : Int= 0,
+) {
+    companion object {
+        fun fromJson(json: String) = Json.decodeFromString<List<RootWord>>(json)
+    }
+}
+
+@Serializable
 data class SuratInfos (
     val msg: String,
     val data: List<SuratInfo>
@@ -78,27 +126,6 @@ data class SuratInfo (
 )
 
 @Serializable
-data class Byword(
-
-    @SerialName("_id")
-    val id:Int = 0,
-
-    @SerialName("verse_id")
-    val verse_id: Int = 0,
-
-    @SerialName("words_id")
-    val words_id: Int = 0,
-
-    @SerialName("words_ar")
-    val words_ar: String? = null,
-
-    @SerialName("translate_indo")
-    val translate_indo: String? = null,
-
-    )
-
-
-    @Serializable
 data class Bookmark(
     @SerialName("description")
     var description: String,

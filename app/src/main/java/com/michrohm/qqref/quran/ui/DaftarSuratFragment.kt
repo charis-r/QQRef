@@ -65,7 +65,6 @@ class DaftarSuratFragment : Fragment() {
             false
         }
         etNoSurat.onDrawableEndClick {
-            // TODO clear action
             etNoSurat.setText("")
         }
 
@@ -75,7 +74,6 @@ class DaftarSuratFragment : Fragment() {
         }
 
         etNamaSurat.onDrawableEndClick {
-            // TODO clear action
             etNamaSurat.setText("")
         }
 
@@ -140,11 +138,10 @@ class DaftarSuratFragment : Fragment() {
             false
         })
 
-        etNoSurat.setOnFocusChangeListener { view, isFocused ->
+        etNoSurat.setOnFocusChangeListener { view, _ ->
             if(view == etNoSurat && view.isFocused) {
                 lastEditedIsNama = false
             }
-            false
         }
 
         etNamaSurat.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
@@ -155,11 +152,10 @@ class DaftarSuratFragment : Fragment() {
             false
         })
 
-        etNamaSurat.setOnFocusChangeListener { view, isFocused ->
+        etNamaSurat.setOnFocusChangeListener { view, _ ->
             if(view == etNamaSurat && view.isFocused) {
                 lastEditedIsNama = true
             }
-            false
         }
 
 

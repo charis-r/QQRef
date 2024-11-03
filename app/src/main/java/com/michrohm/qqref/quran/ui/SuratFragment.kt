@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import android.util.Log
+import android.widget.Toast
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
 import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
@@ -61,6 +62,12 @@ class SuratFragment : Fragment() {
         val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity
         Quran.loadNamaSurats(context.assets)
+        try {
+            Quran.loadRootWords(context.assets)
+        }catch (ex: Exception){
+            Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
+        }
+
 
         val ayahList = binding.ayahsListView
         if (noSurat in 1..114) {

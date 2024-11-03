@@ -3,18 +3,22 @@ package com.michrohm.qqref.quran.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
+import android.widget.Toast
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.quran.Byword
+import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
-import com.michrohm.qqref.quran.Byword
 import kotlin.jvm.internal.Intrinsics
 
 class AyatListAdapter(
@@ -121,7 +125,7 @@ class AyatListAdapter(
                     Byword(
                         w.id,
                         w.verse_id,
-                        w.words_id,
+                        w.words_pos,
                         w.words_ar + arnum,
                         w.translate_indo
                     ),
@@ -160,6 +164,7 @@ class AyatListAdapter(
         return convertView
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun render1(id: Int, w: Byword, cl: ConstraintLayout?, isbw2: Boolean): View {
         Intrinsics.checkNotNullParameter(w, "w")
         Intrinsics.checkNotNullParameter(cl, "cl")
@@ -178,6 +183,27 @@ class AyatListAdapter(
         }
         tvIna.setPadding(5, 3, 0, 3)
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
+        wordv.setOnLongClickListener {
+            //val root = Quran.rootWords!!.find {i -> {i.occurences.find { j  }.id == w.id; }}
+            Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
+            true
+        }
+        wordv.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.isPressed = true
+                    v.setBackgroundColor(ContextCompat.getColor(context, R.color.highlight_color))
+                    v.animate().scaleX(1.1f).scaleY(1.1f).setDuration(100).start()
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.isPressed = false
+                    v.setBackgroundColor(ContextCompat.getColor(context, R.color.normal_color))
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+                }
+
+            }
+            false
+        }
         return wordv
     }
 
