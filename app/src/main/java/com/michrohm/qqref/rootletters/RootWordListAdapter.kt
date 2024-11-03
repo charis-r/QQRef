@@ -50,7 +50,7 @@ class RootWordListAdapter(
 
         tvSurahAyahPos.text = "${rootWord.surah_ayah}:${rootWord.position}"
         tvAr.text = rootWord.arabic
-        tvIna.text = rootWord.transliteration
+        tvIna.text = rootWord.translate_indo
 
         return convertView
 

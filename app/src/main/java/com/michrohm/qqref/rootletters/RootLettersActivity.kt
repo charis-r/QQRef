@@ -42,8 +42,7 @@ class RootLettersActivity : AppCompatActivity() {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
 
-        val qry = "ا د م"
-        loadRootAyahsList(qry)
+        loadRootAyahsList("ا د م")
 
         btnRootLettersQ.setOnClickListener {
             loadRootAyahsList(etRootLetersQ.text.toString())
