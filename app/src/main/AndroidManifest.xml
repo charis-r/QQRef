@@ -17,8 +17,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.qqref"
         tools:targetApi="31">
-            <activity
-            android:name="com.michrohm.qqref.MenuActivity"
+        <activity
+            android:name=".rootletters.RootLettersActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MenuActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">

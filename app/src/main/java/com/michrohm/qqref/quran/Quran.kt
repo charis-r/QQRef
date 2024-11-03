@@ -210,5 +210,10 @@ class Quran private constructor() {
             return anum
         }
 
+        fun loadRootAyahsList(qry: String): List<RootWord> {
+            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }.toList()
+            return aList
+        }
+
     }
 }
