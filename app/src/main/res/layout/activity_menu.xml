@@ -88,15 +88,15 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnRoot"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/round_corner"
                 android:contentDescription="@string/app_name"
                 android:cropToPadding="true"
                 android:maxLines="2"
-                android:src="@drawable/asma"
+                android:src="@drawable/ic_root_letter_launcher_foreground"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
