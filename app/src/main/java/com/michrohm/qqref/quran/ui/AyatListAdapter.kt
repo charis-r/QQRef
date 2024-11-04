@@ -1,7 +1,11 @@
 package com.michrohm.qqref.quran.ui
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -12,12 +16,16 @@ import android.widget.Toast
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getString
+import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Byword
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
+import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlin.jvm.internal.Intrinsics
 
 class AyatListAdapter(
@@ -184,11 +192,13 @@ class AyatListAdapter(
         }
         tvIna.setPadding(5, 3, 0, 3)
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
+
         wordv.setOnLongClickListener {
-            //val root = Quran.rootWords!!.find {i -> {i.occurences.find { j  }.id == w.id; }}
-            Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
+            showRootDlg(w.words_root.toString())
+            //Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
             true
         }
+
         wordv.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
@@ -206,6 +216,21 @@ class AyatListAdapter(
             false
         }
         return wordv
+    }
+
+    private fun showRootDlg(rootLetters: String) {
+        val builder = AlertDialog.Builder(this.context)
+        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
+        val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
+        val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
+        btnRootGo.setOnClickListener {
+            val intent = Intent(this.context, RootLettersActivity::class.java)
+            intent.putExtra("qry", rootLetters)
+            startActivity(this.context, intent, null)
+        }
+        tvRootLetters.setText(rootLetters)
+        builder.setView(dialogLayout)
+        builder.show()
     }
 
 }

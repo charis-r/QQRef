@@ -15,11 +15,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
-import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.RootWord
-import com.michrohm.qqref.quran.ui.AyatListAdapter
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
