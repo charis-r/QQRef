@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.SuratInfo
 import com.michrohm.qqref.databinding.FragmentDaftarSuratBinding
@@ -29,7 +30,7 @@ class DaftarSuratFragment : Fragment() {
     private var noSurat: Int = 0
     private lateinit var etNoSurat: EditText
     private lateinit var etNamaSurat: EditText
-    private var evalue: String = "NO"
+    private var lastEditedIsNama = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,13 +61,20 @@ class DaftarSuratFragment : Fragment() {
 
 
         etNoSurat.setOnTouchListener { _, _ ->
-            evalue = "NO"
+            lastEditedIsNama = false
             false
+        }
+        etNoSurat.onDrawableEndClick {
+            etNoSurat.setText("")
         }
 
         etNamaSurat.setOnTouchListener { _, _ ->
-            evalue = "NAMA"
+            lastEditedIsNama = true
             false
+        }
+
+        etNamaSurat.onDrawableEndClick {
+            etNamaSurat.setText("")
         }
 
         fun setSelection(suratInfo: SuratInfo) {
@@ -115,10 +123,10 @@ class DaftarSuratFragment : Fragment() {
         }
 
         binding.btnNoNamaSurat.setOnClickListener {
-            if (evalue == "NO") {
-                nomor2nama()
-            } else {
+            if (lastEditedIsNama) {
                 nama2nomor()
+            } else {
+                nomor2nama()
             }
         }
 
@@ -130,6 +138,12 @@ class DaftarSuratFragment : Fragment() {
             false
         })
 
+        etNoSurat.setOnFocusChangeListener { view, _ ->
+            if(view == etNoSurat && view.isFocused) {
+                lastEditedIsNama = false
+            }
+        }
+
         etNamaSurat.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 nama2nomor()
@@ -137,6 +151,12 @@ class DaftarSuratFragment : Fragment() {
             }
             false
         })
+
+        etNamaSurat.setOnFocusChangeListener { view, _ ->
+            if(view == etNamaSurat && view.isFocused) {
+                lastEditedIsNama = true
+            }
+        }
 
 
         return root

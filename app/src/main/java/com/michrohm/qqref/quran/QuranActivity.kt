@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.widget.AdapterView
@@ -14,6 +15,7 @@ import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.get
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
@@ -22,6 +24,7 @@ import com.michrohm.qqref.databinding.ActivityQuranBinding
 import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import com.michrohm.qqref.quran.ui.SuratFragment
+import java.io.Console
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
@@ -52,7 +55,25 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 ).show()
             }
         }
+
+        var qry:String? = ""
+        if(intent != null && intent.hasExtra("qry")){
+            qry = intent.getStringExtra("qry")
+            if(!qry.isNullOrBlank()){
+                val ad = binding.viewPager.adapter as SectionsPagerAdapter
+                val sp = qry.split(":")
+                if(sp.size >= 2){
+                    ad.noSurat = sp[0].toInt()
+                    ad.noAyat = sp[1].toInt()
+                    ad.noKata = sp[2].toInt()
+                    ad.isByWord = true
+                    ad.selected = 1
+                    binding.viewPager.currentItem = 1
+                }
+            }
+        }
     }
+
 
     private fun jumpToBookmark() = try {
         val ad = binding.viewPager.adapter as SectionsPagerAdapter
@@ -74,38 +95,41 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
 
-    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        val item = parent?.adapter?.getItem(position)
-        fun jumpToSurat(noSurat: Int, noAyat: Int) = try {
-            val ad = binding.viewPager.adapter as SectionsPagerAdapter
-            ad.selected = position
-            binding.viewPager.currentItem = 1
+    fun jumpToSurat(noSurat: Int, noAyat: Int) = try {
+        val ad = binding.viewPager.adapter as SectionsPagerAdapter
+        ad.selected = 1
+        binding.viewPager.currentItem = 1
 
-            //get the fragment
-            val tag = "android:switcher:${R.id.view_pager}:1"
-            val f2 = supportFragmentManager.findFragmentByTag(tag) as SuratFragment
-
+        //get the fragment
+        val tag = "android:switcher:${R.id.view_pager}:1"
+        var f2 = supportFragmentManager.findFragmentByTag(tag)
+        if(f2 !=null) {
+            f2 = f2 as SuratFragment
             //update view
             f2.gotoSurat(noSurat, noAyat)
-        } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                e.message,
-                Toast.LENGTH_LONG
-            ).show()
-        }
+        } else {
 
+        }
+    } catch (e: Exception) {
+        Toast.makeText(
+            this,
+            "kokom "+e.message,
+            Toast.LENGTH_LONG
+        ).show()
+    }
+    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+        val item = parent?.adapter?.getItem(position)
         when (item) {
             is SuratInfo -> {
                 jumpToSurat(position + 1, 1)
             }
 
             is Ayat -> {
-                jumpToSurat(item.suraID, item.ayaNumber + 1)
+                jumpToSurat(item.suraID, item.ayaNumber)
             }
 
             is Bookmark -> {
-                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
+                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber)
             }
         }
     }

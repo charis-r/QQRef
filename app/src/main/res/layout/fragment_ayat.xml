@@ -16,10 +16,13 @@
         android:hint="@string/query_options"
         android:inputType="textPersonName"
         android:minLines="2"
+        android:minHeight="48dp"
         android:scrollbarAlwaysDrawHorizontalTrack="true"
         android:scrollbarSize="10dp"
         android:scrollbarStyle="outsideOverlay"
         android:scrollbars="horizontal"
+        android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
+        android:drawablePadding="8dp"
         app:layout_constraintEnd_toStartOf="@+id/btnGo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

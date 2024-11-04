@@ -11,6 +11,7 @@ class Quran private constructor() {
 
     companion object {
         var suratInfos: SuratInfos? = null
+        var rootWords: List<RootWord>? = null
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
@@ -37,6 +38,15 @@ class Quran private constructor() {
 
             for (s in slist) aList.addAll(processSurat(assets, s))
             return aList
+        }
+
+        fun loadRootWords(assets: AssetManager) {
+
+            if (rootWords == null) {
+                val jsonString =
+                    assets.open("RootWords.json").bufferedReader().use { it.readText() }
+                rootWords = RootWord.fromJson(jsonString)
+            }
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
@@ -198,6 +208,11 @@ class Quran private constructor() {
                 anum += numbers[i].toString()
             }
             return anum
+        }
+
+        fun loadRootAyahsList(qry: String): List<RootWord> {
+            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }.toList()
+            return aList
         }
 
     }

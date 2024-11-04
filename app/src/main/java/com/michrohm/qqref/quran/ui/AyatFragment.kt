@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import com.michrohm.qqref.R
+import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentAyatBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
@@ -43,7 +44,12 @@ class AyatFragment : Fragment() {
         _binding = FragmentAyatBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as QuranActivity
-        Quran.loadNamaSurats(context.assets)
+        try {
+            Quran.loadNamaSurats(context.assets)
+            Quran.loadRootWords(context.assets)
+        }catch (ex:Exception){
+            Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
+        }
 
         etPencarian = binding.etPencarian
 
@@ -71,6 +77,10 @@ class AyatFragment : Fragment() {
             }
             false
         })
+
+        etPencarian.onDrawableEndClick {
+            etPencarian.setText("")
+        }
 
         if (query != "") {
             //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
@@ -133,4 +143,7 @@ class AyatFragment : Fragment() {
         _binding = null
     }
 
+
+
 }
+

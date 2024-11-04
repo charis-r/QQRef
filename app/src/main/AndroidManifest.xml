@@ -4,25 +4,27 @@
     android:installLocation="auto">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_quran_majeed_icon_png_14"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.qqref"
         tools:targetApi="31">
-            <activity
-            android:name="com.michrohm.qqref.MenuActivity"
+
+        <activity
+            android:name=".MenuActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -36,6 +38,13 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar" />
+        <activity
+            android:name=".rootletters.RootLettersActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:icon="@drawable/ic_root_letter_launcher_foreground"
+            android:theme="@style/Theme.qqref.NoActionBar">
+        </activity>
 
         <meta-data
             android:name="preloaded_fonts"

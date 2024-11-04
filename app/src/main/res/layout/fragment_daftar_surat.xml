@@ -8,7 +8,7 @@
 
     <EditText
         android:id="@+id/etNoSurat"
-        android:layout_width="51dp"
+        android:layout_width="81dp"
         android:layout_height="48dp"
         android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
@@ -18,6 +18,8 @@
         android:inputType="numberDecimal"
         android:minHeight="48dp"
         android:text=""
+        android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
+        android:drawablePadding="8dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="SpeakableTextPresentCheck" />
@@ -33,6 +35,8 @@
         android:hint="@string/nama_surat_hint"
         android:inputType="textPersonName"
         android:minHeight="48dp"
+        android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
+        android:drawablePadding="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/btnNoNamaSurat"
         app:layout_constraintTop_toTopOf="@+id/etNoSurat"

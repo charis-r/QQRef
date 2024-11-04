@@ -1,26 +1,40 @@
 package com.michrohm.qqref.quran.ui
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
+import android.widget.Toast
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getString
+import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.quran.Byword
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
-import com.michrohm.qqref.quran.Byword
+import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlin.jvm.internal.Intrinsics
 
 class AyatListAdapter(
     private val context: Context,
     private val ayahs: ArrayList<Ayat>,
-    private val isbw: Boolean = false) : BaseAdapter() {
+    private val isbw: Boolean = false,
+    private val nokata: Int = -1
+
+) : BaseAdapter() {
 
     override fun getCount(): Int {
         return ayahs.count()
@@ -120,9 +134,11 @@ class AyatListAdapter(
                     id,
                     Byword(
                         w.id,
+                        w.surah_id,
                         w.verse_id,
                         w.words_id,
-                        w.words_ar + arnum,
+                        words_ar = w.words_ar + arnum,
+                        w.words_root,
                         w.translate_indo
                     ),
                     cl,
@@ -160,6 +176,7 @@ class AyatListAdapter(
         return convertView
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun render1(id: Int, w: Byword, cl: ConstraintLayout?, isbw2: Boolean): View {
         Intrinsics.checkNotNullParameter(w, "w")
         Intrinsics.checkNotNullParameter(cl, "cl")
@@ -168,6 +185,9 @@ class AyatListAdapter(
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
         tvAr.text = w.words_ar
+        if(w.id == nokata){
+            tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
+        }
         tvAr.textSize = 24.0f
         tvIna.text = ""
         tvIna.textSize = 0.0f
@@ -178,7 +198,44 @@ class AyatListAdapter(
         }
         tvIna.setPadding(5, 3, 0, 3)
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
+
+        wordv.setOnLongClickListener {
+            showRootDlg(w.words_root.toString())
+            //Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
+            true
+        }
+
+        wordv.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.isPressed = true
+                    v.setBackgroundColor(ContextCompat.getColor(context, R.color.highlight_color))
+                    v.animate().scaleX(1.1f).scaleY(1.1f).setDuration(100).start()
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.isPressed = false
+                    v.setBackgroundColor(ContextCompat.getColor(context, R.color.normal_color))
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+                }
+            }
+            false
+        }
         return wordv
+    }
+
+    private fun showRootDlg(rootLetters: String) {
+        val builder = AlertDialog.Builder(this.context)
+        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
+        val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
+        val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
+        btnRootGo.setOnClickListener {
+            val intent = Intent(this.context, RootLettersActivity::class.java)
+            intent.putExtra("qry", rootLetters)
+            startActivity(this.context, intent, null)
+        }
+        tvRootLetters.setText(rootLetters)
+        builder.setView(dialogLayout)
+        builder.show()
     }
 
 }
