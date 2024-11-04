@@ -55,7 +55,7 @@ class SuratFragment : Fragment() {
             try {
                 val topItem = lv.adapter.getItem(lv.firstVisiblePosition) as Ayat
                 val noAyat = topItem.ayaNumber
-                displaySurat(noSurat, noAyat + 1, noKata)
+                displaySurat(noSurat, noAyat, noKata)
             } catch (ex: Exception) {
                 Log.d("msg", ex.message!!.toString())
             }
