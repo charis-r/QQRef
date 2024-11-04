@@ -23,6 +23,9 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
     FragmentPagerAdapter(fm,BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
 
     var selected = 1
+    var noSurat = 1
+    var noAyat = 1
+
 
     override fun getItem(position: Int): Fragment {
         // getItem is called to instantiate the fragment for the given page.
@@ -30,7 +33,7 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
 
         return when(position){
             0 -> DaftarSuratFragment.newInstance(1)
-            1 -> SuratFragment.newInstance(selected)
+            1 -> SuratFragment.newInstance(noSurat, noAyat)
             2 -> AyatFragment.newInstance()
             else -> BookmarkFragment.newInstance()
         }
@@ -44,4 +47,6 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
         // Show 4 total pages.
         return 4
     }
+
+
 }

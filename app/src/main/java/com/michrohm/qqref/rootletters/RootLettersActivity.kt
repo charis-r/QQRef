@@ -1,5 +1,6 @@
 package com.michrohm.qqref.rootletters
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
@@ -14,8 +15,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
+import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
-import com.michrohm.qqref.quran.Quran.Companion.loadRootAyahsList
+import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.RootWord
+import com.michrohm.qqref.quran.ui.AyatListAdapter
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
@@ -71,6 +75,16 @@ class RootLettersActivity : AppCompatActivity() {
 
         etRootLetersQ.onDrawableEndClick {
             etRootLetersQ.setText("")
+        }
+
+        lvRootLettersAyahs.setOnItemClickListener { parent, view, position, id ->
+            run{
+                val a = parent.adapter.getItem(position) as RootWord
+                val intent = Intent(this, QuranActivity::class.java)
+                intent.putExtra("qry", "${a.surah_ayah}:${a.position}")
+                startActivity(intent)
+
+            }
         }
     }
 

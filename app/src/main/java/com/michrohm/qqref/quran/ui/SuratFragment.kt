@@ -10,6 +10,10 @@ import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.result.launch
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
 import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
@@ -17,11 +21,13 @@ import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Byword
 import com.michrohm.qqref.quran.Ayat
+import kotlinx.coroutines.launch
 
 
 class SuratFragment : Fragment() {
     private var _binding: FragmentSuratBinding? = null
     private var noSurat: Int = 0
+    private var noAyat: Int = 0
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -29,7 +35,8 @@ class SuratFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        noSurat = arguments?.getInt(ARG_SECTION_NUMBER) ?: 1
+        noSurat = arguments?.getInt(NO_SURAT) ?: 1
+        noAyat = arguments?.getInt(NO_AYAT) ?: 1
     }
 
     override fun onCreateView(
@@ -52,10 +59,21 @@ class SuratFragment : Fragment() {
         }
 
         val root = binding.root
-        displaySurat(noSurat, 1)
+        displaySurat(noSurat, noAyat)
 
         return root
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                displaySurat(noSurat, noAyat)
+            }
+        }
+    }
+
 
     private fun displaySurat(no: Int, noAyat: Int) {
         noSurat = no
@@ -131,13 +149,15 @@ class SuratFragment : Fragment() {
 
     companion object {
 
-        private const val ARG_SECTION_NUMBER = "section_number"
+        private const val NO_SURAT = "NO_SURAT"
+        private const val NO_AYAT = "NO_AYAT"
 
         @JvmStatic
-        fun newInstance(sectionNumber: Int): SuratFragment {
+        fun newInstance(noSurat: Int, noAyat: Int): SuratFragment {
             return SuratFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(ARG_SECTION_NUMBER, sectionNumber)
+                    putInt(NO_SURAT, noSurat)
+                    putInt(NO_AYAT, noAyat)
                 }
             }
         }
@@ -151,5 +171,10 @@ class SuratFragment : Fragment() {
     fun gotoSurat(noSurat: Int, noAyat: Int) {
         //Toast.makeText(context, "Pilih surat $position", Toast.LENGTH_LONG).show()
         displaySurat(noSurat, noAyat)
+    }
+
+    fun SetNoSuratNoAyat(ns: Int, na: Int) {
+        noSurat = ns
+        noAyat = na
     }
 }
