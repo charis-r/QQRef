@@ -63,10 +63,10 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 val ad = binding.viewPager.adapter as SectionsPagerAdapter
                 val sp = qry.split(":")
                 if(sp.size >= 2){
-                    val noSurat = sp[0].toInt()
-                    val noAyat = sp[1].toInt()
-                    ad.noSurat = noSurat
-                    ad.noAyat = noAyat
+                    ad.noSurat = sp[0].toInt()
+                    ad.noAyat = sp[1].toInt()
+                    ad.selected = sp[2].toInt()
+                    ad.isByWord = true
                     ad.selected = 1
                     binding.viewPager.currentItem = 1
                 }
@@ -125,11 +125,11 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
 
             is Ayat -> {
-                jumpToSurat(item.suraID, item.ayaNumber + 1)
+                jumpToSurat(item.suraID, item.ayaNumber)
             }
 
             is Bookmark -> {
-                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber + 1)
+                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber)
             }
         }
     }

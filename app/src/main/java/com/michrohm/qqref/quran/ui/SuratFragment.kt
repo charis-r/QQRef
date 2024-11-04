@@ -27,6 +27,8 @@ class SuratFragment : Fragment() {
     private var _binding: FragmentSuratBinding? = null
     private var noSurat: Int = 0
     private var noAyat: Int = 0
+    private var noKata: Int = 0
+    private  var isByWord: Boolean = false
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -36,6 +38,8 @@ class SuratFragment : Fragment() {
         super.onCreate(savedInstanceState)
         noSurat = arguments?.getInt(NO_SURAT) ?: 1
         noAyat = arguments?.getInt(NO_AYAT) ?: 1
+        noKata = arguments?.getInt(NO_KATA) ?: 1
+        isByWord = arguments?.getBoolean(IS_BYWORD) ?: false
     }
 
     override fun onCreateView(
@@ -56,6 +60,8 @@ class SuratFragment : Fragment() {
                 Log.d("msg", ex.message!!.toString())
             }
         }
+
+        binding.swPerkata1.isChecked = isByWord
 
         val root = binding.root
         displaySurat(noSurat, noAyat)
@@ -85,7 +91,6 @@ class SuratFragment : Fragment() {
         }catch (ex: Exception){
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
-
 
         val ayahList = binding.ayahsListView
         if (noSurat in 1..114) {
@@ -121,8 +126,8 @@ class SuratFragment : Fragment() {
 
             val ayahAdapter = AyatListAdapter(context, aList,isbw)
             ayahList.adapter = ayahAdapter
-            ayahList.setSelection(noAyat - 1)
-            ayahList.setItemChecked(noAyat - 1, true)
+            ayahList.setSelection(noAyat)
+            ayahList.setItemChecked(noAyat, true)
         }
     }
 
@@ -150,13 +155,17 @@ class SuratFragment : Fragment() {
 
         private const val NO_SURAT = "NO_SURAT"
         private const val NO_AYAT = "NO_AYAT"
+        private const val NO_KATA = "NO_KATA"
+        private const val IS_BYWORD = "IS_BYWORD"
 
         @JvmStatic
-        fun newInstance(noSurat: Int, noAyat: Int): SuratFragment {
+        fun newInstance(noSurat: Int, noAyat: Int, noKata: Int, isByWord: Boolean): SuratFragment {
             return SuratFragment().apply {
                 arguments = Bundle().apply {
                     putInt(NO_SURAT, noSurat)
                     putInt(NO_AYAT, noAyat)
+                    putInt(NO_KATA, noKata)
+                    putBoolean(IS_BYWORD, isByWord)
                 }
             }
         }
@@ -172,8 +181,4 @@ class SuratFragment : Fragment() {
         displaySurat(noSurat, noAyat)
     }
 
-    fun SetNoSuratNoAyat(ns: Int, na: Int) {
-        noSurat = ns
-        noAyat = na
-    }
 }

@@ -43,13 +43,11 @@ class RootLettersActivity : AppCompatActivity() {
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
 
-        //Quran.loadNamaSurats(this.assets)
         try {
             Quran.loadRootWords(this.assets)
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
-
 
        if(intent != null && intent.hasExtra("qry")){
             qry = intent.getStringExtra("qry")
@@ -95,6 +93,4 @@ class RootLettersActivity : AppCompatActivity() {
         val adapter = RootWordListAdapter(this, aList)
         lvRootLettersAyahs.adapter = adapter
     }
-
-
 }

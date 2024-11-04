@@ -211,7 +211,6 @@ class AyatListAdapter(
                     v.setBackgroundColor(ContextCompat.getColor(context, R.color.normal_color))
                     v.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
                 }
-
             }
             false
         }
