@@ -28,7 +28,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.debug
-        versionNameSuffix '2'
+        versionNameSuffix '3'
     }
 
     buildTypes {

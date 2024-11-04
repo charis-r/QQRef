@@ -77,7 +77,7 @@ class RootLettersActivity : AppCompatActivity() {
             run{
                 val a = parent.adapter.getItem(position) as RootWord
                 val intent = Intent(this, QuranActivity::class.java)
-                intent.putExtra("qry", "${a.surah_ayah}:${a.position}")
+                intent.putExtra("qry", "${a.surah_ayah}:${a.id}")
                 startActivity(intent)
 
             }

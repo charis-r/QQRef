@@ -38,7 +38,7 @@ class SuratFragment : Fragment() {
         super.onCreate(savedInstanceState)
         noSurat = arguments?.getInt(NO_SURAT) ?: 1
         noAyat = arguments?.getInt(NO_AYAT) ?: 1
-        noKata = arguments?.getInt(NO_KATA) ?: 1
+        noKata = arguments?.getInt(NO_KATA) ?: -1
         isByWord = arguments?.getBoolean(IS_BYWORD) ?: false
     }
 
@@ -55,7 +55,7 @@ class SuratFragment : Fragment() {
             try {
                 val topItem = lv.adapter.getItem(lv.firstVisiblePosition) as Ayat
                 val noAyat = topItem.ayaNumber
-                displaySurat(noSurat, noAyat + 1)
+                displaySurat(noSurat, noAyat + 1, noKata)
             } catch (ex: Exception) {
                 Log.d("msg", ex.message!!.toString())
             }
@@ -64,7 +64,8 @@ class SuratFragment : Fragment() {
         binding.swPerkata1.isChecked = isByWord
 
         val root = binding.root
-        displaySurat(noSurat, noAyat)
+        displaySurat(noSurat, noAyat, noKata)
+        //Toast.makeText(this.context, "noKata $noKata", Toast.LENGTH_LONG).show()
 
         return root
     }
@@ -80,7 +81,7 @@ class SuratFragment : Fragment() {
     }
 
 
-    private fun displaySurat(no: Int, noAyat: Int) {
+    private fun displaySurat(no: Int, noAyat: Int, noKata: Int = -1) {
         noSurat = no
         val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity
@@ -124,7 +125,7 @@ class SuratFragment : Fragment() {
                 )
             }
 
-            val ayahAdapter = AyatListAdapter(context, aList,isbw)
+            val ayahAdapter = AyatListAdapter(context, aList,isbw, noKata)
             ayahList.adapter = ayahAdapter
             ayahList.setSelection(noAyat)
             ayahList.setItemChecked(noAyat, true)

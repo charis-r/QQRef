@@ -25,7 +25,7 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) :
     var selected = 1
     var noSurat = 1
     var noAyat = 1
-    var noKata = 1
+    var noKata = -1
     var isByWord = false
 
 

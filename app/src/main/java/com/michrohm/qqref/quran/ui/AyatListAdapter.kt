@@ -31,7 +31,10 @@ import kotlin.jvm.internal.Intrinsics
 class AyatListAdapter(
     private val context: Context,
     private val ayahs: ArrayList<Ayat>,
-    private val isbw: Boolean = false) : BaseAdapter() {
+    private val isbw: Boolean = false,
+    private val nokata: Int = -1
+
+) : BaseAdapter() {
 
     override fun getCount(): Int {
         return ayahs.count()
@@ -182,6 +185,9 @@ class AyatListAdapter(
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
         tvAr.text = w.words_ar
+        if(w.id == nokata){
+            tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
+        }
         tvAr.textSize = 24.0f
         tvIna.text = ""
         tvIna.textSize = 0.0f

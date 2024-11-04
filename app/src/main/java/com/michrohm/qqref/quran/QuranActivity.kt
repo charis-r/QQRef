@@ -65,7 +65,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 if(sp.size >= 2){
                     ad.noSurat = sp[0].toInt()
                     ad.noAyat = sp[1].toInt()
-                    ad.selected = sp[2].toInt()
+                    ad.noKata = sp[2].toInt()
                     ad.isByWord = true
                     ad.selected = 1
                     binding.viewPager.currentItem = 1
