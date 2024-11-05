@@ -5,7 +5,7 @@ import android.view.View
 import android.widget.EditText
 
 
-public fun EditText.onDrawableEndClick(action: () -> Unit) {
+fun EditText.onDrawableEndClick(action: () -> Unit) {
     setOnTouchListener { v, event ->
         if (event.action == MotionEvent.ACTION_UP) {
             v as EditText

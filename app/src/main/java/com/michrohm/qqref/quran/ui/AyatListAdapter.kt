@@ -233,7 +233,7 @@ class AyatListAdapter(
             intent.putExtra("qry", rootLetters)
             startActivity(this.context, intent, null)
         }
-        tvRootLetters.setText(rootLetters)
+        tvRootLetters.text = rootLetters
         builder.setView(dialogLayout)
         builder.show()
     }

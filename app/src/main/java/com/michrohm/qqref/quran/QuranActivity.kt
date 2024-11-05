@@ -118,8 +118,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         ).show()
     }
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        val item = parent?.adapter?.getItem(position)
-        when (item) {
+        when (val item = parent?.adapter?.getItem(position)) {
             is SuratInfo -> {
                 jumpToSurat(position + 1, 1)
             }
