@@ -1,1 +1,127 @@
-{"data":[{"aya_id":6205,"aya_number":1,"aya_text":"\u0627\u0650\u0646\u0651\u064E\u0627\u0653 \u0627\u064E\u0639\u0652\u0637\u064E\u064A\u0652\u0646\u0670\u0643\u064E \u0627\u0644\u0652\u0643\u064E\u0648\u0652\u062B\u064E\u0631\u064E\u06D7","sura_id":108,"juz_id":30,"page_number":602,"translation_aya_text":"Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak.","words":[{"_id":77296,"surah_id":108,"verse_id":1,"words_id":1,"words_ar":"\u0625\u0650\u0646\u0651\u064E\u0627\u0653","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya"},{"_id":77297,"surah_id":108,"verse_id":1,"words_id":2,"words_ar":"\u0623\u064E\u0639\u0652\u0637\u064E\u064A\u0652\u0646\u064E\u0670\u0643\u064E","words_root":"\u0639 \u0637 \u0648 ","translate_indo":"Aku telah memberikan"},{"_id":77298,"surah_id":108,"verse_id":1,"words_id":3,"words_ar":"\u0671\u0644\u0652\u0643\u064E\u0648\u0652\u062B\u064E\u0631\u064E","words_root":"\u0643 \u062B \u0631 ","translate_indo":"nikmat yang banyak"}]},{"aya_id":6206,"aya_number":2,"aya_text":"\u0641\u064E\u0635\u064E\u0644\u0651\u0650 \u0644\u0650\u0631\u064E\u0628\u0651\u0650\u0643\u064E \u0648\u064E\u0627\u0646\u0652\u062D\u064E\u0631\u0652\u06D7","sura_id":108,"juz_id":30,"page_number":602,"translation_aya_text":"Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah (sebagai ibadah dan mendekatkan diri kepada Allah).","words":[{"_id":77299,"surah_id":108,"verse_id":2,"words_id":1,"words_ar":"\u0641\u064E\u0635\u064E\u0644\u0651\u0650","words_root":"\u0635 \u0644 \u0648 ","translate_indo":"maka dirikanlah sholat"},{"_id":77300,"surah_id":108,"verse_id":2,"words_id":2,"words_ar":"\u0644\u0650\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"karena Tuhanmu"},{"_id":77301,"surah_id":108,"verse_id":2,"words_id":3,"words_ar":"\u0648\u064E\u0671\u0646\u0652\u062D\u064E\u0631\u0652","words_root":"\u0646 \u062D \u0631 ","translate_indo":"dan berorbanlah"}]},{"aya_id":6207,"aya_number":3,"aya_text":"\u0627\u0650\u0646\u0651\u064E \u0634\u064E\u0627\u0646\u0650\u0626\u064E\u0643\u064E \u0647\u064F\u0648\u064E \u0627\u0644\u0652\u0627\u064E\u0628\u0652\u062A\u064E\u0631\u064F \u08D6","sura_id":108,"juz_id":30,"page_number":602,"translation_aya_text":"Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah).","words":[{"_id":77302,"surah_id":108,"verse_id":3,"words_id":1,"words_ar":"\u0625\u0650\u0646\u0651\u064E","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya"},{"_id":77303,"surah_id":108,"verse_id":3,"words_id":2,"words_ar":"\u0634\u064E\u0627\u0646\u0650\u0626\u064E\u0643\u064E","words_root":"\u0634 \u0646 \u0627 ","translate_indo":"orang yang membencimu"},{"_id":77304,"surah_id":108,"verse_id":3,"words_id":3,"words_ar":"\u0647\u064F\u0648\u064E","words_root":"\u0647 \u0648 ","translate_indo":"dia"},{"_id":77305,"surah_id":108,"verse_id":3,"words_id":4,"words_ar":"\u0671\u0644\u0652\u0623\u064E\u0628\u0652\u062A\u064E\u0631\u064F","words_root":"\u0628 \u062A \u0631 ","translate_indo":"terputus"}]}]}
+{
+  "data": [
+    {
+      "aya_id": 6205,
+      "aya_number": 1,
+      "aya_text": "اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَۗ",
+      "sura_id": 108,
+      "juz_id": 30,
+      "page_number": 602,
+      "translation_aya_text": "Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak.",
+      "words": [
+        {
+          "_id": 77296,
+          "surah_id": 108,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "إِنَّآ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 77297,
+          "surah_id": 108,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "أَعْطَيْنَٰكَ",
+          "words_root": "ع ط و",
+          "translate_indo": "Aku telah memberikan"
+        },
+        {
+          "_id": 77298,
+          "surah_id": 108,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "ٱلْكَوْثَرَ",
+          "words_root": "ك ث ر",
+          "translate_indo": "nikmat yang banyak"
+        }
+      ]
+    },
+    {
+      "aya_id": 6206,
+      "aya_number": 2,
+      "aya_text": "فَصَلِّ لِرَبِّكَ وَانْحَرْۗ",
+      "sura_id": 108,
+      "juz_id": 30,
+      "page_number": 602,
+      "translation_aya_text": "Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah (sebagai ibadah dan mendekatkan diri kepada Allah).",
+      "words": [
+        {
+          "_id": 77299,
+          "surah_id": 108,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "فَصَلِّ",
+          "words_root": "ص ل و",
+          "translate_indo": "maka dirikanlah sholat"
+        },
+        {
+          "_id": 77300,
+          "surah_id": 108,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "لِرَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "karena Tuhanmu"
+        },
+        {
+          "_id": 77301,
+          "surah_id": 108,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "وَٱنْحَرْ",
+          "words_root": "ن ح ر",
+          "translate_indo": "dan berorbanlah"
+        }
+      ]
+    },
+    {
+      "aya_id": 6207,
+      "aya_number": 3,
+      "aya_text": "اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ \u08D6",
+      "sura_id": 108,
+      "juz_id": 30,
+      "page_number": 602,
+      "translation_aya_text": "Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah).",
+      "words": [
+        {
+          "_id": 77302,
+          "surah_id": 108,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 77303,
+          "surah_id": 108,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "شَانِئَكَ",
+          "words_root": "ش ن ا",
+          "translate_indo": "orang yang membencimu"
+        },
+        {
+          "_id": 77304,
+          "surah_id": 108,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "هُوَ",
+          "words_root": "ه و",
+          "translate_indo": "dia"
+        },
+        {
+          "_id": 77305,
+          "surah_id": 108,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "ٱلْأَبْتَرُ",
+          "words_root": "ب ت ر",
+          "translate_indo": "terputus"
+        }
+      ]
+    }
+  ]
+}

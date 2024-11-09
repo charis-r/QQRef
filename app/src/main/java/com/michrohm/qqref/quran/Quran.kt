@@ -22,7 +22,6 @@ class Quran private constructor() {
         }
 
         fun loadNamaSurats(assets: AssetManager) {
-
             if (suratInfos == null) {
                 val jsonString =
                     assets.open("daftar_surat.json").bufferedReader().use { it.readText() }
@@ -32,7 +31,6 @@ class Quran private constructor() {
 
         fun loadAyahsList(assets: AssetManager, query: String): ArrayList<Ayat> {
             val aList = ArrayList<Ayat>()
-
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
@@ -41,12 +39,21 @@ class Quran private constructor() {
         }
 
         fun loadRootWords(assets: AssetManager) {
-
             if (rootWords == null) {
                 val jsonString =
                     assets.open("RootWords.json").bufferedReader().use { it.readText() }
                 rootWords = RootWord.fromJson(jsonString)
             }
+        }
+        fun loadRootAyahsList(qry: String): List<RootWord> {
+            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }
+            return aList
+        }
+
+        fun GetGeneralMeaning(wordsRoot: String?): String {
+            val aList = Quran.loadRootAyahsList(wordsRoot.toString().trim())
+            if(aList.isEmpty()) return ""
+            return aList[0].general_meaning_en.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
@@ -208,11 +215,6 @@ class Quran private constructor() {
                 anum += numbers[i].toString()
             }
             return anum
-        }
-
-        fun loadRootAyahsList(qry: String): List<RootWord> {
-            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }.toList()
-            return aList
         }
 
     }

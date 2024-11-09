@@ -94,6 +94,12 @@ data class RootWord(
 
     @SerialName("translate_indo")
     var translate_indo: String?= null,
+
+    @SerialName("general_meaning_en")
+    var general_meaning_en: String?= null,
+
+    @SerialName("general_meaning_id")
+    var general_meaning_id: String?= null,
 ) {
     companion object {
         fun fromJson(json: String) = Json.decodeFromString<List<RootWord>>(json)

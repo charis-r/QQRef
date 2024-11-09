@@ -1,1 +1,3351 @@
-{"data":[{"aya_id":4736,"aya_number":1,"aya_text":"\u0648\u064E\u0627\u0644\u0637\u0651\u064F\u0648\u0652\u0631\u0650\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"Demi gunung (Sinai),","words":[{"_id":67527,"surah_id":52,"verse_id":1,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0644\u0637\u0651\u064F\u0648\u0631\u0650","words_root":"\u0637 \u0648 \u0631 ","translate_indo":"demi bukit"}]},{"aya_id":4737,"aya_number":2,"aya_text":"\u0648\u064E\u0643\u0650\u062A\u0670\u0628\u064D \u0645\u0651\u064E\u0633\u0652\u0637\u064F\u0648\u0652\u0631\u064D\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"dan demi Kitab yang ditulis, ","words":[{"_id":67528,"surah_id":52,"verse_id":2,"words_id":1,"words_ar":"\u0648\u064E\u0643\u0650\u062A\u064E\u0670\u0628\u064D","words_root":"\u0643 \u062A \u0628 ","translate_indo":"dan kitab"},{"_id":67529,"surah_id":52,"verse_id":2,"words_id":2,"words_ar":"\u0645\u0651\u064E\u0633\u0652\u0637\u064F\u0648\u0631\u064D","words_root":"\u0633 \u0637 \u0631 ","translate_indo":"tertulis"}]},{"aya_id":4738,"aya_number":3,"aya_text":"\u0641\u0650\u064A\u0652 \u0631\u064E\u0642\u0651\u064D \u0645\u0651\u064E\u0646\u0652\u0634\u064F\u0648\u0652\u0631\u064D\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"pada lembaran yang terbuka,","words":[{"_id":67530,"surah_id":52,"verse_id":3,"words_id":1,"words_ar":"\u0641\u0650\u0649","words_root":"\u0641 \u064A ","translate_indo":"pada"},{"_id":67531,"surah_id":52,"verse_id":3,"words_id":2,"words_ar":"\u0631\u064E\u0642\u0651\u064D","words_root":"\u0631 \u0642 \u0642 ","translate_indo":"lembaran"},{"_id":67532,"surah_id":52,"verse_id":3,"words_id":3,"words_ar":"\u0645\u0651\u064E\u0646\u0634\u064F\u0648\u0631\u064D","words_root":"\u0646 \u0634 \u0631 ","translate_indo":"terbentang"}]},{"aya_id":4739,"aya_number":4,"aya_text":"\u0648\u0651\u064E\u0627\u0644\u0652\u0628\u064E\u064A\u0652\u062A\u0650 \u0627\u0644\u0652\u0645\u064E\u0639\u0652\u0645\u064F\u0648\u0652\u0631\u0650\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"demi Baitulma\u2018mur (Ka\u2018bah),","words":[{"_id":67533,"surah_id":52,"verse_id":4,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0644\u0652\u0628\u064E\u064A\u0652\u062A\u0650","words_root":"\u0628 \u064A \u062A ","translate_indo":"dan rumah"},{"_id":67534,"surah_id":52,"verse_id":4,"words_id":2,"words_ar":"\u0671\u0644\u0652\u0645\u064E\u0639\u0652\u0645\u064F\u0648\u0631\u0650","words_root":"\u0639 \u0645 \u0631 ","translate_indo":"dimakmurkan"}]},{"aya_id":4740,"aya_number":5,"aya_text":"\u0648\u064E\u0627\u0644\u0633\u0651\u064E\u0642\u0652\u0641\u0650 \u0627\u0644\u0652\u0645\u064E\u0631\u0652\u0641\u064F\u0648\u0652\u0639\u0650\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"demi atap yang ditinggikan (langit),","words":[{"_id":67535,"surah_id":52,"verse_id":5,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0644\u0633\u0651\u064E\u0642\u0652\u0641\u0650","words_root":"\u0633 \u0642 \u0641 ","translate_indo":"dan atap"},{"_id":67536,"surah_id":52,"verse_id":5,"words_id":2,"words_ar":"\u0671\u0644\u0652\u0645\u064E\u0631\u0652\u0641\u064F\u0648\u0639\u0650","words_root":"\u0631 \u0641 \u0639 ","translate_indo":"ditinggikan"}]},{"aya_id":4741,"aya_number":6,"aya_text":"\u0648\u064E\u0627\u0644\u0652\u0628\u064E\u062D\u0652\u0631\u0650 \u0627\u0644\u0652\u0645\u064E\u0633\u0652\u062C\u064F\u0648\u0652\u0631\u0650\u06D9 ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"demi lautan yang penuh gelombang, ","words":[{"_id":67537,"surah_id":52,"verse_id":6,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0644\u0652\u0628\u064E\u062D\u0652\u0631\u0650","words_root":"\u0628 \u062D \u0631 ","translate_indo":"dan laut"},{"_id":67538,"surah_id":52,"verse_id":6,"words_id":2,"words_ar":"\u0671\u0644\u0652\u0645\u064E\u0633\u0652\u062C\u064F\u0648\u0631\u0650","words_root":"\u0633 \u062C \u0631 ","translate_indo":"mendidih"}]},{"aya_id":4742,"aya_number":7,"aya_text":"\u0627\u0650\u0646\u0651\u064E \u0639\u064E\u0630\u064E\u0627\u0628\u064E \u0631\u064E\u0628\u0651\u0650\u0643\u064E \u0644\u064E\u0648\u064E\u0627\u0642\u0650\u0639\u064C\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"sungguh, azab Tuhanmu pasti terjadi, ","words":[{"_id":67539,"surah_id":52,"verse_id":7,"words_id":1,"words_ar":"\u0625\u0650\u0646\u0651\u064E","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya"},{"_id":67540,"surah_id":52,"verse_id":7,"words_id":2,"words_ar":"\u0639\u064E\u0630\u064E\u0627\u0628\u064E","words_root":"\u0639 \u0630 \u0628 ","translate_indo":"azab"},{"_id":67541,"surah_id":52,"verse_id":7,"words_id":3,"words_ar":"\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhanmu"},{"_id":67542,"surah_id":52,"verse_id":7,"words_id":4,"words_ar":"\u0644\u064E\u0648\u064E\u0670\u0642\u0650\u0639\u064C","words_root":"\u0648 \u0642 \u0639 ","translate_indo":"pasti terjadi"}]},{"aya_id":4743,"aya_number":8,"aya_text":"\u0645\u0651\u064E\u0627 \u0644\u064E\u0647\u0657 \u0645\u0650\u0646\u0652 \u062F\u064E\u0627\u0641\u0650\u0639\u064D\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"tidak sesuatu pun yang dapat menolaknya, ","words":[{"_id":67543,"surah_id":52,"verse_id":8,"words_id":1,"words_ar":"\u0645\u0651\u064E\u0627","words_root":"\u0645 \u0627 ","translate_indo":"tidak ada"},{"_id":67544,"surah_id":52,"verse_id":8,"words_id":2,"words_ar":"\u0644\u064E\u0647\u064F\u06E5","words_root":"\u0644 ","translate_indo":"baginya"},{"_id":67545,"surah_id":52,"verse_id":8,"words_id":3,"words_ar":"\u0645\u0650\u0646","words_root":"\u0645 \u0646 ","translate_indo":"dari yang"},{"_id":67546,"surah_id":52,"verse_id":8,"words_id":4,"words_ar":"\u062F\u064E\u0627\u0641\u0650\u0639\u064D","words_root":"\u062F \u0641 \u0639 ","translate_indo":"menolak"}]},{"aya_id":4744,"aya_number":9,"aya_text":"\u064A\u0651\u064E\u0648\u0652\u0645\u064E \u062A\u064E\u0645\u064F\u0648\u0652\u0631\u064F \u0627\u0644\u0633\u0651\u064E\u0645\u064E\u0627\u06E4\u0621\u064F \u0645\u064E\u0648\u0652\u0631\u064B\u0627\u06D9 ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"pada hari (ketika) langit berguncang sekeras-kerasnya,","words":[{"_id":67547,"surah_id":52,"verse_id":9,"words_id":1,"words_ar":"\u064A\u064E\u0648\u0652\u0645\u064E","words_root":"\u064A \u0648 \u0645 ","translate_indo":"pada hari"},{"_id":67548,"surah_id":52,"verse_id":9,"words_id":2,"words_ar":"\u062A\u064E\u0645\u064F\u0648\u0631\u064F","words_root":"\u0645 \u0648 \u0631 ","translate_indo":"bergoncang"},{"_id":67549,"surah_id":52,"verse_id":9,"words_id":3,"words_ar":"\u0671\u0644\u0633\u0651\u064E\u0645\u064E\u0627\u0653\u0621\u064F","words_root":"\u0633 \u0645 \u0648 ","translate_indo":"langit"},{"_id":67550,"surah_id":52,"verse_id":9,"words_id":4,"words_ar":"\u0645\u064E\u0648\u0652\u0631\u064B\u0627","words_root":"\u0645 \u0648 \u0631 ","translate_indo":"sungguh-sungguh bergoncang"}]},{"aya_id":4745,"aya_number":10,"aya_text":"\u0648\u0651\u064E\u062A\u064E\u0633\u0650\u064A\u0652\u0631\u064F \u0627\u0644\u0652\u062C\u0650\u0628\u064E\u0627\u0644\u064F \u0633\u064E\u064A\u0652\u0631\u064B\u0627\u06D7  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"dan gunung berjalan (berpindah-pindah).","words":[{"_id":67551,"surah_id":52,"verse_id":10,"words_id":1,"words_ar":"\u0648\u064E\u062A\u064E\u0633\u0650\u064A\u0631\u064F","words_root":"\u0633 \u064A \u0631 ","translate_indo":"dan berjalan"},{"_id":67552,"surah_id":52,"verse_id":10,"words_id":2,"words_ar":"\u0671\u0644\u0652\u062C\u0650\u0628\u064E\u0627\u0644\u064F","words_root":"\u062C \u0628 \u0644 ","translate_indo":"gunung-gunung"},{"_id":67553,"surah_id":52,"verse_id":10,"words_id":3,"words_ar":"\u0633\u064E\u064A\u0652\u0631\u064B\u0627","words_root":"\u0633 \u064A \u0631 ","translate_indo":"sungguh-sungguh berjalan"}]},{"aya_id":4746,"aya_number":11,"aya_text":"\u0641\u064E\u0648\u064E\u064A\u0652\u0644\u064C \u064A\u0651\u064E\u0648\u0652\u0645\u064E\u0649\u0655\u0650\u0630\u064D \u0644\u0650\u0651\u0644\u0652\u0645\u064F\u0643\u064E\u0630\u0651\u0650\u0628\u0650\u064A\u0652\u0646\u064E\u06D9  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"Maka celakalah pada hari itu bagi orang-orang yang mendustakan.","words":[{"_id":67554,"surah_id":52,"verse_id":11,"words_id":1,"words_ar":"\u0641\u064E\u0648\u064E\u064A\u0652\u0644\u064C","words_root":"\u0648 \u064A \u0644 ","translate_indo":"maka kecelakaanlah"},{"_id":67555,"surah_id":52,"verse_id":11,"words_id":2,"words_ar":"\u064A\u064E\u0648\u0652\u0645\u064E\u0626\u0650\u0630\u064D","words_root":"\u064A \u0648 \u0645 ","translate_indo":"pada hari itu"},{"_id":67556,"surah_id":52,"verse_id":11,"words_id":3,"words_ar":"\u0644\u0651\u0650\u0644\u0652\u0645\u064F\u0643\u064E\u0630\u0651\u0650\u0628\u0650\u064A\u0646\u064E","words_root":"\u0643 \u0630 \u0628 ","translate_indo":"bagi orang-orang yang mendustakan"}]},{"aya_id":4747,"aya_number":12,"aya_text":"\u0627\u0644\u0651\u064E\u0630\u0650\u064A\u0652\u0646\u064E \u0647\u064F\u0645\u0652 \u0641\u0650\u064A\u0652 \u062E\u064E\u0648\u0652\u0636\u064D \u064A\u0651\u064E\u0644\u0652\u0639\u064E\u0628\u064F\u0648\u0652\u0646\u064E\u06D8  ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"Orang-orang yang bermain-main dalam kebatilan (perbuatan dosa),","words":[{"_id":67557,"surah_id":52,"verse_id":12,"words_id":1,"words_ar":"\u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E","words_root":"\u0627 \u0644 \u0644 \u0630 ","translate_indo":"orang-orang yang"},{"_id":67558,"surah_id":52,"verse_id":12,"words_id":2,"words_ar":"\u0647\u064F\u0645\u0652","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67559,"surah_id":52,"verse_id":12,"words_id":3,"words_ar":"\u0641\u0650\u0649","words_root":"\u0641 \u064A ","translate_indo":"dalam"},{"_id":67560,"surah_id":52,"verse_id":12,"words_id":4,"words_ar":"\u062E\u064E\u0648\u0652\u0636\u064D","words_root":"\u062E \u0648 \u0636 ","translate_indo":"kesesatan"},{"_id":67561,"surah_id":52,"verse_id":12,"words_id":5,"words_ar":"\u064A\u064E\u0644\u0652\u0639\u064E\u0628\u064F\u0648\u0646\u064E","words_root":"\u0644 \u0639 \u0628 ","translate_indo":"mereka bermain-main"}]},{"aya_id":4748,"aya_number":13,"aya_text":"\u064A\u064E\u0648\u0652\u0645\u064E \u064A\u064F\u062F\u064E\u0639\u0651\u064F\u0648\u0652\u0646\u064E \u0627\u0650\u0644\u0670\u0649 \u0646\u064E\u0627\u0631\u0650 \u062C\u064E\u0647\u064E\u0646\u0651\u064E\u0645\u064E \u062F\u064E\u0639\u0651\u064B\u0627\u06D7","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"pada hari (ketika) itu mereka didorong ke neraka Jahanam dengan sekuat-kuatnya.","words":[{"_id":67562,"surah_id":52,"verse_id":13,"words_id":1,"words_ar":"\u064A\u064E\u0648\u0652\u0645\u064E","words_root":"\u064A \u0648 \u0645 ","translate_indo":"pada hari"},{"_id":67563,"surah_id":52,"verse_id":13,"words_id":2,"words_ar":"\u064A\u064F\u062F\u064E\u0639\u0651\u064F\u0648\u0646\u064E","words_root":"\u062F \u0639 \u0639 ","translate_indo":"mereka di dorong"},{"_id":67564,"surah_id":52,"verse_id":13,"words_id":3,"words_ar":"\u0625\u0650\u0644\u064E\u0649\u0670","words_root":"\u0627 \u0644 \u064A ","translate_indo":"kepada"},{"_id":67565,"surah_id":52,"verse_id":13,"words_id":4,"words_ar":"\u0646\u064E\u0627\u0631\u0650","words_root":"\u0646 \u0648 \u0631 ","translate_indo":"api neraka"},{"_id":67566,"surah_id":52,"verse_id":13,"words_id":5,"words_ar":"\u062C\u064E\u0647\u064E\u0646\u0651\u064E\u0645\u064E","words_root":"\u062C \u0647 \u0646 \u0645 ","translate_indo":"jahanam"},{"_id":67567,"surah_id":52,"verse_id":13,"words_id":6,"words_ar":"\u062F\u064E\u0639\u0651\u064B\u0627","words_root":"\u062F \u0639 \u0639 ","translate_indo":"sungguh-sungguh di dorong"}]},{"aya_id":4749,"aya_number":14,"aya_text":"\u0647\u0670\u0630\u0650\u0647\u0650 \u0627\u0644\u0646\u0651\u064E\u0627\u0631\u064F \u0627\u0644\u0651\u064E\u062A\u0650\u064A\u0652 \u0643\u064F\u0646\u0652\u062A\u064F\u0645\u0652 \u0628\u0650\u0647\u064E\u0627 \u062A\u064F\u0643\u064E\u0630\u0651\u0650\u0628\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":523,"translation_aya_text":"(Dikatakan kepada mereka), \u201CInilah neraka yang dahulu kamu mendustakannya.\u201D ","words":[{"_id":67568,"surah_id":52,"verse_id":14,"words_id":1,"words_ar":"\u0647\u064E\u0670\u0630\u0650\u0647\u0650","words_root":"\u0647 \u0627 \u0630 ","translate_indo":"inilah"},{"_id":67569,"surah_id":52,"verse_id":14,"words_id":2,"words_ar":"\u0671\u0644\u0646\u0651\u064E\u0627\u0631\u064F","words_root":"\u0646 \u0648 \u0631 ","translate_indo":"api/neraka"},{"_id":67570,"surah_id":52,"verse_id":14,"words_id":3,"words_ar":"\u0671\u0644\u0651\u064E\u062A\u0650\u0649","words_root":"\u0627 \u0644 \u0644 \u062A ","translate_indo":"yang"},{"_id":67571,"surah_id":52,"verse_id":14,"words_id":4,"words_ar":"\u0643\u064F\u0646\u062A\u064F\u0645","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"adalah kamu"},{"_id":67572,"surah_id":52,"verse_id":14,"words_id":5,"words_ar":"\u0628\u0650\u0647\u064E\u0627","words_root":"\u0628 ","translate_indo":"dengannya"},{"_id":67573,"surah_id":52,"verse_id":14,"words_id":6,"words_ar":"\u062A\u064F\u0643\u064E\u0630\u0651\u0650\u0628\u064F\u0648\u0646\u064E","words_root":"\u0643 \u0630 \u0628 ","translate_indo":"kamu mendustakan"}]},{"aya_id":4750,"aya_number":15,"aya_text":"\u0627\u064E\u0641\u064E\u0633\u0650\u062D\u0652\u0631\u064C \u0647\u0670\u0630\u064E\u0627\u0653 \u0627\u064E\u0645\u0652 \u0627\u064E\u0646\u0652\u062A\u064F\u0645\u0652 \u0644\u064E\u0627 \u062A\u064F\u0628\u0652\u0635\u0650\u0631\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Maka apakah ini sihir? Ataukah kamu tidak melihat?","words":[{"_id":67574,"surah_id":52,"verse_id":15,"words_id":1,"words_ar":"\u0623\u064E\u0641\u064E\u0633\u0650\u062D\u0652\u0631\u064C","words_root":"\u0633 \u062D \u0631 ","translate_indo":"maka apakah sihir"},{"_id":67575,"surah_id":52,"verse_id":15,"words_id":2,"words_ar":"\u0647\u064E\u0670\u0630\u064E\u0627\u0653","words_root":"\u0647 \u0627 \u0630 ","translate_indo":"ini"},{"_id":67576,"surah_id":52,"verse_id":15,"words_id":3,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"atau"},{"_id":67577,"surah_id":52,"verse_id":15,"words_id":4,"words_ar":"\u0623\u064E\u0646\u062A\u064F\u0645\u0652","words_root":"\u0627 \u0646 \u062A \u0645 ","translate_indo":"kamu"},{"_id":67578,"surah_id":52,"verse_id":15,"words_id":5,"words_ar":"\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67579,"surah_id":52,"verse_id":15,"words_id":6,"words_ar":"\u062A\u064F\u0628\u0652\u0635\u0650\u0631\u064F\u0648\u0646\u064E","words_root":"\u0628 \u0635 \u0631 ","translate_indo":"kamu melihat"}]},{"aya_id":4751,"aya_number":16,"aya_text":"\u0627\u0650\u0635\u0652\u0644\u064E\u0648\u0652\u0647\u064E\u0627 \u0641\u064E\u0627\u0635\u0652\u0628\u0650\u0631\u064F\u0648\u0652\u0653\u0627 \u0627\u064E\u0648\u0652 \u0644\u064E\u0627 \u062A\u064E\u0635\u0652\u0628\u0650\u0631\u064F\u0648\u0652\u0627\u06DA \u0633\u064E\u0648\u064E\u0627\u06E4\u0621\u064C \u0639\u064E\u0644\u064E\u064A\u0652\u0643\u064F\u0645\u0652\u06D7  \u0627\u0650\u0646\u0651\u064E\u0645\u064E\u0627 \u062A\u064F\u062C\u0652\u0632\u064E\u0648\u0652\u0646\u064E \u0645\u064E\u0627 \u0643\u064F\u0646\u0652\u062A\u064F\u0645\u0652 \u062A\u064E\u0639\u0652\u0645\u064E\u0644\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Masuklah ke dalamnya (rasakanlah panas apinya); baik kamu bersabar atau tidak, sama saja bagimu; sesungguhnya kamu hanya diberi balasan atas apa yang telah kamu kerjakan. ","words":[{"_id":67580,"surah_id":52,"verse_id":16,"words_id":1,"words_ar":"\u0671\u0635\u0652\u0644\u064E\u0648\u0652\u0647\u064E\u0627","words_root":"\u0635 \u0644 \u064A ","translate_indo":"masuklah kedalam"},{"_id":67581,"surah_id":52,"verse_id":16,"words_id":2,"words_ar":"\u0641\u064E\u0671\u0635\u0652\u0628\u0650\u0631\u064F\u0648\u0653\u0627\u06DF","words_root":"\u0635 \u0628 \u0631 ","translate_indo":"maka bersabarlah kamu"},{"_id":67582,"surah_id":52,"verse_id":16,"words_id":3,"words_ar":"\u0623\u064E\u0648\u0652","words_root":"\u0627 \u0648 ","translate_indo":"atau"},{"_id":67583,"surah_id":52,"verse_id":16,"words_id":4,"words_ar":"\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67584,"surah_id":52,"verse_id":16,"words_id":5,"words_ar":"\u062A\u064E\u0635\u0652\u0628\u0650\u0631\u064F\u0648\u0627\u06DF","words_root":"\u0635 \u0628 \u0631 ","translate_indo":"kamu sabar"},{"_id":67585,"surah_id":52,"verse_id":16,"words_id":6,"words_ar":"\u0633\u064E\u0648\u064E\u0627\u0653\u0621\u064C","words_root":"\u0633 \u0648 \u064A ","translate_indo":"sama saja"},{"_id":67586,"surah_id":52,"verse_id":16,"words_id":7,"words_ar":"\u0639\u064E\u0644\u064E\u064A\u0652\u0643\u064F\u0645\u0652","words_root":"\u0639 \u0644 \u064A ","translate_indo":"atasmu"},{"_id":67587,"surah_id":52,"verse_id":16,"words_id":8,"words_ar":"\u0625\u0650\u0646\u0651\u064E\u0645\u064E\u0627","words_root":"\u0627 \u0646 \u0646 \u0645 ","translate_indo":"sesungguhnya hanyalah"},{"_id":67588,"surah_id":52,"verse_id":16,"words_id":9,"words_ar":"\u062A\u064F\u062C\u0652\u0632\u064E\u0648\u0652\u0646\u064E","words_root":"\u062C \u0632 \u064A ","translate_indo":"kamu diberi balasan"},{"_id":67589,"surah_id":52,"verse_id":16,"words_id":10,"words_ar":"\u0645\u064E\u0627","words_root":"\u0645 \u0627 ","translate_indo":"apa yang"},{"_id":67590,"surah_id":52,"verse_id":16,"words_id":11,"words_ar":"\u0643\u064F\u0646\u062A\u064F\u0645\u0652","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"kamu adalah"},{"_id":67591,"surah_id":52,"verse_id":16,"words_id":12,"words_ar":"\u062A\u064E\u0639\u0652\u0645\u064E\u0644\u064F\u0648\u0646\u064E","words_root":"\u0639 \u0645 \u0644 ","translate_indo":"kamu perbuat"}]},{"aya_id":4752,"aya_number":17,"aya_text":"\u0627\u0650\u0646\u0651\u064E \u0627\u0644\u0652\u0645\u064F\u062A\u0651\u064E\u0642\u0650\u064A\u0652\u0646\u064E \u0641\u0650\u064A\u0652 \u062C\u064E\u0646\u0651\u0670\u062A\u064D \u0648\u0651\u064E\u0646\u064E\u0639\u0650\u064A\u0652\u0645\u064D\u06D9  ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Sesungguhnya orang-orang yang bertakwa berada dalam surga dan kenikmatan,","words":[{"_id":67592,"surah_id":52,"verse_id":17,"words_id":1,"words_ar":"\u0625\u0650\u0646\u0651\u064E","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya"},{"_id":67593,"surah_id":52,"verse_id":17,"words_id":2,"words_ar":"\u0671\u0644\u0652\u0645\u064F\u062A\u0651\u064E\u0642\u0650\u064A\u0646\u064E","words_root":"\u0648 \u0642 \u064A ","translate_indo":"orang-orang yang bertakwa"},{"_id":67594,"surah_id":52,"verse_id":17,"words_id":3,"words_ar":"\u0641\u0650\u0649","words_root":"\u0641 \u064A ","translate_indo":"dalam"},{"_id":67595,"surah_id":52,"verse_id":17,"words_id":4,"words_ar":"\u062C\u064E\u0646\u0651\u064E\u0670\u062A\u064D","words_root":"\u062C \u0646 \u0646 ","translate_indo":"surga"},{"_id":67596,"surah_id":52,"verse_id":17,"words_id":5,"words_ar":"\u0648\u064E\u0646\u064E\u0639\u0650\u064A\u0645\u064D","words_root":"\u0646 \u0639 \u0645 ","translate_indo":"dan kenikmatan"}]},{"aya_id":4753,"aya_number":18,"aya_text":"\u0641\u064E\u0627\u0643\u0650\u0647\u0650\u064A\u0652\u0646\u064E \u0628\u0650\u0645\u064E\u0627\u0653 \u0627\u0670\u062A\u0670\u0649\u0647\u064F\u0645\u0652 \u0631\u064E\u0628\u0651\u064F\u0647\u064F\u0645\u0652\u06DA \u0648\u064E\u0648\u064E\u0642\u0670\u0649\u0647\u064F\u0645\u0652 \u0631\u064E\u0628\u0651\u064F\u0647\u064F\u0645\u0652 \u0639\u064E\u0630\u064E\u0627\u0628\u064E \u0627\u0644\u0652\u062C\u064E\u062D\u0650\u064A\u0652\u0645\u0650","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"mereka bersuka ria dengan apa yang diberikan Tuhan kepada mereka; dan Tuhan memelihara mereka dari azab neraka.","words":[{"_id":67597,"surah_id":52,"verse_id":18,"words_id":1,"words_ar":"\u0641\u064E\u0670\u0643\u0650\u0647\u0650\u064A\u0646\u064E","words_root":"\u0641 \u0643 \u0647 ","translate_indo":"mereka bersuka ria"},{"_id":67598,"surah_id":52,"verse_id":18,"words_id":2,"words_ar":"\u0628\u0650\u0645\u064E\u0627\u0653","words_root":"\u0628 \u0645 \u0627 ","translate_indo":"dengan apa yang"},{"_id":67599,"surah_id":52,"verse_id":18,"words_id":3,"words_ar":"\u0621\u064E\u0627\u062A\u064E\u0649\u0670\u0647\u064F\u0645\u0652","words_root":"\u0627 \u062A \u064A ","translate_indo":"memberikan kepada mereka"},{"_id":67600,"surah_id":52,"verse_id":18,"words_id":4,"words_ar":"\u0631\u064E\u0628\u0651\u064F\u0647\u064F\u0645\u0652","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhan mereka"},{"_id":67601,"surah_id":52,"verse_id":18,"words_id":5,"words_ar":"\u0648\u064E\u0648\u064E\u0642\u064E\u0649\u0670\u0647\u064F\u0645\u0652","words_root":"\u0648 \u0642 \u064A ","translate_indo":"dan memelihara mereka"},{"_id":67602,"surah_id":52,"verse_id":18,"words_id":6,"words_ar":"\u0631\u064E\u0628\u0651\u064F\u0647\u064F\u0645\u0652","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhan mereka"},{"_id":67603,"surah_id":52,"verse_id":18,"words_id":7,"words_ar":"\u0639\u064E\u0630\u064E\u0627\u0628\u064E","words_root":"\u0639 \u0630 \u0628 ","translate_indo":"azab"},{"_id":67604,"surah_id":52,"verse_id":18,"words_id":8,"words_ar":"\u0671\u0644\u0652\u062C\u064E\u062D\u0650\u064A\u0645\u0650","words_root":"\u062C \u062D \u0645 ","translate_indo":"neraka jahanam"}]},{"aya_id":4754,"aya_number":19,"aya_text":"\u0643\u064F\u0644\u064F\u0648\u0652\u0627 \u0648\u064E\u0627\u0634\u0652\u0631\u064E\u0628\u064F\u0648\u0652\u0627 \u0647\u064E\u0646\u0650\u064A\u0652\u06E4\u0626\u064B\u0627 \u06E2\u0628\u0650\u0645\u064E\u0627 \u0643\u064F\u0646\u0652\u062A\u064F\u0645\u0652 \u062A\u064E\u0639\u0652\u0645\u064E\u0644\u064F\u0648\u0652\u0646\u064E\u06D9  ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"(Dikatakan kepada mereka), \u201CMakan dan minumlah dengan rasa nikmat sebagai balasan dari apa yang telah kamu kerjakan.\u201D ","words":[{"_id":67605,"surah_id":52,"verse_id":19,"words_id":1,"words_ar":"\u0643\u064F\u0644\u064F\u0648\u0627\u06DF","words_root":"\u0627 \u0643 \u0644 ","translate_indo":"makanlah"},{"_id":67606,"surah_id":52,"verse_id":19,"words_id":2,"words_ar":"\u0648\u064E\u0671\u0634\u0652\u0631\u064E\u0628\u064F\u0648\u0627\u06DF","words_root":"\u0634 \u0631 \u0628 ","translate_indo":"dan minumlah"},{"_id":67607,"surah_id":52,"verse_id":19,"words_id":3,"words_ar":"\u0647\u064E\u0646\u0650\u064A\u0653\u0640\u0654\u064B\u06E2\u0627","words_root":"\u0647 \u0646 \u064A ","translate_indo":"dengan enak"},{"_id":67608,"surah_id":52,"verse_id":19,"words_id":4,"words_ar":"\u0628\u0650\u0645\u064E\u0627","words_root":"\u0628 \u0645 \u0627 ","translate_indo":"terhadap apa"},{"_id":67609,"surah_id":52,"verse_id":19,"words_id":5,"words_ar":"\u0643\u064F\u0646\u062A\u064F\u0645\u0652","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"adalah kamu"},{"_id":67610,"surah_id":52,"verse_id":19,"words_id":6,"words_ar":"\u062A\u064E\u0639\u0652\u0645\u064E\u0644\u064F\u0648\u0646\u064E","words_root":"\u0639 \u0645 \u0644 ","translate_indo":"kamu kerjakan"}]},{"aya_id":4755,"aya_number":20,"aya_text":"\u0645\u064F\u062A\u0651\u064E\u0643\u0650\u0640\u0655\u0650\u064A\u0652\u0646\u064E \u0639\u064E\u0644\u0670\u0649 \u0633\u064F\u0631\u064F\u0631\u064D \u0645\u0651\u064E\u0635\u0652\u0641\u064F\u0648\u0652\u0641\u064E\u0629\u064D\u06DA \u0648\u064E\u0632\u064E\u0648\u0651\u064E\u062C\u0652\u0646\u0670\u0647\u064F\u0645\u0652 \u0628\u0650\u062D\u064F\u0648\u0652\u0631\u064D \u0639\u0650\u064A\u0652\u0646\u064D","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Mereka bersandar di atas dipan-dipan yang tersusun dan Kami berikan kepada mereka pasangan bidadari yang bermata indah. ","words":[{"_id":67611,"surah_id":52,"verse_id":20,"words_id":1,"words_ar":"\u0645\u064F\u062A\u0651\u064E\u0643\u0650\u0640\u0654\u0650\u064A\u0646\u064E","words_root":"\u0648 \u0643 \u0627 ","translate_indo":"mereka bersandar"},{"_id":67612,"surah_id":52,"verse_id":20,"words_id":2,"words_ar":"\u0639\u064E\u0644\u064E\u0649\u0670","words_root":"\u0639 \u0644 \u064A ","translate_indo":"atas"},{"_id":67613,"surah_id":52,"verse_id":20,"words_id":3,"words_ar":"\u0633\u064F\u0631\u064F\u0631\u064D","words_root":"\u0633 \u0631 \u0631 ","translate_indo":"dipan"},{"_id":67614,"surah_id":52,"verse_id":20,"words_id":4,"words_ar":"\u0645\u0651\u064E\u0635\u0652\u0641\u064F\u0648\u0641\u064E\u0629\u064D","words_root":"\u0635 \u0641 \u0641 ","translate_indo":"berbaris/teratur"},{"_id":67615,"surah_id":52,"verse_id":20,"words_id":5,"words_ar":"\u0648\u064E\u0632\u064E\u0648\u0651\u064E\u062C\u0652\u0646\u064E\u0670\u0647\u064F\u0645","words_root":"\u0632 \u0648 \u062C ","translate_indo":"dan Kami jodohkan mereka"},{"_id":67616,"surah_id":52,"verse_id":20,"words_id":6,"words_ar":"\u0628\u0650\u062D\u064F\u0648\u0631\u064D","words_root":"\u062D \u0648 \u0631 ","translate_indo":"jelita/bidadari"},{"_id":67617,"surah_id":52,"verse_id":20,"words_id":7,"words_ar":"\u0639\u0650\u064A\u0646\u064D","words_root":"\u0639 \u064A \u0646 ","translate_indo":"mata"}]},{"aya_id":4756,"aya_number":21,"aya_text":"\u0648\u064E\u0627\u0644\u0651\u064E\u0630\u0650\u064A\u0652\u0646\u064E \u0627\u0670\u0645\u064E\u0646\u064F\u0648\u0652\u0627 \u0648\u064E\u0627\u062A\u0651\u064E\u0628\u064E\u0639\u064E\u062A\u0652\u0647\u064F\u0645\u0652 \u0630\u064F\u0631\u0651\u0650\u064A\u0651\u064E\u062A\u064F\u0647\u064F\u0645\u0652 \u0628\u0650\u0627\u0650\u064A\u0652\u0645\u064E\u0627\u0646\u064D \u0627\u064E\u0644\u0652\u062D\u064E\u0642\u0652\u0646\u064E\u0627 \u0628\u0650\u0647\u0650\u0645\u0652 \u0630\u064F\u0631\u0651\u0650\u064A\u0651\u064E\u062A\u064E\u0647\u064F\u0645\u0652 \u0648\u064E\u0645\u064E\u0627\u0653 \u0627\u064E\u0644\u064E\u062A\u0652\u0646\u0670\u0647\u064F\u0645\u0652 \u0645\u0650\u0651\u0646\u0652 \u0639\u064E\u0645\u064E\u0644\u0650\u0647\u0650\u0645\u0652 \u0645\u0650\u0651\u0646\u0652 \u0634\u064E\u064A\u0652\u0621\u064D\u06DA  \u0643\u064F\u0644\u0651\u064F \u0627\u0645\u0652\u0631\u0650\u0626\u064D \u06E2\u0628\u0650\u0645\u064E\u0627 \u0643\u064E\u0633\u064E\u0628\u064E \u0631\u064E\u0647\u0650\u064A\u0652\u0646\u064C ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Dan orang-orang yang beriman, beserta anak cucu mereka yang mengikuti mereka dalam keimanan, Kami pertemukan mereka dengan anak cucu mereka (di dalam surga), dan Kami tidak mengurangi sedikit pun pahala amal (kebajikan) mereka. Setiap orang terikat dengan apa yang dikerjakannya. ","words":[{"_id":67618,"surah_id":52,"verse_id":21,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E","words_root":"\u0627 \u0644 \u0644 \u0630 ","translate_indo":"dan orang-orang yang"},{"_id":67619,"surah_id":52,"verse_id":21,"words_id":2,"words_ar":"\u0621\u064E\u0627\u0645\u064E\u0646\u064F\u0648\u0627\u06DF","words_root":"\u0627 \u0645 \u0646 ","translate_indo":"beriman"},{"_id":67620,"surah_id":52,"verse_id":21,"words_id":3,"words_ar":"\u0648\u064E\u0671\u062A\u0651\u064E\u0628\u064E\u0639\u064E\u062A\u0652\u0647\u064F\u0645\u0652","words_root":"\u062A \u0628 \u0639 ","translate_indo":"dan mengikuti mereka"},{"_id":67621,"surah_id":52,"verse_id":21,"words_id":4,"words_ar":"\u0630\u064F\u0631\u0651\u0650\u064A\u0651\u064E\u062A\u064F\u0647\u064F\u0645","words_root":"\u0630 \u0631 \u0631 ","translate_indo":"anak cucu mereka"},{"_id":67622,"surah_id":52,"verse_id":21,"words_id":5,"words_ar":"\u0628\u0650\u0625\u0650\u064A\u0645\u064E\u0670\u0646\u064D","words_root":"\u0627 \u0645 \u0646 ","translate_indo":"dalam keimanan"},{"_id":67623,"surah_id":52,"verse_id":21,"words_id":6,"words_ar":"\u0623\u064E\u0644\u0652\u062D\u064E\u0642\u0652\u0646\u064E\u0627","words_root":"\u0644 \u062D \u0642 ","translate_indo":"Kami pertemukan"},{"_id":67624,"surah_id":52,"verse_id":21,"words_id":7,"words_ar":"\u0628\u0650\u0647\u0650\u0645\u0652","words_root":"\u0628 ","translate_indo":"dengan mereka"},{"_id":67625,"surah_id":52,"verse_id":21,"words_id":8,"words_ar":"\u0630\u064F\u0631\u0651\u0650\u064A\u0651\u064E\u062A\u064E\u0647\u064F\u0645\u0652","words_root":"\u0630 \u0631 \u0631 ","translate_indo":"anak cucu mereka"},{"_id":67626,"surah_id":52,"verse_id":21,"words_id":9,"words_ar":"\u0648\u064E\u0645\u064E\u0627\u0653","words_root":"\u0645 \u0627 ","translate_indo":"dan tidak"},{"_id":67627,"surah_id":52,"verse_id":21,"words_id":10,"words_ar":"\u0623\u064E\u0644\u064E\u062A\u0652\u0646\u064E\u0670\u0647\u064F\u0645","words_root":"\u0627 \u0644 \u062A ","translate_indo":"Kami mengurangi mereka"},{"_id":67628,"surah_id":52,"verse_id":21,"words_id":11,"words_ar":"\u0645\u0651\u0650\u0646\u0652","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67629,"surah_id":52,"verse_id":21,"words_id":12,"words_ar":"\u0639\u064E\u0645\u064E\u0644\u0650\u0647\u0650\u0645","words_root":"\u0639 \u0645 \u0644 ","translate_indo":"amal perbuatan mereka"},{"_id":67630,"surah_id":52,"verse_id":21,"words_id":13,"words_ar":"\u0645\u0651\u0650\u0646","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67631,"surah_id":52,"verse_id":21,"words_id":14,"words_ar":"\u0634\u064E\u0649\u0652\u0621\u064D","words_root":"\u0634 \u064A \u0627 ","translate_indo":"sedikit pun"},{"_id":67632,"surah_id":52,"verse_id":21,"words_id":15,"words_ar":"\u0643\u064F\u0644\u0651\u064F","words_root":"\u0643 \u0644 \u0644 ","translate_indo":"tiap-tiap"},{"_id":67633,"surah_id":52,"verse_id":21,"words_id":16,"words_ar":"\u0671\u0645\u0652\u0631\u0650\u0626\u064D\u06ED","words_root":"\u0645 \u0631 \u0627 ","translate_indo":"seseorang"},{"_id":67634,"surah_id":52,"verse_id":21,"words_id":17,"words_ar":"\u0628\u0650\u0645\u064E\u0627","words_root":"\u0628 \u0645 \u0627 ","translate_indo":"dengan apa yang"},{"_id":67635,"surah_id":52,"verse_id":21,"words_id":18,"words_ar":"\u0643\u064E\u0633\u064E\u0628\u064E","words_root":"\u0643 \u0633 \u0628 ","translate_indo":"ia kerjakan"},{"_id":67636,"surah_id":52,"verse_id":21,"words_id":19,"words_ar":"\u0631\u064E\u0647\u0650\u064A\u0646\u064C","words_root":"\u0631 \u0647 \u0646 ","translate_indo":"terikat/tergantung"}]},{"aya_id":4757,"aya_number":22,"aya_text":"\u0648\u064E\u0627\u064E\u0645\u0652\u062F\u064E\u062F\u0652\u0646\u0670\u0647\u064F\u0645\u0652 \u0628\u0650\u0641\u064E\u0627\u0643\u0650\u0647\u064E\u0629\u064D \u0648\u0651\u064E\u0644\u064E\u062D\u0652\u0645\u064D \u0645\u0650\u0651\u0645\u0651\u064E\u0627 \u064A\u064E\u0634\u0652\u062A\u064E\u0647\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Dan Kami berikan kepada mereka tambahan berupa buah-buahan dan daging dari segala jenis yang mereka ingini. ","words":[{"_id":67637,"surah_id":52,"verse_id":22,"words_id":1,"words_ar":"\u0648\u064E\u0623\u064E\u0645\u0652\u062F\u064E\u062F\u0652\u0646\u064E\u0670\u0647\u064F\u0645","words_root":"\u0645 \u062F \u062F ","translate_indo":"dan Kami tambah mereka"},{"_id":67638,"surah_id":52,"verse_id":22,"words_id":2,"words_ar":"\u0628\u0650\u0641\u064E\u0670\u0643\u0650\u0647\u064E\u0629\u064D","words_root":"\u0641 \u0643 \u0647 ","translate_indo":"dengan buah-buahan"},{"_id":67639,"surah_id":52,"verse_id":22,"words_id":3,"words_ar":"\u0648\u064E\u0644\u064E\u062D\u0652\u0645\u064D","words_root":"\u0644 \u062D \u0645 ","translate_indo":"dan daging"},{"_id":67640,"surah_id":52,"verse_id":22,"words_id":4,"words_ar":"\u0645\u0651\u0650\u0645\u0651\u064E\u0627","words_root":"\u0645 \u0645 \u0627 ","translate_indo":"dari apa"},{"_id":67641,"surah_id":52,"verse_id":22,"words_id":5,"words_ar":"\u064A\u064E\u0634\u0652\u062A\u064E\u0647\u064F\u0648\u0646\u064E","words_root":"\u0634 \u0647 \u0648 ","translate_indo":"mereka ingini"}]},{"aya_id":4758,"aya_number":23,"aya_text":"\u064A\u064E\u062A\u064E\u0646\u064E\u0627\u0632\u064E\u0639\u064F\u0648\u0652\u0646\u064E \u0641\u0650\u064A\u0652\u0647\u064E\u0627 \u0643\u064E\u0623\u0652\u0633\u064B\u0627 \u0644\u0651\u064E\u0627 \u0644\u064E\u063A\u0652\u0648\u064C \u0641\u0650\u064A\u0652\u0647\u064E\u0627 \u0648\u064E\u0644\u064E\u0627 \u062A\u064E\u0623\u0652\u062B\u0650\u064A\u0652\u0645\u064C ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"(Di dalam surga itu) mereka saling mengulurkan gelas yang isinya tidak (menimbulkan) ucapan yang tidak berfaedah ataupun perbuatan dosa. ","words":[{"_id":67642,"surah_id":52,"verse_id":23,"words_id":1,"words_ar":"\u064A\u064E\u062A\u064E\u0646\u064E\u0670\u0632\u064E\u0639\u064F\u0648\u0646\u064E","words_root":"\u0646 \u0632 \u0639 ","translate_indo":"mereka saling mengedarkan"},{"_id":67643,"surah_id":52,"verse_id":23,"words_id":2,"words_ar":"\u0641\u0650\u064A\u0647\u064E\u0627","words_root":"\u0641 \u064A ","translate_indo":"didalamnya"},{"_id":67644,"surah_id":52,"verse_id":23,"words_id":3,"words_ar":"\u0643\u064E\u0623\u0652\u0633\u064B\u0627","words_root":"\u0643 \u0627 \u0633 ","translate_indo":"piala-piala"},{"_id":67645,"surah_id":52,"verse_id":23,"words_id":4,"words_ar":"\u0644\u0651\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak ada"},{"_id":67646,"surah_id":52,"verse_id":23,"words_id":5,"words_ar":"\u0644\u064E\u063A\u0652\u0648\u064C","words_root":"\u0644 \u063A \u0648 ","translate_indo":"sesuatu yang sia-sia"},{"_id":67647,"surah_id":52,"verse_id":23,"words_id":6,"words_ar":"\u0641\u0650\u064A\u0647\u064E\u0627","words_root":"\u0641 \u064A ","translate_indo":"didalamnya"},{"_id":67648,"surah_id":52,"verse_id":23,"words_id":7,"words_ar":"\u0648\u064E\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"dan tidak ada"},{"_id":67649,"surah_id":52,"verse_id":23,"words_id":8,"words_ar":"\u062A\u064E\u0623\u0652\u062B\u0650\u064A\u0645\u064C","words_root":"\u0627 \u062B \u0645 ","translate_indo":"perbuatan dosa"}]},{"aya_id":4759,"aya_number":24,"aya_text":"\u0648\u064E\u064A\u064E\u0637\u064F\u0648\u0652\u0641\u064F \u0639\u064E\u0644\u064E\u064A\u0652\u0647\u0650\u0645\u0652 \u063A\u0650\u0644\u0652\u0645\u064E\u0627\u0646\u064C \u0644\u0651\u064E\u0647\u064F\u0645\u0652 \u0643\u064E\u0627\u064E\u0646\u0651\u064E\u0647\u064F\u0645\u0652 \u0644\u064F\u0624\u0652\u0644\u064F\u0624\u064C \u0645\u0651\u064E\u0643\u0652\u0646\u064F\u0648\u0652\u0646\u064C\u06DA  ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Dan di sekitar mereka ada anak-anak muda yang berkeliling untuk (melayani) mereka, seakan-akan mereka itu mutiara yang tersimpan. ","words":[{"_id":67650,"surah_id":52,"verse_id":24,"words_id":1,"words_ar":"\u0648\u064E\u064A\u064E\u0637\u064F\u0648\u0641\u064F","words_root":"\u0637 \u0648 \u0641 ","translate_indo":"dan berkeliling"},{"_id":67651,"surah_id":52,"verse_id":24,"words_id":2,"words_ar":"\u0639\u064E\u0644\u064E\u064A\u0652\u0647\u0650\u0645\u0652","words_root":"\u0639 \u0644 \u064A ","translate_indo":"atas mereka"},{"_id":67652,"surah_id":52,"verse_id":24,"words_id":3,"words_ar":"\u063A\u0650\u0644\u0652\u0645\u064E\u0627\u0646\u064C","words_root":"\u063A \u0644 \u0645 ","translate_indo":"anak-anak muda"},{"_id":67653,"surah_id":52,"verse_id":24,"words_id":4,"words_ar":"\u0644\u0651\u064E\u0647\u064F\u0645\u0652","words_root":"\u0644 ","translate_indo":"untuk mereka"},{"_id":67654,"surah_id":52,"verse_id":24,"words_id":5,"words_ar":"\u0643\u064E\u0623\u064E\u0646\u0651\u064E\u0647\u064F\u0645\u0652","words_root":"\u0643 \u0627 \u0646 ","translate_indo":"seakan-akan mereka"},{"_id":67655,"surah_id":52,"verse_id":24,"words_id":6,"words_ar":"\u0644\u064F\u0624\u0652\u0644\u064F\u0624\u064C","words_root":"\u0644 \u0627 \u0644 \u0627 ","translate_indo":"mutiara"},{"_id":67656,"surah_id":52,"verse_id":24,"words_id":7,"words_ar":"\u0645\u0651\u064E\u0643\u0652\u0646\u064F\u0648\u0646\u064C","words_root":"\u0643 \u0646 \u0646 ","translate_indo":"tersimpan"}]},{"aya_id":4760,"aya_number":25,"aya_text":"\u0648\u064E\u0627\u064E\u0642\u0652\u0628\u064E\u0644\u064E \u0628\u064E\u0639\u0652\u0636\u064F\u0647\u064F\u0645\u0652 \u0639\u064E\u0644\u0670\u0649 \u0628\u064E\u0639\u0652\u0636\u064D \u064A\u0651\u064E\u062A\u064E\u0633\u064E\u0627\u06E4\u0621\u064E\u0644\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Dan sebagian mereka berhadap-hadapan satu sama lain saling bertegur sapa. ","words":[{"_id":67657,"surah_id":52,"verse_id":25,"words_id":1,"words_ar":"\u0648\u064E\u0623\u064E\u0642\u0652\u0628\u064E\u0644\u064E","words_root":"\u0642 \u0628 \u0644 ","translate_indo":"dan menghadap"},{"_id":67658,"surah_id":52,"verse_id":25,"words_id":2,"words_ar":"\u0628\u064E\u0639\u0652\u0636\u064F\u0647\u064F\u0645\u0652","words_root":"\u0628 \u0639 \u0636 ","translate_indo":"sebagian mereka"},{"_id":67659,"surah_id":52,"verse_id":25,"words_id":3,"words_ar":"\u0639\u064E\u0644\u064E\u0649\u0670","words_root":"\u0639 \u0644 \u064A ","translate_indo":"atas"},{"_id":67660,"surah_id":52,"verse_id":25,"words_id":4,"words_ar":"\u0628\u064E\u0639\u0652\u0636\u064D","words_root":"\u0628 \u0639 \u0636 ","translate_indo":"sebagian"},{"_id":67661,"surah_id":52,"verse_id":25,"words_id":5,"words_ar":"\u064A\u064E\u062A\u064E\u0633\u064E\u0627\u0653\u0621\u064E\u0644\u064F\u0648\u0646\u064E","words_root":"\u0633 \u0627 \u0644 ","translate_indo":"mereka saling tanya menanya"}]},{"aya_id":4761,"aya_number":26,"aya_text":"\u0642\u064E\u0627\u0644\u064F\u0648\u0652\u0653\u0627 \u0627\u0650\u0646\u0651\u064E\u0627 \u0643\u064F\u0646\u0651\u064E\u0627 \u0642\u064E\u0628\u0652\u0644\u064F \u0641\u0650\u064A\u0652\u0653 \u0627\u064E\u0647\u0652\u0644\u0650\u0646\u064E\u0627 \u0645\u064F\u0634\u0652\u0641\u0650\u0642\u0650\u064A\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Mereka berkata, \u201CSesungguhnya kami dahulu, sewaktu berada di tengah-tengah keluarga kami merasa takut (akan diazab). ","words":[{"_id":67662,"surah_id":52,"verse_id":26,"words_id":1,"words_ar":"\u0642\u064E\u0627\u0644\u064F\u0648\u0653\u0627\u06DF","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"mereka berkata"},{"_id":67663,"surah_id":52,"verse_id":26,"words_id":2,"words_ar":"\u0625\u0650\u0646\u0651\u064E\u0627","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya kami"},{"_id":67664,"surah_id":52,"verse_id":26,"words_id":3,"words_ar":"\u0643\u064F\u0646\u0651\u064E\u0627","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"adalah kami"},{"_id":67665,"surah_id":52,"verse_id":26,"words_id":4,"words_ar":"\u0642\u064E\u0628\u0652\u0644\u064F","words_root":"\u0642 \u0628 \u0644 ","translate_indo":"dahulu"},{"_id":67666,"surah_id":52,"verse_id":26,"words_id":5,"words_ar":"\u0641\u0650\u0649\u0653","words_root":"\u0641 \u064A ","translate_indo":"dalam"},{"_id":67667,"surah_id":52,"verse_id":26,"words_id":6,"words_ar":"\u0623\u064E\u0647\u0652\u0644\u0650\u0646\u064E\u0627","words_root":"\u0627 \u0647 \u0644 ","translate_indo":"keluarga kami"},{"_id":67668,"surah_id":52,"verse_id":26,"words_id":7,"words_ar":"\u0645\u064F\u0634\u0652\u0641\u0650\u0642\u0650\u064A\u0646\u064E","words_root":"\u0634 \u0641 \u0642 ","translate_indo":"orang-orang yang takut"}]},{"aya_id":4762,"aya_number":27,"aya_text":"\u0641\u064E\u0645\u064E\u0646\u0651\u064E \u0627\u0644\u0644\u0651\u0670\u0647\u064F \u0639\u064E\u0644\u064E\u064A\u0652\u0646\u064E\u0627 \u0648\u064E\u0648\u064E\u0642\u0670\u0649\u0646\u064E\u0627 \u0639\u064E\u0630\u064E\u0627\u0628\u064E \u0627\u0644\u0633\u0651\u064E\u0645\u064F\u0648\u0652\u0645\u0650 ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Maka Allah memberikan karunia kepada kami dan memelihara kami dari azab neraka. ","words":[{"_id":67669,"surah_id":52,"verse_id":27,"words_id":1,"words_ar":"\u0641\u064E\u0645\u064E\u0646\u0651\u064E","words_root":"\u0645 \u0646 \u0646 ","translate_indo":"maka memberi karunia"},{"_id":67670,"surah_id":52,"verse_id":27,"words_id":2,"words_ar":"\u0671\u0644\u0644\u0651\u064E\u0647\u064F","words_root":"\u0627 \u0644 \u0647 ","translate_indo":"Allah"},{"_id":67671,"surah_id":52,"verse_id":27,"words_id":3,"words_ar":"\u0639\u064E\u0644\u064E\u064A\u0652\u0646\u064E\u0627","words_root":"\u0639 \u0644 \u064A ","translate_indo":"atas kami"},{"_id":67672,"surah_id":52,"verse_id":27,"words_id":4,"words_ar":"\u0648\u064E\u0648\u064E\u0642\u064E\u0649\u0670\u0646\u064E\u0627","words_root":"\u0648 \u0642 \u064A ","translate_indo":"dan Dia memelihara kami"},{"_id":67673,"surah_id":52,"verse_id":27,"words_id":5,"words_ar":"\u0639\u064E\u0630\u064E\u0627\u0628\u064E","words_root":"\u0639 \u0630 \u0628 ","translate_indo":"azab"},{"_id":67674,"surah_id":52,"verse_id":27,"words_id":6,"words_ar":"\u0671\u0644\u0633\u0651\u064E\u0645\u064F\u0648\u0645\u0650","words_root":"\u0633 \u0645 \u0645 ","translate_indo":"sangat panas"}]},{"aya_id":4763,"aya_number":28,"aya_text":"\u0627\u0650\u0646\u0651\u064E\u0627 \u0643\u064F\u0646\u0651\u064E\u0627 \u0645\u0650\u0646\u0652 \u0642\u064E\u0628\u0652\u0644\u064F \u0646\u064E\u062F\u0652\u0639\u064F\u0648\u0652\u0647\u064F\u06D7 \u0627\u0650\u0646\u0651\u064E\u0647\u0657 \u0647\u064F\u0648\u064E \u0627\u0644\u0652\u0628\u064E\u0631\u0651\u064F \u0627\u0644\u0631\u0651\u064E\u062D\u0650\u064A\u0652\u0645\u064F ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Sesungguhnya kami menyembah-Nya sejak dahulu. Dialah Yang Maha Melimpahkan Kebaikan, Maha Penyayang.\u201D ","words":[{"_id":67675,"surah_id":52,"verse_id":28,"words_id":1,"words_ar":"\u0625\u0650\u0646\u0651\u064E\u0627","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya kami"},{"_id":67676,"surah_id":52,"verse_id":28,"words_id":2,"words_ar":"\u0643\u064F\u0646\u0651\u064E\u0627","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"adalah kami"},{"_id":67677,"surah_id":52,"verse_id":28,"words_id":3,"words_ar":"\u0645\u0650\u0646","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67678,"surah_id":52,"verse_id":28,"words_id":4,"words_ar":"\u0642\u064E\u0628\u0652\u0644\u064F","words_root":"\u0642 \u0628 \u0644 ","translate_indo":"sebelum"},{"_id":67679,"surah_id":52,"verse_id":28,"words_id":5,"words_ar":"\u0646\u064E\u062F\u0652\u0639\u064F\u0648\u0647\u064F","words_root":"\u062F \u0639 \u0648 ","translate_indo":"kami menyembah-Nya"},{"_id":67680,"surah_id":52,"verse_id":28,"words_id":6,"words_ar":"\u0625\u0650\u0646\u0651\u064E\u0647\u064F\u06E5","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"sesungguhnya Dia"},{"_id":67681,"surah_id":52,"verse_id":28,"words_id":7,"words_ar":"\u0647\u064F\u0648\u064E","words_root":"\u0647 \u0648 ","translate_indo":"Dia"},{"_id":67682,"surah_id":52,"verse_id":28,"words_id":8,"words_ar":"\u0671\u0644\u0652\u0628\u064E\u0631\u0651\u064F","words_root":"\u0628 \u0631 \u0631 ","translate_indo":"Yang Melimpahkan Kebaikan"},{"_id":67683,"surah_id":52,"verse_id":28,"words_id":9,"words_ar":"\u0671\u0644\u0631\u0651\u064E\u062D\u0650\u064A\u0645\u064F","words_root":"\u0631 \u062D \u0645 ","translate_indo":"Maha Penyayang"}]},{"aya_id":4764,"aya_number":29,"aya_text":"\u0641\u064E\u0630\u064E\u0643\u0651\u0650\u0631\u0652 \u0641\u064E\u0645\u064E\u0627\u0653 \u0627\u064E\u0646\u0652\u062A\u064E \u0628\u0650\u0646\u0650\u0639\u0652\u0645\u064E\u062A\u0650 \u0631\u064E\u0628\u0651\u0650\u0643\u064E \u0628\u0650\u0643\u064E\u0627\u0647\u0650\u0646\u064D \u0648\u0651\u064E\u0644\u064E\u0627 \u0645\u064E\u062C\u0652\u0646\u064F\u0648\u0652\u0646\u064D\u06D7 ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Maka peringatkanlah, karena dengan nikmat Tuhanmu engkau (Muhammad) bukanlah seorang tukang tenung dan bukan pula orang gila.","words":[{"_id":67684,"surah_id":52,"verse_id":29,"words_id":1,"words_ar":"\u0641\u064E\u0630\u064E\u0643\u0651\u0650\u0631\u0652","words_root":"\u0630 \u0643 \u0631 ","translate_indo":"maka berilah peringatan"},{"_id":67685,"surah_id":52,"verse_id":29,"words_id":2,"words_ar":"\u0641\u064E\u0645\u064E\u0627\u0653","words_root":"\u0645 \u0627 ","translate_indo":"maka tidaklah"},{"_id":67686,"surah_id":52,"verse_id":29,"words_id":3,"words_ar":"\u0623\u064E\u0646\u062A\u064E","words_root":"\u0627 \u0646 \u062A ","translate_indo":"kamu"},{"_id":67687,"surah_id":52,"verse_id":29,"words_id":4,"words_ar":"\u0628\u0650\u0646\u0650\u0639\u0652\u0645\u064E\u062A\u0650","words_root":"\u0646 \u0639 \u0645 ","translate_indo":"dengan nikmat"},{"_id":67688,"surah_id":52,"verse_id":29,"words_id":5,"words_ar":"\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhanmu"},{"_id":67689,"surah_id":52,"verse_id":29,"words_id":6,"words_ar":"\u0628\u0650\u0643\u064E\u0627\u0647\u0650\u0646\u064D","words_root":"\u0643 \u0647 \u0646 ","translate_indo":"dengan dukun/tukang tenung"},{"_id":67690,"surah_id":52,"verse_id":29,"words_id":7,"words_ar":"\u0648\u064E\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"dan tidak"},{"_id":67691,"surah_id":52,"verse_id":29,"words_id":8,"words_ar":"\u0645\u064E\u062C\u0652\u0646\u064F\u0648\u0646\u064D","words_root":"\u062C \u0646 \u0646 ","translate_indo":"seorang gila"}]},{"aya_id":4765,"aya_number":30,"aya_text":"\u0627\u064E\u0645\u0652 \u064A\u064E\u0642\u064F\u0648\u0652\u0644\u064F\u0648\u0652\u0646\u064E \u0634\u064E\u0627\u0639\u0650\u0631\u064C \u0646\u0651\u064E\u062A\u064E\u0631\u064E\u0628\u0651\u064E\u0635\u064F \u0628\u0650\u0647\u0656 \u0631\u064E\u064A\u0652\u0628\u064E \u0627\u0644\u0652\u0645\u064E\u0646\u064F\u0648\u0652\u0646\u0650 ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Bahkan mereka berkata, \u201CDia adalah seorang penyair yang kami tunggu-tunggu kecelakaan menimpanya.\u201D ","words":[{"_id":67692,"surah_id":52,"verse_id":30,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67693,"surah_id":52,"verse_id":30,"words_id":2,"words_ar":"\u064A\u064E\u0642\u064F\u0648\u0644\u064F\u0648\u0646\u064E","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"mereka mengatakan"},{"_id":67694,"surah_id":52,"verse_id":30,"words_id":3,"words_ar":"\u0634\u064E\u0627\u0639\u0650\u0631\u064C","words_root":"\u0634 \u0639 \u0631 ","translate_indo":"seorang penyair"},{"_id":67695,"surah_id":52,"verse_id":30,"words_id":4,"words_ar":"\u0646\u0651\u064E\u062A\u064E\u0631\u064E\u0628\u0651\u064E\u0635\u064F","words_root":"\u0631 \u0628 \u0635 ","translate_indo":"kita tunggu-tunggu"},{"_id":67696,"surah_id":52,"verse_id":30,"words_id":5,"words_ar":"\u0628\u0650\u0647\u0650\u06E6","words_root":"\u0628 ","translate_indo":"dengannya"},{"_id":67697,"surah_id":52,"verse_id":30,"words_id":6,"words_ar":"\u0631\u064E\u064A\u0652\u0628\u064E","words_root":"\u0631 \u064A \u0628 ","translate_indo":"ragu-ragu"},{"_id":67698,"surah_id":52,"verse_id":30,"words_id":7,"words_ar":"\u0671\u0644\u0652\u0645\u064E\u0646\u064F\u0648\u0646\u0650","words_root":"\u0645 \u0646 \u0646 ","translate_indo":"zaman/masa"}]},{"aya_id":4766,"aya_number":31,"aya_text":"\u0642\u064F\u0644\u0652 \u062A\u064E\u0631\u064E\u0628\u0651\u064E\u0635\u064F\u0648\u0652\u0627 \u0641\u064E\u0627\u0650\u0646\u0651\u0650\u064A\u0652 \u0645\u064E\u0639\u064E\u0643\u064F\u0645\u0652 \u0645\u0650\u0651\u0646\u064E \u0627\u0644\u0652\u0645\u064F\u062A\u064E\u0631\u064E\u0628\u0651\u0650\u0635\u0650\u064A\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":524,"translation_aya_text":"Katakanlah (Muhammad), \u201CTunggulah! Sesungguhnya aku pun termasuk orang yang sedang menunggu bersama kamu.\u201D ","words":[{"_id":67699,"surah_id":52,"verse_id":31,"words_id":1,"words_ar":"\u0642\u064F\u0644\u0652","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"katakanlah"},{"_id":67700,"surah_id":52,"verse_id":31,"words_id":2,"words_ar":"\u062A\u064E\u0631\u064E\u0628\u0651\u064E\u0635\u064F\u0648\u0627\u06DF","words_root":"\u0631 \u0628 \u0635 ","translate_indo":"tunggulah"},{"_id":67701,"surah_id":52,"verse_id":31,"words_id":3,"words_ar":"\u0641\u064E\u0625\u0650\u0646\u0651\u0650\u0649","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"maka sesungguhnya aku"},{"_id":67702,"surah_id":52,"verse_id":31,"words_id":4,"words_ar":"\u0645\u064E\u0639\u064E\u0643\u064F\u0645","words_root":"\u0645 \u0639 ","translate_indo":"bersamamu"},{"_id":67703,"surah_id":52,"verse_id":31,"words_id":5,"words_ar":"\u0645\u0651\u0650\u0646\u064E","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67704,"surah_id":52,"verse_id":31,"words_id":6,"words_ar":"\u0671\u0644\u0652\u0645\u064F\u062A\u064E\u0631\u064E\u0628\u0651\u0650\u0635\u0650\u064A\u0646\u064E","words_root":"\u0631 \u0628 \u0635 ","translate_indo":"orang-orang yanng menunggu"}]},{"aya_id":4767,"aya_number":32,"aya_text":"\u0627\u064E\u0645\u0652 \u062A\u064E\u0623\u0652\u0645\u064F\u0631\u064F\u0647\u064F\u0645\u0652 \u0627\u064E\u062D\u0652\u0644\u064E\u0627\u0645\u064F\u0647\u064F\u0645\u0652 \u0628\u0650\u0647\u0670\u0630\u064E\u0627\u0653 \u0627\u064E\u0645\u0652 \u0647\u064F\u0645\u0652 \u0642\u064E\u0648\u0652\u0645\u064C \u0637\u064E\u0627\u063A\u064F\u0648\u0652\u0646\u064E\u06DA ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Apakah mereka diperintah oleh pikiran-pikiran mereka untuk mengucapkan (tuduhan-tuduhan) ini ataukah mereka kaum yang melampaui batas?","words":[{"_id":67705,"surah_id":52,"verse_id":32,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67706,"surah_id":52,"verse_id":32,"words_id":2,"words_ar":"\u062A\u064E\u0623\u0652\u0645\u064F\u0631\u064F\u0647\u064F\u0645\u0652","words_root":"\u0627 \u0645 \u0631 ","translate_indo":"memerintahkan mereka"},{"_id":67707,"surah_id":52,"verse_id":32,"words_id":3,"words_ar":"\u0623\u064E\u062D\u0652\u0644\u064E\u0670\u0645\u064F\u0647\u064F\u0645","words_root":"\u062D \u0644 \u0645 ","translate_indo":"pikiran-pikiran mereka"},{"_id":67708,"surah_id":52,"verse_id":32,"words_id":4,"words_ar":"\u0628\u0650\u0647\u064E\u0670\u0630\u064E\u0627\u0653","words_root":"\u0647 \u0627 \u0630 ","translate_indo":"dengan ini"},{"_id":67709,"surah_id":52,"verse_id":32,"words_id":5,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67710,"surah_id":52,"verse_id":32,"words_id":6,"words_ar":"\u0647\u064F\u0645\u0652","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67711,"surah_id":52,"verse_id":32,"words_id":7,"words_ar":"\u0642\u064E\u0648\u0652\u0645\u064C","words_root":"\u0642 \u0648 \u0645 ","translate_indo":"kaum"},{"_id":67712,"surah_id":52,"verse_id":32,"words_id":8,"words_ar":"\u0637\u064E\u0627\u063A\u064F\u0648\u0646\u064E","words_root":"\u0637 \u063A \u0648 ","translate_indo":"melampaui batas"}]},{"aya_id":4768,"aya_number":33,"aya_text":"\u0627\u064E\u0645\u0652 \u064A\u064E\u0642\u064F\u0648\u0652\u0644\u064F\u0648\u0652\u0646\u064E \u062A\u064E\u0642\u064E\u0648\u0651\u064E\u0644\u064E\u0647\u0657\u06DA \u0628\u064E\u0644\u0652 \u0644\u0651\u064E\u0627 \u064A\u064F\u0624\u0652\u0645\u0650\u0646\u064F\u0648\u0652\u0646\u064E\u06DA ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah mereka berkata, \u201CDia (Muhammad) mereka-rekanya.\u201D Tidak! Merekalah yang tidak beriman. ","words":[{"_id":67713,"surah_id":52,"verse_id":33,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67714,"surah_id":52,"verse_id":33,"words_id":2,"words_ar":"\u064A\u064E\u0642\u064F\u0648\u0644\u064F\u0648\u0646\u064E","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"mereka mengatakan"},{"_id":67715,"surah_id":52,"verse_id":33,"words_id":3,"words_ar":"\u062A\u064E\u0642\u064E\u0648\u0651\u064E\u0644\u064E\u0647\u064F\u06E5","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"ia mengada-adakannya"},{"_id":67716,"surah_id":52,"verse_id":33,"words_id":4,"words_ar":"\u0628\u064E\u0644","words_root":"\u0628 \u0644 ","translate_indo":"bahkan"},{"_id":67717,"surah_id":52,"verse_id":33,"words_id":5,"words_ar":"\u0644\u0651\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67718,"surah_id":52,"verse_id":33,"words_id":6,"words_ar":"\u064A\u064F\u0624\u0652\u0645\u0650\u0646\u064F\u0648\u0646\u064E","words_root":"\u0627 \u0645 \u0646 ","translate_indo":"mereka tidak beriman"}]},{"aya_id":4769,"aya_number":34,"aya_text":"\u0641\u064E\u0644\u0652\u064A\u064E\u0623\u0652\u062A\u064F\u0648\u0652\u0627 \u0628\u0650\u062D\u064E\u062F\u0650\u064A\u0652\u062B\u064D \u0645\u0651\u0650\u062B\u0652\u0644\u0650\u0647\u0656\u0653 \u0627\u0650\u0646\u0652 \u0643\u064E\u0627\u0646\u064F\u0648\u0652\u0627 \u0635\u0670\u062F\u0650\u0642\u0650\u064A\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Maka cobalah mereka membuat yang semisal dengannya (Al-Qur\u0027an) jika mereka orang-orang yang benar. ","words":[{"_id":67719,"surah_id":52,"verse_id":34,"words_id":1,"words_ar":"\u0641\u064E\u0644\u0652\u064A\u064E\u0623\u0652\u062A\u064F\u0648\u0627\u06DF","words_root":"\u0627 \u062A \u064A ","translate_indo":"maka hendaklah mereka mendatangkan"},{"_id":67720,"surah_id":52,"verse_id":34,"words_id":2,"words_ar":"\u0628\u0650\u062D\u064E\u062F\u0650\u064A\u062B\u064D","words_root":"\u062D \u062F \u062B ","translate_indo":"dengan perkataan"},{"_id":67721,"surah_id":52,"verse_id":34,"words_id":3,"words_ar":"\u0645\u0651\u0650\u062B\u0652\u0644\u0650\u0647\u0650\u06E6\u0653","words_root":"\u0645 \u062B \u0644 ","translate_indo":"serupa dengannya"},{"_id":67722,"surah_id":52,"verse_id":34,"words_id":4,"words_ar":"\u0625\u0650\u0646","words_root":"\u0627 \u0646 ","translate_indo":"jika"},{"_id":67723,"surah_id":52,"verse_id":34,"words_id":5,"words_ar":"\u0643\u064E\u0627\u0646\u064F\u0648\u0627\u06DF","words_root":"\u0643 \u0648 \u0646 ","translate_indo":"mereka adalah"},{"_id":67724,"surah_id":52,"verse_id":34,"words_id":6,"words_ar":"\u0635\u064E\u0670\u062F\u0650\u0642\u0650\u064A\u0646\u064E","words_root":"\u0635 \u062F \u0642 ","translate_indo":"orang-orang yang benar"}]},{"aya_id":4770,"aya_number":35,"aya_text":"\u0627\u064E\u0645\u0652 \u062E\u064F\u0644\u0650\u0642\u064F\u0648\u0652\u0627 \u0645\u0650\u0646\u0652 \u063A\u064E\u064A\u0652\u0631\u0650 \u0634\u064E\u064A\u0652\u0621\u064D \u0627\u064E\u0645\u0652 \u0647\u064F\u0645\u064F \u0627\u0644\u0652\u062E\u064E\u0627\u0644\u0650\u0642\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Atau apakah mereka tercipta tanpa asal-usul ataukah mereka yang menciptakan (diri mereka sendiri)?","words":[{"_id":67725,"surah_id":52,"verse_id":35,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67726,"surah_id":52,"verse_id":35,"words_id":2,"words_ar":"\u062E\u064F\u0644\u0650\u0642\u064F\u0648\u0627\u06DF","words_root":"\u062E \u0644 \u0642 ","translate_indo":"mereka diciptakan"},{"_id":67727,"surah_id":52,"verse_id":35,"words_id":3,"words_ar":"\u0645\u0650\u0646\u0652","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67728,"surah_id":52,"verse_id":35,"words_id":4,"words_ar":"\u063A\u064E\u064A\u0652\u0631\u0650","words_root":"\u063A \u064A \u0631 ","translate_indo":"selain"},{"_id":67729,"surah_id":52,"verse_id":35,"words_id":5,"words_ar":"\u0634\u064E\u0649\u0652\u0621\u064D","words_root":"\u0634 \u064A \u0627 ","translate_indo":"sesuatu"},{"_id":67730,"surah_id":52,"verse_id":35,"words_id":6,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67731,"surah_id":52,"verse_id":35,"words_id":7,"words_ar":"\u0647\u064F\u0645\u064F","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67732,"surah_id":52,"verse_id":35,"words_id":8,"words_ar":"\u0671\u0644\u0652\u062E\u064E\u0670\u0644\u0650\u0642\u064F\u0648\u0646\u064E","words_root":"\u062E \u0644 \u0642 ","translate_indo":"yang menciptakan"}]},{"aya_id":4771,"aya_number":36,"aya_text":"\u0627\u064E\u0645\u0652 \u062E\u064E\u0644\u064E\u0642\u064F\u0648\u0627 \u0627\u0644\u0633\u0651\u064E\u0645\u0670\u0648\u0670\u062A\u0650 \u0648\u064E\u0627\u0644\u0652\u0627\u064E\u0631\u0652\u0636\u064E\u06DA \u0628\u064E\u0644\u0652 \u0644\u0651\u064E\u0627 \u064A\u064F\u0648\u0652\u0642\u0650\u0646\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah mereka telah menciptakan langit dan bumi? Sebenarnya mereka tidak meyakini (apa yang mereka katakan).","words":[{"_id":67733,"surah_id":52,"verse_id":36,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67734,"surah_id":52,"verse_id":36,"words_id":2,"words_ar":"\u062E\u064E\u0644\u064E\u0642\u064F\u0648\u0627\u06DF","words_root":"\u062E \u0644 \u0642 ","translate_indo":"mereka menciptakan"},{"_id":67735,"surah_id":52,"verse_id":36,"words_id":3,"words_ar":"\u0671\u0644\u0633\u0651\u064E\u0645\u064E\u0670\u0648\u064E\u0670\u062A\u0650","words_root":"\u0633 \u0645 \u0648 ","translate_indo":"langit"},{"_id":67736,"surah_id":52,"verse_id":36,"words_id":4,"words_ar":"\u0648\u064E\u0671\u0644\u0652\u0623\u064E\u0631\u0652\u0636\u064E","words_root":"\u0627 \u0631 \u0636 ","translate_indo":"dan bumi"},{"_id":67737,"surah_id":52,"verse_id":36,"words_id":5,"words_ar":"\u0628\u064E\u0644","words_root":"\u0628 \u0644 ","translate_indo":"tetapi"},{"_id":67738,"surah_id":52,"verse_id":36,"words_id":6,"words_ar":"\u0644\u0651\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67739,"surah_id":52,"verse_id":36,"words_id":7,"words_ar":"\u064A\u064F\u0648\u0642\u0650\u0646\u064F\u0648\u0646\u064E","words_root":"\u064A \u0642 \u0646 ","translate_indo":"mereka meyakini"}]},{"aya_id":4772,"aya_number":37,"aya_text":"\u0627\u064E\u0645\u0652 \u0639\u0650\u0646\u0652\u062F\u064E\u0647\u064F\u0645\u0652 \u062E\u064E\u0632\u064E\u0627\u06E4\u0649\u0655\u0650\u0646\u064F \u0631\u064E\u0628\u0651\u0650\u0643\u064E \u0627\u064E\u0645\u0652 \u0647\u064F\u0645\u064F \u0627\u0644\u0652\u0645\u064F\u0635\u06E3\u064E\u064A\u0652\u0637\u0650\u0631\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah di sisi mereka ada perbendaharaan Tuhanmu ataukah mereka yang berkuasa?","words":[{"_id":67740,"surah_id":52,"verse_id":37,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67741,"surah_id":52,"verse_id":37,"words_id":2,"words_ar":"\u0639\u0650\u0646\u062F\u064E\u0647\u064F\u0645\u0652","words_root":"\u0639 \u0646 \u062F ","translate_indo":"di sisi mereka"},{"_id":67742,"surah_id":52,"verse_id":37,"words_id":3,"words_ar":"\u062E\u064E\u0632\u064E\u0627\u0653\u0626\u0650\u0646\u064F","words_root":"\u062E \u0632 \u0646 ","translate_indo":"perbendaharaan"},{"_id":67743,"surah_id":52,"verse_id":37,"words_id":4,"words_ar":"\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhanmu"},{"_id":67744,"surah_id":52,"verse_id":37,"words_id":5,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67745,"surah_id":52,"verse_id":37,"words_id":6,"words_ar":"\u0647\u064F\u0645\u064F","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67746,"surah_id":52,"verse_id":37,"words_id":7,"words_ar":"\u0671\u0644\u0652\u0645\u064F\u0635\u06E3\u064E\u064A\u0652\u0637\u0650\u0631\u064F\u0648\u0646\u064E","words_root":"\u0633 \u0637 \u0631 ","translate_indo":"yang berkuasa"}]},{"aya_id":4773,"aya_number":38,"aya_text":"\u0627\u064E\u0645\u0652 \u0644\u064E\u0647\u064F\u0645\u0652 \u0633\u064F\u0644\u0651\u064E\u0645\u064C \u064A\u0651\u064E\u0633\u0652\u062A\u064E\u0645\u0650\u0639\u064F\u0648\u0652\u0646\u064E \u0641\u0650\u064A\u0652\u0647\u0650\u06DA \u0641\u064E\u0644\u0652\u064A\u064E\u0623\u0652\u062A\u0650 \u0645\u064F\u0633\u0652\u062A\u064E\u0645\u0650\u0639\u064F\u0647\u064F\u0645\u0652 \u0628\u0650\u0633\u064F\u0644\u0652\u0637\u0670\u0646\u064D \u0645\u0651\u064F\u0628\u0650\u064A\u0652\u0646\u064D\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Atau apakah mereka mempunyai tangga (ke langit) untuk mendengarkan (hal-hal yang gaib)? Maka hendaklah orang yang mendengarkan di antara mereka itu datang membawa keterangan yang nyata. ","words":[{"_id":67747,"surah_id":52,"verse_id":38,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67748,"surah_id":52,"verse_id":38,"words_id":2,"words_ar":"\u0644\u064E\u0647\u064F\u0645\u0652","words_root":"\u0644 ","translate_indo":"bagi mereka"},{"_id":67749,"surah_id":52,"verse_id":38,"words_id":3,"words_ar":"\u0633\u064F\u0644\u0651\u064E\u0645\u064C","words_root":"\u0633 \u0644 \u0645 ","translate_indo":"tangga"},{"_id":67750,"surah_id":52,"verse_id":38,"words_id":4,"words_ar":"\u064A\u064E\u0633\u0652\u062A\u064E\u0645\u0650\u0639\u064F\u0648\u0646\u064E","words_root":"\u0633 \u0645 \u0639 ","translate_indo":"mereka mendengarkan"},{"_id":67751,"surah_id":52,"verse_id":38,"words_id":5,"words_ar":"\u0641\u0650\u064A\u0647\u0650","words_root":"\u0641 \u064A ","translate_indo":"padanya"},{"_id":67752,"surah_id":52,"verse_id":38,"words_id":6,"words_ar":"\u0641\u064E\u0644\u0652\u064A\u064E\u0623\u0652\u062A\u0650","words_root":"\u0627 \u062A \u064A ","translate_indo":"maka hendaklah mendatangkan"},{"_id":67753,"surah_id":52,"verse_id":38,"words_id":7,"words_ar":"\u0645\u064F\u0633\u0652\u062A\u064E\u0645\u0650\u0639\u064F\u0647\u064F\u0645","words_root":"\u0633 \u0645 \u0639 ","translate_indo":"orang yang mendengarkan diantara mereka"},{"_id":67754,"surah_id":52,"verse_id":38,"words_id":8,"words_ar":"\u0628\u0650\u0633\u064F\u0644\u0652\u0637\u064E\u0670\u0646\u064D","words_root":"\u0633 \u0644 \u0637 ","translate_indo":"dengan kekuasaan/keterangan"},{"_id":67755,"surah_id":52,"verse_id":38,"words_id":9,"words_ar":"\u0645\u0651\u064F\u0628\u0650\u064A\u0646\u064D","words_root":"\u0628 \u064A \u0646 ","translate_indo":"nyata"}]},{"aya_id":4774,"aya_number":39,"aya_text":"\u0627\u064E\u0645\u0652 \u0644\u064E\u0647\u064F \u0627\u0644\u0652\u0628\u064E\u0646\u0670\u062A\u064F \u0648\u064E\u0644\u064E\u0643\u064F\u0645\u064F \u0627\u0644\u0652\u0628\u064E\u0646\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah (pantas) untuk Dia anak-anak perempuan sedangkan untuk kamu anak-anak laki-laki?","words":[{"_id":67756,"surah_id":52,"verse_id":39,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67757,"surah_id":52,"verse_id":39,"words_id":2,"words_ar":"\u0644\u064E\u0647\u064F","words_root":"\u0644 ","translate_indo":"bagi-Nya"},{"_id":67758,"surah_id":52,"verse_id":39,"words_id":3,"words_ar":"\u0671\u0644\u0652\u0628\u064E\u0646\u064E\u0670\u062A\u064F","words_root":"\u0628 \u0646 \u0648 ","translate_indo":"anak-anak perempuan"},{"_id":67759,"surah_id":52,"verse_id":39,"words_id":4,"words_ar":"\u0648\u064E\u0644\u064E\u0643\u064F\u0645\u064F","words_root":"\u0644 ","translate_indo":"dan bagimu"},{"_id":67760,"surah_id":52,"verse_id":39,"words_id":5,"words_ar":"\u0671\u0644\u0652\u0628\u064E\u0646\u064F\u0648\u0646\u064E","words_root":"\u0628 \u0646 \u0648 ","translate_indo":"anak-anak laki-laki"}]},{"aya_id":4775,"aya_number":40,"aya_text":"\u0627\u064E\u0645\u0652 \u062A\u064E\u0633\u0652\u0640\u0654\u064E\u0644\u064F\u0647\u064F\u0645\u0652 \u0627\u064E\u062C\u0652\u0631\u064B\u0627 \u0641\u064E\u0647\u064F\u0645\u0652 \u0645\u0651\u0650\u0646\u0652 \u0645\u0651\u064E\u063A\u0652\u0631\u064E\u0645\u064D \u0645\u0651\u064F\u062B\u0652\u0642\u064E\u0644\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah engkau (Muhamamd) meminta imbalan kepada mereka sehingga mereka dibebani dengan utang?","words":[{"_id":67761,"surah_id":52,"verse_id":40,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"atau"},{"_id":67762,"surah_id":52,"verse_id":40,"words_id":2,"words_ar":"\u062A\u064E\u0633\u0652\u0640\u0654\u064E\u0644\u064F\u0647\u064F\u0645\u0652","words_root":"\u0633 \u0627 \u0644 ","translate_indo":"kamu meminta kepada mereka"},{"_id":67763,"surah_id":52,"verse_id":40,"words_id":3,"words_ar":"\u0623\u064E\u062C\u0652\u0631\u064B\u0627","words_root":"\u0627 \u062C \u0631 ","translate_indo":"upah"},{"_id":67764,"surah_id":52,"verse_id":40,"words_id":4,"words_ar":"\u0641\u064E\u0647\u064F\u0645","words_root":"\u0647 \u0645 ","translate_indo":"maka mereka"},{"_id":67765,"surah_id":52,"verse_id":40,"words_id":5,"words_ar":"\u0645\u0651\u0650\u0646","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67766,"surah_id":52,"verse_id":40,"words_id":6,"words_ar":"\u0645\u0651\u064E\u063A\u0652\u0631\u064E\u0645\u064D","words_root":"\u063A \u0631 \u0645 ","translate_indo":"hutang"},{"_id":67767,"surah_id":52,"verse_id":40,"words_id":7,"words_ar":"\u0645\u0651\u064F\u062B\u0652\u0642\u064E\u0644\u064F\u0648\u0646\u064E","words_root":"\u062B \u0642 \u0644 ","translate_indo":"orang-orang yang dibebani"}]},{"aya_id":4776,"aya_number":41,"aya_text":"\u0627\u064E\u0645\u0652 \u0639\u0650\u0646\u0652\u062F\u064E\u0647\u064F\u0645\u064F \u0627\u0644\u0652\u063A\u064E\u064A\u0652\u0628\u064F \u0641\u064E\u0647\u064F\u0645\u0652 \u064A\u064E\u0643\u0652\u062A\u064F\u0628\u064F\u0648\u0652\u0646\u064E\u06D7 ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah di sisi mereka mempunyai (pengetahuan) tentang yang gaib lalu mereka menuliskannya?","words":[{"_id":67768,"surah_id":52,"verse_id":41,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67769,"surah_id":52,"verse_id":41,"words_id":2,"words_ar":"\u0639\u0650\u0646\u062F\u064E\u0647\u064F\u0645\u064F","words_root":"\u0639 \u0646 \u062F ","translate_indo":"di sisi mereka"},{"_id":67770,"surah_id":52,"verse_id":41,"words_id":3,"words_ar":"\u0671\u0644\u0652\u063A\u064E\u064A\u0652\u0628\u064F","words_root":"\u063A \u064A \u0628 ","translate_indo":"kegaiban"},{"_id":67771,"surah_id":52,"verse_id":41,"words_id":4,"words_ar":"\u0641\u064E\u0647\u064F\u0645\u0652","words_root":"\u0647 \u0645 ","translate_indo":"lalu mereka"},{"_id":67772,"surah_id":52,"verse_id":41,"words_id":5,"words_ar":"\u064A\u064E\u0643\u0652\u062A\u064F\u0628\u064F\u0648\u0646\u064E","words_root":"\u0643 \u062A \u0628 ","translate_indo":"mereka menulis"}]},{"aya_id":4777,"aya_number":42,"aya_text":"\u0627\u064E\u0645\u0652 \u064A\u064F\u0631\u0650\u064A\u0652\u062F\u064F\u0648\u0652\u0646\u064E \u0643\u064E\u064A\u0652\u062F\u064B\u0627\u06D7 \u0641\u064E\u0627\u0644\u0651\u064E\u0630\u0650\u064A\u0652\u0646\u064E \u0643\u064E\u0641\u064E\u0631\u064F\u0648\u0652\u0627 \u0647\u064F\u0645\u064F \u0627\u0644\u0652\u0645\u064E\u0643\u0650\u064A\u0652\u062F\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah mereka hendak melakukan tipu daya? Tetapi orang-orang yang kafir itu, justru merekalah yang terkena tipu daya.","words":[{"_id":67773,"surah_id":52,"verse_id":42,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67774,"surah_id":52,"verse_id":42,"words_id":2,"words_ar":"\u064A\u064F\u0631\u0650\u064A\u062F\u064F\u0648\u0646\u064E","words_root":"\u0631 \u0648 \u062F ","translate_indo":"mereka hendak"},{"_id":67775,"surah_id":52,"verse_id":42,"words_id":3,"words_ar":"\u0643\u064E\u064A\u0652\u062F\u064B\u0627","words_root":"\u0643 \u064A \u062F ","translate_indo":"tipu-daya"},{"_id":67776,"surah_id":52,"verse_id":42,"words_id":4,"words_ar":"\u0641\u064E\u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E","words_root":"\u0627 \u0644 \u0644 \u0630 ","translate_indo":"maka orang-orang yang"},{"_id":67777,"surah_id":52,"verse_id":42,"words_id":5,"words_ar":"\u0643\u064E\u0641\u064E\u0631\u064F\u0648\u0627\u06DF","words_root":"\u0643 \u0641 \u0631 ","translate_indo":"kafir"},{"_id":67778,"surah_id":52,"verse_id":42,"words_id":6,"words_ar":"\u0647\u064F\u0645\u064F","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67779,"surah_id":52,"verse_id":42,"words_id":7,"words_ar":"\u0671\u0644\u0652\u0645\u064E\u0643\u0650\u064A\u062F\u064F\u0648\u0646\u064E","words_root":"\u0643 \u064A \u062F ","translate_indo":"orang-orang yang kena tipu daya"}]},{"aya_id":4778,"aya_number":43,"aya_text":"\u0627\u064E\u0645\u0652 \u0644\u064E\u0647\u064F\u0645\u0652 \u0627\u0650\u0644\u0670\u0647\u064C \u063A\u064E\u064A\u0652\u0631\u064F \u0627\u0644\u0644\u0651\u0670\u0647\u0650 \u06D7\u0633\u064F\u0628\u0652\u062D\u0670\u0646\u064E \u0627\u0644\u0644\u0651\u0670\u0647\u0650 \u0639\u064E\u0645\u0651\u064E\u0627 \u064A\u064F\u0634\u0652\u0631\u0650\u0643\u064F\u0648\u0652\u0646\u064E  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Ataukah mereka mempunyai tuhan selain Allah? Mahasuci Allah dari apa yang mereka persekutukan.","words":[{"_id":67780,"surah_id":52,"verse_id":43,"words_id":1,"words_ar":"\u0623\u064E\u0645\u0652","words_root":"\u0627 \u0645 ","translate_indo":"ataukah/apakah"},{"_id":67781,"surah_id":52,"verse_id":43,"words_id":2,"words_ar":"\u0644\u064E\u0647\u064F\u0645\u0652","words_root":"\u0644 ","translate_indo":"bagi mereka"},{"_id":67782,"surah_id":52,"verse_id":43,"words_id":3,"words_ar":"\u0625\u0650\u0644\u064E\u0670\u0647\u064C","words_root":"\u0627 \u0644 \u0647 ","translate_indo":"Tuhan"},{"_id":67783,"surah_id":52,"verse_id":43,"words_id":4,"words_ar":"\u063A\u064E\u064A\u0652\u0631\u064F","words_root":"\u063A \u064A \u0631 ","translate_indo":"selain"},{"_id":67784,"surah_id":52,"verse_id":43,"words_id":5,"words_ar":"\u0671\u0644\u0644\u0651\u064E\u0647\u0650","words_root":"\u0627 \u0644 \u0647 ","translate_indo":"Allah"},{"_id":67785,"surah_id":52,"verse_id":43,"words_id":6,"words_ar":"\u0633\u064F\u0628\u0652\u062D\u064E\u0670\u0646\u064E","words_root":"\u0633 \u0628 \u062D ","translate_indo":"Maha Suci"},{"_id":67786,"surah_id":52,"verse_id":43,"words_id":7,"words_ar":"\u0671\u0644\u0644\u0651\u064E\u0647\u0650","words_root":"\u0627 \u0644 \u0647 ","translate_indo":"Allah"},{"_id":67787,"surah_id":52,"verse_id":43,"words_id":8,"words_ar":"\u0639\u064E\u0645\u0651\u064E\u0627","words_root":"\u0639 \u0645 \u0645 \u0627 ","translate_indo":"dari apa yang"},{"_id":67788,"surah_id":52,"verse_id":43,"words_id":9,"words_ar":"\u064A\u064F\u0634\u0652\u0631\u0650\u0643\u064F\u0648\u0646\u064E","words_root":"\u0634 \u0631 \u0643 ","translate_indo":"mereka persekutukan"}]},{"aya_id":4779,"aya_number":44,"aya_text":"\u0648\u064E\u0627\u0650\u0646\u0652 \u064A\u0651\u064E\u0631\u064E\u0648\u0652\u0627 \u0643\u0650\u0633\u0652\u0641\u064B\u0627 \u0645\u0650\u0651\u0646\u064E \u0627\u0644\u0633\u0651\u064E\u0645\u064E\u0627\u06E4\u0621\u0650 \u0633\u064E\u0627\u0642\u0650\u0637\u064B\u0627 \u064A\u0651\u064E\u0642\u064F\u0648\u0652\u0644\u064F\u0648\u0652\u0627 \u0633\u064E\u062D\u064E\u0627\u0628\u064C \u0645\u0651\u064E\u0631\u0652\u0643\u064F\u0648\u0652\u0645\u064C ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Dan jika mereka melihat gumpalan-gumpalan awan berjatuhan dari langit, mereka berkata, \u201CItu adalah awan yang bertumpuk-tumpuk.\u201D ","words":[{"_id":67789,"surah_id":52,"verse_id":44,"words_id":1,"words_ar":"\u0648\u064E\u0625\u0650\u0646","words_root":"\u0627 \u0646 ","translate_indo":"dan jika"},{"_id":67790,"surah_id":52,"verse_id":44,"words_id":2,"words_ar":"\u064A\u064E\u0631\u064E\u0648\u0652\u0627\u06DF","words_root":"\u0631 \u0627 \u064A ","translate_indo":"mereka melihat"},{"_id":67791,"surah_id":52,"verse_id":44,"words_id":3,"words_ar":"\u0643\u0650\u0633\u0652\u0641\u064B\u0627","words_root":"\u0643 \u0633 \u0641 ","translate_indo":"sepotong/sebagian"},{"_id":67792,"surah_id":52,"verse_id":44,"words_id":4,"words_ar":"\u0645\u0651\u0650\u0646\u064E","words_root":"\u0645 \u0646 ","translate_indo":"dari"},{"_id":67793,"surah_id":52,"verse_id":44,"words_id":5,"words_ar":"\u0671\u0644\u0633\u0651\u064E\u0645\u064E\u0627\u0653\u0621\u0650","words_root":"\u0633 \u0645 \u0648 ","translate_indo":"langit"},{"_id":67794,"surah_id":52,"verse_id":44,"words_id":6,"words_ar":"\u0633\u064E\u0627\u0642\u0650\u0637\u064B\u0627","words_root":"\u0633 \u0642 \u0637 ","translate_indo":"jatuh"},{"_id":67795,"surah_id":52,"verse_id":44,"words_id":7,"words_ar":"\u064A\u064E\u0642\u064F\u0648\u0644\u064F\u0648\u0627\u06DF","words_root":"\u0642 \u0648 \u0644 ","translate_indo":"mereka mengatakan"},{"_id":67796,"surah_id":52,"verse_id":44,"words_id":8,"words_ar":"\u0633\u064E\u062D\u064E\u0627\u0628\u064C","words_root":"\u0633 \u062D \u0628 ","translate_indo":"awan"},{"_id":67797,"surah_id":52,"verse_id":44,"words_id":9,"words_ar":"\u0645\u0651\u064E\u0631\u0652\u0643\u064F\u0648\u0645\u064C","words_root":"\u0631 \u0643 \u0645 ","translate_indo":"bertumpuk-tumpuk"}]},{"aya_id":4780,"aya_number":45,"aya_text":"\u0641\u064E\u0630\u064E\u0631\u0652\u0647\u064F\u0645\u0652 \u062D\u064E\u062A\u0651\u0670\u0649 \u064A\u064F\u0644\u0670\u0642\u064F\u0648\u0652\u0627 \u064A\u064E\u0648\u0652\u0645\u064E\u0647\u064F\u0645\u064F \u0627\u0644\u0651\u064E\u0630\u0650\u064A\u0652 \u0641\u0650\u064A\u0652\u0647\u0650 \u064A\u064F\u0635\u0652\u0639\u064E\u0642\u064F\u0648\u0652\u0646\u064E\u06D9  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Maka biarkanlah mereka hingga mereka menemui hari (yang dijanjikan kepada) mereka, pada hari itu mereka dibinasakan, ","words":[{"_id":67798,"surah_id":52,"verse_id":45,"words_id":1,"words_ar":"\u0641\u064E\u0630\u064E\u0631\u0652\u0647\u064F\u0645\u0652","words_root":"\u0648 \u0630 \u0631 ","translate_indo":"maka biarkanlah mereka"},{"_id":67799,"surah_id":52,"verse_id":45,"words_id":2,"words_ar":"\u062D\u064E\u062A\u0651\u064E\u0649\u0670","words_root":"\u062D \u062A \u062A \u064A ","translate_indo":"sehingga"},{"_id":67800,"surah_id":52,"verse_id":45,"words_id":3,"words_ar":"\u064A\u064F\u0644\u064E\u0670\u0642\u064F\u0648\u0627\u06DF","words_root":"\u0644 \u0642 \u064A ","translate_indo":"mereka menemui"},{"_id":67801,"surah_id":52,"verse_id":45,"words_id":4,"words_ar":"\u064A\u064E\u0648\u0652\u0645\u064E\u0647\u064F\u0645\u064F","words_root":"\u064A \u0648 \u0645 ","translate_indo":"hari mereka"},{"_id":67802,"surah_id":52,"verse_id":45,"words_id":5,"words_ar":"\u0671\u0644\u0651\u064E\u0630\u0650\u0649","words_root":"\u0627 \u0644 \u0644 \u0630 ","translate_indo":"yang"},{"_id":67803,"surah_id":52,"verse_id":45,"words_id":6,"words_ar":"\u0641\u0650\u064A\u0647\u0650","words_root":"\u0641 \u064A ","translate_indo":"pada hari itu"},{"_id":67804,"surah_id":52,"verse_id":45,"words_id":7,"words_ar":"\u064A\u064F\u0635\u0652\u0639\u064E\u0642\u064F\u0648\u0646\u064E","words_root":"\u0635 \u0639 \u0642 ","translate_indo":"mereka dibinasakan"}]},{"aya_id":4781,"aya_number":46,"aya_text":"\u064A\u064E\u0648\u0652\u0645\u064E \u0644\u064E\u0627 \u064A\u064F\u063A\u0652\u0646\u0650\u064A\u0652 \u0639\u064E\u0646\u0652\u0647\u064F\u0645\u0652 \u0643\u064E\u064A\u0652\u062F\u064F\u0647\u064F\u0645\u0652 \u0634\u064E\u064A\u0652\u0640\u0654\u064B\u0627 \u0648\u0651\u064E\u0644\u064E\u0627 \u0647\u064F\u0645\u0652 \u064A\u064F\u0646\u0652\u0635\u064E\u0631\u064F\u0648\u0652\u0646\u064E\u06D7  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"(yaitu) pada hari (ketika) tipu daya mereka tidak berguna sedikit pun bagi mereka dan mereka tidak akan diberi pertolongan.","words":[{"_id":67805,"surah_id":52,"verse_id":46,"words_id":1,"words_ar":"\u064A\u064E\u0648\u0652\u0645\u064E","words_root":"\u064A \u0648 \u0645 ","translate_indo":"hari"},{"_id":67806,"surah_id":52,"verse_id":46,"words_id":2,"words_ar":"\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67807,"surah_id":52,"verse_id":46,"words_id":3,"words_ar":"\u064A\u064F\u063A\u0652\u0646\u0650\u0649","words_root":"\u063A \u0646 \u064A ","translate_indo":"berguna"},{"_id":67808,"surah_id":52,"verse_id":46,"words_id":4,"words_ar":"\u0639\u064E\u0646\u0652\u0647\u064F\u0645\u0652","words_root":"\u0639 \u0646 ","translate_indo":"dari mereka"},{"_id":67809,"surah_id":52,"verse_id":46,"words_id":5,"words_ar":"\u0643\u064E\u064A\u0652\u062F\u064F\u0647\u064F\u0645\u0652","words_root":"\u0643 \u064A \u062F ","translate_indo":"tipu daya mereka"},{"_id":67810,"surah_id":52,"verse_id":46,"words_id":6,"words_ar":"\u0634\u064E\u064A\u0652\u0640\u0654\u064B\u0627","words_root":"\u0634 \u064A \u0627 ","translate_indo":"sedikit pun"},{"_id":67811,"surah_id":52,"verse_id":46,"words_id":7,"words_ar":"\u0648\u064E\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"dan tidaklah"},{"_id":67812,"surah_id":52,"verse_id":46,"words_id":8,"words_ar":"\u0647\u064F\u0645\u0652","words_root":"\u0647 \u0645 ","translate_indo":"mereka"},{"_id":67813,"surah_id":52,"verse_id":46,"words_id":9,"words_ar":"\u064A\u064F\u0646\u0635\u064E\u0631\u064F\u0648\u0646\u064E","words_root":"\u0646 \u0635 \u0631 ","translate_indo":"mereka di tolong"}]},{"aya_id":4782,"aya_number":47,"aya_text":"\u0648\u064E\u0627\u0650\u0646\u0651\u064E \u0644\u0650\u0644\u0651\u064E\u0630\u0650\u064A\u0652\u0646\u064E \u0638\u064E\u0644\u064E\u0645\u064F\u0648\u0652\u0627 \u0639\u064E\u0630\u064E\u0627\u0628\u064B\u0627 \u062F\u064F\u0648\u0652\u0646\u064E \u0630\u0670\u0644\u0650\u0643\u064E \u0648\u064E\u0644\u0670\u0643\u0650\u0646\u0651\u064E \u0627\u064E\u0643\u0652\u062B\u064E\u0631\u064E\u0647\u064F\u0645\u0652 \u0644\u064E\u0627 \u064A\u064E\u0639\u0652\u0644\u064E\u0645\u064F\u0648\u0652\u0646\u064E ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Dan sesungguhnya bagi orang-orang yang zalim masih ada azab selain itu. Tetapi kebanyakan mereka tidak mengetahui.","words":[{"_id":67814,"surah_id":52,"verse_id":47,"words_id":1,"words_ar":"\u0648\u064E\u0625\u0650\u0646\u0651\u064E","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"dan sesungguhnya"},{"_id":67815,"surah_id":52,"verse_id":47,"words_id":2,"words_ar":"\u0644\u0650\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E","words_root":"\u0627 \u0644 \u0644 \u0630 ","translate_indo":"bagi orang-orang yang"},{"_id":67816,"surah_id":52,"verse_id":47,"words_id":3,"words_ar":"\u0638\u064E\u0644\u064E\u0645\u064F\u0648\u0627\u06DF","words_root":"\u0638 \u0644 \u0645 ","translate_indo":"zallim"},{"_id":67817,"surah_id":52,"verse_id":47,"words_id":4,"words_ar":"\u0639\u064E\u0630\u064E\u0627\u0628\u064B\u0627","words_root":"\u0639 \u0630 \u0628 ","translate_indo":"azab"},{"_id":67818,"surah_id":52,"verse_id":47,"words_id":5,"words_ar":"\u062F\u064F\u0648\u0646\u064E","words_root":"\u062F \u0648 \u0646 ","translate_indo":"selain"},{"_id":67819,"surah_id":52,"verse_id":47,"words_id":6,"words_ar":"\u0630\u064E\u0670\u0644\u0650\u0643\u064E","words_root":"\u0630 \u0644 \u0643 ","translate_indo":"demikian itu/dari itu"},{"_id":67820,"surah_id":52,"verse_id":47,"words_id":7,"words_ar":"\u0648\u064E\u0644\u064E\u0670\u0643\u0650\u0646\u0651\u064E","words_root":"\u0644 \u0643 \u0646 ","translate_indo":"akan tetapi"},{"_id":67821,"surah_id":52,"verse_id":47,"words_id":8,"words_ar":"\u0623\u064E\u0643\u0652\u062B\u064E\u0631\u064E\u0647\u064F\u0645\u0652","words_root":"\u0643 \u062B \u0631 ","translate_indo":"kebanyakan mereka"},{"_id":67822,"surah_id":52,"verse_id":47,"words_id":9,"words_ar":"\u0644\u064E\u0627","words_root":"\u0644 \u0627 ","translate_indo":"tidak"},{"_id":67823,"surah_id":52,"verse_id":47,"words_id":10,"words_ar":"\u064A\u064E\u0639\u0652\u0644\u064E\u0645\u064F\u0648\u0646\u064E","words_root":"\u0639 \u0644 \u0645 ","translate_indo":"mereka mengetahui"}]},{"aya_id":4783,"aya_number":48,"aya_text":"\u0648\u064E\u0627\u0635\u0652\u0628\u0650\u0631\u0652 \u0644\u0650\u062D\u064F\u0643\u0652\u0645\u0650 \u0631\u064E\u0628\u0651\u0650\u0643\u064E \u0641\u064E\u0627\u0650\u0646\u0651\u064E\u0643\u064E \u0628\u0650\u0627\u064E\u0639\u0652\u064A\u064F\u0646\u0650\u0646\u064E\u0627 \u0648\u064E\u0633\u064E\u0628\u0651\u0650\u062D\u0652 \u0628\u0650\u062D\u064E\u0645\u0652\u062F\u0650 \u0631\u064E\u0628\u0651\u0650\u0643\u064E \u062D\u0650\u064A\u0652\u0646\u064E \u062A\u064E\u0642\u064F\u0648\u0652\u0645\u064F\u06D9  ","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"Dan bersabarlah (Muhammad) menunggu ketetapan Tuhanmu, karena sesungguhnya engkau berada dalam pengawasan Kami, dan bertasbihlah dengan memuji Tuhanmu ketika engkau bangun, ","words":[{"_id":67824,"surah_id":52,"verse_id":48,"words_id":1,"words_ar":"\u0648\u064E\u0671\u0635\u0652\u0628\u0650\u0631\u0652","words_root":"\u0635 \u0628 \u0631 ","translate_indo":"dan bersabarlah"},{"_id":67825,"surah_id":52,"verse_id":48,"words_id":2,"words_ar":"\u0644\u0650\u062D\u064F\u0643\u0652\u0645\u0650","words_root":"\u062D \u0643 \u0645 ","translate_indo":"pada ketetapan"},{"_id":67826,"surah_id":52,"verse_id":48,"words_id":3,"words_ar":"\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhanmu"},{"_id":67827,"surah_id":52,"verse_id":48,"words_id":4,"words_ar":"\u0641\u064E\u0625\u0650\u0646\u0651\u064E\u0643\u064E","words_root":"\u0627 \u0646 \u0646 ","translate_indo":"maka sesungguhnya kamu"},{"_id":67828,"surah_id":52,"verse_id":48,"words_id":5,"words_ar":"\u0628\u0650\u0623\u064E\u0639\u0652\u064A\u064F\u0646\u0650\u0646\u064E\u0627","words_root":"\u0639 \u064A \u0646 ","translate_indo":"pada pengawasan Kami"},{"_id":67829,"surah_id":52,"verse_id":48,"words_id":6,"words_ar":"\u0648\u064E\u0633\u064E\u0628\u0651\u0650\u062D\u0652","words_root":"\u0633 \u0628 \u062D ","translate_indo":"dan bertasbihlah"},{"_id":67830,"surah_id":52,"verse_id":48,"words_id":7,"words_ar":"\u0628\u0650\u062D\u064E\u0645\u0652\u062F\u0650","words_root":"\u062D \u0645 \u062F ","translate_indo":"dengan memuji"},{"_id":67831,"surah_id":52,"verse_id":48,"words_id":8,"words_ar":"\u0631\u064E\u0628\u0651\u0650\u0643\u064E","words_root":"\u0631 \u0628 \u0628 ","translate_indo":"Tuhanmu"},{"_id":67832,"surah_id":52,"verse_id":48,"words_id":9,"words_ar":"\u062D\u0650\u064A\u0646\u064E","words_root":"\u062D \u064A \u0646 ","translate_indo":"ketika"},{"_id":67833,"surah_id":52,"verse_id":48,"words_id":10,"words_ar":"\u062A\u064E\u0642\u064F\u0648\u0645\u064F","words_root":"\u0642 \u0648 \u0645 ","translate_indo":"kamu berdiri/bangun"}]},{"aya_id":4784,"aya_number":49,"aya_text":"\u0648\u064E\u0645\u0650\u0646\u064E \u0627\u0644\u0651\u064E\u064A\u0652\u0644\u0650 \u0641\u064E\u0633\u064E\u0628\u0651\u0650\u062D\u0652\u0647\u064F \u0648\u064E\u0627\u0650\u062F\u0652\u0628\u064E\u0627\u0631\u064E \u0627\u0644\u0646\u0651\u064F\u062C\u064F\u0648\u0652\u0645\u0650 \u08D6","sura_id":52,"juz_id":27,"page_number":525,"translation_aya_text":"dan pada sebagian malam bertasbihlah kepada-Nya dan (juga) pada waktu terbenamnya bintang-bintang (pada waktu fajar).","words":[{"_id":67834,"surah_id":52,"verse_id":49,"words_id":1,"words_ar":"\u0648\u064E\u0645\u0650\u0646\u064E","words_root":"\u0645 \u0646 ","translate_indo":"dan dari"},{"_id":67835,"surah_id":52,"verse_id":49,"words_id":2,"words_ar":"\u0671\u0644\u0651\u064E\u064A\u0652\u0644\u0650","words_root":"\u0644 \u064A \u0644 ","translate_indo":"malam"},{"_id":67836,"surah_id":52,"verse_id":49,"words_id":3,"words_ar":"\u0641\u064E\u0633\u064E\u0628\u0651\u0650\u062D\u0652\u0647\u064F","words_root":"\u0633 \u0628 \u062D ","translate_indo":"maka bertasbihlah"},{"_id":67837,"surah_id":52,"verse_id":49,"words_id":4,"words_ar":"\u0648\u064E\u0625\u0650\u062F\u0652\u0628\u064E\u0670\u0631\u064E","words_root":"\u062F \u0628 \u0631 ","translate_indo":"dan dibelakang/terbenam"},{"_id":67838,"surah_id":52,"verse_id":49,"words_id":5,"words_ar":"\u0671\u0644\u0646\u0651\u064F\u062C\u064F\u0648\u0645\u0650","words_root":"\u0646 \u062C \u0645 ","translate_indo":"bintang-bintang"}]}]}
+{
+  "data": [
+    {
+      "aya_id": 4736,
+      "aya_number": 1,
+      "aya_text": "وَالطُّوْرِۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "Demi gunung (Sinai),",
+      "words": [
+        {
+          "_id": 67527,
+          "surah_id": 52,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "وَٱلطُّورِ",
+          "words_root": "ط و ر",
+          "translate_indo": "demi bukit"
+        }
+      ]
+    },
+    {
+      "aya_id": 4737,
+      "aya_number": 2,
+      "aya_text": "وَكِتٰبٍ مَّسْطُوْرٍۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "dan demi Kitab yang ditulis, ",
+      "words": [
+        {
+          "_id": 67528,
+          "surah_id": 52,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "وَكِتَٰبٍ",
+          "words_root": "ك ت ب",
+          "translate_indo": "dan kitab"
+        },
+        {
+          "_id": 67529,
+          "surah_id": 52,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "مَّسْطُورٍ",
+          "words_root": "س ط ر",
+          "translate_indo": "tertulis"
+        }
+      ]
+    },
+    {
+      "aya_id": 4738,
+      "aya_number": 3,
+      "aya_text": "فِيْ رَقٍّ مَّنْشُوْرٍۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "pada lembaran yang terbuka,",
+      "words": [
+        {
+          "_id": 67530,
+          "surah_id": 52,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 67531,
+          "surah_id": 52,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "رَقٍّ",
+          "words_root": "ر ق ق",
+          "translate_indo": "lembaran"
+        },
+        {
+          "_id": 67532,
+          "surah_id": 52,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "مَّنشُورٍ",
+          "words_root": "ن ش ر",
+          "translate_indo": "terbentang"
+        }
+      ]
+    },
+    {
+      "aya_id": 4739,
+      "aya_number": 4,
+      "aya_text": "وَّالْبَيْتِ الْمَعْمُوْرِۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "demi Baitulma\u2018mur (Ka\u2018bah),",
+      "words": [
+        {
+          "_id": 67533,
+          "surah_id": 52,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "وَٱلْبَيْتِ",
+          "words_root": "ب ي ت",
+          "translate_indo": "dan rumah"
+        },
+        {
+          "_id": 67534,
+          "surah_id": 52,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "ٱلْمَعْمُورِ",
+          "words_root": "ع م ر",
+          "translate_indo": "dimakmurkan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4740,
+      "aya_number": 5,
+      "aya_text": "وَالسَّقْفِ الْمَرْفُوْعِۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "demi atap yang ditinggikan (langit),",
+      "words": [
+        {
+          "_id": 67535,
+          "surah_id": 52,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "وَٱلسَّقْفِ",
+          "words_root": "س ق ف",
+          "translate_indo": "dan atap"
+        },
+        {
+          "_id": 67536,
+          "surah_id": 52,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "ٱلْمَرْفُوعِ",
+          "words_root": "ر ف ع",
+          "translate_indo": "ditinggikan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4741,
+      "aya_number": 6,
+      "aya_text": "وَالْبَحْرِ الْمَسْجُوْرِۙ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "demi lautan yang penuh gelombang, ",
+      "words": [
+        {
+          "_id": 67537,
+          "surah_id": 52,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "وَٱلْبَحْرِ",
+          "words_root": "ب ح ر",
+          "translate_indo": "dan laut"
+        },
+        {
+          "_id": 67538,
+          "surah_id": 52,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "ٱلْمَسْجُورِ",
+          "words_root": "س ج ر",
+          "translate_indo": "mendidih"
+        }
+      ]
+    },
+    {
+      "aya_id": 4742,
+      "aya_number": 7,
+      "aya_text": "اِنَّ عَذَابَ رَبِّكَ لَوَاقِعٌۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "sungguh, azab Tuhanmu pasti terjadi, ",
+      "words": [
+        {
+          "_id": 67539,
+          "surah_id": 52,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 67540,
+          "surah_id": 52,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "عَذَابَ",
+          "words_root": "ع ذ ب",
+          "translate_indo": "azab"
+        },
+        {
+          "_id": 67541,
+          "surah_id": 52,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 67542,
+          "surah_id": 52,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "لَوَٰقِعٌ",
+          "words_root": "و ق ع",
+          "translate_indo": "pasti terjadi"
+        }
+      ]
+    },
+    {
+      "aya_id": 4743,
+      "aya_number": 8,
+      "aya_text": "مَّا لَهٗ مِنْ دَافِعٍۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "tidak sesuatu pun yang dapat menolaknya, ",
+      "words": [
+        {
+          "_id": 67543,
+          "surah_id": 52,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "مَّا",
+          "words_root": "م ا",
+          "translate_indo": "tidak ada"
+        },
+        {
+          "_id": 67544,
+          "surah_id": 52,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "لَهُۥ",
+          "words_root": "ل",
+          "translate_indo": "baginya"
+        },
+        {
+          "_id": 67545,
+          "surah_id": 52,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari yang"
+        },
+        {
+          "_id": 67546,
+          "surah_id": 52,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "دَافِعٍ",
+          "words_root": "د ف ع",
+          "translate_indo": "menolak"
+        }
+      ]
+    },
+    {
+      "aya_id": 4744,
+      "aya_number": 9,
+      "aya_text": "يَّوْمَ تَمُوْرُ السَّمَاۤءُ مَوْرًاۙ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "pada hari (ketika) langit berguncang sekeras-kerasnya,",
+      "words": [
+        {
+          "_id": 67547,
+          "surah_id": 52,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "يَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari"
+        },
+        {
+          "_id": 67548,
+          "surah_id": 52,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "تَمُورُ",
+          "words_root": "م و ر",
+          "translate_indo": "bergoncang"
+        },
+        {
+          "_id": 67549,
+          "surah_id": 52,
+          "verse_id": 9,
+          "words_id": 3,
+          "words_ar": "ٱلسَّمَآءُ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 67550,
+          "surah_id": 52,
+          "verse_id": 9,
+          "words_id": 4,
+          "words_ar": "مَوْرًا",
+          "words_root": "م و ر",
+          "translate_indo": "sungguh-sungguh bergoncang"
+        }
+      ]
+    },
+    {
+      "aya_id": 4745,
+      "aya_number": 10,
+      "aya_text": "وَّتَسِيْرُ الْجِبَالُ سَيْرًاۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "dan gunung berjalan (berpindah-pindah).",
+      "words": [
+        {
+          "_id": 67551,
+          "surah_id": 52,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "وَتَسِيرُ",
+          "words_root": "س ي ر",
+          "translate_indo": "dan berjalan"
+        },
+        {
+          "_id": 67552,
+          "surah_id": 52,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "ٱلْجِبَالُ",
+          "words_root": "ج ب ل",
+          "translate_indo": "gunung-gunung"
+        },
+        {
+          "_id": 67553,
+          "surah_id": 52,
+          "verse_id": 10,
+          "words_id": 3,
+          "words_ar": "سَيْرًا",
+          "words_root": "س ي ر",
+          "translate_indo": "sungguh-sungguh berjalan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4746,
+      "aya_number": 11,
+      "aya_text": "فَوَيْلٌ يَّوْمَىِٕذٍ لِّلْمُكَذِّبِيْنَۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "Maka celakalah pada hari itu bagi orang-orang yang mendustakan.",
+      "words": [
+        {
+          "_id": 67554,
+          "surah_id": 52,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "فَوَيْلٌ",
+          "words_root": "و ي ل",
+          "translate_indo": "maka kecelakaanlah"
+        },
+        {
+          "_id": 67555,
+          "surah_id": 52,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "يَوْمَئِذٍ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari itu"
+        },
+        {
+          "_id": 67556,
+          "surah_id": 52,
+          "verse_id": 11,
+          "words_id": 3,
+          "words_ar": "لِّلْمُكَذِّبِينَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "bagi orang-orang yang mendustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4747,
+      "aya_number": 12,
+      "aya_text": "الَّذِيْنَ هُمْ فِيْ خَوْضٍ يَّلْعَبُوْنَۘ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "Orang-orang yang bermain-main dalam kebatilan (perbuatan dosa),",
+      "words": [
+        {
+          "_id": 67557,
+          "surah_id": 52,
+          "verse_id": 12,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 67558,
+          "surah_id": 52,
+          "verse_id": 12,
+          "words_id": 2,
+          "words_ar": "هُمْ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67559,
+          "surah_id": 52,
+          "verse_id": 12,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 67560,
+          "surah_id": 52,
+          "verse_id": 12,
+          "words_id": 4,
+          "words_ar": "خَوْضٍ",
+          "words_root": "خ و ض",
+          "translate_indo": "kesesatan"
+        },
+        {
+          "_id": 67561,
+          "surah_id": 52,
+          "verse_id": 12,
+          "words_id": 5,
+          "words_ar": "يَلْعَبُونَ",
+          "words_root": "ل ع ب",
+          "translate_indo": "mereka bermain-main"
+        }
+      ]
+    },
+    {
+      "aya_id": 4748,
+      "aya_number": 13,
+      "aya_text": "يَوْمَ يُدَعُّوْنَ اِلٰى نَارِ جَهَنَّمَ دَعًّاۗ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "pada hari (ketika) itu mereka didorong ke neraka Jahanam dengan sekuat-kuatnya.",
+      "words": [
+        {
+          "_id": 67562,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 1,
+          "words_ar": "يَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari"
+        },
+        {
+          "_id": 67563,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 2,
+          "words_ar": "يُدَعُّونَ",
+          "words_root": "د ع ع",
+          "translate_indo": "mereka di dorong"
+        },
+        {
+          "_id": 67564,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 3,
+          "words_ar": "إِلَىٰ",
+          "words_root": "ا ل ي",
+          "translate_indo": "kepada"
+        },
+        {
+          "_id": 67565,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 4,
+          "words_ar": "نَارِ",
+          "words_root": "ن و ر",
+          "translate_indo": "api neraka"
+        },
+        {
+          "_id": 67566,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 5,
+          "words_ar": "جَهَنَّمَ",
+          "words_root": "ج ه ن م",
+          "translate_indo": "jahanam"
+        },
+        {
+          "_id": 67567,
+          "surah_id": 52,
+          "verse_id": 13,
+          "words_id": 6,
+          "words_ar": "دَعًّا",
+          "words_root": "د ع ع",
+          "translate_indo": "sungguh-sungguh di dorong"
+        }
+      ]
+    },
+    {
+      "aya_id": 4749,
+      "aya_number": 14,
+      "aya_text": "هٰذِهِ النَّارُ الَّتِيْ كُنْتُمْ بِهَا تُكَذِّبُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 523,
+      "translation_aya_text": "(Dikatakan kepada mereka), \u201CInilah neraka yang dahulu kamu mendustakannya.\u201D ",
+      "words": [
+        {
+          "_id": 67568,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 1,
+          "words_ar": "هَٰذِهِ",
+          "words_root": "ه ا ذ",
+          "translate_indo": "inilah"
+        },
+        {
+          "_id": 67569,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 2,
+          "words_ar": "ٱلنَّارُ",
+          "words_root": "ن و ر",
+          "translate_indo": "api/neraka"
+        },
+        {
+          "_id": 67570,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 3,
+          "words_ar": "ٱلَّتِى",
+          "words_root": "ا ل ل ت",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 67571,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 4,
+          "words_ar": "كُنتُم",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah kamu"
+        },
+        {
+          "_id": 67572,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 5,
+          "words_ar": "بِهَا",
+          "words_root": "ب",
+          "translate_indo": "dengannya"
+        },
+        {
+          "_id": 67573,
+          "surah_id": 52,
+          "verse_id": 14,
+          "words_id": 6,
+          "words_ar": "تُكَذِّبُونَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu mendustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4750,
+      "aya_number": 15,
+      "aya_text": "اَفَسِحْرٌ هٰذَآ اَمْ اَنْتُمْ لَا تُبْصِرُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Maka apakah ini sihir? Ataukah kamu tidak melihat?",
+      "words": [
+        {
+          "_id": 67574,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 1,
+          "words_ar": "أَفَسِحْرٌ",
+          "words_root": "س ح ر",
+          "translate_indo": "maka apakah sihir"
+        },
+        {
+          "_id": 67575,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 2,
+          "words_ar": "هَٰذَآ",
+          "words_root": "ه ا ذ",
+          "translate_indo": "ini"
+        },
+        {
+          "_id": 67576,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 3,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 67577,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 4,
+          "words_ar": "أَنتُمْ",
+          "words_root": "ا ن ت م",
+          "translate_indo": "kamu"
+        },
+        {
+          "_id": 67578,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 5,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67579,
+          "surah_id": 52,
+          "verse_id": 15,
+          "words_id": 6,
+          "words_ar": "تُبْصِرُونَ",
+          "words_root": "ب ص ر",
+          "translate_indo": "kamu melihat"
+        }
+      ]
+    },
+    {
+      "aya_id": 4751,
+      "aya_number": 16,
+      "aya_text": "اِصْلَوْهَا فَاصْبِرُوْٓا اَوْ لَا تَصْبِرُوْاۚ سَوَاۤءٌ عَلَيْكُمْۗ  اِنَّمَا تُجْزَوْنَ مَا كُنْتُمْ تَعْمَلُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Masuklah ke dalamnya (rasakanlah panas apinya); baik kamu bersabar atau tidak, sama saja bagimu; sesungguhnya kamu hanya diberi balasan atas apa yang telah kamu kerjakan. ",
+      "words": [
+        {
+          "_id": 67580,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 1,
+          "words_ar": "ٱصْلَوْهَا",
+          "words_root": "ص ل ي",
+          "translate_indo": "masuklah kedalam"
+        },
+        {
+          "_id": 67581,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 2,
+          "words_ar": "فَٱصْبِرُوٓا۟",
+          "words_root": "ص ب ر",
+          "translate_indo": "maka bersabarlah kamu"
+        },
+        {
+          "_id": 67582,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 3,
+          "words_ar": "أَوْ",
+          "words_root": "ا و",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 67583,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 4,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67584,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 5,
+          "words_ar": "تَصْبِرُوا۟",
+          "words_root": "ص ب ر",
+          "translate_indo": "kamu sabar"
+        },
+        {
+          "_id": 67585,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 6,
+          "words_ar": "سَوَآءٌ",
+          "words_root": "س و ي",
+          "translate_indo": "sama saja"
+        },
+        {
+          "_id": 67586,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 7,
+          "words_ar": "عَلَيْكُمْ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atasmu"
+        },
+        {
+          "_id": 67587,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 8,
+          "words_ar": "إِنَّمَا",
+          "words_root": "ا ن ن م",
+          "translate_indo": "sesungguhnya hanyalah"
+        },
+        {
+          "_id": 67588,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 9,
+          "words_ar": "تُجْزَوْنَ",
+          "words_root": "ج ز ي",
+          "translate_indo": "kamu diberi balasan"
+        },
+        {
+          "_id": 67589,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 10,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa yang"
+        },
+        {
+          "_id": 67590,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 11,
+          "words_ar": "كُنتُمْ",
+          "words_root": "ك و ن",
+          "translate_indo": "kamu adalah"
+        },
+        {
+          "_id": 67591,
+          "surah_id": 52,
+          "verse_id": 16,
+          "words_id": 12,
+          "words_ar": "تَعْمَلُونَ",
+          "words_root": "ع م ل",
+          "translate_indo": "kamu perbuat"
+        }
+      ]
+    },
+    {
+      "aya_id": 4752,
+      "aya_number": 17,
+      "aya_text": "اِنَّ الْمُتَّقِيْنَ فِيْ جَنّٰتٍ وَّنَعِيْمٍۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Sesungguhnya orang-orang yang bertakwa berada dalam surga dan kenikmatan,",
+      "words": [
+        {
+          "_id": 67592,
+          "surah_id": 52,
+          "verse_id": 17,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 67593,
+          "surah_id": 52,
+          "verse_id": 17,
+          "words_id": 2,
+          "words_ar": "ٱلْمُتَّقِينَ",
+          "words_root": "و ق ي",
+          "translate_indo": "orang-orang yang bertakwa"
+        },
+        {
+          "_id": 67594,
+          "surah_id": 52,
+          "verse_id": 17,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 67595,
+          "surah_id": 52,
+          "verse_id": 17,
+          "words_id": 4,
+          "words_ar": "جَنَّٰتٍ",
+          "words_root": "ج ن ن",
+          "translate_indo": "surga"
+        },
+        {
+          "_id": 67596,
+          "surah_id": 52,
+          "verse_id": 17,
+          "words_id": 5,
+          "words_ar": "وَنَعِيمٍ",
+          "words_root": "ن ع م",
+          "translate_indo": "dan kenikmatan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4753,
+      "aya_number": 18,
+      "aya_text": "فَاكِهِيْنَ بِمَآ اٰتٰىهُمْ رَبُّهُمْۚ وَوَقٰىهُمْ رَبُّهُمْ عَذَابَ الْجَحِيْمِ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "mereka bersuka ria dengan apa yang diberikan Tuhan kepada mereka; dan Tuhan memelihara mereka dari azab neraka.",
+      "words": [
+        {
+          "_id": 67597,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 1,
+          "words_ar": "فَٰكِهِينَ",
+          "words_root": "ف ك ه",
+          "translate_indo": "mereka bersuka ria"
+        },
+        {
+          "_id": 67598,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 2,
+          "words_ar": "بِمَآ",
+          "words_root": "ب م ا",
+          "translate_indo": "dengan apa yang"
+        },
+        {
+          "_id": 67599,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 3,
+          "words_ar": "ءَاتَىٰهُمْ",
+          "words_root": "ا ت ي",
+          "translate_indo": "memberikan kepada mereka"
+        },
+        {
+          "_id": 67600,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 4,
+          "words_ar": "رَبُّهُمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 67601,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 5,
+          "words_ar": "وَوَقَىٰهُمْ",
+          "words_root": "و ق ي",
+          "translate_indo": "dan memelihara mereka"
+        },
+        {
+          "_id": 67602,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 6,
+          "words_ar": "رَبُّهُمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 67603,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 7,
+          "words_ar": "عَذَابَ",
+          "words_root": "ع ذ ب",
+          "translate_indo": "azab"
+        },
+        {
+          "_id": 67604,
+          "surah_id": 52,
+          "verse_id": 18,
+          "words_id": 8,
+          "words_ar": "ٱلْجَحِيمِ",
+          "words_root": "ج ح م",
+          "translate_indo": "neraka jahanam"
+        }
+      ]
+    },
+    {
+      "aya_id": 4754,
+      "aya_number": 19,
+      "aya_text": "كُلُوْا وَاشْرَبُوْا هَنِيْۤئًا ۢبِمَا كُنْتُمْ تَعْمَلُوْنَۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "(Dikatakan kepada mereka), \u201CMakan dan minumlah dengan rasa nikmat sebagai balasan dari apa yang telah kamu kerjakan.\u201D ",
+      "words": [
+        {
+          "_id": 67605,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 1,
+          "words_ar": "كُلُوا۟",
+          "words_root": "ا ك ل",
+          "translate_indo": "makanlah"
+        },
+        {
+          "_id": 67606,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 2,
+          "words_ar": "وَٱشْرَبُوا۟",
+          "words_root": "ش ر ب",
+          "translate_indo": "dan minumlah"
+        },
+        {
+          "_id": 67607,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 3,
+          "words_ar": "هَنِيٓـًٔۢا",
+          "words_root": "ه ن ي",
+          "translate_indo": "dengan enak"
+        },
+        {
+          "_id": 67608,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 4,
+          "words_ar": "بِمَا",
+          "words_root": "ب م ا",
+          "translate_indo": "terhadap apa"
+        },
+        {
+          "_id": 67609,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 5,
+          "words_ar": "كُنتُمْ",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah kamu"
+        },
+        {
+          "_id": 67610,
+          "surah_id": 52,
+          "verse_id": 19,
+          "words_id": 6,
+          "words_ar": "تَعْمَلُونَ",
+          "words_root": "ع م ل",
+          "translate_indo": "kamu kerjakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4755,
+      "aya_number": 20,
+      "aya_text": "مُتَّكِـِٕيْنَ عَلٰى سُرُرٍ مَّصْفُوْفَةٍۚ وَزَوَّجْنٰهُمْ بِحُوْرٍ عِيْنٍ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Mereka bersandar di atas dipan-dipan yang tersusun dan Kami berikan kepada mereka pasangan bidadari yang bermata indah. ",
+      "words": [
+        {
+          "_id": 67611,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 1,
+          "words_ar": "مُتَّكِـِٔينَ",
+          "words_root": "و ك ا",
+          "translate_indo": "mereka bersandar"
+        },
+        {
+          "_id": 67612,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 2,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 67613,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 3,
+          "words_ar": "سُرُرٍ",
+          "words_root": "س ر ر",
+          "translate_indo": "dipan"
+        },
+        {
+          "_id": 67614,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 4,
+          "words_ar": "مَّصْفُوفَةٍ",
+          "words_root": "ص ف ف",
+          "translate_indo": "berbaris/teratur"
+        },
+        {
+          "_id": 67615,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 5,
+          "words_ar": "وَزَوَّجْنَٰهُم",
+          "words_root": "ز و ج",
+          "translate_indo": "dan Kami jodohkan mereka"
+        },
+        {
+          "_id": 67616,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 6,
+          "words_ar": "بِحُورٍ",
+          "words_root": "ح و ر",
+          "translate_indo": "jelita/bidadari"
+        },
+        {
+          "_id": 67617,
+          "surah_id": 52,
+          "verse_id": 20,
+          "words_id": 7,
+          "words_ar": "عِينٍ",
+          "words_root": "ع ي ن",
+          "translate_indo": "mata"
+        }
+      ]
+    },
+    {
+      "aya_id": 4756,
+      "aya_number": 21,
+      "aya_text": "وَالَّذِيْنَ اٰمَنُوْا وَاتَّبَعَتْهُمْ ذُرِّيَّتُهُمْ بِاِيْمَانٍ اَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ اَلَتْنٰهُمْ مِّنْ عَمَلِهِمْ مِّنْ شَيْءٍۚ  كُلُّ امْرِئٍ ۢبِمَا كَسَبَ رَهِيْنٌ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Dan orang-orang yang beriman, beserta anak cucu mereka yang mengikuti mereka dalam keimanan, Kami pertemukan mereka dengan anak cucu mereka (di dalam surga), dan Kami tidak mengurangi sedikit pun pahala amal (kebajikan) mereka. Setiap orang terikat dengan apa yang dikerjakannya. ",
+      "words": [
+        {
+          "_id": 67618,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 1,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 67619,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 2,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 67620,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 3,
+          "words_ar": "وَٱتَّبَعَتْهُمْ",
+          "words_root": "ت ب ع",
+          "translate_indo": "dan mengikuti mereka"
+        },
+        {
+          "_id": 67621,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 4,
+          "words_ar": "ذُرِّيَّتُهُم",
+          "words_root": "ذ ر ر",
+          "translate_indo": "anak cucu mereka"
+        },
+        {
+          "_id": 67622,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 5,
+          "words_ar": "بِإِيمَٰنٍ",
+          "words_root": "ا م ن",
+          "translate_indo": "dalam keimanan"
+        },
+        {
+          "_id": 67623,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 6,
+          "words_ar": "أَلْحَقْنَا",
+          "words_root": "ل ح ق",
+          "translate_indo": "Kami pertemukan"
+        },
+        {
+          "_id": 67624,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 7,
+          "words_ar": "بِهِمْ",
+          "words_root": "ب",
+          "translate_indo": "dengan mereka"
+        },
+        {
+          "_id": 67625,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 8,
+          "words_ar": "ذُرِّيَّتَهُمْ",
+          "words_root": "ذ ر ر",
+          "translate_indo": "anak cucu mereka"
+        },
+        {
+          "_id": 67626,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 9,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 67627,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 10,
+          "words_ar": "أَلَتْنَٰهُم",
+          "words_root": "ا ل ت",
+          "translate_indo": "Kami mengurangi mereka"
+        },
+        {
+          "_id": 67628,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 11,
+          "words_ar": "مِّنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67629,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 12,
+          "words_ar": "عَمَلِهِم",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan mereka"
+        },
+        {
+          "_id": 67630,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 13,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67631,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 14,
+          "words_ar": "شَىْءٍ",
+          "words_root": "ش ي ا",
+          "translate_indo": "sedikit pun"
+        },
+        {
+          "_id": 67632,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 15,
+          "words_ar": "كُلُّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "tiap-tiap"
+        },
+        {
+          "_id": 67633,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 16,
+          "words_ar": "ٱمْرِئٍۭ",
+          "words_root": "م ر ا",
+          "translate_indo": "seseorang"
+        },
+        {
+          "_id": 67634,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 17,
+          "words_ar": "بِمَا",
+          "words_root": "ب م ا",
+          "translate_indo": "dengan apa yang"
+        },
+        {
+          "_id": 67635,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 18,
+          "words_ar": "كَسَبَ",
+          "words_root": "ك س ب",
+          "translate_indo": "ia kerjakan"
+        },
+        {
+          "_id": 67636,
+          "surah_id": 52,
+          "verse_id": 21,
+          "words_id": 19,
+          "words_ar": "رَهِينٌ",
+          "words_root": "ر ه ن",
+          "translate_indo": "terikat/tergantung"
+        }
+      ]
+    },
+    {
+      "aya_id": 4757,
+      "aya_number": 22,
+      "aya_text": "وَاَمْدَدْنٰهُمْ بِفَاكِهَةٍ وَّلَحْمٍ مِّمَّا يَشْتَهُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Dan Kami berikan kepada mereka tambahan berupa buah-buahan dan daging dari segala jenis yang mereka ingini. ",
+      "words": [
+        {
+          "_id": 67637,
+          "surah_id": 52,
+          "verse_id": 22,
+          "words_id": 1,
+          "words_ar": "وَأَمْدَدْنَٰهُم",
+          "words_root": "م د د",
+          "translate_indo": "dan Kami tambah mereka"
+        },
+        {
+          "_id": 67638,
+          "surah_id": 52,
+          "verse_id": 22,
+          "words_id": 2,
+          "words_ar": "بِفَٰكِهَةٍ",
+          "words_root": "ف ك ه",
+          "translate_indo": "dengan buah-buahan"
+        },
+        {
+          "_id": 67639,
+          "surah_id": 52,
+          "verse_id": 22,
+          "words_id": 3,
+          "words_ar": "وَلَحْمٍ",
+          "words_root": "ل ح م",
+          "translate_indo": "dan daging"
+        },
+        {
+          "_id": 67640,
+          "surah_id": 52,
+          "verse_id": 22,
+          "words_id": 4,
+          "words_ar": "مِّمَّا",
+          "words_root": "م م ا",
+          "translate_indo": "dari apa"
+        },
+        {
+          "_id": 67641,
+          "surah_id": 52,
+          "verse_id": 22,
+          "words_id": 5,
+          "words_ar": "يَشْتَهُونَ",
+          "words_root": "ش ه و",
+          "translate_indo": "mereka ingini"
+        }
+      ]
+    },
+    {
+      "aya_id": 4758,
+      "aya_number": 23,
+      "aya_text": "يَتَنَازَعُوْنَ فِيْهَا كَأْسًا لَّا لَغْوٌ فِيْهَا وَلَا تَأْثِيْمٌ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "(Di dalam surga itu) mereka saling mengulurkan gelas yang isinya tidak (menimbulkan) ucapan yang tidak berfaedah ataupun perbuatan dosa. ",
+      "words": [
+        {
+          "_id": 67642,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 1,
+          "words_ar": "يَتَنَٰزَعُونَ",
+          "words_root": "ن ز ع",
+          "translate_indo": "mereka saling mengedarkan"
+        },
+        {
+          "_id": 67643,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 2,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya"
+        },
+        {
+          "_id": 67644,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 3,
+          "words_ar": "كَأْسًا",
+          "words_root": "ك ا س",
+          "translate_indo": "piala-piala"
+        },
+        {
+          "_id": 67645,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 4,
+          "words_ar": "لَّا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak ada"
+        },
+        {
+          "_id": 67646,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 5,
+          "words_ar": "لَغْوٌ",
+          "words_root": "ل غ و",
+          "translate_indo": "sesuatu yang sia-sia"
+        },
+        {
+          "_id": 67647,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 6,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya"
+        },
+        {
+          "_id": 67648,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 7,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak ada"
+        },
+        {
+          "_id": 67649,
+          "surah_id": 52,
+          "verse_id": 23,
+          "words_id": 8,
+          "words_ar": "تَأْثِيمٌ",
+          "words_root": "ا ث م",
+          "translate_indo": "perbuatan dosa"
+        }
+      ]
+    },
+    {
+      "aya_id": 4759,
+      "aya_number": 24,
+      "aya_text": "وَيَطُوْفُ عَلَيْهِمْ غِلْمَانٌ لَّهُمْ كَاَنَّهُمْ لُؤْلُؤٌ مَّكْنُوْنٌۚ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Dan di sekitar mereka ada anak-anak muda yang berkeliling untuk (melayani) mereka, seakan-akan mereka itu mutiara yang tersimpan. ",
+      "words": [
+        {
+          "_id": 67650,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 1,
+          "words_ar": "وَيَطُوفُ",
+          "words_root": "ط و ف",
+          "translate_indo": "dan berkeliling"
+        },
+        {
+          "_id": 67651,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 2,
+          "words_ar": "عَلَيْهِمْ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas mereka"
+        },
+        {
+          "_id": 67652,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 3,
+          "words_ar": "غِلْمَانٌ",
+          "words_root": "غ ل م",
+          "translate_indo": "anak-anak muda"
+        },
+        {
+          "_id": 67653,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 4,
+          "words_ar": "لَّهُمْ",
+          "words_root": "ل",
+          "translate_indo": "untuk mereka"
+        },
+        {
+          "_id": 67654,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 5,
+          "words_ar": "كَأَنَّهُمْ",
+          "words_root": "ك ا ن",
+          "translate_indo": "seakan-akan mereka"
+        },
+        {
+          "_id": 67655,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 6,
+          "words_ar": "لُؤْلُؤٌ",
+          "words_root": "ل ا ل ا",
+          "translate_indo": "mutiara"
+        },
+        {
+          "_id": 67656,
+          "surah_id": 52,
+          "verse_id": 24,
+          "words_id": 7,
+          "words_ar": "مَّكْنُونٌ",
+          "words_root": "ك ن ن",
+          "translate_indo": "tersimpan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4760,
+      "aya_number": 25,
+      "aya_text": "وَاَقْبَلَ بَعْضُهُمْ عَلٰى بَعْضٍ يَّتَسَاۤءَلُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Dan sebagian mereka berhadap-hadapan satu sama lain saling bertegur sapa. ",
+      "words": [
+        {
+          "_id": 67657,
+          "surah_id": 52,
+          "verse_id": 25,
+          "words_id": 1,
+          "words_ar": "وَأَقْبَلَ",
+          "words_root": "ق ب ل",
+          "translate_indo": "dan menghadap"
+        },
+        {
+          "_id": 67658,
+          "surah_id": 52,
+          "verse_id": 25,
+          "words_id": 2,
+          "words_ar": "بَعْضُهُمْ",
+          "words_root": "ب ع ض",
+          "translate_indo": "sebagian mereka"
+        },
+        {
+          "_id": 67659,
+          "surah_id": 52,
+          "verse_id": 25,
+          "words_id": 3,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 67660,
+          "surah_id": 52,
+          "verse_id": 25,
+          "words_id": 4,
+          "words_ar": "بَعْضٍ",
+          "words_root": "ب ع ض",
+          "translate_indo": "sebagian"
+        },
+        {
+          "_id": 67661,
+          "surah_id": 52,
+          "verse_id": 25,
+          "words_id": 5,
+          "words_ar": "يَتَسَآءَلُونَ",
+          "words_root": "س ا ل",
+          "translate_indo": "mereka saling tanya menanya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4761,
+      "aya_number": 26,
+      "aya_text": "قَالُوْٓا اِنَّا كُنَّا قَبْلُ فِيْٓ اَهْلِنَا مُشْفِقِيْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Mereka berkata, \u201CSesungguhnya kami dahulu, sewaktu berada di tengah-tengah keluarga kami merasa takut (akan diazab). ",
+      "words": [
+        {
+          "_id": 67662,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 1,
+          "words_ar": "قَالُوٓا۟",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka berkata"
+        },
+        {
+          "_id": 67663,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 2,
+          "words_ar": "إِنَّا",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya kami"
+        },
+        {
+          "_id": 67664,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 3,
+          "words_ar": "كُنَّا",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah kami"
+        },
+        {
+          "_id": 67665,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 4,
+          "words_ar": "قَبْلُ",
+          "words_root": "ق ب ل",
+          "translate_indo": "dahulu"
+        },
+        {
+          "_id": 67666,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 5,
+          "words_ar": "فِىٓ",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 67667,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 6,
+          "words_ar": "أَهْلِنَا",
+          "words_root": "ا ه ل",
+          "translate_indo": "keluarga kami"
+        },
+        {
+          "_id": 67668,
+          "surah_id": 52,
+          "verse_id": 26,
+          "words_id": 7,
+          "words_ar": "مُشْفِقِينَ",
+          "words_root": "ش ف ق",
+          "translate_indo": "orang-orang yang takut"
+        }
+      ]
+    },
+    {
+      "aya_id": 4762,
+      "aya_number": 27,
+      "aya_text": "فَمَنَّ اللّٰهُ عَلَيْنَا وَوَقٰىنَا عَذَابَ السَّمُوْمِ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Maka Allah memberikan karunia kepada kami dan memelihara kami dari azab neraka. ",
+      "words": [
+        {
+          "_id": 67669,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 1,
+          "words_ar": "فَمَنَّ",
+          "words_root": "م ن ن",
+          "translate_indo": "maka memberi karunia"
+        },
+        {
+          "_id": 67670,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 2,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 67671,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 3,
+          "words_ar": "عَلَيْنَا",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas kami"
+        },
+        {
+          "_id": 67672,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 4,
+          "words_ar": "وَوَقَىٰنَا",
+          "words_root": "و ق ي",
+          "translate_indo": "dan Dia memelihara kami"
+        },
+        {
+          "_id": 67673,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 5,
+          "words_ar": "عَذَابَ",
+          "words_root": "ع ذ ب",
+          "translate_indo": "azab"
+        },
+        {
+          "_id": 67674,
+          "surah_id": 52,
+          "verse_id": 27,
+          "words_id": 6,
+          "words_ar": "ٱلسَّمُومِ",
+          "words_root": "س م م",
+          "translate_indo": "sangat panas"
+        }
+      ]
+    },
+    {
+      "aya_id": 4763,
+      "aya_number": 28,
+      "aya_text": "اِنَّا كُنَّا مِنْ قَبْلُ نَدْعُوْهُۗ اِنَّهٗ هُوَ الْبَرُّ الرَّحِيْمُ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Sesungguhnya kami menyembah-Nya sejak dahulu. Dialah Yang Maha Melimpahkan Kebaikan, Maha Penyayang.\u201D ",
+      "words": [
+        {
+          "_id": 67675,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 1,
+          "words_ar": "إِنَّا",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya kami"
+        },
+        {
+          "_id": 67676,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 2,
+          "words_ar": "كُنَّا",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah kami"
+        },
+        {
+          "_id": 67677,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 3,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67678,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 4,
+          "words_ar": "قَبْلُ",
+          "words_root": "ق ب ل",
+          "translate_indo": "sebelum"
+        },
+        {
+          "_id": 67679,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 5,
+          "words_ar": "نَدْعُوهُ",
+          "words_root": "د ع و",
+          "translate_indo": "kami menyembah-Nya"
+        },
+        {
+          "_id": 67680,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 6,
+          "words_ar": "إِنَّهُۥ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya Dia"
+        },
+        {
+          "_id": 67681,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 7,
+          "words_ar": "هُوَ",
+          "words_root": "ه و",
+          "translate_indo": "Dia"
+        },
+        {
+          "_id": 67682,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 8,
+          "words_ar": "ٱلْبَرُّ",
+          "words_root": "ب ر ر",
+          "translate_indo": "Yang Melimpahkan Kebaikan"
+        },
+        {
+          "_id": 67683,
+          "surah_id": 52,
+          "verse_id": 28,
+          "words_id": 9,
+          "words_ar": "ٱلرَّحِيمُ",
+          "words_root": "ر ح م",
+          "translate_indo": "Maha Penyayang"
+        }
+      ]
+    },
+    {
+      "aya_id": 4764,
+      "aya_number": 29,
+      "aya_text": "فَذَكِّرْ فَمَآ اَنْتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍ وَّلَا مَجْنُوْنٍۗ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Maka peringatkanlah, karena dengan nikmat Tuhanmu engkau (Muhammad) bukanlah seorang tukang tenung dan bukan pula orang gila.",
+      "words": [
+        {
+          "_id": 67684,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 1,
+          "words_ar": "فَذَكِّرْ",
+          "words_root": "ذ ك ر",
+          "translate_indo": "maka berilah peringatan"
+        },
+        {
+          "_id": 67685,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 2,
+          "words_ar": "فَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "maka tidaklah"
+        },
+        {
+          "_id": 67686,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 3,
+          "words_ar": "أَنتَ",
+          "words_root": "ا ن ت",
+          "translate_indo": "kamu"
+        },
+        {
+          "_id": 67687,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 4,
+          "words_ar": "بِنِعْمَتِ",
+          "words_root": "ن ع م",
+          "translate_indo": "dengan nikmat"
+        },
+        {
+          "_id": 67688,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 5,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 67689,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 6,
+          "words_ar": "بِكَاهِنٍ",
+          "words_root": "ك ه ن",
+          "translate_indo": "dengan dukun/tukang tenung"
+        },
+        {
+          "_id": 67690,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 7,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 67691,
+          "surah_id": 52,
+          "verse_id": 29,
+          "words_id": 8,
+          "words_ar": "مَجْنُونٍ",
+          "words_root": "ج ن ن",
+          "translate_indo": "seorang gila"
+        }
+      ]
+    },
+    {
+      "aya_id": 4765,
+      "aya_number": 30,
+      "aya_text": "اَمْ يَقُوْلُوْنَ شَاعِرٌ نَّتَرَبَّصُ بِهٖ رَيْبَ الْمَنُوْنِ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Bahkan mereka berkata, \u201CDia adalah seorang penyair yang kami tunggu-tunggu kecelakaan menimpanya.\u201D ",
+      "words": [
+        {
+          "_id": 67692,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67693,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 2,
+          "words_ar": "يَقُولُونَ",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka mengatakan"
+        },
+        {
+          "_id": 67694,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 3,
+          "words_ar": "شَاعِرٌ",
+          "words_root": "ش ع ر",
+          "translate_indo": "seorang penyair"
+        },
+        {
+          "_id": 67695,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 4,
+          "words_ar": "نَّتَرَبَّصُ",
+          "words_root": "ر ب ص",
+          "translate_indo": "kita tunggu-tunggu"
+        },
+        {
+          "_id": 67696,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 5,
+          "words_ar": "بِهِۦ",
+          "words_root": "ب",
+          "translate_indo": "dengannya"
+        },
+        {
+          "_id": 67697,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 6,
+          "words_ar": "رَيْبَ",
+          "words_root": "ر ي ب",
+          "translate_indo": "ragu-ragu"
+        },
+        {
+          "_id": 67698,
+          "surah_id": 52,
+          "verse_id": 30,
+          "words_id": 7,
+          "words_ar": "ٱلْمَنُونِ",
+          "words_root": "م ن ن",
+          "translate_indo": "zaman/masa"
+        }
+      ]
+    },
+    {
+      "aya_id": 4766,
+      "aya_number": 31,
+      "aya_text": "قُلْ تَرَبَّصُوْا فَاِنِّيْ مَعَكُمْ مِّنَ الْمُتَرَبِّصِيْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 524,
+      "translation_aya_text": "Katakanlah (Muhammad), \u201CTunggulah! Sesungguhnya aku pun termasuk orang yang sedang menunggu bersama kamu.\u201D ",
+      "words": [
+        {
+          "_id": 67699,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 1,
+          "words_ar": "قُلْ",
+          "words_root": "ق و ل",
+          "translate_indo": "katakanlah"
+        },
+        {
+          "_id": 67700,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 2,
+          "words_ar": "تَرَبَّصُوا۟",
+          "words_root": "ر ب ص",
+          "translate_indo": "tunggulah"
+        },
+        {
+          "_id": 67701,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 3,
+          "words_ar": "فَإِنِّى",
+          "words_root": "ا ن ن",
+          "translate_indo": "maka sesungguhnya aku"
+        },
+        {
+          "_id": 67702,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 4,
+          "words_ar": "مَعَكُم",
+          "words_root": "م ع",
+          "translate_indo": "bersamamu"
+        },
+        {
+          "_id": 67703,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 5,
+          "words_ar": "مِّنَ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67704,
+          "surah_id": 52,
+          "verse_id": 31,
+          "words_id": 6,
+          "words_ar": "ٱلْمُتَرَبِّصِينَ",
+          "words_root": "ر ب ص",
+          "translate_indo": "orang-orang yanng menunggu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4767,
+      "aya_number": 32,
+      "aya_text": "اَمْ تَأْمُرُهُمْ اَحْلَامُهُمْ بِهٰذَآ اَمْ هُمْ قَوْمٌ طَاغُوْنَۚ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Apakah mereka diperintah oleh pikiran-pikiran mereka untuk mengucapkan (tuduhan-tuduhan) ini ataukah mereka kaum yang melampaui batas?",
+      "words": [
+        {
+          "_id": 67705,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67706,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 2,
+          "words_ar": "تَأْمُرُهُمْ",
+          "words_root": "ا م ر",
+          "translate_indo": "memerintahkan mereka"
+        },
+        {
+          "_id": 67707,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 3,
+          "words_ar": "أَحْلَٰمُهُم",
+          "words_root": "ح ل م",
+          "translate_indo": "pikiran-pikiran mereka"
+        },
+        {
+          "_id": 67708,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 4,
+          "words_ar": "بِهَٰذَآ",
+          "words_root": "ه ا ذ",
+          "translate_indo": "dengan ini"
+        },
+        {
+          "_id": 67709,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 5,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67710,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 6,
+          "words_ar": "هُمْ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67711,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 7,
+          "words_ar": "قَوْمٌ",
+          "words_root": "ق و م",
+          "translate_indo": "kaum"
+        },
+        {
+          "_id": 67712,
+          "surah_id": 52,
+          "verse_id": 32,
+          "words_id": 8,
+          "words_ar": "طَاغُونَ",
+          "words_root": "ط غ و",
+          "translate_indo": "melampaui batas"
+        }
+      ]
+    },
+    {
+      "aya_id": 4768,
+      "aya_number": 33,
+      "aya_text": "اَمْ يَقُوْلُوْنَ تَقَوَّلَهٗۚ بَلْ لَّا يُؤْمِنُوْنَۚ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah mereka berkata, \u201CDia (Muhammad) mereka-rekanya.\u201D Tidak! Merekalah yang tidak beriman. ",
+      "words": [
+        {
+          "_id": 67713,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67714,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 2,
+          "words_ar": "يَقُولُونَ",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka mengatakan"
+        },
+        {
+          "_id": 67715,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 3,
+          "words_ar": "تَقَوَّلَهُۥ",
+          "words_root": "ق و ل",
+          "translate_indo": "ia mengada-adakannya"
+        },
+        {
+          "_id": 67716,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 4,
+          "words_ar": "بَل",
+          "words_root": "ب ل",
+          "translate_indo": "bahkan"
+        },
+        {
+          "_id": 67717,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 5,
+          "words_ar": "لَّا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67718,
+          "surah_id": 52,
+          "verse_id": 33,
+          "words_id": 6,
+          "words_ar": "يُؤْمِنُونَ",
+          "words_root": "ا م ن",
+          "translate_indo": "mereka tidak beriman"
+        }
+      ]
+    },
+    {
+      "aya_id": 4769,
+      "aya_number": 34,
+      "aya_text": "فَلْيَأْتُوْا بِحَدِيْثٍ مِّثْلِهٖٓ اِنْ كَانُوْا صٰدِقِيْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Maka cobalah mereka membuat yang semisal dengannya (Al-Qur\u0027an) jika mereka orang-orang yang benar. ",
+      "words": [
+        {
+          "_id": 67719,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 1,
+          "words_ar": "فَلْيَأْتُوا۟",
+          "words_root": "ا ت ي",
+          "translate_indo": "maka hendaklah mereka mendatangkan"
+        },
+        {
+          "_id": 67720,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 2,
+          "words_ar": "بِحَدِيثٍ",
+          "words_root": "ح د ث",
+          "translate_indo": "dengan perkataan"
+        },
+        {
+          "_id": 67721,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 3,
+          "words_ar": "مِّثْلِهِۦٓ",
+          "words_root": "م ث ل",
+          "translate_indo": "serupa dengannya"
+        },
+        {
+          "_id": 67722,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 4,
+          "words_ar": "إِن",
+          "words_root": "ا ن",
+          "translate_indo": "jika"
+        },
+        {
+          "_id": 67723,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 5,
+          "words_ar": "كَانُوا۟",
+          "words_root": "ك و ن",
+          "translate_indo": "mereka adalah"
+        },
+        {
+          "_id": 67724,
+          "surah_id": 52,
+          "verse_id": 34,
+          "words_id": 6,
+          "words_ar": "صَٰدِقِينَ",
+          "words_root": "ص د ق",
+          "translate_indo": "orang-orang yang benar"
+        }
+      ]
+    },
+    {
+      "aya_id": 4770,
+      "aya_number": 35,
+      "aya_text": "اَمْ خُلِقُوْا مِنْ غَيْرِ شَيْءٍ اَمْ هُمُ الْخَالِقُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Atau apakah mereka tercipta tanpa asal-usul ataukah mereka yang menciptakan (diri mereka sendiri)?",
+      "words": [
+        {
+          "_id": 67725,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67726,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 2,
+          "words_ar": "خُلِقُوا۟",
+          "words_root": "خ ل ق",
+          "translate_indo": "mereka diciptakan"
+        },
+        {
+          "_id": 67727,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 3,
+          "words_ar": "مِنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67728,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 4,
+          "words_ar": "غَيْرِ",
+          "words_root": "غ ي ر",
+          "translate_indo": "selain"
+        },
+        {
+          "_id": 67729,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 5,
+          "words_ar": "شَىْءٍ",
+          "words_root": "ش ي ا",
+          "translate_indo": "sesuatu"
+        },
+        {
+          "_id": 67730,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 6,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67731,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 7,
+          "words_ar": "هُمُ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67732,
+          "surah_id": 52,
+          "verse_id": 35,
+          "words_id": 8,
+          "words_ar": "ٱلْخَٰلِقُونَ",
+          "words_root": "خ ل ق",
+          "translate_indo": "yang menciptakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4771,
+      "aya_number": 36,
+      "aya_text": "اَمْ خَلَقُوا السَّمٰوٰتِ وَالْاَرْضَۚ بَلْ لَّا يُوْقِنُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah mereka telah menciptakan langit dan bumi? Sebenarnya mereka tidak meyakini (apa yang mereka katakan).",
+      "words": [
+        {
+          "_id": 67733,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67734,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 2,
+          "words_ar": "خَلَقُوا۟",
+          "words_root": "خ ل ق",
+          "translate_indo": "mereka menciptakan"
+        },
+        {
+          "_id": 67735,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 3,
+          "words_ar": "ٱلسَّمَٰوَٰتِ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 67736,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 4,
+          "words_ar": "وَٱلْأَرْضَ",
+          "words_root": "ا ر ض",
+          "translate_indo": "dan bumi"
+        },
+        {
+          "_id": 67737,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 5,
+          "words_ar": "بَل",
+          "words_root": "ب ل",
+          "translate_indo": "tetapi"
+        },
+        {
+          "_id": 67738,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 6,
+          "words_ar": "لَّا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67739,
+          "surah_id": 52,
+          "verse_id": 36,
+          "words_id": 7,
+          "words_ar": "يُوقِنُونَ",
+          "words_root": "ي ق ن",
+          "translate_indo": "mereka meyakini"
+        }
+      ]
+    },
+    {
+      "aya_id": 4772,
+      "aya_number": 37,
+      "aya_text": "اَمْ عِنْدَهُمْ خَزَاۤىِٕنُ رَبِّكَ اَمْ هُمُ الْمُصَۣيْطِرُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah di sisi mereka ada perbendaharaan Tuhanmu ataukah mereka yang berkuasa?",
+      "words": [
+        {
+          "_id": 67740,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67741,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 2,
+          "words_ar": "عِندَهُمْ",
+          "words_root": "ع ن د",
+          "translate_indo": "di sisi mereka"
+        },
+        {
+          "_id": 67742,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 3,
+          "words_ar": "خَزَآئِنُ",
+          "words_root": "خ ز ن",
+          "translate_indo": "perbendaharaan"
+        },
+        {
+          "_id": 67743,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 4,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 67744,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 5,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67745,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 6,
+          "words_ar": "هُمُ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67746,
+          "surah_id": 52,
+          "verse_id": 37,
+          "words_id": 7,
+          "words_ar": "ٱلْمُصَۣيْطِرُونَ",
+          "words_root": "س ط ر",
+          "translate_indo": "yang berkuasa"
+        }
+      ]
+    },
+    {
+      "aya_id": 4773,
+      "aya_number": 38,
+      "aya_text": "اَمْ لَهُمْ سُلَّمٌ يَّسْتَمِعُوْنَ فِيْهِۚ فَلْيَأْتِ مُسْتَمِعُهُمْ بِسُلْطٰنٍ مُّبِيْنٍۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Atau apakah mereka mempunyai tangga (ke langit) untuk mendengarkan (hal-hal yang gaib)? Maka hendaklah orang yang mendengarkan di antara mereka itu datang membawa keterangan yang nyata. ",
+      "words": [
+        {
+          "_id": 67747,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67748,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 2,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 67749,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 3,
+          "words_ar": "سُلَّمٌ",
+          "words_root": "س ل م",
+          "translate_indo": "tangga"
+        },
+        {
+          "_id": 67750,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 4,
+          "words_ar": "يَسْتَمِعُونَ",
+          "words_root": "س م ع",
+          "translate_indo": "mereka mendengarkan"
+        },
+        {
+          "_id": 67751,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 5,
+          "words_ar": "فِيهِ",
+          "words_root": "ف ي",
+          "translate_indo": "padanya"
+        },
+        {
+          "_id": 67752,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 6,
+          "words_ar": "فَلْيَأْتِ",
+          "words_root": "ا ت ي",
+          "translate_indo": "maka hendaklah mendatangkan"
+        },
+        {
+          "_id": 67753,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 7,
+          "words_ar": "مُسْتَمِعُهُم",
+          "words_root": "س م ع",
+          "translate_indo": "orang yang mendengarkan diantara mereka"
+        },
+        {
+          "_id": 67754,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 8,
+          "words_ar": "بِسُلْطَٰنٍ",
+          "words_root": "س ل ط",
+          "translate_indo": "dengan kekuasaan/keterangan"
+        },
+        {
+          "_id": 67755,
+          "surah_id": 52,
+          "verse_id": 38,
+          "words_id": 9,
+          "words_ar": "مُّبِينٍ",
+          "words_root": "ب ي ن",
+          "translate_indo": "nyata"
+        }
+      ]
+    },
+    {
+      "aya_id": 4774,
+      "aya_number": 39,
+      "aya_text": "اَمْ لَهُ الْبَنٰتُ وَلَكُمُ الْبَنُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah (pantas) untuk Dia anak-anak perempuan sedangkan untuk kamu anak-anak laki-laki?",
+      "words": [
+        {
+          "_id": 67756,
+          "surah_id": 52,
+          "verse_id": 39,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67757,
+          "surah_id": 52,
+          "verse_id": 39,
+          "words_id": 2,
+          "words_ar": "لَهُ",
+          "words_root": "ل",
+          "translate_indo": "bagi-Nya"
+        },
+        {
+          "_id": 67758,
+          "surah_id": 52,
+          "verse_id": 39,
+          "words_id": 3,
+          "words_ar": "ٱلْبَنَٰتُ",
+          "words_root": "ب ن و",
+          "translate_indo": "anak-anak perempuan"
+        },
+        {
+          "_id": 67759,
+          "surah_id": 52,
+          "verse_id": 39,
+          "words_id": 4,
+          "words_ar": "وَلَكُمُ",
+          "words_root": "ل",
+          "translate_indo": "dan bagimu"
+        },
+        {
+          "_id": 67760,
+          "surah_id": 52,
+          "verse_id": 39,
+          "words_id": 5,
+          "words_ar": "ٱلْبَنُونَ",
+          "words_root": "ب ن و",
+          "translate_indo": "anak-anak laki-laki"
+        }
+      ]
+    },
+    {
+      "aya_id": 4775,
+      "aya_number": 40,
+      "aya_text": "اَمْ تَسْـَٔلُهُمْ اَجْرًا فَهُمْ مِّنْ مَّغْرَمٍ مُّثْقَلُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah engkau (Muhamamd) meminta imbalan kepada mereka sehingga mereka dibebani dengan utang?",
+      "words": [
+        {
+          "_id": 67761,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 67762,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 2,
+          "words_ar": "تَسْـَٔلُهُمْ",
+          "words_root": "س ا ل",
+          "translate_indo": "kamu meminta kepada mereka"
+        },
+        {
+          "_id": 67763,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 3,
+          "words_ar": "أَجْرًا",
+          "words_root": "ا ج ر",
+          "translate_indo": "upah"
+        },
+        {
+          "_id": 67764,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 4,
+          "words_ar": "فَهُم",
+          "words_root": "ه م",
+          "translate_indo": "maka mereka"
+        },
+        {
+          "_id": 67765,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 5,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67766,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 6,
+          "words_ar": "مَّغْرَمٍ",
+          "words_root": "غ ر م",
+          "translate_indo": "hutang"
+        },
+        {
+          "_id": 67767,
+          "surah_id": 52,
+          "verse_id": 40,
+          "words_id": 7,
+          "words_ar": "مُّثْقَلُونَ",
+          "words_root": "ث ق ل",
+          "translate_indo": "orang-orang yang dibebani"
+        }
+      ]
+    },
+    {
+      "aya_id": 4776,
+      "aya_number": 41,
+      "aya_text": "اَمْ عِنْدَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُوْنَۗ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah di sisi mereka mempunyai (pengetahuan) tentang yang gaib lalu mereka menuliskannya?",
+      "words": [
+        {
+          "_id": 67768,
+          "surah_id": 52,
+          "verse_id": 41,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67769,
+          "surah_id": 52,
+          "verse_id": 41,
+          "words_id": 2,
+          "words_ar": "عِندَهُمُ",
+          "words_root": "ع ن د",
+          "translate_indo": "di sisi mereka"
+        },
+        {
+          "_id": 67770,
+          "surah_id": 52,
+          "verse_id": 41,
+          "words_id": 3,
+          "words_ar": "ٱلْغَيْبُ",
+          "words_root": "غ ي ب",
+          "translate_indo": "kegaiban"
+        },
+        {
+          "_id": 67771,
+          "surah_id": 52,
+          "verse_id": 41,
+          "words_id": 4,
+          "words_ar": "فَهُمْ",
+          "words_root": "ه م",
+          "translate_indo": "lalu mereka"
+        },
+        {
+          "_id": 67772,
+          "surah_id": 52,
+          "verse_id": 41,
+          "words_id": 5,
+          "words_ar": "يَكْتُبُونَ",
+          "words_root": "ك ت ب",
+          "translate_indo": "mereka menulis"
+        }
+      ]
+    },
+    {
+      "aya_id": 4777,
+      "aya_number": 42,
+      "aya_text": "اَمْ يُرِيْدُوْنَ كَيْدًاۗ فَالَّذِيْنَ كَفَرُوْا هُمُ الْمَكِيْدُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah mereka hendak melakukan tipu daya? Tetapi orang-orang yang kafir itu, justru merekalah yang terkena tipu daya.",
+      "words": [
+        {
+          "_id": 67773,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67774,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 2,
+          "words_ar": "يُرِيدُونَ",
+          "words_root": "ر و د",
+          "translate_indo": "mereka hendak"
+        },
+        {
+          "_id": 67775,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 3,
+          "words_ar": "كَيْدًا",
+          "words_root": "ك ي د",
+          "translate_indo": "tipu-daya"
+        },
+        {
+          "_id": 67776,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 4,
+          "words_ar": "فَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "maka orang-orang yang"
+        },
+        {
+          "_id": 67777,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 5,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 67778,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 6,
+          "words_ar": "هُمُ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67779,
+          "surah_id": 52,
+          "verse_id": 42,
+          "words_id": 7,
+          "words_ar": "ٱلْمَكِيدُونَ",
+          "words_root": "ك ي د",
+          "translate_indo": "orang-orang yang kena tipu daya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4778,
+      "aya_number": 43,
+      "aya_text": "اَمْ لَهُمْ اِلٰهٌ غَيْرُ اللّٰهِ ۗسُبْحٰنَ اللّٰهِ عَمَّا يُشْرِكُوْنَ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Ataukah mereka mempunyai tuhan selain Allah? Mahasuci Allah dari apa yang mereka persekutukan.",
+      "words": [
+        {
+          "_id": 67780,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "ataukah/apakah"
+        },
+        {
+          "_id": 67781,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 2,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 67782,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 3,
+          "words_ar": "إِلَٰهٌ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Tuhan"
+        },
+        {
+          "_id": 67783,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 4,
+          "words_ar": "غَيْرُ",
+          "words_root": "غ ي ر",
+          "translate_indo": "selain"
+        },
+        {
+          "_id": 67784,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 5,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 67785,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 6,
+          "words_ar": "سُبْحَٰنَ",
+          "words_root": "س ب ح",
+          "translate_indo": "Maha Suci"
+        },
+        {
+          "_id": 67786,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 7,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 67787,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 8,
+          "words_ar": "عَمَّا",
+          "words_root": "ع م م ا",
+          "translate_indo": "dari apa yang"
+        },
+        {
+          "_id": 67788,
+          "surah_id": 52,
+          "verse_id": 43,
+          "words_id": 9,
+          "words_ar": "يُشْرِكُونَ",
+          "words_root": "ش ر ك",
+          "translate_indo": "mereka persekutukan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4779,
+      "aya_number": 44,
+      "aya_text": "وَاِنْ يَّرَوْا كِسْفًا مِّنَ السَّمَاۤءِ سَاقِطًا يَّقُوْلُوْا سَحَابٌ مَّرْكُوْمٌ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Dan jika mereka melihat gumpalan-gumpalan awan berjatuhan dari langit, mereka berkata, \u201CItu adalah awan yang bertumpuk-tumpuk.\u201D ",
+      "words": [
+        {
+          "_id": 67789,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 1,
+          "words_ar": "وَإِن",
+          "words_root": "ا ن",
+          "translate_indo": "dan jika"
+        },
+        {
+          "_id": 67790,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 2,
+          "words_ar": "يَرَوْا۟",
+          "words_root": "ر ا ي",
+          "translate_indo": "mereka melihat"
+        },
+        {
+          "_id": 67791,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 3,
+          "words_ar": "كِسْفًا",
+          "words_root": "ك س ف",
+          "translate_indo": "sepotong/sebagian"
+        },
+        {
+          "_id": 67792,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 4,
+          "words_ar": "مِّنَ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 67793,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 5,
+          "words_ar": "ٱلسَّمَآءِ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 67794,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 6,
+          "words_ar": "سَاقِطًا",
+          "words_root": "س ق ط",
+          "translate_indo": "jatuh"
+        },
+        {
+          "_id": 67795,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 7,
+          "words_ar": "يَقُولُوا۟",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka mengatakan"
+        },
+        {
+          "_id": 67796,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 8,
+          "words_ar": "سَحَابٌ",
+          "words_root": "س ح ب",
+          "translate_indo": "awan"
+        },
+        {
+          "_id": 67797,
+          "surah_id": 52,
+          "verse_id": 44,
+          "words_id": 9,
+          "words_ar": "مَّرْكُومٌ",
+          "words_root": "ر ك م",
+          "translate_indo": "bertumpuk-tumpuk"
+        }
+      ]
+    },
+    {
+      "aya_id": 4780,
+      "aya_number": 45,
+      "aya_text": "فَذَرْهُمْ حَتّٰى يُلٰقُوْا يَوْمَهُمُ الَّذِيْ فِيْهِ يُصْعَقُوْنَۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Maka biarkanlah mereka hingga mereka menemui hari (yang dijanjikan kepada) mereka, pada hari itu mereka dibinasakan, ",
+      "words": [
+        {
+          "_id": 67798,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 1,
+          "words_ar": "فَذَرْهُمْ",
+          "words_root": "و ذ ر",
+          "translate_indo": "maka biarkanlah mereka"
+        },
+        {
+          "_id": 67799,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 2,
+          "words_ar": "حَتَّىٰ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "sehingga"
+        },
+        {
+          "_id": 67800,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 3,
+          "words_ar": "يُلَٰقُوا۟",
+          "words_root": "ل ق ي",
+          "translate_indo": "mereka menemui"
+        },
+        {
+          "_id": 67801,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 4,
+          "words_ar": "يَوْمَهُمُ",
+          "words_root": "ي و م",
+          "translate_indo": "hari mereka"
+        },
+        {
+          "_id": 67802,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 5,
+          "words_ar": "ٱلَّذِى",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 67803,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 6,
+          "words_ar": "فِيهِ",
+          "words_root": "ف ي",
+          "translate_indo": "pada hari itu"
+        },
+        {
+          "_id": 67804,
+          "surah_id": 52,
+          "verse_id": 45,
+          "words_id": 7,
+          "words_ar": "يُصْعَقُونَ",
+          "words_root": "ص ع ق",
+          "translate_indo": "mereka dibinasakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4781,
+      "aya_number": 46,
+      "aya_text": "يَوْمَ لَا يُغْنِيْ عَنْهُمْ كَيْدُهُمْ شَيْـًٔا وَّلَا هُمْ يُنْصَرُوْنَۗ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "(yaitu) pada hari (ketika) tipu daya mereka tidak berguna sedikit pun bagi mereka dan mereka tidak akan diberi pertolongan.",
+      "words": [
+        {
+          "_id": 67805,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 1,
+          "words_ar": "يَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "hari"
+        },
+        {
+          "_id": 67806,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 2,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67807,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 3,
+          "words_ar": "يُغْنِى",
+          "words_root": "غ ن ي",
+          "translate_indo": "berguna"
+        },
+        {
+          "_id": 67808,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 4,
+          "words_ar": "عَنْهُمْ",
+          "words_root": "ع ن",
+          "translate_indo": "dari mereka"
+        },
+        {
+          "_id": 67809,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 5,
+          "words_ar": "كَيْدُهُمْ",
+          "words_root": "ك ي د",
+          "translate_indo": "tipu daya mereka"
+        },
+        {
+          "_id": 67810,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 6,
+          "words_ar": "شَيْـًٔا",
+          "words_root": "ش ي ا",
+          "translate_indo": "sedikit pun"
+        },
+        {
+          "_id": 67811,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 7,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidaklah"
+        },
+        {
+          "_id": 67812,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 8,
+          "words_ar": "هُمْ",
+          "words_root": "ه م",
+          "translate_indo": "mereka"
+        },
+        {
+          "_id": 67813,
+          "surah_id": 52,
+          "verse_id": 46,
+          "words_id": 9,
+          "words_ar": "يُنصَرُونَ",
+          "words_root": "ن ص ر",
+          "translate_indo": "mereka di tolong"
+        }
+      ]
+    },
+    {
+      "aya_id": 4782,
+      "aya_number": 47,
+      "aya_text": "وَاِنَّ لِلَّذِيْنَ ظَلَمُوْا عَذَابًا دُوْنَ ذٰلِكَ وَلٰكِنَّ اَكْثَرَهُمْ لَا يَعْلَمُوْنَ ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Dan sesungguhnya bagi orang-orang yang zalim masih ada azab selain itu. Tetapi kebanyakan mereka tidak mengetahui.",
+      "words": [
+        {
+          "_id": 67814,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 1,
+          "words_ar": "وَإِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "dan sesungguhnya"
+        },
+        {
+          "_id": 67815,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 2,
+          "words_ar": "لِلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "bagi orang-orang yang"
+        },
+        {
+          "_id": 67816,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 3,
+          "words_ar": "ظَلَمُوا۟",
+          "words_root": "ظ ل م",
+          "translate_indo": "zallim"
+        },
+        {
+          "_id": 67817,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 4,
+          "words_ar": "عَذَابًا",
+          "words_root": "ع ذ ب",
+          "translate_indo": "azab"
+        },
+        {
+          "_id": 67818,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 5,
+          "words_ar": "دُونَ",
+          "words_root": "د و ن",
+          "translate_indo": "selain"
+        },
+        {
+          "_id": 67819,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 6,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu/dari itu"
+        },
+        {
+          "_id": 67820,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 7,
+          "words_ar": "وَلَٰكِنَّ",
+          "words_root": "ل ك ن",
+          "translate_indo": "akan tetapi"
+        },
+        {
+          "_id": 67821,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 8,
+          "words_ar": "أَكْثَرَهُمْ",
+          "words_root": "ك ث ر",
+          "translate_indo": "kebanyakan mereka"
+        },
+        {
+          "_id": 67822,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 9,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 67823,
+          "surah_id": 52,
+          "verse_id": 47,
+          "words_id": 10,
+          "words_ar": "يَعْلَمُونَ",
+          "words_root": "ع ل م",
+          "translate_indo": "mereka mengetahui"
+        }
+      ]
+    },
+    {
+      "aya_id": 4783,
+      "aya_number": 48,
+      "aya_text": "وَاصْبِرْ لِحُكْمِ رَبِّكَ فَاِنَّكَ بِاَعْيُنِنَا وَسَبِّحْ بِحَمْدِ رَبِّكَ حِيْنَ تَقُوْمُۙ  ",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "Dan bersabarlah (Muhammad) menunggu ketetapan Tuhanmu, karena sesungguhnya engkau berada dalam pengawasan Kami, dan bertasbihlah dengan memuji Tuhanmu ketika engkau bangun, ",
+      "words": [
+        {
+          "_id": 67824,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 1,
+          "words_ar": "وَٱصْبِرْ",
+          "words_root": "ص ب ر",
+          "translate_indo": "dan bersabarlah"
+        },
+        {
+          "_id": 67825,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 2,
+          "words_ar": "لِحُكْمِ",
+          "words_root": "ح ك م",
+          "translate_indo": "pada ketetapan"
+        },
+        {
+          "_id": 67826,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 3,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 67827,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 4,
+          "words_ar": "فَإِنَّكَ",
+          "words_root": "ا ن ن",
+          "translate_indo": "maka sesungguhnya kamu"
+        },
+        {
+          "_id": 67828,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 5,
+          "words_ar": "بِأَعْيُنِنَا",
+          "words_root": "ع ي ن",
+          "translate_indo": "pada pengawasan Kami"
+        },
+        {
+          "_id": 67829,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 6,
+          "words_ar": "وَسَبِّحْ",
+          "words_root": "س ب ح",
+          "translate_indo": "dan bertasbihlah"
+        },
+        {
+          "_id": 67830,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 7,
+          "words_ar": "بِحَمْدِ",
+          "words_root": "ح م د",
+          "translate_indo": "dengan memuji"
+        },
+        {
+          "_id": 67831,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 8,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 67832,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 9,
+          "words_ar": "حِينَ",
+          "words_root": "ح ي ن",
+          "translate_indo": "ketika"
+        },
+        {
+          "_id": 67833,
+          "surah_id": 52,
+          "verse_id": 48,
+          "words_id": 10,
+          "words_ar": "تَقُومُ",
+          "words_root": "ق و م",
+          "translate_indo": "kamu berdiri/bangun"
+        }
+      ]
+    },
+    {
+      "aya_id": 4784,
+      "aya_number": 49,
+      "aya_text": "وَمِنَ الَّيْلِ فَسَبِّحْهُ وَاِدْبَارَ النُّجُوْمِ \u08D6",
+      "sura_id": 52,
+      "juz_id": 27,
+      "page_number": 525,
+      "translation_aya_text": "dan pada sebagian malam bertasbihlah kepada-Nya dan (juga) pada waktu terbenamnya bintang-bintang (pada waktu fajar).",
+      "words": [
+        {
+          "_id": 67834,
+          "surah_id": 52,
+          "verse_id": 49,
+          "words_id": 1,
+          "words_ar": "وَمِنَ",
+          "words_root": "م ن",
+          "translate_indo": "dan dari"
+        },
+        {
+          "_id": 67835,
+          "surah_id": 52,
+          "verse_id": 49,
+          "words_id": 2,
+          "words_ar": "ٱلَّيْلِ",
+          "words_root": "ل ي ل",
+          "translate_indo": "malam"
+        },
+        {
+          "_id": 67836,
+          "surah_id": 52,
+          "verse_id": 49,
+          "words_id": 3,
+          "words_ar": "فَسَبِّحْهُ",
+          "words_root": "س ب ح",
+          "translate_indo": "maka bertasbihlah"
+        },
+        {
+          "_id": 67837,
+          "surah_id": 52,
+          "verse_id": 49,
+          "words_id": 4,
+          "words_ar": "وَإِدْبَٰرَ",
+          "words_root": "د ب ر",
+          "translate_indo": "dan dibelakang/terbenam"
+        },
+        {
+          "_id": 67838,
+          "surah_id": 52,
+          "verse_id": 49,
+          "words_id": 5,
+          "words_ar": "ٱلنُّجُومِ",
+          "words_root": "ن ج م",
+          "translate_indo": "bintang-bintang"
+        }
+      ]
+    }
+  ]
+}

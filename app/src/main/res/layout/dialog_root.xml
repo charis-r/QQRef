@@ -14,6 +14,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/tvRootLetters"
         android:layout_width="wrap_content"
@@ -25,6 +26,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvRootLettersLabel" />
 
+    <TextView
+        android:id="@+id/tvGeneralMeaning"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="10dp"
+        android:padding="10dp"
+        android:text="@string/rootLettersDummy"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvRootLetters" />
+
     <Button
         android:id="@+id/btnRootGo"
         android:layout_width="wrap_content"
@@ -33,6 +48,6 @@
         android:text="Explore"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvRootLetters" />
+        app:layout_constraintTop_toBottomOf="@+id/tvGeneralMeaning" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

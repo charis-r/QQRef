@@ -22,6 +22,7 @@ import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Byword
+import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
 import com.michrohm.qqref.quran.QuranActivity
@@ -200,8 +201,8 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            showRootDlg(w.words_root.toString())
-            //Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
+            val general_meaning_en = Quran.GetGeneralMeaning(w.words_root);
+            showRootDlg(w.words_root.toString(), general_meaning_en)
             true
         }
 
@@ -223,10 +224,11 @@ class AyatListAdapter(
         return wordv
     }
 
-    private fun showRootDlg(rootLetters: String) {
+    private fun showRootDlg(rootLetters: String, generalMeaning: String) {
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
+        val tvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.tvGeneralMeaning)
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
@@ -234,6 +236,7 @@ class AyatListAdapter(
             startActivity(this.context, intent, null)
         }
         tvRootLetters.text = rootLetters
+        tvGeneralMeaning.text = generalMeaning
         builder.setView(dialogLayout)
         builder.show()
     }

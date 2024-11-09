@@ -23,6 +23,7 @@ class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
     lateinit var etRootLetersQ:EditText
     lateinit var txtRootLettersHeader:TextView
+    lateinit var txtRootLettersGeneralMeaning:TextView
     lateinit var lvRootLettersAyahs:ListView
     lateinit var txtRootLettersCount:TextView
     var qry:String? = null
@@ -40,11 +41,12 @@ class RootLettersActivity : AppCompatActivity() {
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
+        txtRootLettersGeneralMeaning = findViewById<TextView>(R.id.txtRootLettersGeneralMeaning)
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
 
         try {
-            Quran.loadRootWords(this.assets)
+            Quran.loadRootWords(assets)
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -88,6 +90,7 @@ class RootLettersActivity : AppCompatActivity() {
         txtRootLettersHeader.text = etRootLetersQ.text
         val aList = Quran.loadRootAyahsList(qry)
         txtRootLettersHeader.text = qry
+        txtRootLettersGeneralMeaning.text = aList[0].general_meaning_en
         txtRootLettersCount.text = "Ditemukan: " + aList.size.toString()
 
         val adapter = RootWordListAdapter(this, aList)
