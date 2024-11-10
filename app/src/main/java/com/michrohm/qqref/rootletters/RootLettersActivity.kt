@@ -47,6 +47,7 @@ class RootLettersActivity : AppCompatActivity() {
 
         try {
             Quran.loadRootWords(assets)
+            Quran.loadWords(assets)
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -79,7 +80,7 @@ class RootLettersActivity : AppCompatActivity() {
             run{
                 val a = parent.adapter.getItem(position) as RootWord
                 val intent = Intent(this, QuranActivity::class.java)
-                intent.putExtra("qry", "${a.surah_ayah}:${a.id}")
+                //intent.putExtra("qry", "${a.surah_ayah}:${a.id}")
                 startActivity(intent)
 
             }
@@ -88,12 +89,15 @@ class RootLettersActivity : AppCompatActivity() {
 
     fun loadRootAyahsList(qry: String) {
         txtRootLettersHeader.text = etRootLetersQ.text
-        val aList = Quran.loadRootAyahsList(qry)
+        val rw = Quran.loadRootAyahsList(qry)
         txtRootLettersHeader.text = qry
-        txtRootLettersGeneralMeaning.text = aList[0].general_meaning_en
-        txtRootLettersCount.text = "Ditemukan: " + aList.size.toString()
-
-        val adapter = RootWordListAdapter(this, aList)
-        lvRootLettersAyahs.adapter = adapter
+        if (rw != null) {
+            txtRootLettersGeneralMeaning.text = rw.general_meaning_en
+            if(rw.occurences != null && rw.occurences!!.size > 0) {
+                txtRootLettersCount.text = "Ditemukan: " + rw.occurences!!.size.toString()
+                val adapter = RootWordListAdapter(this, rw.occurences!!)
+                lvRootLettersAyahs.adapter = adapter
+            }
+        }
     }
 }

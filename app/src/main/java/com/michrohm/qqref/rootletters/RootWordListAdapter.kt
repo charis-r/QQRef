@@ -7,10 +7,11 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqref.R
+import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.RootWord
 
 class RootWordListAdapter(
-    private val rootLettersActivity: RootLettersActivity, private val aList: List<RootWord>)
+    private val rootLettersActivity: RootLettersActivity, private val aList: List<String>)
     : BaseAdapter() {
 
     override fun getCount(): Int {
@@ -40,15 +41,20 @@ class RootWordListAdapter(
     private fun displayBywords(convertView: View, i: Int): View {
         var wordv: View
         val item = getItem(i)
-        val rootWord = item as RootWord
-        convertView.id = rootWord.id
+        val occurence = item as String
         val tvSurahAyahPos = convertView.findViewById<View>(R.id.tvSurahAyahPos) as TextView
         val tvAr = convertView.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = convertView.findViewById<View>(R.id.word_ina) as TextView
 
-        tvSurahAyahPos.text = "${rootWord.surah_ayah}:${rootWord.position}"
-        tvAr.text = rootWord.arabic
-        tvIna.text = rootWord.translate_indo
+        tvSurahAyahPos.text = occurence
+
+        val sp = occurence.split(":")
+        convertView.id = sp[0].toInt()
+        val word = Quran.words?.find {x -> x.id == sp[0].toInt() }
+        if(word != null) {
+            tvAr.text = word.words_ar
+            tvIna.text = word.translate_indo
+        }
 
         return convertView
 

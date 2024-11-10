@@ -2,6 +2,8 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -12,6 +14,7 @@ class Quran private constructor() {
     companion object {
         var suratInfos: SuratInfos? = null
         var rootWords: List<RootWord>? = null
+        var words: List<Word>? = null
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
@@ -38,6 +41,16 @@ class Quran private constructor() {
             return aList
         }
 
+        fun loadWords(assets: AssetManager):List<Word>{
+            if (words == null) {
+                val jsonString =
+                    assets.open("Words.json").bufferedReader().use { it.readText() }
+                val serializer = Json { ignoreUnknownKeys = true }
+                words =  serializer.decodeFromString<List<Word>>(jsonString).toList()
+            }
+            return words as List<Word>
+        }
+
         fun loadRootWords(assets: AssetManager) {
             if (rootWords == null) {
                 val jsonString =
@@ -45,15 +58,14 @@ class Quran private constructor() {
                 rootWords = RootWord.fromJson(jsonString)
             }
         }
-        fun loadRootAyahsList(qry: String): List<RootWord> {
-            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }
+        fun loadRootAyahsList(qry: String): RootWord? {
+            val aList = rootWords.orEmpty().find { it.root_letters!!.trim() == qry.trim() }
             return aList
         }
 
         fun GetGeneralMeaning(wordsRoot: String?): String {
             val aList = Quran.loadRootAyahsList(wordsRoot.toString().trim())
-            if(aList.isEmpty()) return ""
-            return aList[0].general_meaning_en.toString()
+            return aList?.general_meaning_en.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
