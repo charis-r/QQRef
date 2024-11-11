@@ -17,7 +17,6 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
-import com.michrohm.qqref.quran.RootWord
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
@@ -78,11 +77,18 @@ class RootLettersActivity : AppCompatActivity() {
 
         lvRootLettersAyahs.setOnItemClickListener { parent, view, position, id ->
             run{
-                val a = parent.adapter.getItem(position) as RootWord
                 val intent = Intent(this, QuranActivity::class.java)
-                //intent.putExtra("qry", "${a.surah_ayah}:${a.id}")
+                val a = parent.adapter.getItem(position) as String
+                val sp = a.split(":")
+                val word = Quran.words?.find {x -> x.surah_id == sp[0].toInt() &&
+                        x.verseNumber == sp[1].toInt()
+                        && x.words_id == sp[2].toInt() }
+                if(word != null) {
+                    val _id = word.id
+                    val qry_val = "${sp[0]}:${sp[1]}:${_id}"
+                    intent.putExtra("qry", qry_val)
+                }
                 startActivity(intent)
-
             }
         }
     }

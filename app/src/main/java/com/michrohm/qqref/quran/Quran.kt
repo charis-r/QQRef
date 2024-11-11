@@ -54,7 +54,7 @@ class Quran private constructor() {
         fun loadRootWords(assets: AssetManager) {
             if (rootWords == null) {
                 val jsonString =
-                    assets.open("RootWords.json").bufferedReader().use { it.readText() }
+                    assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
                 rootWords = RootWord.fromJson(jsonString)
             }
         }

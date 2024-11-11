@@ -50,7 +50,9 @@ class RootWordListAdapter(
 
         val sp = occurence.split(":")
         convertView.id = sp[0].toInt()
-        val word = Quran.words?.find {x -> x.id == sp[0].toInt() }
+        val word = Quran.words?.find {x -> x.surah_id == sp[0].toInt() &&
+                x.verseNumber == sp[1].toInt()
+                && x.words_id == sp[2].toInt() }
         if(word != null) {
             tvAr.text = word.words_ar
             tvIna.text = word.translate_indo
