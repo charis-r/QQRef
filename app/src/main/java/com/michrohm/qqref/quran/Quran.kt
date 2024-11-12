@@ -2,7 +2,6 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.util.*
@@ -70,8 +69,8 @@ class Quran private constructor() {
         }
 
         fun GetGeneralMeaning(wordsRoot: String?): String {
-            val aList = Quran.loadRootAyahsList(wordsRoot.toString().trim())
-            return aList?.general_meaning_en.toString()
+            val rootWord = Quran.loadRootAyahsList(wordsRoot.toString().trim())
+            return rootWord?.general_meaning_en.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
