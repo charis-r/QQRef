@@ -101,10 +101,10 @@ class SuratFragment : Fragment() {
             if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
                 val byword = Word(
                     id=0,
-                    surah_id = 0,
+                    suraID = 0,
                     verseNumber = 0,
-                    words_id =0 ,
-                    words_ar = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                    wordPosition =0 ,
+                    word_ar = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
                     root_letters = "",
                     translate_indo = "")
                 val words: ArrayList<Word> = ArrayList()

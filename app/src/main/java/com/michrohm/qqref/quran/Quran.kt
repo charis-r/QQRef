@@ -2,7 +2,6 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
-import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -63,13 +62,13 @@ class Quran private constructor() {
                 rootWords = RootWord.fromJson(jsonString)
             }
         }
-        fun loadRootAyahsList(qry: String): RootWord? {
-            val aList = rootWords.orEmpty().find { it.root_letters!!.trim() == qry.trim() }
-            return aList
+        fun getRootWord(qry: String): RootWord? {
+            val rootWord = rootWords.orEmpty().find { it.root_letters!!.trim() == qry.trim() }
+            return rootWord
         }
 
-        fun GetGeneralMeaning(wordsRoot: String?): String {
-            val rootWord = Quran.loadRootAyahsList(wordsRoot.toString().trim())
+        fun getGeneralMeaning(wordsRoot: String?): String {
+            val rootWord = Quran.getRootWord(wordsRoot.toString().trim())
             return rootWord?.general_meaning_id.toString()
         }
 

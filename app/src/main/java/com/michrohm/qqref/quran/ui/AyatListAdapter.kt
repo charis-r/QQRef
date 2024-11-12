@@ -131,10 +131,10 @@ class AyatListAdapter(
                     id,
                     Word(
                         w.id,
-                        w.surah_id,
+                        w.suraID,
                         w.verseNumber,
-                        w.words_id,
-                        words_ar = w.words_ar + arnum,
+                        w.wordPosition,
+                        word_ar = w.word_ar + arnum,
                         w.root_letters,
                         w.translate_indo
                     ),
@@ -181,7 +181,7 @@ class AyatListAdapter(
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
-        tvAr.text = w.words_ar
+        tvAr.text = w.word_ar
         if(w.id == nokata){
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
         }
@@ -197,7 +197,7 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            val general_meaning = Quran.GetGeneralMeaning(w.root_letters);
+            val general_meaning = Quran.getGeneralMeaning(w.root_letters);
             showRootDlg(w.root_letters.toString(), general_meaning)
             true
         }

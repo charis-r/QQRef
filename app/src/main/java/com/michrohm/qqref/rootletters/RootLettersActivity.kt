@@ -83,9 +83,9 @@ class RootLettersActivity : AppCompatActivity() {
                 val intent = Intent(this, QuranActivity::class.java)
                 val a = parent.adapter.getItem(position) as String
                 val sp = a.split(":")
-                val word = Quran.words.find {x -> x.surah_id == sp[0].toInt() &&
+                val word = Quran.words.find {x -> x.suraID == sp[0].toInt() &&
                         x.verseNumber == sp[1].toInt()
-                        && x.words_id == sp[2].toInt() }
+                        && x.wordPosition == sp[2].toInt() }
                 if(word != null) {
                     val _id = word.id
                     val qry_val = "${sp[0]}:${sp[1]}:${_id}"
@@ -98,7 +98,7 @@ class RootLettersActivity : AppCompatActivity() {
 
     fun loadRootAyahsList(qry: String) {
         txtRootLettersHeader.text = etRootLetersQ.text
-        val rw = Quran.loadRootAyahsList(qry)
+        val rw = Quran.getRootWord(qry)
         txtRootLettersHeader.text = qry
         if (rw != null) {
             txtRootLettersGeneralMeaning.text = rw.general_meaning_id

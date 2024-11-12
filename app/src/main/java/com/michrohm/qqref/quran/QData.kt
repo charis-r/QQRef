@@ -53,16 +53,16 @@ data class Word(
     val id:Int = 0,
 
     @SerialName("surah_id")
-    val surah_id: Int = 0,
+    val suraID: Int = 0,
 
     @SerialName("verse_id")
     val verseNumber: Int = 0,
 
     @SerialName("words_id")
-    val words_id: Int = 0,
+    val wordPosition: Int = 0,
 
     @SerialName("words_ar")
-    val words_ar: String? = null,
+    val word_ar: String? = null,
 
     @SerialName("words_root")
     val root_letters: String? = null,

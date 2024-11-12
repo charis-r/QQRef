@@ -8,7 +8,6 @@ import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Quran
-import com.michrohm.qqref.quran.RootWord
 
 class RootWordListAdapter(
     private val rootLettersActivity: RootLettersActivity, private val aList: List<String>)
@@ -49,11 +48,11 @@ class RootWordListAdapter(
 
         val sp = occurence.split(":")
         convertView.id = sp[0].toInt()
-        val word = Quran.words.find {x -> x.surah_id == sp[0].toInt() &&
+        val word = Quran.words.find {x -> x.suraID == sp[0].toInt() &&
                 x.verseNumber == sp[1].toInt()
-                && x.words_id == sp[2].toInt() }
+                && x.wordPosition == sp[2].toInt() }
         if(word != null) {
-            tvAr.text = word.words_ar
+            tvAr.text = word.word_ar
             tvIna.text = word.translate_indo
         }
 
