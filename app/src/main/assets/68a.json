@@ -250,7 +250,7 @@
           "verse_id": 6,
           "words_id": 1,
           "words_ar": "بِأَييِّكُمُ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "siapa diantara kamu"
         },
         {
@@ -745,7 +745,7 @@
           "verse_id": 15,
           "words_id": 4,
           "words_ar": "ءَايَٰتُنَا",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayat Kami"
         },
         {
@@ -2235,7 +2235,7 @@
           "verse_id": 40,
           "words_id": 2,
           "words_ar": "أَيُّهُم",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "siapa di antara mereka"
         },
         {

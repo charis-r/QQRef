@@ -15,7 +15,7 @@
           "verse_id": 1,
           "words_id": 1,
           "words_ar": "بِسْمِ",
-          "words_root": "س م و",
+          "words_root": "و س م",
           "translate_indo": "dengan nama"
         },
         {
@@ -176,7 +176,7 @@
           "verse_id": 5,
           "words_id": 1,
           "words_ar": "إِيَّاكَ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "hanya kepadaMu"
         },
         {
@@ -194,7 +194,7 @@
           "verse_id": 5,
           "words_id": 3,
           "words_ar": "وَإِيَّاكَ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "dan hanya kepadaMu"
         },
         {

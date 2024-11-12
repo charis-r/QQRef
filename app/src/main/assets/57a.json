@@ -1183,7 +1183,7 @@
           "verse_id": 9,
           "words_id": 6,
           "words_ar": "ءَايَٰتٍۭ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayat"
         },
         {
@@ -2918,7 +2918,7 @@
           "verse_id": 17,
           "words_id": 11,
           "words_ar": "ٱلْءَايَٰتِ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "keterangan-keterangan"
         },
         {
@@ -3219,7 +3219,7 @@
           "verse_id": 19,
           "words_id": 17,
           "words_ar": "بِـَٔايَٰتِنَآ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "dengan ayat-ayat Kami"
         },
         {
@@ -5091,7 +5091,7 @@
           "verse_id": 28,
           "words_id": 1,
           "words_ar": "يَٰٓأَيُّهَا",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "hai"
         },
         {

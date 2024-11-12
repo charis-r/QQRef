@@ -9,12 +9,15 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebView
 import android.widget.BaseAdapter
 import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.startActivity
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
@@ -224,8 +227,10 @@ class AyatListAdapter(
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
-        val tvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.tvGeneralMeaning)
-        tvGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
+        val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
+        if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true);
+        }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
@@ -233,7 +238,7 @@ class AyatListAdapter(
             startActivity(this.context, intent, null)
         }
         tvRootLetters.text = rootLetters
-        tvGeneralMeaning.text = generalMeaning
+        wvGeneralMeaning.loadData(generalMeaning, "text/html", "UTF-8")
         builder.setView(dialogLayout)
         builder.show()
     }

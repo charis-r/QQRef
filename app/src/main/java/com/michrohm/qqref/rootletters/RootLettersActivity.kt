@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.method.ScrollingMovementMethod
 import android.view.KeyEvent
 import android.view.View
+import android.webkit.WebView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
@@ -14,6 +15,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
@@ -23,7 +26,7 @@ class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
     lateinit var etRootLetersQ:EditText
     lateinit var txtRootLettersHeader:TextView
-    lateinit var txtRootLettersGeneralMeaning:TextView
+    lateinit var wvRootLettersGeneralMeaning:WebView
     lateinit var lvRootLettersAyahs:ListView
     lateinit var txtRootLettersCount:TextView
     var qry:String? = null
@@ -41,9 +44,12 @@ class RootLettersActivity : AppCompatActivity() {
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
-        txtRootLettersGeneralMeaning = findViewById<TextView>(R.id.txtRootLettersGeneralMeaning)
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
+        wvRootLettersGeneralMeaning = findViewById<WebView>(R.id.wvRootLettersGeneralMeaning)
+        if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvRootLettersGeneralMeaning.getSettings(), true);
+        }
 
         try {
             Quran.loadRootWords(assets)
@@ -76,8 +82,6 @@ class RootLettersActivity : AppCompatActivity() {
             etRootLetersQ.setText("")
         }
 
-        txtRootLettersGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
-
         lvRootLettersAyahs.setOnItemClickListener { parent, _, position, _ ->
             run{
                 val intent = Intent(this, QuranActivity::class.java)
@@ -101,7 +105,7 @@ class RootLettersActivity : AppCompatActivity() {
         val rw = Quran.getRootWord(qry)
         txtRootLettersHeader.text = qry
         if (rw != null) {
-            txtRootLettersGeneralMeaning.text = rw.general_meaning_id
+            wvRootLettersGeneralMeaning.loadData(rw.general_meaning_id!!, "text/html", "UTF-8")
             if(rw.occurences != null && rw.occurences!!.size > 0) {
                 txtRootLettersCount.text = "Ditemukan: " + rw.occurences!!.size.toString()
                 val adapter = RootWordListAdapter(this, rw.occurences!!)

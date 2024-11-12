@@ -711,7 +711,7 @@
           "verse_id": 7,
           "words_id": 9,
           "words_ar": "أَيُّهُمْ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "siapa diantara mereka"
         },
         {
@@ -886,7 +886,7 @@
           "verse_id": 9,
           "words_id": 9,
           "words_ar": "ءَايَٰتِنَا",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayat Kami"
         },
         {
@@ -1171,7 +1171,7 @@
           "verse_id": 12,
           "words_id": 4,
           "words_ar": "أَىُّ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "manakah"
         },
         {
@@ -2063,7 +2063,7 @@
           "verse_id": 17,
           "words_id": 21,
           "words_ar": "ءَايَٰتِ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "tanda-tanda"
         },
         {
@@ -2652,7 +2652,7 @@
           "verse_id": 19,
           "words_id": 28,
           "words_ar": "أَيُّهَآ",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "manakah"
         },
         {
@@ -8666,7 +8666,7 @@
           "verse_id": 56,
           "words_id": 15,
           "words_ar": "ءَايَٰتِى",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayat-Ku"
         },
         {
@@ -8749,7 +8749,7 @@
           "verse_id": 57,
           "words_id": 5,
           "words_ar": "بِـَٔايَٰتِ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "dengan ayat-ayat"
         },
         {
@@ -14668,7 +14668,7 @@
           "verse_id": 105,
           "words_id": 4,
           "words_ar": "بِـَٔايَٰتِ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "dengan/terhadap ayat-ayat"
         },
         {
@@ -14832,7 +14832,7 @@
           "verse_id": 106,
           "words_id": 7,
           "words_ar": "ءَايَٰتِى",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayatKu"
         },
         {

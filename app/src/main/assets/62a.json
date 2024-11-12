@@ -215,7 +215,7 @@
           "verse_id": 2,
           "words_id": 10,
           "words_ar": "ءَايَٰتِهِۦ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "ayat-ayat-Nya"
         },
         {
@@ -662,7 +662,7 @@
           "verse_id": 5,
           "words_id": 17,
           "words_ar": "بِـَٔايَٰتِ",
-          "words_root": "ا ي ا",
+          "words_root": "ا ي ي",
           "translate_indo": "pada ayat-ayat"
         },
         {
@@ -745,7 +745,7 @@
           "verse_id": 6,
           "words_id": 2,
           "words_ar": "يَٰٓأَيُّهَا",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "wahai"
         },
         {
@@ -1165,7 +1165,7 @@
           "verse_id": 9,
           "words_id": 1,
           "words_ar": "يَٰٓأَيُّهَا",
-          "words_root": "ا ي ي",
+          "words_root": "",
           "translate_indo": "wahai"
         },
         {

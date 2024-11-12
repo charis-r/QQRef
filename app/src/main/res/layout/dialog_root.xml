@@ -28,8 +28,8 @@
         app:layout_constraintTop_toBottomOf="@+id/tvRootLettersLabel" />
 
 
-    <TextView
-        android:id="@+id/tvGeneralMeaning"
+    <WebView
+        android:id="@+id/wvGeneralMeaning"
         android:layout_width="0dp"
         android:layout_height="192dp"
         android:layout_marginStart="10dp"
@@ -58,6 +58,6 @@
         android:text="Explore"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvGeneralMeaning" />
+        app:layout_constraintTop_toBottomOf="@+id/wvGeneralMeaning" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
