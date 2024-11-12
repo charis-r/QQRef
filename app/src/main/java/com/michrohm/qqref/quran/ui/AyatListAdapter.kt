@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -14,15 +15,15 @@ import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.startActivity
-import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
-import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
+import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlin.jvm.internal.Intrinsics
+
 
 class AyatListAdapter(
     private val context: Context,
@@ -224,6 +225,7 @@ class AyatListAdapter(
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
         val tvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.tvGeneralMeaning)
+        tvGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)

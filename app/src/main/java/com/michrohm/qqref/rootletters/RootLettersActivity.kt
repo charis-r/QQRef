@@ -2,6 +2,7 @@ package com.michrohm.qqref.rootletters
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
 import android.view.KeyEvent
 import android.view.View
 import android.widget.Button
@@ -74,6 +75,8 @@ class RootLettersActivity : AppCompatActivity() {
         etRootLetersQ.onDrawableEndClick {
             etRootLetersQ.setText("")
         }
+
+        txtRootLettersGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
 
         lvRootLettersAyahs.setOnItemClickListener { parent, _, position, _ ->
             run{
