@@ -14,7 +14,7 @@ class Quran private constructor() {
     companion object {
         var suratInfos: SuratInfos? = null
         var rootWords: List<RootWord>? = null
-        var words: List<Word>? = null
+        var words = mutableListOf<Word>()
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
@@ -42,13 +42,19 @@ class Quran private constructor() {
         }
 
         fun loadWords(assets: AssetManager):List<Word>{
-            if (words == null) {
-                val jsonString =
-                    assets.open("Words.json").bufferedReader().use { it.readText() }
-                val serializer = Json { ignoreUnknownKeys = true }
-                words =  serializer.decodeFromString<List<Word>>(jsonString).toList()
+            if (words.count() == 0) {
+                words = ArrayList<Word>()
+                for(i in 1..114) {
+                    val jsonString =
+                        assets.open("${i}a.json").bufferedReader().use { it.readText() }
+                    val serializer = Json { ignoreUnknownKeys = true }
+                    val ayats = Ayats.fromJson(jsonString)
+                    for (a in ayats.data) {
+                        words.addAll(a.words)
+                    }
+                }
             }
-            return words as List<Word>
+            return words
         }
 
         fun loadRootWords(assets: AssetManager) {

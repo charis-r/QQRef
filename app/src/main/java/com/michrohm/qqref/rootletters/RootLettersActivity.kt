@@ -104,6 +104,9 @@ class RootLettersActivity : AppCompatActivity() {
                 val adapter = RootWordListAdapter(this, rw.occurences!!)
                 lvRootLettersAyahs.adapter = adapter
             }
+        } else {
+            lvRootLettersAyahs.adapter = null
+            txtRootLettersCount.text = "Ditemukan: 0"
         }
     }
 }
