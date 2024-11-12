@@ -17,7 +17,7 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
 import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
 import com.michrohm.qqref.quran.Ayat
-import com.michrohm.qqref.quran.Byword
+import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import kotlinx.coroutines.launch
@@ -88,7 +88,6 @@ class SuratFragment : Fragment() {
 
         try {
             Quran.loadNamaSurats(context.assets)
-            Quran.loadRootWords(context.assets)
         }catch (ex: Exception){
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -100,15 +99,15 @@ class SuratFragment : Fragment() {
 
             val aList = Quran.loadAyahsList(context.assets, query)
             if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
-                val byword = Byword(
+                val byword = Word(
                     id=0,
                     surah_id = 0,
-                    verse_id = 0,
+                    verseNumber = 0,
                     words_id =0 ,
                     words_ar = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                    words_root = "",
+                    root_letters = "",
                     translate_indo = "")
-                val words: ArrayList<Byword> = ArrayList()
+                val words: ArrayList<Word> = ArrayList()
                 words.add(byword)
                 aList.add(
                     0,

@@ -59,7 +59,7 @@ class MenuActivity : AppCompatActivity() {
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
         setContentView(binding.root)
 
-        val txtInfo = findViewById<TextView>(R.id.txtInfo)
+//        val txtInfo = findViewById<TextView>(R.id.txtInfo)
 
 //        val LOCATION_PERMISSION_REQUEST_CODE = 10
 //        ActivityCompat.requestPermissions(

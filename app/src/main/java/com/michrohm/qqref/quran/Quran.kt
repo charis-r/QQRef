@@ -2,6 +2,7 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
+import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -12,6 +13,7 @@ class Quran private constructor() {
     companion object {
         var suratInfos: SuratInfos? = null
         var rootWords: List<RootWord>? = null
+        var words = mutableListOf<Word>()
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
@@ -22,7 +24,6 @@ class Quran private constructor() {
         }
 
         fun loadNamaSurats(assets: AssetManager) {
-
             if (suratInfos == null) {
                 val jsonString =
                     assets.open("daftar_surat.json").bufferedReader().use { it.readText() }
@@ -40,13 +41,36 @@ class Quran private constructor() {
             return aList
         }
 
-        fun loadRootWords(assets: AssetManager) {
+        fun loadWords(assets: AssetManager):List<Word>{
+            if (words.count() == 0) {
+                words = ArrayList<Word>()
+                for(i in 1..114) {
+                    val jsonString =
+                        assets.open("${i}a.json").bufferedReader().use { it.readText() }
+                    val ayats = Ayats.fromJson(jsonString)
+                    for (a in ayats.data) {
+                        words.addAll(a.words)
+                    }
+                }
+            }
+            return words
+        }
 
+        fun loadRootWords(assets: AssetManager) {
             if (rootWords == null) {
                 val jsonString =
-                    assets.open("RootWords.json").bufferedReader().use { it.readText() }
+                    assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
                 rootWords = RootWord.fromJson(jsonString)
             }
+        }
+        fun loadRootAyahsList(qry: String): RootWord? {
+            val aList = rootWords.orEmpty().find { it.root_letters!!.trim() == qry.trim() }
+            return aList
+        }
+
+        fun GetGeneralMeaning(wordsRoot: String?): String {
+            val rootWord = Quran.loadRootAyahsList(wordsRoot.toString().trim())
+            return rootWord?.general_meaning_id.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
@@ -208,11 +232,6 @@ class Quran private constructor() {
                 anum += numbers[i].toString()
             }
             return anum
-        }
-
-        fun loadRootAyahsList(qry: String): List<RootWord> {
-            val aList = rootWords.orEmpty().filter { it.root_letters!!.trim() == qry.trim() }.toList()
-            return aList
         }
 
     }

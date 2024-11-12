@@ -4,29 +4,26 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
+import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
-import android.widget.Toast
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.core.content.ContextCompat.getString
 import androidx.core.content.ContextCompat.startActivity
-import androidx.core.view.ViewCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
-import com.michrohm.qqref.quran.Byword
+import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
-import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlin.jvm.internal.Intrinsics
+
 
 class AyatListAdapter(
     private val context: Context,
@@ -126,19 +123,19 @@ class AyatListAdapter(
         }
         var i2 = 0
         for (w in ayah.words) {
-            val id = ViewCompat.generateViewId()
+            val id = View.generateViewId()
             newIds.add(id)
             i2++
             if (i2 == ayah.words.size) {
                 wordv = render1(
                     id,
-                    Byword(
+                    Word(
                         w.id,
                         w.surah_id,
-                        w.verse_id,
+                        w.verseNumber,
                         w.words_id,
                         words_ar = w.words_ar + arnum,
-                        w.words_root,
+                        w.root_letters,
                         w.translate_indo
                     ),
                     cl,
@@ -151,7 +148,7 @@ class AyatListAdapter(
             }
             cl.addView(wordv)
         }
-        newIds.add(ViewCompat.generateViewId())
+        newIds.add(View.generateViewId())
         lf.visibility = View.INVISIBLE
         lf.referencedIds = newIds.toIntArray()
         lf.visibility = View.VISIBLE
@@ -177,7 +174,7 @@ class AyatListAdapter(
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private fun render1(id: Int, w: Byword, cl: ConstraintLayout?, isbw2: Boolean): View {
+    private fun render1(id: Int, w: Word, cl: ConstraintLayout?, isbw2: Boolean): View {
         Intrinsics.checkNotNullParameter(w, "w")
         Intrinsics.checkNotNullParameter(cl, "cl")
         val wordv: View = LayoutInflater.from(this.context).inflate(R.layout.word, cl, false)
@@ -200,8 +197,8 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            showRootDlg(w.words_root.toString())
-            //Toast.makeText(this.context, "Root: ${w.words_root}", Toast.LENGTH_LONG).show()
+            val general_meaning = Quran.GetGeneralMeaning(w.root_letters);
+            showRootDlg(w.root_letters.toString(), general_meaning)
             true
         }
 
@@ -223,17 +220,20 @@ class AyatListAdapter(
         return wordv
     }
 
-    private fun showRootDlg(rootLetters: String) {
+    private fun showRootDlg(rootLetters: String, generalMeaning: String) {
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
+        val tvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.tvGeneralMeaning)
+        tvGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
             intent.putExtra("qry", rootLetters)
             startActivity(this.context, intent, null)
         }
-        tvRootLetters.setText(rootLetters)
+        tvRootLetters.text = rootLetters
+        tvGeneralMeaning.text = generalMeaning
         builder.setView(dialogLayout)
         builder.show()
     }

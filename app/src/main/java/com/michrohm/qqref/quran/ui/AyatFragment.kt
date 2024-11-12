@@ -46,7 +46,7 @@ class AyatFragment : Fragment() {
         val context = context as QuranActivity
         try {
             Quran.loadNamaSurats(context.assets)
-            Quran.loadRootWords(context.assets)
+            //Quran.loadRootWords(context.assets)
         }catch (ex:Exception){
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }

@@ -43,11 +43,11 @@ data class Ayat(
     val translationAyaText: String,
 
     @SerialName("words")
-    val words: ArrayList<Byword> = arrayListOf<Byword>()
+    val words: ArrayList<Word> = arrayListOf<Word>()
 )
 
 @Serializable
-data class Byword(
+data class Word(
 
     @SerialName("_id")
     val id:Int = 0,
@@ -56,7 +56,7 @@ data class Byword(
     val surah_id: Int = 0,
 
     @SerialName("verse_id")
-    val verse_id: Int = 0,
+    val verseNumber: Int = 0,
 
     @SerialName("words_id")
     val words_id: Int = 0,
@@ -65,7 +65,7 @@ data class Byword(
     val words_ar: String? = null,
 
     @SerialName("words_root")
-    val words_root: String? = null,
+    val root_letters: String? = null,
 
     @SerialName("translate_indo")
     val translate_indo: String? = null,
@@ -77,26 +77,23 @@ data class RootWord(
     @SerialName("id")
     var id: Int= 0,
 
-    @SerialName("arabic")
-    var arabic: String?= null,
-
-    @SerialName("transliteration")
-    var transliteration: String?= null,
-
     @SerialName("root_letters")
     var root_letters : String?= null,
 
-    @SerialName("surah_ayah")
-    var surah_ayah : String?= null,
+    @SerialName("general_meaning_en")
+    var general_meaning_en: String?= null,
 
-    @SerialName("position")
-    var position : Int= 0,
+    @SerialName("general_meaning_id")
+    var general_meaning_id: String?= null,
 
-    @SerialName("translate_indo")
-    var translate_indo: String?= null,
-) {
+    @SerialName("occurences")
+    var occurences: List<String>? = null,
+    ) {
     companion object {
-        fun fromJson(json: String) = Json.decodeFromString<List<RootWord>>(json)
+        fun fromJson(json: String): List<RootWord> {
+            val serializer = Json { ignoreUnknownKeys = true }
+            return serializer.decodeFromString<List<RootWord>>(json).toList()
+        }
     }
 }
 

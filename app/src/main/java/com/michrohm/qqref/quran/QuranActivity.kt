@@ -7,7 +7,6 @@ import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.widget.AdapterView
@@ -15,7 +14,6 @@ import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.get
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
@@ -24,7 +22,6 @@ import com.michrohm.qqref.databinding.ActivityQuranBinding
 import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import com.michrohm.qqref.quran.ui.SuratFragment
-import java.io.Console
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
@@ -56,7 +53,8 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         }
 
-        var qry:String? = ""
+        Quran.loadRootWords(assets)
+        val qry:String?
         if(intent != null && intent.hasExtra("qry")){
             qry = intent.getStringExtra("qry")
             if(!qry.isNullOrBlank()){
@@ -73,7 +71,6 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         }
     }
-
 
     private fun jumpToBookmark() = try {
         val ad = binding.viewPager.adapter as SectionsPagerAdapter
@@ -118,8 +115,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         ).show()
     }
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        val item = parent?.adapter?.getItem(position)
-        when (item) {
+        when (val item = parent?.adapter?.getItem(position)) {
             is SuratInfo -> {
                 jumpToSurat(position + 1, 1)
             }

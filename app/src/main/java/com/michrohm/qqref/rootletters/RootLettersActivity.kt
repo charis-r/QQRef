@@ -2,6 +2,7 @@ package com.michrohm.qqref.rootletters
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
 import android.view.KeyEvent
 import android.view.View
 import android.widget.Button
@@ -17,12 +18,12 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
-import com.michrohm.qqref.quran.RootWord
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ:Button
     lateinit var etRootLetersQ:EditText
     lateinit var txtRootLettersHeader:TextView
+    lateinit var txtRootLettersGeneralMeaning:TextView
     lateinit var lvRootLettersAyahs:ListView
     lateinit var txtRootLettersCount:TextView
     var qry:String? = null
@@ -40,11 +41,13 @@ class RootLettersActivity : AppCompatActivity() {
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
+        txtRootLettersGeneralMeaning = findViewById<TextView>(R.id.txtRootLettersGeneralMeaning)
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
 
         try {
-            Quran.loadRootWords(this.assets)
+            Quran.loadRootWords(assets)
+            Quran.loadWords(assets)
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -73,24 +76,40 @@ class RootLettersActivity : AppCompatActivity() {
             etRootLetersQ.setText("")
         }
 
-        lvRootLettersAyahs.setOnItemClickListener { parent, view, position, id ->
-            run{
-                val a = parent.adapter.getItem(position) as RootWord
-                val intent = Intent(this, QuranActivity::class.java)
-                intent.putExtra("qry", "${a.surah_ayah}:${a.id}")
-                startActivity(intent)
+        txtRootLettersGeneralMeaning.setMovementMethod(ScrollingMovementMethod())
 
+        lvRootLettersAyahs.setOnItemClickListener { parent, _, position, _ ->
+            run{
+                val intent = Intent(this, QuranActivity::class.java)
+                val a = parent.adapter.getItem(position) as String
+                val sp = a.split(":")
+                val word = Quran.words.find {x -> x.surah_id == sp[0].toInt() &&
+                        x.verseNumber == sp[1].toInt()
+                        && x.words_id == sp[2].toInt() }
+                if(word != null) {
+                    val _id = word.id
+                    val qry_val = "${sp[0]}:${sp[1]}:${_id}"
+                    intent.putExtra("qry", qry_val)
+                }
+                startActivity(intent)
             }
         }
     }
 
     fun loadRootAyahsList(qry: String) {
         txtRootLettersHeader.text = etRootLetersQ.text
-        val aList = Quran.loadRootAyahsList(qry)
+        val rw = Quran.loadRootAyahsList(qry)
         txtRootLettersHeader.text = qry
-        txtRootLettersCount.text = "Ditemukan: " + aList.size.toString()
-
-        val adapter = RootWordListAdapter(this, aList)
-        lvRootLettersAyahs.adapter = adapter
+        if (rw != null) {
+            txtRootLettersGeneralMeaning.text = rw.general_meaning_id
+            if(rw.occurences != null && rw.occurences!!.size > 0) {
+                txtRootLettersCount.text = "Ditemukan: " + rw.occurences!!.size.toString()
+                val adapter = RootWordListAdapter(this, rw.occurences!!)
+                lvRootLettersAyahs.adapter = adapter
+            }
+        } else {
+            lvRootLettersAyahs.adapter = null
+            txtRootLettersCount.text = "Ditemukan: 0"
+        }
     }
 }
