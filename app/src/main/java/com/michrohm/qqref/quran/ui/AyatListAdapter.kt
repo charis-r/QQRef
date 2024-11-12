@@ -122,7 +122,7 @@ class AyatListAdapter(
         }
         var i2 = 0
         for (w in ayah.words) {
-            val id = ViewCompat.generateViewId()
+            val id = View.generateViewId()
             newIds.add(id)
             i2++
             if (i2 == ayah.words.size) {
@@ -147,7 +147,7 @@ class AyatListAdapter(
             }
             cl.addView(wordv)
         }
-        newIds.add(ViewCompat.generateViewId())
+        newIds.add(View.generateViewId())
         lf.visibility = View.INVISIBLE
         lf.referencedIds = newIds.toIntArray()
         lf.visibility = View.VISIBLE
@@ -196,8 +196,8 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            val general_meaning_en = Quran.GetGeneralMeaning(w.root_letters);
-            showRootDlg(w.root_letters.toString(), general_meaning_en)
+            val general_meaning = Quran.GetGeneralMeaning(w.root_letters);
+            showRootDlg(w.root_letters.toString(), general_meaning)
             true
         }
 

@@ -53,8 +53,8 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         }
 
-        //Quran.loadRootWords(assets)
-        var qry:String? = ""
+        Quran.loadRootWords(assets)
+        val qry:String?
         if(intent != null && intent.hasExtra("qry")){
             qry = intent.getStringExtra("qry")
             if(!qry.isNullOrBlank()){

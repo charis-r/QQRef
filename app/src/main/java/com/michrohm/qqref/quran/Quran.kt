@@ -46,7 +46,6 @@ class Quran private constructor() {
                 for(i in 1..114) {
                     val jsonString =
                         assets.open("${i}a.json").bufferedReader().use { it.readText() }
-                    val serializer = Json { ignoreUnknownKeys = true }
                     val ayats = Ayats.fromJson(jsonString)
                     for (a in ayats.data) {
                         words.addAll(a.words)
@@ -70,7 +69,7 @@ class Quran private constructor() {
 
         fun GetGeneralMeaning(wordsRoot: String?): String {
             val rootWord = Quran.loadRootAyahsList(wordsRoot.toString().trim())
-            return rootWord?.general_meaning_en.toString()
+            return rootWord?.general_meaning_id.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {

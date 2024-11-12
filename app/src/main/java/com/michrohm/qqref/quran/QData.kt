@@ -88,8 +88,6 @@ data class RootWord(
 
     @SerialName("occurences")
     var occurences: List<String>? = null,
-
-
     ) {
     companion object {
         fun fromJson(json: String): List<RootWord> {

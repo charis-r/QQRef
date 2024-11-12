@@ -75,12 +75,12 @@ class RootLettersActivity : AppCompatActivity() {
             etRootLetersQ.setText("")
         }
 
-        lvRootLettersAyahs.setOnItemClickListener { parent, view, position, id ->
+        lvRootLettersAyahs.setOnItemClickListener { parent, _, position, _ ->
             run{
                 val intent = Intent(this, QuranActivity::class.java)
                 val a = parent.adapter.getItem(position) as String
                 val sp = a.split(":")
-                val word = Quran.words?.find {x -> x.surah_id == sp[0].toInt() &&
+                val word = Quran.words.find {x -> x.surah_id == sp[0].toInt() &&
                         x.verseNumber == sp[1].toInt()
                         && x.words_id == sp[2].toInt() }
                 if(word != null) {
@@ -98,7 +98,7 @@ class RootLettersActivity : AppCompatActivity() {
         val rw = Quran.loadRootAyahsList(qry)
         txtRootLettersHeader.text = qry
         if (rw != null) {
-            txtRootLettersGeneralMeaning.text = rw.general_meaning_en
+            txtRootLettersGeneralMeaning.text = rw.general_meaning_id
             if(rw.occurences != null && rw.occurences!!.size > 0) {
                 txtRootLettersCount.text = "Ditemukan: " + rw.occurences!!.size.toString()
                 val adapter = RootWordListAdapter(this, rw.occurences!!)

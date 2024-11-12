@@ -39,7 +39,6 @@ class RootWordListAdapter(
     }
 
     private fun displayBywords(convertView: View, i: Int): View {
-        var wordv: View
         val item = getItem(i)
         val occurence = item as String
         val tvSurahAyahPos = convertView.findViewById<View>(R.id.tvSurahAyahPos) as TextView
@@ -50,7 +49,7 @@ class RootWordListAdapter(
 
         val sp = occurence.split(":")
         convertView.id = sp[0].toInt()
-        val word = Quran.words?.find {x -> x.surah_id == sp[0].toInt() &&
+        val word = Quran.words.find {x -> x.surah_id == sp[0].toInt() &&
                 x.verseNumber == sp[1].toInt()
                 && x.words_id == sp[2].toInt() }
         if(word != null) {
