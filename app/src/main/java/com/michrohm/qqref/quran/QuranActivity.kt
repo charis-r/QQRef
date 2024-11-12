@@ -72,7 +72,6 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         }
     }
 
-
     private fun jumpToBookmark() = try {
         val ad = binding.viewPager.adapter as SectionsPagerAdapter
         ad.selected = 4

@@ -33,6 +33,7 @@ class Quran private constructor() {
 
         fun loadAyahsList(assets: AssetManager, query: String): ArrayList<Ayat> {
             val aList = ArrayList<Ayat>()
+
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
