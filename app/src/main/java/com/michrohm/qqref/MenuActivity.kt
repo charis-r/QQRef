@@ -1,34 +1,16 @@
 package com.michrohm.qqref
 
+//import com.michrohm.azan.Azan
+//import com.michrohm.azan.Method
+//import com.michrohm.azan.astrologicalCalc.Location
+//import com.michrohm.azan.astrologicalCalc.SimpleDate
 import android.content.Intent
-import android.location.Geocoder
 import android.os.Bundle
-import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import com.michrohm.qqref.asmaulhusna.AsmaActivity
-import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.databinding.ActivityMenuBinding
-import java.io.IOException
-import java.util.GregorianCalendar
-import java.util.Locale
-import com.michrohm.azan.Azan
-import com.michrohm.azan.Method
-import com.michrohm.azan.astrologicalCalc.Location
-import com.michrohm.azan.astrologicalCalc.SimpleDate
-import android.Manifest
-import android.app.AlarmManager
-import android.app.PendingIntent
-import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.TabStopSpan
-import android.widget.TextView
-import androidx.core.app.ActivityCompat
-import androidx.core.graphics.set
+import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.rootletters.RootLettersActivity
-import java.util.Calendar
 
 
 class MenuActivity : AppCompatActivity() {
@@ -132,44 +114,44 @@ class MenuActivity : AppCompatActivity() {
 //    }
     }
 
-    fun azan(latitude: Double, longitude: Double): String {
-        var gc = Geocoder(this, Locale.getDefault())
-        try {
-            val addresses =
-                gc.getFromLocation(latitude, longitude, 1) // San Francisco coordinates
-            if (addresses!!.isNotEmpty()) {
-                val cityName = addresses.get(0).locality
-                Log.d("LocationName", "City: $cityName") // Output: City: San Francisco
-            }
-        } catch (e: IOException) {
-            Log.e("LocationName", "Geocoding error: ${e.message}")
-        }
-        val today = SimpleDate(GregorianCalendar())
-        val location = Location(latitude, longitude, 7.0, 0)
-        val azan = Azan(location, Method.CH_EGYPT_SURVEY)
-        val prayerTimes = azan.getPrayerTimes(today)
-        val imsaak = azan.getImsaak(today)
-        val sb = StringBuilder()
-
-        val geocoder = Geocoder(this, Locale.getDefault())
-        try {
-            val addresses =
-                geocoder.getFromLocation(latitude, longitude, 1) // San Francisco coordinates
-            if (addresses!!.isNotEmpty()) {
-                val cityName = addresses.get(0).locality
-                sb.appendLine("Location: $cityName") // Output: City: San Francisco
-            }
-        } catch (e: IOException) {
-            sb.appendLine("LocationName. Geocoding error: ${e.message}")
-        }
-        sb.appendLine("imsaak ${getString(R.string.tab)} $imsaak")
-        sb.appendLine("Subuh ${getString(R.string.tab)} ${prayerTimes.fajr()}")
-        sb.appendLine("Syruq ${getString(R.string.tab)} ${prayerTimes.shuruq()}")
-        sb.appendLine("Dzuhr ${getString(R.string.tab)} ${prayerTimes.thuhr()}")
-        sb.appendLine("Ashar ${getString(R.string.tab)} ${prayerTimes.assr()}")
-        sb.appendLine("Maghrib ${getString(R.string.tab)} ${prayerTimes.maghrib()}")
-        sb.appendLine("Isya ${getString(R.string.tab)} ${prayerTimes.ishaa()}")
-        return sb.toString()
-    }
+//    fun azan(latitude: Double, longitude: Double): String {
+//        var gc = Geocoder(this, Locale.getDefault())
+//        try {
+//            val addresses =
+//                gc.getFromLocation(latitude, longitude, 1) // San Francisco coordinates
+//            if (addresses!!.isNotEmpty()) {
+//                val cityName = addresses.get(0).locality
+//                Log.d("LocationName", "City: $cityName") // Output: City: San Francisco
+//            }
+//        } catch (e: IOException) {
+//            Log.e("LocationName", "Geocoding error: ${e.message}")
+//        }
+//        val today = SimpleDate(GregorianCalendar())
+//        val location = Location(latitude, longitude, 7.0, 0)
+//        val azan = Azan(location, Method.CH_EGYPT_SURVEY)
+//        val prayerTimes = azan.getPrayerTimes(today)
+//        val imsaak = azan.getImsaak(today)
+//        val sb = StringBuilder()
+//
+//        val geocoder = Geocoder(this, Locale.getDefault())
+//        try {
+//            val addresses =
+//                geocoder.getFromLocation(latitude, longitude, 1) // San Francisco coordinates
+//            if (addresses!!.isNotEmpty()) {
+//                val cityName = addresses.get(0).locality
+//                sb.appendLine("Location: $cityName") // Output: City: San Francisco
+//            }
+//        } catch (e: IOException) {
+//            sb.appendLine("LocationName. Geocoding error: ${e.message}")
+//        }
+//        sb.appendLine("imsaak ${getString(R.string.tab)} $imsaak")
+//        sb.appendLine("Subuh ${getString(R.string.tab)} ${prayerTimes.fajr()}")
+//        sb.appendLine("Syruq ${getString(R.string.tab)} ${prayerTimes.shuruq()}")
+//        sb.appendLine("Dzuhr ${getString(R.string.tab)} ${prayerTimes.thuhr()}")
+//        sb.appendLine("Ashar ${getString(R.string.tab)} ${prayerTimes.assr()}")
+//        sb.appendLine("Maghrib ${getString(R.string.tab)} ${prayerTimes.maghrib()}")
+//        sb.appendLine("Isya ${getString(R.string.tab)} ${prayerTimes.ishaa()}")
+//        return sb.toString()
+//    }
 }
 
