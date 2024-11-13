@@ -55,10 +55,7 @@ class RootWordListAdapter(
             tvAr.text = word.wordAr
             tvIna.text = word.translateIndo
         }
-
         return convertView
-
     }
-
 
 }
