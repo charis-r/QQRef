@@ -2,7 +2,6 @@ package com.michrohm.qqref.rootletters
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.method.ScrollingMovementMethod
 import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebView
@@ -48,7 +47,7 @@ class RootLettersActivity : AppCompatActivity() {
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
         wvRootLettersGeneralMeaning = findViewById<WebView>(R.id.wvRootLettersGeneralMeaning)
         if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvRootLettersGeneralMeaning.getSettings(), true);
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvRootLettersGeneralMeaning.getSettings(), true)
         }
 
         try {
@@ -91,9 +90,9 @@ class RootLettersActivity : AppCompatActivity() {
                         x.verseNumber == sp[1].toInt()
                         && x.wordPosition == sp[2].toInt() }
                 if(word != null) {
-                    val _id = word.id
-                    val qry_val = "${sp[0]}:${sp[1]}:${_id}"
-                    intent.putExtra("qry", qry_val)
+                    val id = word.id
+                    val qryval = "${sp[0]}:${sp[1]}:${id}"
+                    intent.putExtra("qry", qryval)
                 }
                 startActivity(intent)
             }
@@ -105,15 +104,15 @@ class RootLettersActivity : AppCompatActivity() {
         val rw = Quran.getRootWord(qry)
         txtRootLettersHeader.text = qry
         if (rw != null) {
-            wvRootLettersGeneralMeaning.loadData(rw.general_meaning_id!!, "text/html", "UTF-8")
-            if(rw.occurences != null && rw.occurences!!.size > 0) {
-                txtRootLettersCount.text = "Ditemukan: " + rw.occurences!!.size.toString()
+            wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
+            if(rw.occurences != null && rw.occurences!!.isNotEmpty()) {
+                txtRootLettersCount.text = getString(R.string.found_label,rw.occurences!!.size)
                 val adapter = RootWordListAdapter(this, rw.occurences!!)
                 lvRootLettersAyahs.adapter = adapter
             }
         } else {
             lvRootLettersAyahs.adapter = null
-            txtRootLettersCount.text = "Ditemukan: 0"
+            txtRootLettersCount.text =getString(R.string.found_label, 0)
         }
     }
 }

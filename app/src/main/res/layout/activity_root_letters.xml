@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_50pct"
     tools:context=".rootletters.RootLettersActivity">
 
     <TextView
@@ -13,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:text="Root Letters (Akar Kata)"
+        android:text="@string/root_letters_akar_kata"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.563"
@@ -27,7 +26,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
         android:ems="13"
-        android:hint="ا د م"
+        android:hint="@string/root_letters_dummy"
         android:inputType="textPersonName"
         android:singleLine="true"
         android:minHeight="48dp"
@@ -36,13 +35,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvRootLettersTitle"
-        tools:ignore="SpeakableTextPresentCheck" />
+        tools:ignore="Autofill,SpeakableTextPresentCheck" />
 
     <Button
         android:id="@+id/btnRootLettersQ"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Go"
+        android:text="@string/btnGo_label"
         app:layout_constraintTop_toTopOf="@id/etRootLetersQ"
         app:layout_constraintStart_toEndOf="@+id/etRootLetersQ"
 
@@ -53,7 +52,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="س م و "
+        android:text= "@string/ar_text_dummy"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         android:textSize="38sp"
         android:textStyle="bold"
@@ -76,7 +75,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Ditemukan: 0"
+        android:text="@string/found_dummy"
         android:textAppearance="@style/TextAppearance.AppCompat.Medium"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/wvRootLettersGeneralMeaning" />

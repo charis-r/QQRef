@@ -63,13 +63,13 @@ class Quran private constructor() {
             }
         }
         fun getRootWord(qry: String): RootWord? {
-            val rootWord = rootWords.orEmpty().find { it.root_letters!!.trim() == qry.trim() }
+            val rootWord = rootWords.orEmpty().find { it.rootLetters!!.trim() == qry.trim() }
             return rootWord
         }
 
         fun getGeneralMeaning(wordsRoot: String?): String {
-            val rootWord = Quran.getRootWord(wordsRoot.toString().trim())
-            return rootWord?.general_meaning_id.toString()
+            val rootWord = getRootWord(wordsRoot.toString().trim())
+            return rootWord?.generalMeaningId.toString()
         }
 
         private fun processSurat(assets: AssetManager, s: String): List<Ayat> {

@@ -2,7 +2,6 @@ package com.michrohm.qqref.quran.ui
 
 import android.app.AlertDialog
 import android.os.Bundle
-import android.os.Parcelable
 import android.view.*
 import android.widget.AdapterView
 import android.widget.Toast

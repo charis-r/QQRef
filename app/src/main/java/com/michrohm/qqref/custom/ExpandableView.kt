@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.constraintlayout.widget.ConstraintLayout
 
 /**Defines the base functionalities that an ExpandableView should implement*/
+@Suppress("EmptyMethod")
 abstract class ExpandableView : ConstraintLayout {
 
     private var clickableViewColor: Int = -1
@@ -32,7 +33,7 @@ abstract class ExpandableView : ConstraintLayout {
     /**Collapse the view*/
     open fun collapse() {
         expanded = false
-        findViewById<View>(getExpandableViewId()).visibility = View.GONE
+        findViewById<View>(getExpandableViewId()).visibility = GONE
     }
 
     /**Expand the view and show extra information*/
@@ -41,7 +42,7 @@ abstract class ExpandableView : ConstraintLayout {
         findViewById<ViewGroup>(getRootViewId()).layoutTransition.enableTransitionType(LayoutTransition.CHANGE_APPEARING)
         findViewById<ViewGroup>(getRootViewId()).layoutTransition.enableTransitionType(LayoutTransition.CHANGE_DISAPPEARING)
 
-        findViewById<View>(getExpandableViewId()).visibility = View.VISIBLE
+        findViewById<View>(getExpandableViewId()).visibility = VISIBLE
 
         findViewById<ViewGroup>(getRootViewId()).layoutTransition.disableTransitionType(LayoutTransition.CHANGE_APPEARING)
         findViewById<ViewGroup>(getRootViewId()).layoutTransition.disableTransitionType(LayoutTransition.CHANGE_DISAPPEARING)

@@ -6,7 +6,6 @@ package com.michrohm.qqref.quran
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -62,13 +61,13 @@ data class Word(
     val wordPosition: Int = 0,
 
     @SerialName("words_ar")
-    val word_ar: String? = null,
+    val wordAr: String? = null,
 
     @SerialName("words_root")
-    val root_letters: String? = null,
+    val rootLetters: String? = null,
 
     @SerialName("translate_indo")
-    val translate_indo: String? = null,
+    val translateIndo: String? = null,
 
     )
 
@@ -78,13 +77,13 @@ data class RootWord(
     var id: Int= 0,
 
     @SerialName("root_letters")
-    var root_letters : String?= null,
+    var rootLetters : String?= null,
 
     @SerialName("general_meaning_en")
-    var general_meaning_en: String?= null,
+    var generalMeaningEn: String?= null,
 
     @SerialName("general_meaning_id")
-    var general_meaning_id: String?= null,
+    var generalMeaningId: String?= null,
 
     @SerialName("occurences")
     var occurences: List<String>? = null,

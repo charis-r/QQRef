@@ -39,7 +39,7 @@ class SuratFragment : Fragment() {
         noSurat = arguments?.getInt(NO_SURAT) ?: 1
         noAyat = arguments?.getInt(NO_AYAT) ?: 1
         noKata = arguments?.getInt(NO_KATA) ?: -1
-        isByWord = arguments?.getBoolean(IS_BYWORD) ?: false
+        isByWord = arguments?.getBoolean(IS_BYWORD) == true
     }
 
     override fun onCreateView(
@@ -104,9 +104,9 @@ class SuratFragment : Fragment() {
                     suraID = 0,
                     verseNumber = 0,
                     wordPosition =0 ,
-                    word_ar = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                    root_letters = "",
-                    translate_indo = "")
+                    wordAr = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                    rootLetters = "",
+                    translateIndo = "")
                 val words: ArrayList<Word> = ArrayList()
                 words.add(byword)
                 aList.add(

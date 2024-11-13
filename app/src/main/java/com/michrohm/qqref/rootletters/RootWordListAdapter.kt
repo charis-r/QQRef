@@ -52,8 +52,8 @@ class RootWordListAdapter(
                 x.verseNumber == sp[1].toInt()
                 && x.wordPosition == sp[2].toInt() }
         if(word != null) {
-            tvAr.text = word.word_ar
-            tvIna.text = word.translate_indo
+            tvAr.text = word.wordAr
+            tvIna.text = word.translateIndo
         }
 
         return convertView

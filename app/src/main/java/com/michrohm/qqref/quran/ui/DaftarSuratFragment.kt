@@ -10,10 +10,10 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.michrohm.qqref.custom.onDrawableEndClick
-import com.michrohm.qqref.quran.QuranActivity
-import com.michrohm.qqref.quran.SuratInfo
 import com.michrohm.qqref.databinding.FragmentDaftarSuratBinding
 import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.SuratInfo
 
 
 /**
@@ -77,6 +77,7 @@ class DaftarSuratFragment : Fragment() {
             etNamaSurat.setText("")
         }
 
+        @SuppressLint("SetTextI18n")
         fun setSelection(suratInfo: SuratInfo) {
             etNoSurat.setText(suratInfo.id.toString())
             etNamaSurat.setText(suratInfo.suratName)

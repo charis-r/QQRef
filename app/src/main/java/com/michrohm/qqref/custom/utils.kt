@@ -15,6 +15,7 @@ fun EditText.onDrawableEndClick(action: () -> Unit) {
                 action.invoke()
                 return@setOnTouchListener true
             }
+            v.performClick()
         }
         return@setOnTouchListener false
     }

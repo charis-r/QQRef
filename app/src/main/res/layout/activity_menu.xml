@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_50pct"
     tools:context="com.michrohm.qqref.MenuActivity">
 
     <LinearLayout
@@ -118,11 +117,10 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/txtInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="TextView"
+        android:text="@string/info"
         android:lines="10"
         android:maxLines="15"
         android:singleLine="false"

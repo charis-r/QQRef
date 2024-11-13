@@ -5,7 +5,6 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -16,7 +15,6 @@ import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.core.content.ContextCompat.startActivity
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.R
@@ -138,9 +136,9 @@ class AyatListAdapter(
                         w.suraID,
                         w.verseNumber,
                         w.wordPosition,
-                        word_ar = w.word_ar + arnum,
-                        w.root_letters,
-                        w.translate_indo
+                        wordAr = w.wordAr + arnum,
+                        w.rootLetters,
+                        w.translateIndo
                     ),
                     cl,
                     this.isbw
@@ -185,7 +183,7 @@ class AyatListAdapter(
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
-        tvAr.text = w.word_ar
+        tvAr.text = w.wordAr
         if(w.id == nokata){
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
         }
@@ -194,15 +192,15 @@ class AyatListAdapter(
         tvIna.textSize = 0.0f
         tvAr.setPadding(5, 3, 0, 3)
         if (isbw2) {
-            tvIna.text = w.translate_indo
+            tvIna.text = w.translateIndo
             tvIna.textSize = 14.0f
         }
         tvIna.setPadding(5, 3, 0, 3)
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            val general_meaning = Quran.getGeneralMeaning(w.root_letters);
-            showRootDlg(w.root_letters.toString(), general_meaning)
+            val generalmeaning = Quran.getGeneralMeaning(w.rootLetters)
+            showRootDlg(w.rootLetters.toString(), generalmeaning)
             true
         }
 
@@ -232,13 +230,13 @@ class AyatListAdapter(
         if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true)
-            };
+            }
         }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
             intent.putExtra("qry", rootLetters)
-            startActivity(this.context, intent, null)
+            this.context.startActivity(intent)
         }
         tvRootLetters.text = rootLetters
         wvGeneralMeaning.loadData(generalMeaning, "text/html", "UTF-8")
