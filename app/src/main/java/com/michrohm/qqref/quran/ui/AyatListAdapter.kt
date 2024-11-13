@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -229,7 +230,9 @@ class AyatListAdapter(
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
         val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
         if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true)
+            };
         }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
