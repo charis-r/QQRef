@@ -174,6 +174,7 @@ class Quran private constructor() {
                 return
             } catch (ex: Exception){
                 initBookmarks()
+                println(ex.message)
                 return
             }
         }

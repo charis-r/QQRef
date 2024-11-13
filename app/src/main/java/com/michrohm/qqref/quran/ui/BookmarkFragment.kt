@@ -86,6 +86,7 @@ class BookmarkFragment : Fragment() {
                     binding.bookmarkListView.onRestoreInstanceState(state)
                 }
             } catch (ex: Exception) {
+                println(ex.message)
                 //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
             }
     }
