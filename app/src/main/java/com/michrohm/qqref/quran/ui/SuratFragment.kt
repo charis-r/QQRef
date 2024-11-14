@@ -17,10 +17,12 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
 import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
 import com.michrohm.qqref.quran.Ayat
-import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.Word
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
 class SuratFragment : Fragment() {
@@ -80,8 +82,63 @@ class SuratFragment : Fragment() {
         }
     }
 
-
     private fun displaySurat(no: Int, noAyat: Int, noKata: Int = -1) {
+        // ... (Existing code)
+        noSurat = no
+        val isbw: Boolean = _binding!!.swPerkata1.isChecked
+        val context = context as QuranActivity
+        val ayahList = binding.ayahsListView
+
+        if (noSurat in 1..114) {
+            val suratInfo = Quran.suratInfos!!.data[no - 1]
+            val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
+
+            lifecycleScope.launch {
+                // Show loading indicator if needed
+                val aList = withContext(Dispatchers.IO) { // Perform loading on a background thread
+                    Quran.loadAyahsList(context.assets, query, isbw)
+                }
+
+                // Update UI with loaded data
+                if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
+                    // ... (Existing code for adding Basmalah)
+                    val byword = Word(
+                        id=0,
+                        suraID = 0,
+                        verseNumber = 0,
+                        wordPosition =0 ,
+                        wordAr = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                        rootLetters = "",
+                        translateIndo = "")
+                    val words: ArrayList<Word> = ArrayList()
+                    words.add(byword)
+                    aList.add(
+                        0,
+                        Ayat(
+                            0,
+                            0,
+                            "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                            0,
+                            0,
+                            0,
+                            "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.",
+                            words
+                        )
+                    )
+                }
+
+                val ayahAdapter = AyatListAdapter(context, aList, isbw, noKata)
+                ayahList.adapter = ayahAdapter
+                ayahList.setSelection(noAyat)
+                ayahList.setItemChecked(noAyat, true)
+
+                // Hide loading indicator if needed
+            }
+        }
+    }
+
+
+    private fun displaySurat1(no: Int, noAyat: Int, noKata: Int = -1) {
         noSurat = no
         val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity

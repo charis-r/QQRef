@@ -16,6 +16,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
+import kotlinx.coroutines.*
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
@@ -99,20 +100,32 @@ class RootLettersActivity : AppCompatActivity() {
     }
 
     fun loadRootAyahsList(qry: String) {
-        txtRootLettersHeader.text = etRootLetersQ.text
-        val rw = Quran.getRootWord(qry)
-        txtRootLettersHeader.text = qry
-        if (rw != null) {
-            wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
-            if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
-                txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
-                val occs = Quran.getWords(this.assets, rw.occurences!!)
-                val adapter = RootWordListAdapter(this, occs)
-                lvRootLettersAyahs.adapter = adapter
+        CoroutineScope(Dispatchers.Main).launch {
+            // Show loading indicator if needed
+
+            val rw = withContext(Dispatchers.IO) { // Perform loading on a background thread
+                Quran.getRootWord(qry)
             }
-        } else {
-            lvRootLettersAyahs.adapter = null
-            txtRootLettersCount.text = getString(R.string.found_label, 0)
+
+            // Update UI with loaded data
+            txtRootLettersHeader.text = qry
+            if (rw != null) {
+                wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
+                if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
+                    txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
+                    val occs = withContext(Dispatchers.IO) {
+                        Quran.getWords(this@RootLettersActivity.assets, rw.occurences!!)
+                    }
+                    val adapter = RootWordListAdapter(this@RootLettersActivity, occs)
+                    lvRootLettersAyahs.adapter = adapter
+                }
+            } else {
+                lvRootLettersAyahs.adapter = null
+                txtRootLettersCount.text = getString(R.string.found_label, 0)
+            }
+
+            // Hide loading indicator if needed
         }
     }
+
 }
