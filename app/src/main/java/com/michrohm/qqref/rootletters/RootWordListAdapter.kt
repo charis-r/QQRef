@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqref.R
-import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Word
 
 class RootWordListAdapter : BaseAdapter {
