@@ -22,6 +22,9 @@ import com.michrohm.qqref.databinding.ActivityQuranBinding
 import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import com.michrohm.qqref.quran.ui.SuratFragment
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
@@ -52,8 +55,10 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 ).show()
             }
         }
+        CoroutineScope(Dispatchers.Main).launch {
+            Quran.loadRootWords(assets)
+        }
 
-        Quran.loadRootWords(assets)
         val qry:String?
         if(intent != null && intent.hasExtra("qry")){
             qry = intent.getStringExtra("qry")

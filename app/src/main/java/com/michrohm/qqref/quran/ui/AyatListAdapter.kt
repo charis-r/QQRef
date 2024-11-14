@@ -15,6 +15,7 @@ import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.R
@@ -24,6 +25,8 @@ import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
 import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import kotlin.jvm.internal.Intrinsics
 
 
@@ -31,7 +34,8 @@ class AyatListAdapter(
     private val context: Context,
     private val ayahs: ArrayList<Ayat>,
     private val isbw: Boolean = false,
-    private val nokata: Int = -1
+    private val nokata: Int = -1,
+    private val coroutineScope: CoroutineScope
 
 ) : BaseAdapter() {
 
@@ -199,8 +203,7 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            val generalmeaning = Quran.getGeneralMeaning(w.rootLetters)
-            showRootDlg(w.rootLetters.toString(), generalmeaning)
+            showRootDlg(w.rootLetters.toString())
             true
         }
 
@@ -222,7 +225,7 @@ class AyatListAdapter(
         return wordv
     }
 
-    private fun showRootDlg(rootLetters: String, generalMeaning: String) {
+    private fun showRootDlg(rootLetters: String) {
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
@@ -239,9 +242,13 @@ class AyatListAdapter(
             this.context.startActivity(intent)
         }
         tvRootLetters.text = rootLetters
-        wvGeneralMeaning.loadData(generalMeaning, "text/html", "UTF-8")
         builder.setView(dialogLayout)
         builder.show()
+
+        coroutineScope.launch {
+            val generalmeaning = Quran.getGeneralMeaning(rootLetters)
+            wvGeneralMeaning.loadData(generalmeaning, "text/html", "UTF-8")
+        }
     }
 
 }

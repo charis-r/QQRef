@@ -11,11 +11,13 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentAyatBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
+import kotlinx.coroutines.launch
 
 
 class AyatFragment : Fragment() {
@@ -46,30 +48,16 @@ class AyatFragment : Fragment() {
         val context = context as QuranActivity
         try {
             Quran.loadNamaSurats(context.assets)
-            //Quran.loadRootWords(context.assets)
         }catch (ex:Exception){
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
 
-        etPencarian = binding.etPencarian
-
         binding.ayahsListView2.onItemClickListener = context
-        fun displayAyats(q: String) {
-            val isbw: Boolean = binding.swPerkata2.isChecked
-            try {
-                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""), isbw)
-                val ayahAdapter = AyatListAdapter(context, aList,isbw)
-                binding.ayahsListView2.adapter = ayahAdapter
-                query = q
-            } catch (ex: Exception) {
-                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
-            }
-        }
-
         binding.btnGo.setOnClickListener {
             displayAyats(etPencarian.text.toString())
         }
 
+        etPencarian = binding.etPencarian
         etPencarian.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 displayAyats(etPencarian.text.toString())
@@ -86,6 +74,7 @@ class AyatFragment : Fragment() {
             //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
             displayAyats(query)
         }
+
         registerForContextMenu(binding.ayahsListView2)
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
 
@@ -97,6 +86,20 @@ class AyatFragment : Fragment() {
             lv.setItemChecked(topItem, true)
         }
         return root
+    }
+
+    fun displayAyats(q: String) {
+        val isbw: Boolean = binding.swPerkata2.isChecked
+        viewLifecycleOwner.lifecycleScope.launch  {
+            try {
+                val aList = Quran.loadAyahsList(requireContext().assets, q.replace(" ", ""), isbw)
+                val ayahAdapter = AyatListAdapter(requireContext(), aList, isbw, coroutineScope=viewLifecycleOwner.lifecycleScope)
+                binding.ayahsListView2.adapter = ayahAdapter
+                query = q
+            } catch (ex: Exception) {
+                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -142,8 +145,6 @@ class AyatFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-
-
 
 }
 
