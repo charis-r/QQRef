@@ -10,7 +10,7 @@ import kotlin.math.min
 class Quran private constructor() {
 
     companion object {
-        val SURAH_COUNT = 114
+        const val SURAH_COUNT = 114
         private var suratInfos: SuratInfos? = null
         var rootWords: List<RootWord>? = null
         var words = mutableListOf<Word>()
@@ -138,7 +138,6 @@ class Quran private constructor() {
                 if (isbw) {
                     for (a in ayats.data) {
                         a.ayaText = ""
-                        a.translationAyaText = ""
                     }
                 } else {
                     for (a in ayats.data) {
