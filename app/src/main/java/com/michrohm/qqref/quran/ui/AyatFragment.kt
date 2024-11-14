@@ -57,7 +57,7 @@ class AyatFragment : Fragment() {
         fun displayAyats(q: String) {
             val isbw: Boolean = binding.swPerkata2.isChecked
             try {
-                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""))
+                val aList = Quran.loadAyahsList(context.assets, q.replace(" ", ""), isbw)
                 val ayahAdapter = AyatListAdapter(context, aList,isbw)
                 binding.ayahsListView2.adapter = ayahAdapter
                 query = q

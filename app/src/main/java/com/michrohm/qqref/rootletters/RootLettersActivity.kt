@@ -20,15 +20,16 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.Word
 
 class RootLettersActivity : AppCompatActivity() {
-    lateinit var btnRootLettersQ:Button
-    lateinit var etRootLetersQ:EditText
-    lateinit var txtRootLettersHeader:TextView
-    lateinit var wvRootLettersGeneralMeaning:WebView
-    lateinit var lvRootLettersAyahs:ListView
-    lateinit var txtRootLettersCount:TextView
-    var qry:String? = null
+    lateinit var btnRootLettersQ: Button
+    lateinit var etRootLetersQ: EditText
+    lateinit var txtRootLettersHeader: TextView
+    lateinit var wvRootLettersGeneralMeaning: WebView
+    lateinit var lvRootLettersAyahs: ListView
+    lateinit var txtRootLettersCount: TextView
+    var qry: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,8 +47,11 @@ class RootLettersActivity : AppCompatActivity() {
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
         wvRootLettersGeneralMeaning = findViewById<WebView>(R.id.wvRootLettersGeneralMeaning)
-        if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvRootLettersGeneralMeaning.getSettings(), true)
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(
+                wvRootLettersGeneralMeaning.getSettings(),
+                true
+            )
         }
 
         try {
@@ -57,9 +61,9 @@ class RootLettersActivity : AppCompatActivity() {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
 
-       if(intent != null && intent.hasExtra("qry")){
+        if (intent != null && intent.hasExtra("qry")) {
             qry = intent.getStringExtra("qry")
-        } else if(qry.isNullOrEmpty()){
+        } else if (qry.isNullOrEmpty()) {
             qry = "ا د م"
         }
         etRootLetersQ.setText(qry)
@@ -82,18 +86,13 @@ class RootLettersActivity : AppCompatActivity() {
         }
 
         lvRootLettersAyahs.setOnItemClickListener { parent, _, position, _ ->
-            run{
+            run {
                 val intent = Intent(this, QuranActivity::class.java)
-                val a = parent.adapter.getItem(position) as String
-                val sp = a.split(":")
-                val word = Quran.words.find {x -> x.suraID == sp[0].toInt() &&
-                        x.verseNumber == sp[1].toInt()
-                        && x.wordPosition == sp[2].toInt() }
-                if(word != null) {
-                    val id = word.id
-                    val qryval = "${sp[0]}:${sp[1]}:${id}"
-                    intent.putExtra("qry", qryval)
-                }
+                val word = parent.adapter.getItem(position) as Word
+
+                val qryval = "${word.suraID}:${word.verseNumber}:${word.id}"
+                intent.putExtra("qry", qryval)
+
                 startActivity(intent)
             }
         }
@@ -105,14 +104,15 @@ class RootLettersActivity : AppCompatActivity() {
         txtRootLettersHeader.text = qry
         if (rw != null) {
             wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
-            if(rw.occurences != null && rw.occurences!!.isNotEmpty()) {
-                txtRootLettersCount.text = getString(R.string.found_label,rw.occurences!!.size)
-                val adapter = RootWordListAdapter(this, rw.occurences!!)
+            if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
+                txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
+                val occs = Quran.getWords(this.assets, rw.occurences!!)
+                val adapter = RootWordListAdapter(this, occs)
                 lvRootLettersAyahs.adapter = adapter
             }
         } else {
             lvRootLettersAyahs.adapter = null
-            txtRootLettersCount.text =getString(R.string.found_label, 0)
+            txtRootLettersCount.text = getString(R.string.found_label, 0)
         }
     }
 }

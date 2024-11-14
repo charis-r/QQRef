@@ -8,17 +8,24 @@ import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Quran
+import com.michrohm.qqref.quran.Word
 
-class RootWordListAdapter(
-    private val rootLettersActivity: RootLettersActivity, private val aList: List<String>)
-    : BaseAdapter() {
+class RootWordListAdapter : BaseAdapter {
+    private val rootLettersActivity: RootLettersActivity
+    private var occs = mutableListOf<Word>()
+
+    constructor(rootLettersActivity: RootLettersActivity, occs: MutableList<Word>) : super() {
+        this.rootLettersActivity = rootLettersActivity
+        this.occs = occs
+    }
+
 
     override fun getCount(): Int {
-        return aList.count()
+        return occs.count()
     }
 
     override fun getItem(i: Int): Any {
-        return aList[i]
+        return occs[i]
     }
 
     override fun getItemId(i: Int): Long {
@@ -39,23 +46,18 @@ class RootWordListAdapter(
 
     private fun displayBywords(convertView: View, i: Int): View {
         val item = getItem(i)
-        val occurence = item as String
+        val occurence = item as Word
         val tvSurahAyahPos = convertView.findViewById<View>(R.id.tvSurahAyahPos) as TextView
         val tvAr = convertView.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = convertView.findViewById<View>(R.id.word_ina) as TextView
 
-        tvSurahAyahPos.text = occurence
+        tvSurahAyahPos.text =
+            "${occurence.suraID}:${occurence.verseNumber}:${occurence.wordPosition}"
 
-        val sp = occurence.split(":")
-        convertView.id = sp[0].toInt()
-        val word = Quran.words.find {x -> x.suraID == sp[0].toInt() &&
-                x.verseNumber == sp[1].toInt()
-                && x.wordPosition == sp[2].toInt() }
-        if(word != null) {
-            tvAr.text = word.wordAr
-            tvIna.text = word.translateIndo
-        }
+        convertView.id = occurence.id
+
+        tvAr.text = occurence.wordAr
+        tvIna.text = occurence.translateIndo
         return convertView
     }
-
 }

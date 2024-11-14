@@ -27,7 +27,7 @@ data class Ayat(
     val ayaNumber: Int,
 
     @SerialName("aya_text")
-    val ayaText: String,
+    var ayaText: String,
 
     @SerialName("sura_id")
     val suraID: Int,
@@ -39,10 +39,10 @@ data class Ayat(
     val pageNumber: Int,
 
     @SerialName("translation_aya_text")
-    val translationAyaText: String,
+    var translationAyaText: String,
 
     @SerialName("words")
-    val words: ArrayList<Word> = arrayListOf<Word>()
+    var words: ArrayList<Word> = arrayListOf<Word>()
 )
 
 @Serializable

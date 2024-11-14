@@ -97,7 +97,7 @@ class SuratFragment : Fragment() {
             val suratInfo = Quran.suratInfos!!.data[no - 1]
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
-            val aList = Quran.loadAyahsList(context.assets, query)
+            val aList = Quran.loadAyahsList(context.assets, query, isbw)
             if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
                 val byword = Word(
                     id=0,

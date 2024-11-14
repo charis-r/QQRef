@@ -30,20 +30,20 @@ class Quran private constructor() {
             }
         }
 
-        fun loadAyahsList(assets: AssetManager, query: String): ArrayList<Ayat> {
+        fun loadAyahsList(assets: AssetManager, query: String, isbw: Boolean): ArrayList<Ayat> {
             val aList = ArrayList<Ayat>()
 
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
-            for (s in slist) aList.addAll(processSurat(assets, s))
+            for (s in slist) aList.addAll(processSurat(assets, s, isbw))
             return aList
         }
 
-        fun loadWords(assets: AssetManager):List<Word>{
+        fun loadWords(assets: AssetManager): List<Word> {
             if (words.count() == 0) {
                 words = ArrayList<Word>()
-                for(i in 1..114) {
+                for (i in 1..114) {
                     val jsonString =
                         assets.open("${i}a.json").bufferedReader().use { it.readText() }
                     val ayats = Ayats.fromJson(jsonString)
@@ -62,6 +62,32 @@ class Quran private constructor() {
                 rootWords = RootWord.fromJson(jsonString)
             }
         }
+
+        data class SurahAyatWord(val suraID: Int, val verseNumber: Int, val wordPosition: Int)
+
+        fun getWords(assets: AssetManager, aList: List<String>): MutableList<Word> {
+            var words = mutableListOf<Word>()
+            val suratAyatMap = mutableMapOf<Int, MutableList<SurahAyatWord>>()
+            for (a in aList) {
+                val sp = a.split(":")
+                val suratId = sp[0].toInt()
+                if (!suratAyatMap.containsKey(suratId)) {
+                    suratAyatMap[suratId] = mutableListOf<SurahAyatWord>()
+                }
+                suratAyatMap[suratId]?.add(SurahAyatWord(suratId, sp[1].toInt(), sp[2].toInt()))
+            }
+            for (s in suratAyatMap.keys) {
+                val jsonString =
+                    assets.open("${s}a.json").bufferedReader().use { it.readText() }
+                val ayats = Ayats.fromJson(jsonString)
+                for (a in suratAyatMap[s]!!) {
+                    val word = ayats.data[a.verseNumber - 1].words[a.wordPosition - 1]
+                    words.add(word)
+                }
+            }
+            return words
+        }
+
         fun getRootWord(qry: String): RootWord? {
             val rootWord = rootWords.orEmpty().find { it.rootLetters!!.trim() == qry.trim() }
             return rootWord
@@ -72,7 +98,7 @@ class Quran private constructor() {
             return rootWord?.generalMeaningId.toString()
         }
 
-        private fun processSurat(assets: AssetManager, s: String): List<Ayat> {
+        private fun processSurat(assets: AssetManager, s: String, isbw: Boolean): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
             val sStr = s.substring(0, end)
@@ -94,6 +120,16 @@ class Quran private constructor() {
                 val jsonString =
                     assets.open("${noSurat}a.json").bufferedReader().use { it.readText() }
                 val ayats = Ayats.fromJson(jsonString)
+                if (isbw) {
+                    for (a in ayats.data) {
+                        a.ayaText = ""
+                        a.translationAyaText = ""
+                    }
+                } else {
+                    for (a in ayats.data) {
+                        a.words.clear()
+                    }
+                }
                 val akoma = sAyat.split(",")
                 for (a in akoma) {
                     val arange = a.split("-")
@@ -120,7 +156,7 @@ class Quran private constructor() {
                     suratInfo = s
                 }
             }
-            return if (similarity >= 0.6 ) {
+            return if (similarity >= 0.6) {
                 suratInfo
             } else {
                 null
@@ -168,21 +204,22 @@ class Quran private constructor() {
         }
 
         fun loadBookmarks(context: Context) {
-            try{
+            try {
                 val bookmarksStr = context.openFileInput(BOOKMARKFILE).bufferedReader().readText()
                 bookmarksList = Bookmarks.fromJson(bookmarksStr)
                 return
-            } catch (ex: Exception){
+            } catch (ex: Exception) {
                 initBookmarks()
                 println(ex.message)
                 return
             }
         }
 
-        fun addBookmark(context: QuranActivity, bookmark: Bookmark):Boolean {
+        fun addBookmark(context: QuranActivity, bookmark: Bookmark): Boolean {
             val ayat = bookmark.ayat
-            if(bookmarksList.data.find { i ->
-                (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)} != null) {
+            if (bookmarksList.data.find { i ->
+                    (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)
+                } != null) {
                 return false
             }
             bookmarksList.data.add(bookmark)
@@ -204,18 +241,18 @@ class Quran private constructor() {
         }
 
         fun deleteBookmark(context: QuranActivity, ayat: Ayat) {
-            val bm = bookmarksList.data.find {
-                x -> x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
+            val bm = bookmarksList.data.find { x ->
+                x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
             }
             bookmarksList.data.remove(bm)
             saveBookmarks(context)
         }
 
         fun editBookmark(context: QuranActivity, bm: Bookmark): Boolean {
-            val theBm = bookmarksList.data.find {
-                    x -> x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
+            val theBm = bookmarksList.data.find { x ->
+                x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
             }
-            if(theBm != null) {
+            if (theBm != null) {
                 theBm.description = bm.description
                 saveBookmarks(context)
                 return true
@@ -223,11 +260,11 @@ class Quran private constructor() {
             return false
         }
 
-        fun lattoarnum(no: Int):String {
+        fun lattoarnum(no: Int): String {
             val numbers = "۰۱۲۳۴۵۶۷۸۹"
             var anum = ""
             val latnum = no.toString()
-            for (n in latnum){
+            for (n in latnum) {
                 val i = n.code - '0'.code
                 anum += numbers[i].toString()
             }
