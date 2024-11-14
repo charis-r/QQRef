@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
         <application
+            android:name=".QQRef"
             android:allowBackup="true"
             android:dataExtractionRules="@xml/data_extraction_rules"
             android:fullBackupContent="@xml/backup_rules"
@@ -15,7 +16,7 @@
             android:roundIcon="@drawable/ic_quran_majeed_icon_png_14"
             android:supportsRtl="true"
             android:theme="@style/Theme.qqref"
-            tools:targetApi="31">
+            tools:targetApi="33">
 
         <activity
             android:name=".MenuActivity"

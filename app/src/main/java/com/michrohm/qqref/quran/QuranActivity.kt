@@ -56,7 +56,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         }
         CoroutineScope(Dispatchers.Main).launch {
-            Quran.loadRootWords(assets)
+            Quran.loadRootWords()
         }
 
         val qry:String?
@@ -229,6 +229,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
         } catch (ex: Exception) {
             //Toast.makeText(this, ex.message, Toast.LENGTH_LONG).show()
+            println(ex.message)
         }
         return false
     }

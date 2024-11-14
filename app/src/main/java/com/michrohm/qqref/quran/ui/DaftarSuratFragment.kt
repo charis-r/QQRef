@@ -48,7 +48,7 @@ class DaftarSuratFragment : Fragment() {
 
         val context = context as QuranActivity
 
-        Quran.loadNamaSurats(context.assets)
+        Quran.loadNamaSurats()
         val custAdapter = SurahListAdapter(context)
 
         val suratList = binding.simpleListView
@@ -107,7 +107,7 @@ class DaftarSuratFragment : Fragment() {
             try {
                 val selectedIndex = Integer.parseInt(query) - 1
                 if (selectedIndex < 114 && selectedIndex >= 0) {
-                    val suratInfo = Quran.getSuratInfo(context.assets, selectedIndex)
+                    val suratInfo = Quran.getSuratInfo(selectedIndex)
                     noSurat = suratInfo.id
                     setSelection(suratInfo)
                 } else

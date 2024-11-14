@@ -8,12 +8,15 @@
     <style name="Theme.qqref.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:background">#05005000</item>
+        <item name="android:background">#00000000</item>
         <item name="android:textViewStyle">@style/TransparentTextView</item>
     </style>
 
     <style name="TransparentTextView" parent="Widget.AppCompat.TextView">
         <item name="android:background">@android:color/transparent</item>
+    </style>
+    <style name="ConstraintLayoutGreen" >
+        <item name="android:background">#1500ff00</item>
     </style>
 
     <style name="Theme.qqref.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar">

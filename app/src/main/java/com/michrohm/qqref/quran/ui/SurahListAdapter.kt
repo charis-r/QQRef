@@ -20,7 +20,7 @@ class SurahListAdapter(
     }
 
     override fun getItem(i: Int): SuratInfo {
-        return Quran.getSuratInfo(context.assets, i)
+        return Quran.getSuratInfo(i)
     }
 
     override fun getItemId(i: Int): Long {
@@ -34,7 +34,7 @@ class SurahListAdapter(
             convertView = LayoutInflater.from(context).inflate(R.layout.surahs_listview, viewGroup, false)
         }
 
-        val suratInfo =  getItem(i) as SuratInfo
+        val suratInfo = getItem(i)
 
         val tvNoSurat: TextView = convertView!!.findViewById(R.id.tvNoSurat)
         val tvNamaSurat: TextView = convertView.findViewById(R.id.tvNamaSurat)

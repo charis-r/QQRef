@@ -7,12 +7,9 @@ import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
 import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
@@ -81,13 +78,13 @@ class SuratFragment : Fragment() {
 
         if (noSurat in 1..114) {
             //val suratInfo = Quran.suratInfos!!.data[no - 1]
-            val suratInfo = Quran.getSuratInfo(context.assets, no - 1)
+            val suratInfo = Quran.getSuratInfo(no - 1)
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
             viewLifecycleOwner.lifecycleScope.launch {
                 // Show loading indicator if needed
                 val aList = withContext(Dispatchers.IO) { // Perform loading on a background thread
-                    Quran.loadAyahsList(context.assets, query, isbw)
+                    Quran.loadAyahsList(query, isbw)
                 }
 
                 // Update UI with loaded data

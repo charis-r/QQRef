@@ -17,13 +17,20 @@ class Quran private constructor() {
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
+        private lateinit var assets: AssetManager
+
+
         val quran = Quran()
+
+        fun init(context: Context) {
+            assets = context.assets
+        }
 
         fun getNamaSurat(no: Int): String {
             return suratInfos!!.data[no - 1].suratName
         }
 
-        fun loadNamaSurats(assets: AssetManager) {
+        fun loadNamaSurats() {
             if (suratInfos == null) {
                 val jsonString =
                     assets.open("daftar_surat.json").bufferedReader().use { it.readText() }
@@ -31,17 +38,17 @@ class Quran private constructor() {
             }
         }
 
-        fun loadAyahsList(assets: AssetManager, query: String, isbw: Boolean): ArrayList<Ayat> {
+        fun loadAyahsList(query: String, isbw: Boolean): ArrayList<Ayat> {
             val aList = ArrayList<Ayat>()
 
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
-            for (s in slist) aList.addAll(processSurat(assets, s, isbw))
+            for (s in slist) aList.addAll(processSurat(s, isbw))
             return aList
         }
 
-        fun loadWords(assets: AssetManager): List<Word> {
+        private fun loadWords(): List<Word> {
             if (words.count() == 0) {
                 words = ArrayList<Word>()
                 for (i in 1..114) {
@@ -56,7 +63,7 @@ class Quran private constructor() {
             return words
         }
 
-        fun loadRootWords(assets: AssetManager) {
+        fun loadRootWords() {
             if (rootWords == null) {
                 val jsonString =
                     assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
@@ -64,16 +71,16 @@ class Quran private constructor() {
             }
         }
 
-        fun getSuratInfo(assets: AssetManager, idx: Int): SuratInfo {
+        fun getSuratInfo(idx: Int): SuratInfo {
             if(suratInfos == null){
-                loadNamaSurats(assets)
+                loadNamaSurats()
             }
             return suratInfos!!.data[idx]
         }
 
         data class SurahAyatWord(val suraID: Int, val verseNumber: Int, val wordPosition: Int)
 
-        fun getWords(assets: AssetManager, aList: List<String>): MutableList<Word> {
+        fun getWords(aList: List<String>): MutableList<Word> {
             var words = mutableListOf<Word>()
             val suratAyatMap = mutableMapOf<Int, MutableList<SurahAyatWord>>()
             for (a in aList) {
@@ -106,7 +113,7 @@ class Quran private constructor() {
             return rootWord?.generalMeaningId.toString()
         }
 
-        private fun processSurat(assets: AssetManager, s: String, isbw: Boolean): List<Ayat> {
+        private fun processSurat(s: String, isbw: Boolean): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
             val sStr = s.substring(0, end)

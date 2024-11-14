@@ -56,8 +56,7 @@ class RootLettersActivity : AppCompatActivity() {
         }
 
         try {
-            Quran.loadRootWords(assets)
-            Quran.loadWords(assets)
+            Quran.loadRootWords()
         } catch (ex: Exception) {
             Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
@@ -114,7 +113,7 @@ class RootLettersActivity : AppCompatActivity() {
                 if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
                     txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
                     val occs = withContext(Dispatchers.IO) {
-                        Quran.getWords(this@RootLettersActivity.assets, rw.occurences!!)
+                        Quran.getWords(rw.occurences!!)
                     }
                     val adapter = RootWordListAdapter(this@RootLettersActivity, occs)
                     lvRootLettersAyahs.adapter = adapter
