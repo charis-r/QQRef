@@ -80,7 +80,8 @@ class SuratFragment : Fragment() {
         val ayahList = binding.ayahsListView
 
         if (noSurat in 1..114) {
-            val suratInfo = Quran.suratInfos!!.data[no - 1]
+            //val suratInfo = Quran.suratInfos!!.data[no - 1]
+            val suratInfo = Quran.getSuratInfo(context.assets, no - 1)
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
 
             viewLifecycleOwner.lifecycleScope.launch {

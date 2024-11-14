@@ -10,7 +10,8 @@ import kotlin.math.min
 class Quran private constructor() {
 
     companion object {
-        var suratInfos: SuratInfos? = null
+        val SURAH_COUNT = 114
+        private var suratInfos: SuratInfos? = null
         var rootWords: List<RootWord>? = null
         var words = mutableListOf<Word>()
 
@@ -61,6 +62,13 @@ class Quran private constructor() {
                     assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
                 rootWords = RootWord.fromJson(jsonString)
             }
+        }
+
+        fun getSuratInfo(assets: AssetManager, idx: Int): SuratInfo {
+            if(suratInfos == null){
+                loadNamaSurats(assets)
+            }
+            return suratInfos!!.data[idx]
         }
 
         data class SurahAyatWord(val suraID: Int, val verseNumber: Int, val wordPosition: Int)

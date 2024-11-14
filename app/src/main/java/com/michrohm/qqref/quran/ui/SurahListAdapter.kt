@@ -16,11 +16,11 @@ class SurahListAdapter(
 ) : BaseAdapter() {
 
     override fun getCount(): Int {
-        return Quran.suratInfos!!.data.size
+        return Quran.SURAH_COUNT
     }
 
-    override fun getItem(i: Int): Any {
-        return Quran.suratInfos!!.data[i]
+    override fun getItem(i: Int): SuratInfo {
+        return Quran.getSuratInfo(context.assets, i)
     }
 
     override fun getItemId(i: Int): Long {
