@@ -221,7 +221,9 @@ class AyatListAdapter(
 
         coroutineScope.launch {
             val generalmeaning = Quran.getGeneralMeaning(context,rootLetters)
-            wvGeneralMeaning.loadData(generalmeaning, "text/html", "UTF-8")
+            val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
+                |font-size:0.9em;">${generalmeaning}</body></html>""".trimMargin()
+            wvGeneralMeaning.loadData(html, "text/html", "UTF-8")
         }
     }
 

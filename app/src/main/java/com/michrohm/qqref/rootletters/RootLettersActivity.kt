@@ -102,8 +102,11 @@ class RootLettersActivity : AppCompatActivity() {
         val rw = Quran.getRootWord(context, qry)
         txtRootLettersHeader.text = qry
         if (rw != null) {
-            wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
+            val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
+                |font-size:0.9em;">${rw.generalMeaningId}</body></html>""".trimMargin()
+            wvRootLettersGeneralMeaning.loadData(html, "text/html", "UTF-8")
             if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
+
                 txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
                 val adapter = RootWordListAdapter(this@RootLettersActivity, rw.occurences!!)
                 lvRootLettersAyahs.adapter = adapter
