@@ -2,6 +2,7 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
+import kotlinx.coroutines.CoroutineScope
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -12,13 +13,12 @@ class Quran private constructor() {
     companion object {
         const val SURAH_COUNT = 114
         private var suratInfos: SuratInfos? = null
-        var rootWords: List<RootWord>? = null
+        private var rootWords: List<RootWord>? = null
         var words = mutableListOf<Word>()
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
         private lateinit var assets: AssetManager
-
 
         val quran = Quran()
 
@@ -35,6 +35,12 @@ class Quran private constructor() {
                 val jsonString =
                     assets.open("daftar_surat.json").bufferedReader().use { it.readText() }
                 suratInfos = SuratInfos.fromJson(jsonString)
+            }
+        }
+
+        fun loadSuratInfos(context: Context){
+            if (suratInfos == null) {
+                suratInfos = DatabaseHelper.getSuratInfos(context)
             }
         }
 
@@ -63,13 +69,14 @@ class Quran private constructor() {
             return words
         }
 
-        fun loadRootWords() {
-            if (rootWords == null) {
-                val jsonString =
-                    assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
-                rootWords = RootWord.fromJson(jsonString)
-            }
-        }
+//        fun loadRootWords(context: Context) {
+//            if (rootWords == null) {
+//                val jsonString =
+//                    assets.open("quranRoots2.json").bufferedReader().use { it.readText() }
+//                rootWords = RootWord.fromJson(jsonString)
+//                rootWords = DatabaseHelper.getRootWords(context)
+//            }
+//        }
 
         fun getSuratInfo(idx: Int): SuratInfo {
             if(suratInfos == null){
@@ -103,13 +110,15 @@ class Quran private constructor() {
             return words
         }
 
-        fun getRootWord(qry: String): RootWord? {
-            val rootWord = rootWords.orEmpty().find { it.rootLetters!!.trim() == qry.trim() }
-            return rootWord
+        fun getRootWord(context: Context, qry: String): RootWord? {
+            //val rootWord = rootWords.orEmpty().find { it.rootLetters!!.trim() == qry.trim() }
+            val rw = DatabaseHelper.getRootWord(context,qry)
+            //rw.occurences = DatabaseHelper.getOccurences(context, rw.id)
+            return rw
         }
 
-        fun getGeneralMeaning(wordsRoot: String?): String {
-            val rootWord = getRootWord(wordsRoot.toString().trim())
+        fun getGeneralMeaning(context:Context,wordsRoot: String?): String {
+            val rootWord = getRootWord(context,wordsRoot.toString().trim())
             return rootWord?.generalMeaningId.toString()
         }
 

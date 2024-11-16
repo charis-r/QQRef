@@ -139,6 +139,7 @@ class AyatListAdapter(
                         w.suraID,
                         w.verseNumber,
                         w.wordPosition,
+                        w.rootlettersid,
                         wordAr = w.wordAr + arnum,
                         w.rootLetters,
                         w.translateIndo
@@ -245,7 +246,7 @@ class AyatListAdapter(
         builder.show()
 
         coroutineScope.launch {
-            val generalmeaning = Quran.getGeneralMeaning(rootLetters)
+            val generalmeaning = Quran.getGeneralMeaning(context,rootLetters)
             wvGeneralMeaning.loadData(generalmeaning, "text/html", "UTF-8")
         }
     }

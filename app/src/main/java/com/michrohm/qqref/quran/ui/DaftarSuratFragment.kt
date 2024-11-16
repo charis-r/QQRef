@@ -48,7 +48,8 @@ class DaftarSuratFragment : Fragment() {
 
         val context = context as QuranActivity
 
-        Quran.loadNamaSurats()
+        //Quran.loadNamaSurats()
+        Quran.loadSuratInfos(context)
         val custAdapter = SurahListAdapter(context)
 
         val suratList = binding.simpleListView

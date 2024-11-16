@@ -8,6 +8,7 @@ class QQRef : Application() {
         super.onCreate()
         // Perform application-level initialization here
         Quran.init(this)
+        Quran.loadSuratInfos(this)
         Quran.getSuratInfo(1)
     }
 

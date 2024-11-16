@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -25,25 +26,20 @@ import com.michrohm.qqref.quran.ui.SuratFragment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     private lateinit var binding: ActivityQuranBinding
+    lateinit var dbHelper: DatabaseHelper
+    lateinit var database: android.database.sqlite.SQLiteDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityQuranBinding.inflate(layoutInflater)
-
+        val context:Context = this
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
-
         setContentView(binding.root)
-
-        val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
-        val viewPager: ViewPager = binding.viewPager
-        viewPager.adapter = sectionsPagerAdapter
-        val tabs: TabLayout = binding.tabs
-        tabs.setupWithViewPager(viewPager)
-
         binding.imageView5.setOnClickListener {
             try {
                 this.showAboutDlg()
@@ -55,26 +51,52 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 ).show()
             }
         }
+
+        val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
+        val viewPager: ViewPager = binding.viewPager
+        viewPager.adapter = sectionsPagerAdapter
+        val tabs: TabLayout = binding.tabs
+
         CoroutineScope(Dispatchers.Main).launch {
-            Quran.loadRootWords()
+            //Quran.loadRootWords(context)
         }
 
-        val qry:String?
-        if(intent != null && intent.hasExtra("qry")){
-            qry = intent.getStringExtra("qry")
-            if(!qry.isNullOrBlank()){
-                val ad = binding.viewPager.adapter as SectionsPagerAdapter
-                val sp = qry.split(":")
-                if(sp.size >= 2){
-                    ad.noSurat = sp[0].toInt()
-                    ad.noAyat = sp[1].toInt()
-                    ad.noKata = sp[2].toInt()
-                    ad.isByWord = true
-                    ad.selected = 1
-                    binding.viewPager.currentItem = 1
+        fun populateDB() {
+            try {
+                dbHelper = DatabaseHelper(this);
+                val job = CoroutineScope(Dispatchers.Main).launch {
+                    val startTime = System.currentTimeMillis()
+                    val database =
+                        withContext(Dispatchers.IO) { // Perform loading on a background thread
+                            dbHelper.getWritableDatabase();
+                            val endTime = System.currentTimeMillis()
+                            println("Duration: ${endTime - startTime} ms")
+                        }
+                    //update ui
+                    tabs.setupWithViewPager(viewPager)
+                    val qry: String?
+                    if (intent != null && intent.hasExtra("qry")) {
+                        qry = intent.getStringExtra("qry")
+                        if (!qry.isNullOrBlank()) {
+                            val ad = binding.viewPager.adapter as SectionsPagerAdapter
+                            val sp = qry.split(":")
+                            if (sp.size >= 2) {
+                                ad.noSurat = sp[0].toInt()
+                                ad.noAyat = sp[1].toInt()
+                                ad.noKata = sp[2].toInt()
+                                ad.isByWord = true
+                                ad.selected = 1
+                                binding.viewPager.currentItem = 1
+                            }
+                        }
+                    }
                 }
+            } catch (ex: Exception) {
+                println(ex.message)
+                Toast.makeText(this, ex.message, Toast.LENGTH_LONG).show()
             }
         }
+        populateDB()
     }
 
     private fun jumpToBookmark() = try {
@@ -105,7 +127,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         //get the fragment
         val tag = "android:switcher:${R.id.view_pager}:1"
         var f2 = supportFragmentManager.findFragmentByTag(tag)
-        if(f2 !=null) {
+        if (f2 != null) {
             f2 = f2 as SuratFragment
             //update view
             f2.gotoSurat(noSurat, noAyat)
@@ -115,10 +137,11 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     } catch (e: Exception) {
         Toast.makeText(
             this,
-            "kokom "+e.message,
+            "kokom " + e.message,
             Toast.LENGTH_LONG
         ).show()
     }
+
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
         when (val item = parent?.adapter?.getItem(position)) {
             is SuratInfo -> {
@@ -235,3 +258,4 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
 }
+

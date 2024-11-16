@@ -11,9 +11,9 @@ import com.michrohm.qqref.quran.Word
 
 class RootWordListAdapter : BaseAdapter {
     private val rootLettersActivity: RootLettersActivity
-    private var occs = mutableListOf<Word>()
+    private var occs: List<Word>
 
-    constructor(rootLettersActivity: RootLettersActivity, occs: MutableList<Word>) : super() {
+    constructor(rootLettersActivity: RootLettersActivity, occs: List<Word>) : super() {
         this.rootLettersActivity = rootLettersActivity
         this.occs = occs
     }

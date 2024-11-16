@@ -1,5 +1,6 @@
 package com.michrohm.qqref.rootletters
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
@@ -9,7 +10,6 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -55,27 +55,27 @@ class RootLettersActivity : AppCompatActivity() {
             )
         }
 
-        try {
-            Quran.loadRootWords()
-        } catch (ex: Exception) {
-            Toast.makeText(this, "Error: " + ex.message, Toast.LENGTH_LONG).show()
-        }
-
         if (intent != null && intent.hasExtra("qry")) {
             qry = intent.getStringExtra("qry")
         } else if (qry.isNullOrEmpty()) {
             qry = "ا د م"
         }
+
         etRootLetersQ.setText(qry)
-        loadRootAyahsList(qry!!)
+        val context: Context = this
+
+        CoroutineScope(Dispatchers.Main).launch {
+            //Quran.loadRootWords(context)
+            loadRootAyahsList(context,qry!!)
+        }
 
         btnRootLettersQ.setOnClickListener {
-            loadRootAyahsList(etRootLetersQ.text.toString())
+            loadRootAyahsList(context, etRootLetersQ.text.toString())
         }
 
         etRootLetersQ.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
-                loadRootAyahsList(etRootLetersQ.text.toString())
+                loadRootAyahsList(context, etRootLetersQ.text.toString())
                 return@OnKeyListener false
             }
             false
@@ -98,33 +98,19 @@ class RootLettersActivity : AppCompatActivity() {
         }
     }
 
-    fun loadRootAyahsList(qry: String) {
-        CoroutineScope(Dispatchers.Main).launch {
-            // Show loading indicator if needed
-
-            val rw = withContext(Dispatchers.IO) { // Perform loading on a background thread
-                Quran.getRootWord(qry)
+    fun loadRootAyahsList(context:Context,qry: String) {
+        val rw = Quran.getRootWord(context, qry)
+        txtRootLettersHeader.text = qry
+        if (rw != null) {
+            wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
+            if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
+                txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
+                val adapter = RootWordListAdapter(this@RootLettersActivity, rw.occurences!!)
+                lvRootLettersAyahs.adapter = adapter
             }
-
-            // Update UI with loaded data
-            txtRootLettersHeader.text = qry
-            if (rw != null) {
-                wvRootLettersGeneralMeaning.loadData(rw.generalMeaningId!!, "text/html", "UTF-8")
-                if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
-                    txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
-                    val occs = withContext(Dispatchers.IO) {
-                        Quran.getWords(rw.occurences!!)
-                    }
-                    val adapter = RootWordListAdapter(this@RootLettersActivity, occs)
-                    lvRootLettersAyahs.adapter = adapter
-                }
-            } else {
-                lvRootLettersAyahs.adapter = null
-                txtRootLettersCount.text = getString(R.string.found_label, 0)
-            }
-
-            // Hide loading indicator if needed
+        } else {
+            lvRootLettersAyahs.adapter = null
+            txtRootLettersCount.text = getString(R.string.found_label, 0)
         }
     }
-
 }

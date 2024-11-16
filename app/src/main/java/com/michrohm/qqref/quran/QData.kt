@@ -60,6 +60,8 @@ data class Word(
     @SerialName("words_id")
     val wordPosition: Int = 0,
 
+    val rootlettersid: Int? = 0,
+
     @SerialName("words_ar")
     val wordAr: String? = null,
 
@@ -85,8 +87,8 @@ data class RootWord(
     @SerialName("general_meaning_id")
     var generalMeaningId: String?= null,
 
-    @SerialName("occurences")
-    var occurences: List<String>? = null,
+    @kotlinx.serialization.Transient
+    var occurences: List<Word>? = null,
     ) {
     companion object {
         fun fromJson(json: String): List<RootWord> {
