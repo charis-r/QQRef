@@ -12,8 +12,7 @@ class Quran private constructor() {
     companion object {
         const val SURAH_COUNT = 114
         private var suratInfos: SuratInfos? = null
-        private var rootWords: List<RootWord>? = null
-        var words = mutableListOf<Word>()
+
 
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"

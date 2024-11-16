@@ -26,7 +26,6 @@ import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import kotlin.jvm.internal.Intrinsics
 
 
 class AyatListAdapter(
@@ -71,29 +70,17 @@ class AyatListAdapter(
     @SuppressLint("SetTextI18n")
     private fun displayList(convertView: View, i: Int): View {
         val item = getItem(i)
-        Intrinsics.checkNotNull(
-            item,
-            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
-        )
+
         val ayah = item as Ayat
-        Intrinsics.checkNotNull(convertView)
+
         val findViewById = convertView.findViewById<View>(R.id.tvLabelAyat)
-        Intrinsics.checkNotNullExpressionValue(
-            findViewById,
-            "convertView!!.findViewById(R.id.tvLabelAyat)"
-        )
+
         val tvLabelAyat = findViewById as TextView
         val findViewById2 = convertView.findViewById<View>(R.id.tvArabic)
-        Intrinsics.checkNotNullExpressionValue(
-            findViewById2,
-            "convertView.findViewById(R.id.tvArabic)"
-        )
+
         val tvArabic = findViewById2 as TextView
         val findViewById3 = convertView.findViewById<View>(R.id.tvTranslation)
-        Intrinsics.checkNotNullExpressionValue(
-            findViewById3,
-            "convertView.findViewById(R.id.tvTranslation)"
-        )
+
         val tvTranslation = findViewById3 as TextView
         if (ayah.suraID == 0) {
             tvLabelAyat.text = ""
@@ -113,12 +100,9 @@ class AyatListAdapter(
     private fun displayBywords(convertView: View, i: Int): View {
         var wordv: View
         val item = getItem(i)
-        Intrinsics.checkNotNull(
-            item,
-            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
-        )
+
         val ayah = item as Ayat
-        Intrinsics.checkNotNull(convertView)
+
         val cl = convertView.findViewById<View>(R.id.mainflow) as ConstraintLayout
         val lf = convertView.findViewById<View>(R.id.fl) as Flow
         val newIds = ArrayList<Int>()
@@ -148,8 +132,6 @@ class AyatListAdapter(
                     this.isbw
                 )
             } else {
-                Intrinsics.checkNotNullExpressionValue(w, "w")
-                Intrinsics.checkNotNullExpressionValue(cl, "cl")
                 wordv = render1(id, w, cl, this.isbw)
             }
             cl.addView(wordv)
@@ -159,16 +141,10 @@ class AyatListAdapter(
         lf.referencedIds = newIds.toIntArray()
         lf.visibility = View.VISIBLE
         val findViewById = convertView.findViewById<View>(R.id.tvLabelAyat)
-        Intrinsics.checkNotNullExpressionValue(
-            findViewById,
-            "convertView!!.findViewById(R.id.tvLabelAyat)"
-        )
+
         val tvLabelAyat = findViewById as TextView
         val findViewById2 = convertView.findViewById<View>(R.id.tvTranslation)
-        Intrinsics.checkNotNullExpressionValue(
-            findViewById2,
-            "convertView.findViewById(R.id.tvTranslation)"
-        )
+
         val tvTranslation = findViewById2 as TextView
         if (ayah.suraID == 0) {
             tvLabelAyat.text = ""
@@ -181,8 +157,7 @@ class AyatListAdapter(
 
     @SuppressLint("ClickableViewAccessibility")
     private fun render1(id: Int, w: Word, cl: ConstraintLayout?, isbw2: Boolean): View {
-        Intrinsics.checkNotNullParameter(w, "w")
-        Intrinsics.checkNotNullParameter(cl, "cl")
+
         val wordv: View = LayoutInflater.from(this.context).inflate(R.layout.word, cl, false)
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
@@ -200,7 +175,6 @@ class AyatListAdapter(
             tvIna.textSize = 14.0f
         }
         tvIna.setPadding(5, 3, 0, 3)
-        Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
             showRootDlg(w.rootLetters.toString())

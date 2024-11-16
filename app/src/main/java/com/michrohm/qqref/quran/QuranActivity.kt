@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -23,21 +22,15 @@ import com.michrohm.qqref.databinding.ActivityQuranBinding
 import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import com.michrohm.qqref.quran.ui.SuratFragment
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     private lateinit var binding: ActivityQuranBinding
-    lateinit var dbHelper: DatabaseHelper
-    lateinit var database: android.database.sqlite.SQLiteDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityQuranBinding.inflate(layoutInflater)
-        val context: Context = this
+
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
         setContentView(binding.root)
         binding.imageView5.setOnClickListener {

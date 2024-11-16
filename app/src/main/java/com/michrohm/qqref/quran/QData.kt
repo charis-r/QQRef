@@ -11,12 +11,7 @@ import kotlinx.serialization.json.Json
 
 
 @Serializable
-data class Ayats(val data: List<Ayat>) {
-
-    companion object {
-        fun fromJson(json: String) = Json.decodeFromString<Ayats>(json)
-    }
-}
+data class Ayats(val data: List<Ayat>)
 
 @Serializable
 data class Ayat(
@@ -73,7 +68,6 @@ data class Word(
 
     @SerialName("verseNumber")
     val verseNumber: Int = 0,
-
     )
 
 @Serializable
@@ -92,25 +86,13 @@ data class RootWord(
 
     @kotlinx.serialization.Transient
     var occurences: List<Word>? = null,
-    ) {
-    companion object {
-        fun fromJson(json: String): List<RootWord> {
-            val serializer = Json { ignoreUnknownKeys = true }
-            return serializer.decodeFromString<List<RootWord>>(json).toList()
-        }
-    }
-}
+    )
 
 @Serializable
 data class SuratInfos (
     val msg: String,
     val data: List<SuratInfo>
-) {
-
-    companion object {
-        fun fromJson(json: String) = Json.decodeFromString<SuratInfos>(json)
-    }
-}
+)
 
 @Serializable
 data class SuratInfo (

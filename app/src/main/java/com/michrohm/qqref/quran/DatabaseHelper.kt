@@ -3,9 +3,6 @@ package com.michrohm.qqref.quran
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import java.io.File
-import java.io.FileOutputStream
-import java.io.IOException
 
 
 const val DB_NAME = "quran.db"
@@ -30,28 +27,6 @@ class DatabaseHelper : SQLiteOpenHelper {
     ) {
 
     }
-
-    private fun copyDatabaseFromAssets(context: Context) {
-        val dbPath = context.getDatabasePath(DB_NAME).absolutePath
-
-        try {
-            val inputStream = context.assets.open(DB_NAME)
-            val outputStream = FileOutputStream(dbPath)
-            val buffer = ByteArray(1024)
-            var length: Int
-            while (inputStream.read(buffer).also { length = it } > 0) {
-                outputStream.write(buffer, 0, length)
-            }
-            outputStream.flush()
-            outputStream.close()
-            inputStream.close()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-
-    }
-
-
 
     companion object {
 
