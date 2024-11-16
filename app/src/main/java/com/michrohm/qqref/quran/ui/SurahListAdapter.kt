@@ -20,7 +20,7 @@ class SurahListAdapter(
     }
 
     override fun getItem(i: Int): SuratInfo {
-        return Quran.getSuratInfo(i)
+        return Quran.getSuratInfo(context,i)
     }
 
     override fun getItemId(i: Int): Long {

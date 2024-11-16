@@ -37,7 +37,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityQuranBinding.inflate(layoutInflater)
-        val context:Context = this
+        val context: Context = this
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
         setContentView(binding.root)
         binding.imageView5.setOnClickListener {
@@ -56,47 +56,23 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val viewPager: ViewPager = binding.viewPager
         viewPager.adapter = sectionsPagerAdapter
         val tabs: TabLayout = binding.tabs
-
-        CoroutineScope(Dispatchers.Main).launch {
-            //Quran.loadRootWords(context)
-        }
-
-        fun populateDB() {
-            try {
-                dbHelper = DatabaseHelper(this);
-                val job = CoroutineScope(Dispatchers.Main).launch {
-                    val startTime = System.currentTimeMillis()
-                    val database =
-                        withContext(Dispatchers.IO) { // Perform loading on a background thread
-                            dbHelper.getWritableDatabase();
-                            val endTime = System.currentTimeMillis()
-                            println("Duration: ${endTime - startTime} ms")
-                        }
-                    //update ui
-                    tabs.setupWithViewPager(viewPager)
-                    val qry: String?
-                    if (intent != null && intent.hasExtra("qry")) {
-                        qry = intent.getStringExtra("qry")
-                        if (!qry.isNullOrBlank()) {
-                            val ad = binding.viewPager.adapter as SectionsPagerAdapter
-                            val sp = qry.split(":")
-                            if (sp.size >= 2) {
-                                ad.noSurat = sp[0].toInt()
-                                ad.noAyat = sp[1].toInt()
-                                ad.noKata = sp[2].toInt()
-                                ad.isByWord = true
-                                ad.selected = 1
-                                binding.viewPager.currentItem = 1
-                            }
-                        }
-                    }
+        tabs.setupWithViewPager(viewPager)
+        val qry: String?
+        if (intent != null && intent.hasExtra("qry")) {
+            qry = intent.getStringExtra("qry")
+            if (!qry.isNullOrBlank()) {
+                val ad = binding.viewPager.adapter as SectionsPagerAdapter
+                val sp = qry.split(":")
+                if (sp.size >= 2) {
+                    ad.noSurat = sp[0].toInt()
+                    ad.noAyat = sp[1].toInt()
+                    ad.noKata = sp[2].toInt()
+                    ad.isByWord = true
+                    ad.selected = 1
+                    binding.viewPager.currentItem = 1
                 }
-            } catch (ex: Exception) {
-                println(ex.message)
-                Toast.makeText(this, ex.message, Toast.LENGTH_LONG).show()
             }
         }
-        populateDB()
     }
 
     private fun jumpToBookmark() = try {

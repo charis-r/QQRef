@@ -37,7 +37,7 @@ class BookmarkFragment : Fragment() {
         _binding = FragmentBookmarkBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as QuranActivity
-        Quran.loadNamaSurats()
+        Quran.loadSuratInfos(context)
 
         displayBookmarks(context)
 

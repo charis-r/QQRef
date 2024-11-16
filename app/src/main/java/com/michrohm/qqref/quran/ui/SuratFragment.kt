@@ -78,13 +78,13 @@ class SuratFragment : Fragment() {
 
         if (noSurat in 1..114) {
             //val suratInfo = Quran.suratInfos!!.data[no - 1]
-            val suratInfo = Quran.getSuratInfo(no - 1)
+            val suratInfo = Quran.getSuratInfo(context,no - 1)
             val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
-
+            val context= context as QuranActivity
             viewLifecycleOwner.lifecycleScope.launch {
                 // Show loading indicator if needed
                 val aList = withContext(Dispatchers.IO) { // Perform loading on a background thread
-                    Quran.loadAyahsList(query, isbw)
+                    Quran.loadAyahsList(context, query, isbw)
                 }
 
                 // Update UI with loaded data
