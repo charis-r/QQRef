@@ -101,7 +101,8 @@ class RootLettersActivity : AppCompatActivity() {
     fun loadRootAyahsList(context:Context,qry: String) {
         val rw = Quran.getRootWord(context, qry)
         txtRootLettersHeader.text = qry
-        if (rw != null) {
+
+        if (rw!=null && rw.id != 0) {
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${rw.generalMeaningId}</body></html>""".trimMargin()
             wvRootLettersGeneralMeaning.loadData(html, "text/html", "UTF-8")
@@ -114,6 +115,7 @@ class RootLettersActivity : AppCompatActivity() {
         } else {
             lvRootLettersAyahs.adapter = null
             txtRootLettersCount.text = getString(R.string.found_label, 0)
+            wvRootLettersGeneralMeaning.loadData("", "text/html", "UTF-8")
         }
     }
 }

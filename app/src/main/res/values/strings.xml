@@ -35,7 +35,7 @@
     <!-- Strings used for fragments for navigation -->
 
 
-    <string name="rootword">Root Words</string>
+    <string name="rootword">Root Word</string>
     <string name="rootLettersDummy">ر ح م</string>
     <string name="info">info</string>
     <string name="root_letters_dummy">ا د م</string>
@@ -49,4 +49,5 @@
     <string name="basmallah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</string>
     <string name="basmallah_translate">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</string>
     <string name="asma_ul_husna">Asma\'ul Husna</string>
+
 </resources>
