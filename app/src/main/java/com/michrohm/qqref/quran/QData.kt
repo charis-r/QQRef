@@ -55,7 +55,7 @@ data class Word(
     val suraID: Int = 0,
 
     @SerialName("verse_id")
-    val verseNumber: Int = 0,
+    val verseID: Int = 0,
 
     @SerialName("words_id")
     val wordPosition: Int = 0,
@@ -70,6 +70,9 @@ data class Word(
 
     @SerialName("translate_indo")
     val translateIndo: String? = null,
+
+    @SerialName("verseNumber")
+    val verseNumber: Int = 0,
 
     )
 

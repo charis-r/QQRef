@@ -28,13 +28,7 @@ class DatabaseHelper : SQLiteOpenHelper {
         oldVersion: Int,
         newVersion: Int
     ) {
-        val tables = arrayListOf<String>("word", "ayah", "quranRoots")
-        if (db != null) {
-            for (table in tables) {
-                db.execSQL("drop table if exists ${table}")
-            }
-            onCreate(db)
-        }
+
     }
 
     private fun copyDatabaseFromAssets(context: Context) {
@@ -57,10 +51,7 @@ class DatabaseHelper : SQLiteOpenHelper {
 
     }
 
-//    fun getReadableDatabase(context: Context): SQLiteDatabase {
-//        copyDatabaseFromAssets(context)
-//        return super.getReadableDatabase()
-//    }
+
 
     companion object {
 
@@ -113,8 +104,10 @@ class DatabaseHelper : SQLiteOpenHelper {
                     val wordPosition = cursor.getInt(3)
                     val rootLettersId = cursor.getInt(4)
                     val wordAr = cursor.getString(5)
-                    val translateIndo = cursor.getString(6)
-                    val rootLetters = cursor.getString(7)
+                    val rootLetters = cursor.getString(6)
+                    val translateIndo = cursor.getString(7)
+                    val verseNumber = cursor.getInt(8)
+
                     val word = Word(
                         id,
                         suraID,
@@ -123,7 +116,8 @@ class DatabaseHelper : SQLiteOpenHelper {
                         rootLettersId,
                         wordAr,
                         rootLetters,
-                        translateIndo
+                        translateIndo,
+                        verseNumber,
                     )
                     occs.add(word)
                 }
@@ -133,35 +127,6 @@ class DatabaseHelper : SQLiteOpenHelper {
             return rw
         }
 
-        fun getOccurences(context: Context, i: Int): List<Word> {
-            val occs = mutableListOf<Word>()
-            var db = DatabaseHelper(context).readableDatabase
-            db.rawQuery("select * from word where rootlettersid = $i", null).use { cursor ->
-                while (cursor.moveToNext()) {
-                    // Process data
-                    val id = cursor.getInt(0)
-                    val suraID = cursor.getInt(1)
-                    val ayaID = cursor.getInt(2)
-                    val wordPosition = cursor.getInt(3)
-                    val rootLettersId = cursor.getInt(4)
-                    val wordAr = cursor.getString(5)
-                    val translateIndo = cursor.getString(6)
-                    val rootLetters = cursor.getString(7)
-                    val word = Word(
-                        id,
-                        suraID,
-                        ayaID,
-                        wordPosition,
-                        rootLettersId,
-                        wordAr,
-                        rootLetters,
-                        translateIndo
-                    )
-                    occs.add(word)
-                }
-                return occs
-            }
-        }
 
         fun loadAyat(context: Context, i: Int, isbw: Boolean): Ayats {
             val data = mutableListOf<Ayat>()
@@ -188,6 +153,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                                     val wordAr = cursor2.getString(5)
                                     val translateIndo = cursor2.getString(6)
                                     val rootletters = cursor2.getString(7)
+                                    val verseNumber = cursor2.getInt(8)
 
                                     val word = Word(
                                         id,
@@ -197,7 +163,8 @@ class DatabaseHelper : SQLiteOpenHelper {
                                         rootLettersId,
                                         wordAr,
                                         rootletters,
-                                        translateIndo
+                                        translateIndo,
+                                        verseNumber,
                                     )
                                     ayat.words.add(word)
                                 }
