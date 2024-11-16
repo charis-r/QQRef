@@ -72,25 +72,24 @@ class DatabaseHelper : SQLiteOpenHelper {
             val occs = mutableListOf<Word>()
             db.rawQuery("select * from word where rootlettersid = ${rw.id}", null).use { cursor ->
                 while (cursor.moveToNext()) {
-                    // Process data
                     val id = cursor.getInt(0)
                     val suraID = cursor.getInt(1)
                     val ayaID = cursor.getInt(2)
-                    val wordPosition = cursor.getInt(3)
+                    val position = cursor.getInt(3)
                     val rootLettersId = cursor.getInt(4)
                     val wordAr = cursor.getString(5)
-                    val rootLetters = cursor.getString(6)
-                    val translateIndo = cursor.getString(7)
+                    val translateIndo = cursor.getString(6)
+                    val rootletters = cursor.getString(7)
                     val verseNumber = cursor.getInt(8)
 
                     val word = Word(
                         id,
                         suraID,
                         ayaID,
-                        wordPosition,
+                        position,
                         rootLettersId,
                         wordAr,
-                        rootLetters,
+                        rootletters,
                         translateIndo,
                         verseNumber,
                     )
