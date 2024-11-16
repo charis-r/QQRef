@@ -139,7 +139,20 @@ class DatabaseHelper : SQLiteOpenHelper {
                         val ayaID = cursor.getInt(0)
                         val suraID = cursor.getInt(1)
                         val ayaNumber = cursor.getInt(2)
-                        val ayat = Ayat(ayaID, ayaNumber, "", suraID, 0, 0, "")
+                        val ayaText = cursor.getString(3)
+                        val traslateIndo = cursor.getString(4)
+                        val juzID = cursor.getInt(5)
+
+                        val ayat = Ayat(
+                            ayaID = ayaID,
+                            ayaNumber = ayaNumber,
+                            ayaText = "",
+                            suraID = suraID,
+                            translationAyaText = traslateIndo,
+                            juzID = juzID,
+                            pageNumber = 0,
+                            words = arrayListOf()
+                        )
                         data.add(ayat)
 
                         db.rawQuery("select * from word where ayahid = $ayaID", null)
@@ -166,7 +179,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                                         translateIndo,
                                         verseNumber,
                                     )
-                                    ayat.words.add(word)
+                                    ayat.words?.add(word)
                                 }
                             }
                     }

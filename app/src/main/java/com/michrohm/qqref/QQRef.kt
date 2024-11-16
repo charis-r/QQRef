@@ -35,9 +35,9 @@ class QQRef : Application {
                 outputStream.close()
                 inputStream.close()
 
-                val zipFile = tempFile
                 val outputDirectory = File(dbPath)
                 unzip(tempFile, outputDirectory)
+                tempFile.delete()
             } catch (e: IOException) {
                 e.printStackTrace()
             }

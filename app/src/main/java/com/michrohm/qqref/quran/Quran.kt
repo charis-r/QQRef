@@ -45,21 +45,6 @@ class Quran private constructor() {
             return aList
         }
 
-        private fun loadWords(): List<Word> {
-            if (words.count() == 0) {
-                words = ArrayList<Word>()
-                for (i in 1..114) {
-                    val jsonString =
-                        assets.open("${i}a.json").bufferedReader().use { it.readText() }
-                    val ayats = Ayats.fromJson(jsonString)
-                    for (a in ayats.data) {
-                        words.addAll(a.words)
-                    }
-                }
-            }
-            return words
-        }
-
         fun getSuratInfo(context: Context,idx: Int): SuratInfo {
             if(suratInfos == null){
                 loadSuratInfos(context)
@@ -67,30 +52,6 @@ class Quran private constructor() {
             return suratInfos!!.data[idx]
         }
 
-        data class SurahAyatWord(val suraID: Int, val verseNumber: Int, val wordPosition: Int)
-
-        fun getWords(aList: List<String>): MutableList<Word> {
-            var words = mutableListOf<Word>()
-            val suratAyatMap = mutableMapOf<Int, MutableList<SurahAyatWord>>()
-            for (a in aList) {
-                val sp = a.split(":")
-                val suratId = sp[0].toInt()
-                if (!suratAyatMap.containsKey(suratId)) {
-                    suratAyatMap[suratId] = mutableListOf<SurahAyatWord>()
-                }
-                suratAyatMap[suratId]?.add(SurahAyatWord(suratId, sp[1].toInt(), sp[2].toInt()))
-            }
-            for (s in suratAyatMap.keys) {
-                val jsonString =
-                    assets.open("${s}a.json").bufferedReader().use { it.readText() }
-                val ayats = Ayats.fromJson(jsonString)
-                for (a in suratAyatMap[s]!!) {
-                    val word = ayats.data[a.verseNumber - 1].words[a.wordPosition - 1]
-                    words.add(word)
-                }
-            }
-            return words
-        }
 
         fun getRootWord(context: Context, qry: String): RootWord? {
             val rw = DatabaseHelper.getRootWord(context,qry)
