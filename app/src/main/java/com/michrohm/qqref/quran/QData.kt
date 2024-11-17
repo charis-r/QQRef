@@ -15,22 +15,22 @@ data class Ayats(val data: List<Ayat>)
 
 @Serializable
 data class Ayat(
-    @SerialName("aya_id")
+    @SerialName("id")
     val id: Int,
 
-    @SerialName("sura_id")
+    @SerialName("surahid")
     val surahid: Int,
 
-    @SerialName("aya_number")
+    @SerialName("ayanumber")
     val ayahnumber: Int,
 
-    @SerialName("aya_text")
+    @SerialName("ayahar")
     var ayahar: String,
 
-    @SerialName("juz_id")
+    @SerialName("juzid")
     val juzid: Int,
 
-    @SerialName("translation_aya_text")
+    @SerialName("translateindo")
     var translateindo: String,
 
     @SerialName("words")
@@ -40,30 +40,31 @@ data class Ayat(
 @Serializable
 data class Word(
 
-    @SerialName("_id")
+    @SerialName("id")
     val id:Int = 0,
 
-    @SerialName("surah_id")
-    val suraid: Int = 0,
+    @SerialName("surahid")
+    val surahid: Int = 0,
 
-    @SerialName("verse_id")
+    @SerialName("ayahid")
     val ayahid: Int = 0,
 
-    @SerialName("words_id")
+    @SerialName("position")
     val position: Int = 0,
 
+    @SerialName("rootlettersid")
     val rootlettersid: Int? = 0,
 
-    @SerialName("words_ar")
+    @SerialName("wordar")
     val wordar: String? = null,
 
-    @SerialName("translate_indo")
+    @SerialName("translateindo")
     val translateindo: String? = null,
 
-    @SerialName("words_root")
+    @SerialName("rootletters")
     val rootletters: String? = null,
 
-    @SerialName("verseNumber")
+    @SerialName("ayahnumber")
     val ayahnumber: Int = 0,
     )
 
@@ -72,13 +73,13 @@ data class RootWord(
     @SerialName("id")
     var id: Int= 0,
 
-    @SerialName("root_letters")
+    @SerialName("rootletters")
     var rootletters : String?= null,
 
-    @SerialName("general_meaning_en")
+    @SerialName("generalmeaningen")
     var generalmeaningen: String?= null,
 
-    @SerialName("general_meaning_id")
+    @SerialName("generalmeaningid")
     var generalmeaningid: String?= null,
 
     @kotlinx.serialization.Transient
@@ -95,16 +96,16 @@ data class SuratInfos (
 data class SuratInfo (
     val id: Int,
 
-    @SerialName("surat_name")
+    @SerialName("suratname")
     val suratname: String,
 
-    @SerialName("surat_text")
+    @SerialName("surattext")
     val surattext: String,
 
-    @SerialName("surat_terjemahan")
+    @SerialName("suratterjemahan")
     val suratterjemahan: String,
 
-    @SerialName("count_ayat")
+    @SerialName("countayat")
     val countayat: Int,
 
     @SerialName("Juz")

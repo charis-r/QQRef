@@ -92,7 +92,7 @@ class SuratFragment : Fragment() {
                     // ... (Existing code for adding Basmalah)
                     val byword = Word(
                         id=0,
-                        suraid = 0,
+                        surahid = 0,
                         ayahnumber = 0,
                         position =0 ,
                         wordar = getString(R.string.basmallah),

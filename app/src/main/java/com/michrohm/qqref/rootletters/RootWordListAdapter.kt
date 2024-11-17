@@ -51,7 +51,7 @@ class RootWordListAdapter : BaseAdapter {
         val tvIna = convertView.findViewById<View>(R.id.word_ina) as TextView
 
         tvSurahAyahPos.text =
-            "${occurence.suraid}:${occurence.ayahnumber}:${occurence.position}"
+            "${occurence.surahid}:${occurence.ayahnumber}:${occurence.position}"
 
         convertView.id = occurence.id
 

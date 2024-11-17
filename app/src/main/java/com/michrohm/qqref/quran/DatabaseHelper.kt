@@ -84,7 +84,7 @@ class DatabaseHelper : SQLiteOpenHelper {
 
                     val word = Word(
                         id= id,
-                        suraid= suraID,
+                        surahid= suraID,
                         ayahid = ayaID,
                         position= position,
                         rootlettersid = rootLettersId,
@@ -143,7 +143,7 @@ class DatabaseHelper : SQLiteOpenHelper {
 
                                     val word = Word(
                                         id=id,
-                                        suraid = suraID,
+                                        surahid = suraID,
                                         ayahid = ayaID,
                                         position = position,
                                         rootlettersid =  rootLettersId,

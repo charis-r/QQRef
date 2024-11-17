@@ -120,7 +120,7 @@ class AyatListAdapter(
                     id,
                     Word(
                         id=w.id,
-                        suraid = w.suraid,
+                        surahid = w.surahid,
                         ayahid = w.ayahid,
                         position = w.position,
                         rootlettersid = w.rootlettersid,

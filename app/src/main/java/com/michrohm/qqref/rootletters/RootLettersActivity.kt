@@ -90,7 +90,7 @@ class RootLettersActivity : AppCompatActivity() {
                 val intent = Intent(this, QuranActivity::class.java)
                 val word = parent.adapter.getItem(position) as Word
 
-                val qryval = "${word.suraid}:${word.ayahnumber}:${word.id}"
+                val qryval = "${word.surahid}:${word.ayahnumber}:${word.id}"
                 intent.putExtra("qry", qryval)
 
                 startActivity(intent)
