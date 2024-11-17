@@ -118,11 +118,11 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             }
 
             is Ayat -> {
-                jumpToSurat(item.suraID, item.ayaNumber)
+                jumpToSurat(item.surahid, item.ayahnumber)
             }
 
             is Bookmark -> {
-                jumpToSurat(item.ayat.suraID, item.ayat.ayaNumber)
+                jumpToSurat(item.ayat.surahid, item.ayat.ayahnumber)
             }
         }
     }
@@ -134,7 +134,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
         val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
-        ayatText.text = "${ayat.suraID}:${ayat.ayaNumber}"
+        ayatText.text = "${ayat.surahid}:${ayat.ayahnumber}"
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
@@ -156,7 +156,7 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
         val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
-        ayatText.text = "${bm.ayat.suraID}:${bm.ayat.ayaNumber}"
+        ayatText.text = "${bm.ayat.surahid}:${bm.ayat.ayahnumber}"
         descText.text = bm.description
 
         builder.setView(dialogLayout)
@@ -194,12 +194,12 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     private fun copyAyatToClipboard(ayat: Ayat) {
         var arnum = ""
-        if (ayat.ayaNumber > 0)
-            arnum = "(${Quran.lattoarnum(ayat.ayaNumber)})"
+        if (ayat.ayahnumber > 0)
+            arnum = "(${Quran.lattoarnum(ayat.ayahnumber)})"
 
-        val txt = "${ayat.ayaText}${arnum}\r\n" +
-                "${ayat.translationAyaText}\r\n" +
-                "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
+        val txt = "${ayat.ayahar}${arnum}\r\n" +
+                "${ayat.translateindo}\r\n" +
+                "(${Quran.getNamaSurat(ayat.surahid)} ${ayat.surahid}:${ayat.ayahnumber})"
         val clipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         val clipData = ClipData.newPlainText("text", txt)
         clipboardManager.setPrimaryClip(clipData)

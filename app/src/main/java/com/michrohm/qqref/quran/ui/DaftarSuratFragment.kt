@@ -81,7 +81,7 @@ class DaftarSuratFragment : Fragment() {
         @SuppressLint("SetTextI18n")
         fun setSelection(suratInfo: SuratInfo) {
             etNoSurat.setText(suratInfo.id.toString())
-            etNamaSurat.setText(suratInfo.suratName)
+            etNamaSurat.setText(suratInfo.suratname)
             binding.simpleListView.setSelection(suratInfo.id - 1)
             binding.simpleListView.setItemChecked(suratInfo.id - 1, true)
         }

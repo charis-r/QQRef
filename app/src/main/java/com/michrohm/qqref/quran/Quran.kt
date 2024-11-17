@@ -25,7 +25,7 @@ class Quran private constructor() {
         }
 
         fun getNamaSurat(no: Int): String {
-            return suratInfos!!.data[no - 1].suratName
+            return suratInfos!!.data[no - 1].suratname
         }
 
         fun loadSuratInfos(context: Context){
@@ -59,7 +59,7 @@ class Quran private constructor() {
 
         fun getGeneralMeaning(context:Context,wordsRoot: String?): String {
             val rootWord = getRootWord(context,wordsRoot.toString().trim())
-            return rootWord?.generalMeaningId.toString()
+            return rootWord?.generalmeaningid.toString()
         }
 
         private fun processSurat(context: Context,s: String, isbw: Boolean): List<Ayat> {
@@ -102,7 +102,7 @@ class Quran private constructor() {
             var similarity = 0.0
             var suratInfo: SuratInfo? = null
             for (s in suratInfos!!.data) {
-                val sim = findSimilarity(namaSurat, s.suratName.lowercase(Locale.getDefault()))
+                val sim = findSimilarity(namaSurat, s.suratname.lowercase(Locale.getDefault()))
                 if (sim > similarity) {
                     similarity = sim
                     suratInfo = s
@@ -170,7 +170,7 @@ class Quran private constructor() {
         fun addBookmark(context: QuranActivity, bookmark: Bookmark): Boolean {
             val ayat = bookmark.ayat
             if (bookmarksList.data.find { i ->
-                    (i.ayat.suraID == ayat.suraID && i.ayat.ayaNumber == ayat.ayaNumber)
+                    (i.ayat.surahid == ayat.surahid && i.ayat.ayahnumber == ayat.ayahnumber)
                 } != null) {
                 return false
             }
@@ -194,7 +194,7 @@ class Quran private constructor() {
 
         fun deleteBookmark(context: QuranActivity, ayat: Ayat) {
             val bm = bookmarksList.data.find { x ->
-                x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
+                x.ayat.surahid == ayat.surahid && x.ayat.ayahnumber == ayat.ayahnumber
             }
             bookmarksList.data.remove(bm)
             saveBookmarks(context)
@@ -202,7 +202,7 @@ class Quran private constructor() {
 
         fun editBookmark(context: QuranActivity, bm: Bookmark): Boolean {
             val theBm = bookmarksList.data.find { x ->
-                x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
+                x.ayat.surahid == bm.ayat.surahid && x.ayat.ayahnumber == bm.ayat.ayahnumber
             }
             if (theBm != null) {
                 theBm.description = bm.description

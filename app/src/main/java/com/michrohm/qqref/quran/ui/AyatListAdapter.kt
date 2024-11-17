@@ -82,17 +82,17 @@ class AyatListAdapter(
         val findViewById3 = convertView.findViewById<View>(R.id.tvTranslation)
 
         val tvTranslation = findViewById3 as TextView
-        if (ayah.suraID == 0) {
+        if (ayah.surahid == 0) {
             tvLabelAyat.text = ""
         } else {
-            tvLabelAyat.text = "${getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
+            tvLabelAyat.text = "${getNamaSurat(ayah.surahid)}(${ayah.surahid}):${ayah.ayahnumber}"
         }
         var arnum = ""
-        if (ayah.ayaNumber > 0) {
-            arnum = '('.toString() + lattoarnum(ayah.ayaNumber) + ')'
+        if (ayah.ayahnumber > 0) {
+            arnum = '('.toString() + lattoarnum(ayah.ayahnumber) + ')'
         }
-        tvArabic.text = "${ayah.ayaText}$arnum"
-        tvTranslation.text = ayah.translationAyaText
+        tvArabic.text = "${ayah.ayahar}$arnum"
+        tvTranslation.text = ayah.translateindo
         return convertView
     }
 
@@ -107,8 +107,8 @@ class AyatListAdapter(
         val lf = convertView.findViewById<View>(R.id.fl) as Flow
         val newIds = ArrayList<Int>()
         var arnum = ""
-        if (ayah.ayaNumber > 0) {
-            arnum = '('.toString() + lattoarnum(ayah.ayaNumber) + ')'
+        if (ayah.ayahnumber > 0) {
+            arnum = '('.toString() + lattoarnum(ayah.ayahnumber) + ')'
         }
         var i2 = 0
         for (w in ayah.words) {
@@ -119,14 +119,14 @@ class AyatListAdapter(
                 wordv = render1(
                     id,
                     Word(
-                        w.id,
-                        w.suraID,
-                        w.verseNumber,
-                        w.wordPosition,
-                        w.rootlettersid,
-                        wordAr = w.wordAr + arnum,
-                        w.rootLetters,
-                        w.translateIndo
+                        id=w.id,
+                        suraid = w.suraid,
+                        ayahid = w.ayahid,
+                        position = w.position,
+                        rootlettersid = w.rootlettersid,
+                        wordar = w.wordar + arnum,
+                        rootletters = w.rootletters,
+                        translateindo = w.translateindo
                     ),
                     cl,
                     this.isbw
@@ -146,12 +146,12 @@ class AyatListAdapter(
         val findViewById2 = convertView.findViewById<View>(R.id.tvTranslation)
 
         val tvTranslation = findViewById2 as TextView
-        if (ayah.suraID == 0) {
+        if (ayah.surahid == 0) {
             tvLabelAyat.text = ""
         } else {
-            tvLabelAyat.text = "${getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
+            tvLabelAyat.text = "${getNamaSurat(ayah.surahid)}(${ayah.surahid}):${ayah.ayahnumber}"
         }
-        tvTranslation.text = ayah.translationAyaText
+        tvTranslation.text = ayah.translateindo
         return convertView
     }
 
@@ -162,7 +162,7 @@ class AyatListAdapter(
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
-        tvAr.text = w.wordAr
+        tvAr.text = w.wordar
         if(w.id == nokata){
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
         }
@@ -171,13 +171,13 @@ class AyatListAdapter(
         tvIna.textSize = 0.0f
         tvAr.setPadding(5, 3, 0, 3)
         if (isbw2) {
-            tvIna.text = w.translateIndo
+            tvIna.text = w.translateindo
             tvIna.textSize = 14.0f
         }
         tvIna.setPadding(5, 3, 0, 3)
 
         wordv.setOnLongClickListener {
-            showRootDlg(w.rootLetters.toString())
+            showRootDlg(w.rootletters.toString())
             true
         }
 

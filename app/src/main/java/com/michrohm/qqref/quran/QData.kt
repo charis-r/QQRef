@@ -16,25 +16,22 @@ data class Ayats(val data: List<Ayat>)
 @Serializable
 data class Ayat(
     @SerialName("aya_id")
-    val ayaID: Int,
-
-    @SerialName("aya_number")
-    val ayaNumber: Int,
-
-    @SerialName("aya_text")
-    var ayaText: String,
+    val id: Int,
 
     @SerialName("sura_id")
-    val suraID: Int,
+    val surahid: Int,
+
+    @SerialName("aya_number")
+    val ayahnumber: Int,
+
+    @SerialName("aya_text")
+    var ayahar: String,
 
     @SerialName("juz_id")
-    val juzID: Int,
-
-    @SerialName("page_number")
-    val pageNumber: Int,
+    val juzid: Int,
 
     @SerialName("translation_aya_text")
-    var translationAyaText: String,
+    var translateindo: String,
 
     @SerialName("words")
     var words: ArrayList<Word> = arrayListOf<Word>()
@@ -47,27 +44,27 @@ data class Word(
     val id:Int = 0,
 
     @SerialName("surah_id")
-    val suraID: Int = 0,
+    val suraid: Int = 0,
 
     @SerialName("verse_id")
-    val verseID: Int = 0,
+    val ayahid: Int = 0,
 
     @SerialName("words_id")
-    val wordPosition: Int = 0,
+    val position: Int = 0,
 
     val rootlettersid: Int? = 0,
 
     @SerialName("words_ar")
-    val wordAr: String? = null,
-
-    @SerialName("words_root")
-    val rootLetters: String? = null,
+    val wordar: String? = null,
 
     @SerialName("translate_indo")
-    val translateIndo: String? = null,
+    val translateindo: String? = null,
+
+    @SerialName("words_root")
+    val rootletters: String? = null,
 
     @SerialName("verseNumber")
-    val verseNumber: Int = 0,
+    val ayahnumber: Int = 0,
     )
 
 @Serializable
@@ -76,13 +73,13 @@ data class RootWord(
     var id: Int= 0,
 
     @SerialName("root_letters")
-    var rootLetters : String?= null,
+    var rootletters : String?= null,
 
     @SerialName("general_meaning_en")
-    var generalMeaningEn: String?= null,
+    var generalmeaningen: String?= null,
 
     @SerialName("general_meaning_id")
-    var generalMeaningId: String?= null,
+    var generalmeaningid: String?= null,
 
     @kotlinx.serialization.Transient
     var occurences: List<Word>? = null,
@@ -99,16 +96,16 @@ data class SuratInfo (
     val id: Int,
 
     @SerialName("surat_name")
-    val suratName: String,
+    val suratname: String,
 
     @SerialName("surat_text")
-    val suratText: String,
+    val surattext: String,
 
     @SerialName("surat_terjemahan")
-    val suratTerjemahan: String,
+    val suratterjemahan: String,
 
     @SerialName("count_ayat")
-    val countAyat: Int,
+    val countayat: Int,
 
     @SerialName("Juz")
     val juz: String

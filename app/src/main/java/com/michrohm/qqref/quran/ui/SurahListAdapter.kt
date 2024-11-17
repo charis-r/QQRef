@@ -41,8 +41,8 @@ class SurahListAdapter(
         val tvSuratInfo: TextView = convertView.findViewById(R.id.tvSuratInfo)
 
         tvNoSurat.text = suratInfo.id.toString()
-        tvNamaSurat.text = "${suratInfo.suratName}\n${suratInfo.suratTerjemahan}"
-        tvSuratInfo.text = "${suratInfo.countAyat} ayat\nJuz:${suratInfo.juz}"
+        tvNamaSurat.text = "${suratInfo.suratname}\n${suratInfo.suratterjemahan}"
+        tvSuratInfo.text = "${suratInfo.countayat} ayat\nJuz:${suratInfo.juz}"
 
         return convertView
     }

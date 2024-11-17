@@ -90,7 +90,7 @@ class RootLettersActivity : AppCompatActivity() {
                 val intent = Intent(this, QuranActivity::class.java)
                 val word = parent.adapter.getItem(position) as Word
 
-                val qryval = "${word.suraID}:${word.verseNumber}:${word.id}"
+                val qryval = "${word.suraid}:${word.ayahnumber}:${word.id}"
                 intent.putExtra("qry", qryval)
 
                 startActivity(intent)
@@ -104,7 +104,7 @@ class RootLettersActivity : AppCompatActivity() {
 
         if (rw!=null && rw.id != 0) {
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
-                |font-size:0.9em;">${rw.generalMeaningId}</body></html>""".trimMargin()
+                |font-size:0.9em;">${rw.generalmeaningid}</body></html>""".trimMargin()
             wvRootLettersGeneralMeaning.loadData(html, "text/html", "UTF-8")
             if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
 

@@ -53,7 +53,7 @@ class SuratFragment : Fragment() {
             val lv = binding.ayahsListView
             try {
                 val topItem = lv.adapter.getItem(lv.firstVisiblePosition) as Ayat
-                val noAyat = topItem.ayaNumber
+                val noAyat = topItem.ayahnumber
                 displaySurat(noSurat, noAyat, noKata)
             } catch (ex: Exception) {
                 Log.d("msg", ex.message!!.toString())
@@ -79,7 +79,7 @@ class SuratFragment : Fragment() {
         if (noSurat in 1..114) {
             //val suratInfo = Quran.suratInfos!!.data[no - 1]
             val suratInfo = Quran.getSuratInfo(context,no - 1)
-            val query = "${suratInfo.id}:1-${suratInfo.countAyat}"
+            val query = "${suratInfo.id}:1-${suratInfo.countayat}"
             val context= context as QuranActivity
             viewLifecycleOwner.lifecycleScope.launch {
                 // Show loading indicator if needed
@@ -88,29 +88,28 @@ class SuratFragment : Fragment() {
                 }
 
                 // Update UI with loaded data
-                if (!(aList[0].suraID == 1 || aList[0].suraID == 9)) {
+                if (!(aList[0].surahid == 1 || aList[0].surahid == 9)) {
                     // ... (Existing code for adding Basmalah)
                     val byword = Word(
                         id=0,
-                        suraID = 0,
-                        verseNumber = 0,
-                        wordPosition =0 ,
-                        wordAr = getString(R.string.basmallah),
-                        rootLetters = "",
-                        translateIndo = "")
+                        suraid = 0,
+                        ayahnumber = 0,
+                        position =0 ,
+                        wordar = getString(R.string.basmallah),
+                        rootletters = "",
+                        translateindo = "")
                     val words: ArrayList<Word> = ArrayList()
                     words.add(byword)
                     aList.add(
                         0,
                         Ayat(
-                            0,
-                            0,
-                            getString(R.string.basmallah),
-                            0,
-                            0,
-                            0,
-                            getString(R.string.basmallah_translate),
-                            words
+                            id=0,
+                            surahid = 0,
+                            ayahnumber=0,
+                            ayahar=getString(R.string.basmallah),
+                            translateindo = getString(R.string.basmallah_translate),
+                            juzid = 0,
+                            words = words
                         )
                     )
                 }

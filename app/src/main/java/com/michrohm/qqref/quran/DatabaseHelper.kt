@@ -83,15 +83,15 @@ class DatabaseHelper : SQLiteOpenHelper {
                     val verseNumber = cursor.getInt(8)
 
                     val word = Word(
-                        id,
-                        suraID,
-                        ayaID,
-                        position,
-                        rootLettersId,
-                        wordAr,
-                        rootletters,
-                        translateIndo,
-                        verseNumber,
+                        id= id,
+                        suraid= suraID,
+                        ayahid = ayaID,
+                        position= position,
+                        rootlettersid = rootLettersId,
+                        wordar= wordAr,
+                        rootletters = rootletters,
+                        translateindo = translateIndo,
+                        ayahnumber = verseNumber,
                     )
                     occs.add(word)
                 }
@@ -118,13 +118,12 @@ class DatabaseHelper : SQLiteOpenHelper {
                         val juzID = cursor.getInt(5)
 
                         val ayat = Ayat(
-                            ayaID = ayaID,
-                            ayaNumber = ayaNumber,
-                            ayaText = "",
-                            suraID = suraID,
-                            translationAyaText = traslateIndo,
-                            juzID = juzID,
-                            pageNumber = 0,
+                            id = ayaID,
+                            ayahnumber = ayaNumber,
+                            ayahar = "",
+                            surahid = suraID,
+                            translateindo = traslateIndo,
+                            juzid = juzID,
                             words = arrayListOf()
                         )
                         data.add(ayat)
@@ -143,15 +142,15 @@ class DatabaseHelper : SQLiteOpenHelper {
                                     val verseNumber = cursor2.getInt(8)
 
                                     val word = Word(
-                                        id,
-                                        suraID,
-                                        ayaID,
-                                        position,
-                                        rootLettersId,
-                                        wordAr,
-                                        rootletters,
-                                        translateIndo,
-                                        verseNumber,
+                                        id=id,
+                                        suraid = suraID,
+                                        ayahid = ayaID,
+                                        position = position,
+                                        rootlettersid =  rootLettersId,
+                                        wordar =  wordAr,
+                                        rootletters = rootletters,
+                                        translateindo =  translateIndo,
+                                        ayahnumber = verseNumber,
                                     )
                                     ayat.words?.add(word)
                                 }
@@ -166,8 +165,9 @@ class DatabaseHelper : SQLiteOpenHelper {
                         val ayaNumber = cursor.getInt(2)
                         val ayaText = cursor.getString(3)
                         val translateIndo = cursor.getString(4)
-                        val juzID = cursor.getInt(4)
-                        data.add(Ayat(ayaID, ayaNumber, ayaText, suraID, juzID, 0, translateIndo))
+                        val juzID = cursor.getInt(5)
+                        data.add(Ayat(
+                            id=ayaID, ayahnumber=ayaNumber, ayahar=ayaText, surahid=suraID, translateindo = translateIndo, juzid = juzID, ))
                     }
                 }
             }

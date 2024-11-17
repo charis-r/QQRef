@@ -116,7 +116,7 @@ class BookmarkFragment : Fragment() {
             val selectpos = menuinfo.position //position in the adapter
             val bm = listView.getItemAtPosition(selectpos) as Bookmark
             val ayat = bm.ayat
-            val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
+            val ayatStr = "${ayat.surahid}:${ayat.ayahnumber}"
             if (item.itemId == R.id.miHapusBookmark) {
                 Quran.deleteBookmark(context, ayat)
                 clearBookmarks(context)
