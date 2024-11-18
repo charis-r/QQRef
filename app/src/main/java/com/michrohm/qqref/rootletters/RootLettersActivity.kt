@@ -41,8 +41,6 @@ class RootLettersActivity : AppCompatActivity() {
         setContentView(R.layout.activity_root_letters)
 
         //val context = context as RootLettersActivity
-        btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
-        etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
 
@@ -61,6 +59,9 @@ class RootLettersActivity : AppCompatActivity() {
         }
 
         txtTittle2 = acv.findViewById<TextView>(R.id.title)
+        btnRootLettersQ = acv.findViewById<Button>(R.id.btnRootLettersQ)
+        etRootLetersQ = acv.findViewById<EditText>(R.id.etRootLetersQ)
+
 
         if (intent != null && intent.hasExtra("qry")) {
             qry = intent.getStringExtra("qry")

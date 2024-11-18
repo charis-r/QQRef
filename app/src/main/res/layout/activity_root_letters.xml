@@ -30,7 +30,7 @@
             tools:ignore="ContentDescription" />
 
         <TextView
-            android:id="@+id/title"
+            android:id="@+id/title2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -44,40 +44,13 @@
             app:layout_constraintVertical_chainStyle="packed" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <EditText
-        android:id="@+id/etRootLetersQ"
-        android:layout_width="100sp"
-        android:layout_height="wrap_content"
-        android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
-        android:drawablePadding="8dp"
-        android:ems="13"
-        android:hint="@string/root_letters_dummy"
-        android:inputType="textPersonName"
-        android:minHeight="48dp"
-        android:singleLine="true"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/appBarLayout2" />
-
-    <Button
-        android:id="@+id/btnRootLettersQ"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/btnGo_label"
-        app:layout_constraintStart_toEndOf="@+id/etRootLetersQ"
-        app:layout_constraintTop_toTopOf="@id/etRootLetersQ"
-
-        />
-
-
     <com.michrohm.qqref.custom.AccordionLayout
         android:id="@+id/accordion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnRootLettersQ">
+        app:layout_constraintTop_toBottomOf="@+id/appBarLayout2">
 
     </com.michrohm.qqref.custom.AccordionLayout>
 
