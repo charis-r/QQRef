@@ -10,50 +10,57 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
-import kotlinx.coroutines.*
 import com.michrohm.qqref.R
+import com.michrohm.qqref.custom.AccordionLayout
+import com.michrohm.qqref.custom.AccordionListView
 import com.michrohm.qqref.custom.onDrawableEndClick
+import com.michrohm.qqref.databinding.ActivityAsmaBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Word
+import kotlinx.coroutines.*
 
 class RootLettersActivity : AppCompatActivity() {
+    val context: Context = this
+    private lateinit var binding: ActivityAsmaBinding
+
     lateinit var btnRootLettersQ: Button
     lateinit var etRootLetersQ: EditText
-    lateinit var txtRootLettersHeader: TextView
-    lateinit var wvRootLettersGeneralMeaning: WebView
+    lateinit var wvRootLettersGeneralMeaning2: WebView
     lateinit var lvRootLettersAyahs: ListView
     lateinit var txtRootLettersCount: TextView
+    lateinit var txtTittle2: TextView
+
     var qry: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_root_letters)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+
         //val context = context as RootLettersActivity
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
-        txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
         lvRootLettersAyahs = findViewById<ListView>(R.id.lvRootLettersAyahs)
         txtRootLettersCount = findViewById<TextView>(R.id.txtRootLettersCount)
-        wvRootLettersGeneralMeaning = findViewById<WebView>(R.id.wvRootLettersGeneralMeaning)
+
+        val acv: AccordionLayout = findViewById<AccordionLayout>(R.id.accordion)
+        if (acv.viewList.isEmpty()) {
+            acv.addCustomView(AccordionListView(context, R.layout.webview_layout))
+        }
+
+
+        wvRootLettersGeneralMeaning2 = acv.findViewById<WebView>(R.id.wvRootLettersGeneralMeaning2)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(
-                wvRootLettersGeneralMeaning.getSettings(),
+                wvRootLettersGeneralMeaning2.getSettings(),
                 true
             )
         }
+
+        txtTittle2 = acv.findViewById<TextView>(R.id.title)
 
         if (intent != null && intent.hasExtra("qry")) {
             qry = intent.getStringExtra("qry")
@@ -100,12 +107,12 @@ class RootLettersActivity : AppCompatActivity() {
 
     fun loadRootAyahsList(context:Context,qry: String) {
         val rw = Quran.getRootWord(context, qry)
-        txtRootLettersHeader.text = qry
+        txtTittle2.text = qry
 
         if (rw!=null && rw.id != 0) {
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${rw.generalmeaningid}</body></html>""".trimMargin()
-            wvRootLettersGeneralMeaning.loadData(html, "text/html", "UTF-8")
+            wvRootLettersGeneralMeaning2.loadData(html, "text/html", "UTF-8")
             if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
 
                 txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
@@ -115,7 +122,7 @@ class RootLettersActivity : AppCompatActivity() {
         } else {
             lvRootLettersAyahs.adapter = null
             txtRootLettersCount.text = getString(R.string.found_label, 0)
-            wvRootLettersGeneralMeaning.loadData("", "text/html", "UTF-8")
+            wvRootLettersGeneralMeaning2.loadData("", "text/html", "UTF-8")
         }
     }
 }
