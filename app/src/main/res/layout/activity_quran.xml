@@ -37,11 +37,11 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_marginStart="10dp"
-            android:background="@drawable/round_corner"
+            android:background="@drawable/icon_background"
             android:scaleType="fitCenter"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_quran_majeed_icon_png_14"
+            app:srcCompat="@drawable/qqref"
             tools:ignore="ContentDescription" />
 
         <com.google.android.material.tabs.TabLayout

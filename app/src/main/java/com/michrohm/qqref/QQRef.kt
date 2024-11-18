@@ -11,9 +11,7 @@ import java.io.IOException
 import java.util.zip.*
 
 class QQRef : Application {
-    constructor() : super() {
-
-    }
+    constructor() : super()
 
     override fun onCreate() {
         super.onCreate()

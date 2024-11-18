@@ -113,7 +113,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                         val ayaID = cursor.getInt(0)
                         val suraID = cursor.getInt(1)
                         val ayaNumber = cursor.getInt(2)
-                        val ayaText = cursor.getString(3)
+                        cursor.getString(3)
                         val traslateIndo = cursor.getString(4)
                         val juzID = cursor.getInt(5)
 

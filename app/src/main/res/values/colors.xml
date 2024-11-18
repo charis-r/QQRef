@@ -2,7 +2,6 @@
 <resources>
     <color name="green_200">#00FF00</color>
     <color name="green_500">#005500</color>
-    <color name="green_25pct">#33002500</color>
     <color name="green_700">#338500</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="black">#FF000000</color>

@@ -17,7 +17,6 @@ import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.AccordionLayout
 import com.michrohm.qqref.custom.AccordionListView
 import com.michrohm.qqref.custom.onDrawableEndClick
-import com.michrohm.qqref.databinding.ActivityAsmaBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Word
@@ -25,7 +24,6 @@ import kotlinx.coroutines.*
 
 class RootLettersActivity : AppCompatActivity() {
     val context: Context = this
-    private lateinit var binding: ActivityAsmaBinding
 
     lateinit var btnRootLettersQ: Button
     lateinit var etRootLetersQ: EditText
