@@ -51,62 +51,66 @@ class DatabaseHelper : SQLiteOpenHelper {
             return suratInfos
         }
 
-        fun getRootWord(context: Context, qry: String): RootWord {
-            val data = mutableListOf<RootWord>()
+        fun getRootWord(context: Context, qry: String): RootWord? {
             var db = DatabaseHelper(context).readableDatabase
-            var rw: RootWord = RootWord()
+            var rw: RootWord? = null
 
             db.rawQuery("select * from quranRoots where rootletters = '$qry'", null).use { cursor ->
-                while (cursor.moveToNext()) {
+                if (cursor.moveToNext()) {
                     // Process data
                     val id = cursor.getInt(0)
                     val rootLetters = cursor.getString(1)
                     val generalMeaningen = cursor.getString(2)
                     val generalMeaningIndo = cursor.getString(3)
                     rw = RootWord(id, rootLetters, generalMeaningen, generalMeaningIndo)
-                    data.add(rw)
-                    break
+
+                    val occs = mutableListOf<Word>()
+                    db.rawQuery("select * from word where rootlettersid = ${rw.id}", null)
+                        .use { cursor2 ->
+                            while (cursor2.moveToNext()) {
+                                val id = cursor2.getInt(0)
+                                val suraID = cursor2.getInt(1)
+                                val ayaID = cursor2.getInt(2)
+                                val position = cursor2.getInt(3)
+                                val rootLettersId = cursor2.getInt(4)
+                                val wordAr = cursor2.getString(5)
+                                val translateIndo = cursor2.getString(6)
+                                val rootletters = cursor2.getString(7)
+                                val verseNumber = cursor2.getInt(8)
+
+                                val word = Word(
+                                    id = id,
+                                    surahid = suraID,
+                                    ayahid = ayaID,
+                                    position = position,
+                                    rootlettersid = rootLettersId,
+                                    wordar = wordAr,
+                                    rootletters = rootletters,
+                                    translateindo = translateIndo,
+                                    ayahnumber = verseNumber,
+                                )
+                                occs.add(word)
+                            }
+                            rw.occurences = occs
+                            db.close()
+                        }
                 }
             }
-
-            val occs = mutableListOf<Word>()
-            db.rawQuery("select * from word where rootlettersid = ${rw.id}", null).use { cursor ->
-                while (cursor.moveToNext()) {
-                    val id = cursor.getInt(0)
-                    val suraID = cursor.getInt(1)
-                    val ayaID = cursor.getInt(2)
-                    val position = cursor.getInt(3)
-                    val rootLettersId = cursor.getInt(4)
-                    val wordAr = cursor.getString(5)
-                    val translateIndo = cursor.getString(6)
-                    val rootletters = cursor.getString(7)
-                    val verseNumber = cursor.getInt(8)
-
-                    val word = Word(
-                        id= id,
-                        surahid= suraID,
-                        ayahid = ayaID,
-                        position= position,
-                        rootlettersid = rootLettersId,
-                        wordar= wordAr,
-                        rootletters = rootletters,
-                        translateindo = translateIndo,
-                        ayahnumber = verseNumber,
-                    )
-                    occs.add(word)
-                }
-            }
-            rw.occurences = occs
-            db.close()
             return rw
         }
 
-
-        fun queryAyat(context: Context, nosurat: Int, from: Int, to: Int, isbw: Boolean): List<Ayat> {
+        fun queryAyat(
+            context: Context,
+            nosurat: Int,
+            from: Int,
+            to: Int,
+            isbw: Boolean
+        ): List<Ayat> {
             val data = mutableListOf<Ayat>()
 
             var db = DatabaseHelper(context).readableDatabase
-            var qry = "select * from ayah where surahid = $nosurat and ayahnumber between $from and $to"
+            var qry =
+                "select * from ayah where surahid = $nosurat and ayahnumber between $from and $to"
             if (isbw) {
                 db.rawQuery(qry, null).use { cursor ->
                     while (cursor.moveToNext()) {
@@ -142,14 +146,14 @@ class DatabaseHelper : SQLiteOpenHelper {
                                     val verseNumber = cursor2.getInt(8)
 
                                     val word = Word(
-                                        id=id,
+                                        id = id,
                                         surahid = suraID,
                                         ayahid = ayaID,
                                         position = position,
-                                        rootlettersid =  rootLettersId,
-                                        wordar =  wordAr,
+                                        rootlettersid = rootLettersId,
+                                        wordar = wordAr,
                                         rootletters = rootletters,
-                                        translateindo =  translateIndo,
+                                        translateindo = translateIndo,
                                         ayahnumber = verseNumber,
                                     )
                                     ayat.words?.add(word)
@@ -166,11 +170,20 @@ class DatabaseHelper : SQLiteOpenHelper {
                         val ayaText = cursor.getString(3)
                         val translateIndo = cursor.getString(4)
                         val juzID = cursor.getInt(5)
-                        data.add(Ayat(
-                            id=ayaID, ayahnumber=ayaNumber, ayahar=ayaText, surahid=suraID, translateindo = translateIndo, juzid = juzID, ))
+                        data.add(
+                            Ayat(
+                                id = ayaID,
+                                ayahnumber = ayaNumber,
+                                ayahar = ayaText,
+                                surahid = suraID,
+                                translateindo = translateIndo,
+                                juzid = juzID,
+                            )
+                        )
                     }
                 }
             }
+            db.close()
             return data
         }
     }

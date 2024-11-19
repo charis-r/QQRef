@@ -4,24 +4,23 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
-import android.os.Build
+import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.WebView
 import android.widget.BaseAdapter
 import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.webkit.WebSettingsCompat
-import androidx.webkit.WebViewFeature
+import androidx.core.text.HtmlCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
+import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlinx.coroutines.CoroutineScope
@@ -201,14 +200,10 @@ class AyatListAdapter(
 
     private fun showRootDlg(rootLetters: String) {
         val builder = AlertDialog.Builder(this.context)
-        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
+        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root,null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
-        val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
-        if(WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true)
-            }
-        }
+        val wvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.wvGeneralMeaning)
+        wvGeneralMeaning.setMovementMethod(ScrollingMovementMethod());
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
@@ -223,7 +218,7 @@ class AyatListAdapter(
             val generalmeaning = Quran.getGeneralMeaning(context,rootLetters)
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${generalmeaning}</body></html>""".trimMargin()
-            wvGeneralMeaning.loadData(html, "text/html", "UTF-8")
+            wvGeneralMeaning.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY))
         }
     }
 

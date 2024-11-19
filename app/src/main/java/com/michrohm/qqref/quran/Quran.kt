@@ -12,13 +12,9 @@ class Quran private constructor() {
     companion object {
         const val SURAH_COUNT = 114
         private var suratInfos: SuratInfos? = null
-
-
         var bookmarksList = Bookmarks(ArrayList())
         private const val BOOKMARKFILE = "bookmarks.json"
         private lateinit var assets: AssetManager
-
-        val quran = Quran()
 
         fun init(context: Context) {
             assets = context.assets

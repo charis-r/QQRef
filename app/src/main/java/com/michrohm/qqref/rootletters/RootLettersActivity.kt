@@ -3,16 +3,15 @@ package com.michrohm.qqref.rootletters
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
 import android.view.KeyEvent
 import android.view.View
-import android.webkit.WebView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.webkit.WebSettingsCompat
-import androidx.webkit.WebViewFeature
+import androidx.core.text.HtmlCompat
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.AccordionLayout
 import com.michrohm.qqref.custom.AccordionListView
@@ -27,7 +26,7 @@ class RootLettersActivity : AppCompatActivity() {
 
     lateinit var btnRootLettersQ: Button
     lateinit var etRootLetersQ: EditText
-    lateinit var wvRootLettersGeneralMeaning2: WebView
+    lateinit var wvRootLettersGeneralMeaning2: TextView
     lateinit var lvRootLettersAyahs: ListView
     lateinit var txtRootLettersCount: TextView
     lateinit var txtTittle2: TextView
@@ -48,14 +47,8 @@ class RootLettersActivity : AppCompatActivity() {
         }
 
 
-        wvRootLettersGeneralMeaning2 = acv.findViewById<WebView>(R.id.wvRootLettersGeneralMeaning2)
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
-            WebSettingsCompat.setAlgorithmicDarkeningAllowed(
-                wvRootLettersGeneralMeaning2.getSettings(),
-                true
-            )
-        }
-
+        wvRootLettersGeneralMeaning2 = acv.findViewById<TextView>(R.id.wvRootLettersGeneralMeaning2)
+        wvRootLettersGeneralMeaning2.setMovementMethod(ScrollingMovementMethod());
         txtTittle2 = acv.findViewById<TextView>(R.id.title)
         btnRootLettersQ = acv.findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = acv.findViewById<EditText>(R.id.etRootLetersQ)
@@ -71,7 +64,6 @@ class RootLettersActivity : AppCompatActivity() {
         val context: Context = this
 
         CoroutineScope(Dispatchers.Main).launch {
-            //Quran.loadRootWords(context)
             loadRootAyahsList(context,qry!!)
         }
 
@@ -111,7 +103,7 @@ class RootLettersActivity : AppCompatActivity() {
         if (rw!=null && rw.id != 0) {
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${rw.generalmeaningid}</body></html>""".trimMargin()
-            wvRootLettersGeneralMeaning2.loadData(html, "text/html", "UTF-8")
+            wvRootLettersGeneralMeaning2.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY))
             if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
 
                 txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
@@ -121,7 +113,8 @@ class RootLettersActivity : AppCompatActivity() {
         } else {
             lvRootLettersAyahs.adapter = null
             txtRootLettersCount.text = getString(R.string.found_label, 0)
-            wvRootLettersGeneralMeaning2.loadData("", "text/html", "UTF-8")
+            //wvRootLettersGeneralMeaning2.loadData("", "text/html", "UTF-8")
+            wvRootLettersGeneralMeaning2.setText("")
         }
     }
 }
