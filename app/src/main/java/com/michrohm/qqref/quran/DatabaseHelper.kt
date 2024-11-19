@@ -102,13 +102,13 @@ class DatabaseHelper : SQLiteOpenHelper {
         }
 
 
-        fun loadAyat(context: Context, i: Int, isbw: Boolean): Ayats {
+        fun queryAyat(context: Context, nosurat: Int, from: Int, to: Int, isbw: Boolean): List<Ayat> {
             val data = mutableListOf<Ayat>()
-            val ayats: Ayats = Ayats(data)
 
             var db = DatabaseHelper(context).readableDatabase
+            var qry = "select * from ayah where surahid = $nosurat and ayahnumber between $from and $to"
             if (isbw) {
-                db.rawQuery("select * from ayah where surahid = $i", null).use { cursor ->
+                db.rawQuery(qry, null).use { cursor ->
                     while (cursor.moveToNext()) {
                         val ayaID = cursor.getInt(0)
                         val suraID = cursor.getInt(1)
@@ -158,7 +158,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                     }
                 }
             } else {
-                db.rawQuery("select * from ayah where surahid = $i", null).use { cursor ->
+                db.rawQuery(qry, null).use { cursor ->
                     while (cursor.moveToNext()) {
                         val ayaID = cursor.getInt(0)
                         val suraID = cursor.getInt(1)
@@ -171,7 +171,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                     }
                 }
             }
-            return ayats
+            return data
         }
     }
 }

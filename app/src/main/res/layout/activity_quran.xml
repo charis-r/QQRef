@@ -41,7 +41,7 @@
             android:scaleType="fitCenter"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/qqref"
+            app:srcCompat="@mipmap/qqref2"
             tools:ignore="ContentDescription" />
 
         <com.google.android.material.tabs.TabLayout

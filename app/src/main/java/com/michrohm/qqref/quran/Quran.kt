@@ -81,15 +81,20 @@ class Quran private constructor() {
             }
 
             try {
-                val ayats: Ayats = DatabaseHelper.loadAyat(context,noSurat, isbw)
                 val akoma = sAyat.split(",")
                 for (a in akoma) {
                     val arange = a.split("-")
+                    var r1:Int = 0
+                    var r2:Int = 0
                     if (arange.count() > 1) {
-                        val r1 = arange[0].toInt()
-                        val r2 = arange[1].toInt()
-                        for (r in r1..r2) aList.add(ayats.data[r - 1])
-                    } else aList.add(ayats.data[a.toInt() - 1])
+                        r1 = arange[0].toInt()
+                        r2 = arange[1].toInt()
+                    } else {
+                        r1 = arange[0].toInt()
+                        r2 = r1
+                    }
+                    var afound:List<Ayat> =  DatabaseHelper.queryAyat(context,noSurat, r1, r2,isbw)
+                    aList.addAll(afound)
                 }
             } catch (ioException: IOException) {
                 ioException.printStackTrace()
