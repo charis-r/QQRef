@@ -1,5 +1,8 @@
 package com.michrohm.qqref.quran
 
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -10,23 +13,30 @@ import kotlinx.serialization.json.Json
 data class Ayats(val data: List<Ayat>)
 
 @Serializable
+@Entity(tableName = "ayah")
 data class Ayat(
     @SerialName("id")
+    @ColumnInfo(name = "id")
+    @PrimaryKey(autoGenerate = true)
     val id: Int,
 
     @SerialName("surahid")
+    @ColumnInfo(name = "surahid")
     val surahid: Int,
 
     @SerialName("ayanumber")
+    @ColumnInfo(name = "ayanumber")
     val ayahnumber: Int,
 
     @SerialName("ayahar")
+    @ColumnInfo(name = "ayahar")
     var ayahar: String,
 
     @SerialName("juzid")
     val juzid: Int,
 
     @SerialName("translateindo")
+    @ColumnInfo(name = "translateindo")
     var translateindo: String,
 
     @SerialName("words")
@@ -34,33 +44,43 @@ data class Ayat(
 )
 
 @Serializable
+@Entity(tableName = "word")
 data class Word(
 
     @SerialName("id")
+    @PrimaryKey(autoGenerate = true)
     val id:Int = 0,
 
     @SerialName("surahid")
+    @ColumnInfo(name = "surahid")
     val surahid: Int = 0,
 
     @SerialName("ayahid")
+    @ColumnInfo(name = "ayahid")
     val ayahid: Int = 0,
 
     @SerialName("position")
+    @ColumnInfo(name = "position")
     val position: Int = 0,
 
     @SerialName("rootlettersid")
+    @ColumnInfo(name = "rootlettersid")
     val rootlettersid: Int? = 0,
 
     @SerialName("wordar")
+    @ColumnInfo(name = "wordar")
     val wordar: String? = null,
 
     @SerialName("translateindo")
+    @ColumnInfo(name = "translateindo")
     val translateindo: String? = null,
 
     @SerialName("rootletters")
+    @ColumnInfo(name = "rootletters")
     val rootletters: String? = null,
 
     @SerialName("ayahnumber")
+    @ColumnInfo(name = "ayahnumber")
     val ayahnumber: Int = 0,
     )
 
@@ -89,22 +109,31 @@ data class SuratInfos (
 )
 
 @Serializable
+@Entity(tableName = "suratinfo")
 data class SuratInfo (
+
+    @SerialName("id")
+    @PrimaryKey(autoGenerate = true)
     val id: Int,
 
     @SerialName("suratname")
+    @ColumnInfo(name = "suratname")
     val suratname: String,
 
     @SerialName("surattext")
+    @ColumnInfo(name = "surattext")
     val surattext: String,
 
     @SerialName("suratterjemahan")
+    @ColumnInfo(name = "suratterjemahan")
     val suratterjemahan: String,
 
     @SerialName("countayat")
+    @ColumnInfo(name = "countayat")
     val countayat: Int,
 
     @SerialName("Juz")
+    @ColumnInfo(name = "juz")
     val juz: String
 )
 

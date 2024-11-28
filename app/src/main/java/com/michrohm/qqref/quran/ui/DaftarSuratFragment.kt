@@ -9,11 +9,13 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentDaftarSuratBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.SuratInfo
+import kotlinx.coroutines.launch
 
 
 /**
@@ -48,8 +50,6 @@ class DaftarSuratFragment : Fragment() {
 
         val context = context as QuranActivity
 
-        //Quran.loadNamaSurats()
-        Quran.loadSuratInfos(context)
         val custAdapter = SurahListAdapter(context)
 
         val suratList = binding.simpleListView

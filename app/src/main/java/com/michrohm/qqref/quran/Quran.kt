@@ -2,6 +2,11 @@ package com.michrohm.qqref.quran
 
 import android.content.Context
 import android.content.res.AssetManager
+import androidx.room.Room
+import com.michrohm.qqref.QQRef
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.IOException
 import java.util.*
 import kotlin.math.max
@@ -18,13 +23,14 @@ class Quran private constructor() {
 
         fun init(context: Context) {
             assets = context.assets
+            loadSuratInfos(context)
         }
 
         fun getNamaSurat(no: Int): String {
             return suratInfos!!.data[no - 1].suratname
         }
 
-        fun loadSuratInfos(context: Context){
+        fun loadSuratInfos(context: Context) {
             if (suratInfos == null) {
                 suratInfos = DatabaseHelper.getSuratInfos(context)
             }
@@ -36,29 +42,27 @@ class Quran private constructor() {
             val str = query.replace(" ", "").lowercase()
             val slist = str.split(";")
 
-            for (s in slist) aList.addAll(processSurat(context,s, isbw))
+            for (s in slist) aList.addAll(processSurat(context, s, isbw))
             return aList
         }
 
-        fun getSuratInfo(context: Context,idx: Int): SuratInfo {
-            if(suratInfos == null){
-                loadSuratInfos(context)
-            }
+        fun getSuratInfo(context: Context, idx: Int): SuratInfo {
+            if (suratInfos == null) throw Exception("SuratInfos belum di load")
             return suratInfos!!.data[idx]
         }
 
 
         fun getRootWord(context: Context, qry: String): RootWord? {
-            val rw = DatabaseHelper.getRootWord(context,qry)
+            val rw = DatabaseHelper.getRootWord(context, qry)
             return rw
         }
 
-        fun getGeneralMeaning(context:Context,wordsRoot: String?): String {
-            val rootWord = getRootWord(context,wordsRoot.toString().trim())
+        fun getGeneralMeaning(context: Context, wordsRoot: String?): String {
+            val rootWord = getRootWord(context, wordsRoot.toString().trim())
             return rootWord?.generalmeaningid.toString()
         }
 
-        private fun processSurat(context: Context,s: String, isbw: Boolean): List<Ayat> {
+        private fun processSurat(context: Context, s: String, isbw: Boolean): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
             val sStr = s.substring(0, end)
@@ -80,8 +84,8 @@ class Quran private constructor() {
                 val akoma = sAyat.split(",")
                 for (a in akoma) {
                     val arange = a.split("-")
-                    var r1:Int = 0
-                    var r2:Int = 0
+                    var r1: Int = 0
+                    var r2: Int = 0
                     if (arange.count() > 1) {
                         r1 = arange[0].toInt()
                         r2 = arange[1].toInt()
@@ -89,7 +93,8 @@ class Quran private constructor() {
                         r1 = arange[0].toInt()
                         r2 = r1
                     }
-                    var afound:List<Ayat> =  DatabaseHelper.queryAyat(context,noSurat, r1, r2,isbw)
+                    var afound: List<Ayat> =
+                        DatabaseHelper.queryAyat(context, noSurat, r1, r2, isbw)
                     aList.addAll(afound)
                 }
             } catch (ioException: IOException) {

@@ -46,11 +46,6 @@ class AyatFragment : Fragment() {
         _binding = FragmentAyatBinding.inflate(inflater, container, false)
         val root = binding.root
         val context = context as QuranActivity
-        try {
-            Quran.loadSuratInfos(context)
-        }catch (ex:Exception){
-            Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
-        }
 
         binding.ayahsListView2.onItemClickListener = context
         binding.btnGo.setOnClickListener {
@@ -91,10 +86,15 @@ class AyatFragment : Fragment() {
     fun displayAyats(q: String) {
         val isbw: Boolean = binding.swPerkata2.isChecked
         val context = context as QuranActivity
-        viewLifecycleOwner.lifecycleScope.launch  {
+        viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val aList = Quran.loadAyahsList(context, q.replace(" ", ""), isbw)
-                val ayahAdapter = AyatListAdapter(requireContext(), aList, isbw, coroutineScope=viewLifecycleOwner.lifecycleScope)
+                val ayahAdapter = AyatListAdapter(
+                    requireContext(),
+                    aList,
+                    isbw,
+                    coroutineScope = viewLifecycleOwner.lifecycleScope
+                )
                 binding.ayahsListView2.adapter = ayahAdapter
                 query = q
             } catch (ex: Exception) {

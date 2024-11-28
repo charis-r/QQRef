@@ -3,6 +3,14 @@ package com.michrohm.qqref.quran
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import com.michrohm.qqref.QQRef
 
 
 const val DB_NAME = "quran.db"
@@ -187,4 +195,27 @@ class DatabaseHelper : SQLiteOpenHelper {
             return data
         }
     }
+}
+
+@Dao
+interface suratinfoDao {
+    @Query("SELECT * FROM suratinfo")
+    fun getAll(): List<SuratInfo>
+
+    @Query("SELECT * FROM suratinfo WHERE id IN (:Ids)")
+    fun loadAllByIds(Ids: IntArray): List<SuratInfo>
+
+    @Query("SELECT * FROM SuratInfo WHERE suratname LIKE :suratname LIMIT 1")
+    fun findBySuratName(suratname: String): SuratInfo
+
+    @Insert
+    fun insertAll(vararg users: SuratInfo)
+
+    @Delete
+    fun delete(user: SuratInfo)
+}
+
+@Database(entities = [SuratInfo::class], version = 1)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun suratinfoDao(): suratinfoDao
 }

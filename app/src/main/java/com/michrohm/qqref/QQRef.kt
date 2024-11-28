@@ -4,6 +4,10 @@ import android.app.Application
 import android.content.Context
 import com.michrohm.qqref.quran.DB_NAME
 import com.michrohm.qqref.quran.Quran
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -13,10 +17,17 @@ import java.util.zip.*
 class QQRef : Application {
     constructor() : super()
 
+    companion object {
+        lateinit var context: Context
+    }
+
     override fun onCreate() {
         super.onCreate()
-        val context: Context = this
-        Quran.init(context)
+        context =  applicationContext
+        val cr = CoroutineScope(Dispatchers.IO).launch {
+            Quran.init(context)
+        }
+
 
         val dbPath = context.getDatabasePath("quran.db").absolutePath
         if (!File(dbPath).exists()) {
