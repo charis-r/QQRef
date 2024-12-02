@@ -16,11 +16,9 @@ const val DB_VERSION = 1
 
 class DatabaseHelper : SQLiteOpenHelper {
     var context: Context
-    var readableDb: SQLiteDatabase
 
     constructor(ctx: Context) : super(ctx, DB_NAME, null, DB_VERSION) {
         context = ctx
-        readableDb = this.readableDatabase
     }
 
     override fun onCreate(db: SQLiteDatabase?) {
@@ -39,10 +37,11 @@ class DatabaseHelper : SQLiteOpenHelper {
     fun getSuratInfos(): SuratInfos {
         val data = mutableListOf<SuratInfo>()
         val suratInfos = SuratInfos("kokom", data)
+        var db = this.readableDatabase
 
         val strcol =
             arrayOf("id", "suratname", "surattext", "suratterjemahan", "countayat", "juz")
-        readableDb.query("suratinfo", strcol, null, null, null, null, null).use { cursor ->
+        db.query("suratinfo", strcol, null, null, null, null, null).use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getInt(0)
                 val suratName = cursor.getString(1)
@@ -53,14 +52,15 @@ class DatabaseHelper : SQLiteOpenHelper {
                 data.add(SuratInfo(id, suratName, suratText, suratTerjemahan, countAyat, juz))
             }
         }
-        readableDb.close()
+        db.close()
         return suratInfos
     }
 
     fun getRootWord(qry: String): RootWord? {
         var rw: RootWord? = null
+        var db = this.readableDatabase
 
-        readableDb.rawQuery("select * from quranRoots where rootletters = '$qry'", null)
+        db.rawQuery("select * from quranRoots where rootletters = '$qry'", null)
             .use { cursor ->
                 if (cursor.moveToNext()) {
                     // Process data
@@ -71,7 +71,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                     rw = RootWord(id, rootLetters, generalMeaningen, generalMeaningIndo)
 
                     val occs = mutableListOf<Word>()
-                    readableDb.rawQuery("select * from word where rootlettersid = ${rw.id}", null)
+                    db.rawQuery("select * from word where rootlettersid = ${rw.id}", null)
                         .use { cursor2 ->
                             while (cursor2.moveToNext()) {
                                 val id = cursor2.getInt(0)
@@ -98,7 +98,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                                 occs.add(word)
                             }
                             rw.occurences = occs
-                            readableDb.close()
+                            db.close()
                         }
                 }
             }
@@ -112,11 +112,12 @@ class DatabaseHelper : SQLiteOpenHelper {
         isbw: Boolean
     ): List<Ayat> {
         val data = mutableListOf<Ayat>()
+        var db = this.readableDatabase
 
         var qry =
             "select * from ayah where surahid = $nosurat and ayahnumber between $from and $to"
         if (isbw) {
-            readableDb.rawQuery(qry, null).use { cursor ->
+            db.rawQuery(qry, null).use { cursor ->
                 while (cursor.moveToNext()) {
                     val ayaID = cursor.getInt(0)
                     val suraID = cursor.getInt(1)
@@ -136,7 +137,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                     )
                     data.add(ayat)
 
-                    readableDb.rawQuery("select * from word where ayahid = $ayaID", null)
+                    db.rawQuery("select * from word where ayahid = $ayaID", null)
                         .use { cursor2 ->
                             while (cursor2.moveToNext()) {
                                 val id = cursor2.getInt(0)
@@ -166,7 +167,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                 }
             }
         } else {
-            readableDb.rawQuery(qry, null).use { cursor ->
+            db.rawQuery(qry, null).use { cursor ->
                 while (cursor.moveToNext()) {
                     val ayaID = cursor.getInt(0)
                     val suraID = cursor.getInt(1)
@@ -187,7 +188,7 @@ class DatabaseHelper : SQLiteOpenHelper {
                 }
             }
         }
-        readableDb.close()
+        db.close()
         return data
     }
 }
