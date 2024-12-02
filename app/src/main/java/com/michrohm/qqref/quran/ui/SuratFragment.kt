@@ -27,7 +27,7 @@ class SuratFragment : Fragment() {
     private var noSurat: Int = 0
     private var noAyat: Int = 0
     private var noKata: Int = 0
-    private  var isByWord: Boolean = false
+    private var isByWord: Boolean = false
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -78,35 +78,36 @@ class SuratFragment : Fragment() {
 
         if (noSurat in 1..114) {
             //val suratInfo = Quran.suratInfos!!.data[no - 1]
-            val suratInfo = Quran.getSuratInfo(context,no - 1)
+            val suratInfo = Quran.getSuratInfo(no - 1)
             val query = "${suratInfo.id}:1-${suratInfo.countayat}"
-            val context= context as QuranActivity
+            val context = context as QuranActivity
             viewLifecycleOwner.lifecycleScope.launch {
                 // Show loading indicator if needed
                 val aList = withContext(Dispatchers.IO) { // Perform loading on a background thread
-                    Quran.loadAyahsList(context, query, isbw)
+                    Quran.loadAyahsList(query, isbw)
                 }
 
                 // Update UI with loaded data
                 if (!(aList[0].surahid == 1 || aList[0].surahid == 9)) {
                     // ... (Existing code for adding Basmalah)
                     val byword = Word(
-                        id=0,
+                        id = 0,
                         surahid = 0,
                         ayahnumber = 0,
-                        position =0 ,
+                        position = 0,
                         wordar = getString(R.string.basmallah),
                         rootletters = "",
-                        translateindo = "")
+                        translateindo = ""
+                    )
                     val words: ArrayList<Word> = ArrayList()
                     words.add(byword)
                     aList.add(
                         0,
                         Ayat(
-                            id=0,
+                            id = 0,
                             surahid = 0,
-                            ayahnumber=0,
-                            ayahar=getString(R.string.basmallah),
+                            ayahnumber = 0,
+                            ayahar = getString(R.string.basmallah),
                             translateindo = getString(R.string.basmallah_translate),
                             juzid = 0,
                             words = words
@@ -114,7 +115,13 @@ class SuratFragment : Fragment() {
                     )
                 }
 
-                val ayahAdapter = AyatListAdapter(context, aList, isbw, noKata, coroutineScope=viewLifecycleOwner.lifecycleScope)
+                val ayahAdapter = AyatListAdapter(
+                    context,
+                    aList,
+                    isbw,
+                    noKata,
+                    coroutineScope = viewLifecycleOwner.lifecycleScope
+                )
                 ayahList.adapter = ayahAdapter
                 ayahList.setSelection(noAyat)
                 ayahList.setItemChecked(noAyat, true)

@@ -46,7 +46,7 @@ class BookmarkFragment : Fragment() {
             builder.setMessage("Anda yakin hapus semua bookmarks?")
                 .setCancelable(false)
                 .setPositiveButton("Ya") { _, _ ->
-                    Quran.clearBookmarks(context)
+                    Quran.clearBookmarks()
                     clearBookmarks(context)
                     Toast.makeText(context, "Bookmarks deleted.", Toast.LENGTH_LONG).show()
                 }
@@ -77,17 +77,17 @@ class BookmarkFragment : Fragment() {
         if (Quran.isBookmarksBlank()) {
             Quran.loadBookmarks(context)
         }
-            try {
-                val state = binding.bookmarkListView.onSaveInstanceState()
-                val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
-                binding.bookmarkListView.adapter = bookmarkAdapter
-                if(state !=null){
-                    binding.bookmarkListView.onRestoreInstanceState(state)
-                }
-            } catch (ex: Exception) {
-                println(ex.message)
-                //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
+        try {
+            val state = binding.bookmarkListView.onSaveInstanceState()
+            val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
+            binding.bookmarkListView.adapter = bookmarkAdapter
+            if (state != null) {
+                binding.bookmarkListView.onRestoreInstanceState(state)
             }
+        } catch (ex: Exception) {
+            println(ex.message)
+            //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -117,7 +117,7 @@ class BookmarkFragment : Fragment() {
             val ayat = bm.ayat
             val ayatStr = "${ayat.surahid}:${ayat.ayahnumber}"
             if (item.itemId == R.id.miHapusBookmark) {
-                Quran.deleteBookmark(context, ayat)
+                Quran.deleteBookmark(ayat)
                 clearBookmarks(context)
                 displayBookmarks(context)
                 Toast.makeText(context, "Bookmark $ayatStr deleted", Toast.LENGTH_LONG).show()
@@ -126,7 +126,7 @@ class BookmarkFragment : Fragment() {
                 context.showEditBookmarkDlg(bm)
                 return true
             }
-        } catch(ex: Exception) {
+        } catch (ex: Exception) {
             Toast.makeText(context, "Error ${ex.message}", Toast.LENGTH_LONG).show()
         }
         return false

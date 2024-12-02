@@ -9,13 +9,11 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentDaftarSuratBinding
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.SuratInfo
-import kotlinx.coroutines.launch
 
 
 /**
@@ -108,7 +106,7 @@ class DaftarSuratFragment : Fragment() {
             try {
                 val selectedIndex = Integer.parseInt(query) - 1
                 if (selectedIndex < 114 && selectedIndex >= 0) {
-                    val suratInfo = Quran.getSuratInfo(context,selectedIndex)
+                    val suratInfo = Quran.getSuratInfo(selectedIndex)
                     noSurat = suratInfo.id
                     setSelection(suratInfo)
                 } else
@@ -141,7 +139,7 @@ class DaftarSuratFragment : Fragment() {
         })
 
         etNoSurat.setOnFocusChangeListener { view, _ ->
-            if(view == etNoSurat && view.isFocused) {
+            if (view == etNoSurat && view.isFocused) {
                 lastEditedIsNama = false
             }
         }
@@ -155,7 +153,7 @@ class DaftarSuratFragment : Fragment() {
         })
 
         etNamaSurat.setOnFocusChangeListener { view, _ ->
-            if(view == etNamaSurat && view.isFocused) {
+            if (view == etNamaSurat && view.isFocused) {
                 lastEditedIsNama = true
             }
         }

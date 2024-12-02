@@ -20,7 +20,6 @@ import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
-import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlinx.coroutines.CoroutineScope
@@ -49,7 +48,7 @@ class AyatListAdapter(
     }
 
     @SuppressLint("SetTextI18n")
-    override fun getView(i: Int, cv: View?, viewGroup:ViewGroup?): View {
+    override fun getView(i: Int, cv: View?, viewGroup: ViewGroup?): View {
 
         var convertView: View? = cv
         if (this.isbw) {
@@ -118,7 +117,7 @@ class AyatListAdapter(
                 wordv = render1(
                     id,
                     Word(
-                        id=w.id,
+                        id = w.id,
                         surahid = w.surahid,
                         ayahid = w.ayahid,
                         position = w.position,
@@ -162,7 +161,7 @@ class AyatListAdapter(
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
         tvAr.text = w.wordar
-        if(w.id == nokata){
+        if (w.id == nokata) {
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
         }
         tvAr.textSize = 24.0f
@@ -187,6 +186,7 @@ class AyatListAdapter(
                     v.setBackgroundColor(ContextCompat.getColor(context, R.color.highlight_color))
                     v.animate().scaleX(1.1f).scaleY(1.1f).setDuration(100).start()
                 }
+
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.isPressed = false
                     v.setBackgroundColor(ContextCompat.getColor(context, R.color.normal_color))
@@ -200,7 +200,7 @@ class AyatListAdapter(
 
     private fun showRootDlg(rootLetters: String) {
         val builder = AlertDialog.Builder(this.context)
-        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root,null)
+        val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
         val wvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.wvGeneralMeaning)
         wvGeneralMeaning.setMovementMethod(ScrollingMovementMethod());
@@ -215,7 +215,7 @@ class AyatListAdapter(
         builder.show()
 
         coroutineScope.launch {
-            val generalmeaning = Quran.getGeneralMeaning(context,rootLetters)
+            val generalmeaning = Quran.getGeneralMeaning(rootLetters)
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${generalmeaning}</body></html>""".trimMargin()
             wvGeneralMeaning.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY))

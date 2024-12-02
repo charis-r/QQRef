@@ -88,7 +88,7 @@ class AyatFragment : Fragment() {
         val context = context as QuranActivity
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val aList = Quran.loadAyahsList(context, q.replace(" ", ""), isbw)
+                val aList = Quran.loadAyahsList(q.replace(" ", ""), isbw)
                 val ayahAdapter = AyatListAdapter(
                     requireContext(),
                     aList,

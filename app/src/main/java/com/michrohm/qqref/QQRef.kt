@@ -3,11 +3,8 @@ package com.michrohm.qqref
 import android.app.Application
 import android.content.Context
 import com.michrohm.qqref.quran.DB_NAME
+import com.michrohm.qqref.quran.DatabaseHelper
 import com.michrohm.qqref.quran.Quran
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -23,11 +20,7 @@ class QQRef : Application {
 
     override fun onCreate() {
         super.onCreate()
-        context =  applicationContext
-        val cr = CoroutineScope(Dispatchers.IO).launch {
-            Quran.init(context)
-        }
-
+        context = applicationContext
 
         val dbPath = context.getDatabasePath("quran.db").absolutePath
         if (!File(dbPath).exists()) {
@@ -51,6 +44,12 @@ class QQRef : Application {
                 e.printStackTrace()
             }
         }
+
+        val dbHelper = DatabaseHelper(this)
+        Quran.init(dbHelper)
+//        val cr = CoroutineScope(Dispatchers.IO).launch {
+//
+//        }
     }
 
 

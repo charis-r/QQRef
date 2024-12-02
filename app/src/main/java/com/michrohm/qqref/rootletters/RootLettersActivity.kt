@@ -64,7 +64,7 @@ class RootLettersActivity : AppCompatActivity() {
         val context: Context = this
 
         CoroutineScope(Dispatchers.Main).launch {
-            loadRootAyahsList(context,qry!!)
+            loadRootAyahsList(context, qry!!)
         }
 
         btnRootLettersQ.setOnClickListener {
@@ -96,14 +96,19 @@ class RootLettersActivity : AppCompatActivity() {
         }
     }
 
-    fun loadRootAyahsList(context:Context,qry: String) {
-        val rw = Quran.getRootWord(context, qry)
+    fun loadRootAyahsList(context: Context, qry: String) {
+        val rw = Quran.getRootWord(qry)
         txtTittle2.text = qry
 
-        if (rw!=null && rw.id != 0) {
+        if (rw != null && rw.id != 0) {
             val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
                 |font-size:0.9em;">${rw.generalmeaningid}</body></html>""".trimMargin()
-            wvRootLettersGeneralMeaning2.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY))
+            wvRootLettersGeneralMeaning2.setText(
+                HtmlCompat.fromHtml(
+                    html,
+                    HtmlCompat.FROM_HTML_MODE_LEGACY
+                )
+            )
             if (rw.occurences != null && rw.occurences!!.isNotEmpty()) {
 
                 txtRootLettersCount.text = getString(R.string.found_label, rw.occurences!!.size)
