@@ -7,7 +7,6 @@ import kotlin.math.max
 import kotlin.math.min
 
 class Quran(private var dbHelper: DatabaseHelper) {
-    private var db = dbHelper.readableDatabase
 
     companion object {
         const val SURAH_COUNT = 114
@@ -86,9 +85,10 @@ class Quran(private var dbHelper: DatabaseHelper) {
             bookmarksList = Bookmarks(ArrayList())
         }
 
-        fun loadBookmarks(context: Context) {
+        fun loadBookmarks() {
             try {
-                val bookmarksStr = context.openFileInput(BOOKMARKFILE).bufferedReader().readText()
+                val bookmarksStr = quran.dbHelper.context.openFileInput(BOOKMARKFILE)
+                    .bufferedReader().readText()
                 bookmarksList = Bookmarks.fromJson(bookmarksStr)
                 return
             } catch (ex: Exception) {
@@ -109,10 +109,19 @@ class Quran(private var dbHelper: DatabaseHelper) {
             return anum
         }
 
-        fun loadSuratInfos() {
+        private fun loadSuratInfos() {
             if (suratInfos == null) {
                 suratInfos = quran.dbHelper.getSuratInfos()
             }
+
+//            val db = createDb(quran.dbHelper.context)
+//            runBlocking {
+//                CoroutineScope(Dispatchers.IO).launch {
+//                    if (db.suratInfoDao().count() == 0) {
+//                        db.suratInfoDao().insert(suratInfos!!.data)
+//                    }
+//                }
+//            }
         }
 
         fun loadAyahsList(query: String, isbw: Boolean): ArrayList<Ayat> {

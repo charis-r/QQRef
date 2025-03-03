@@ -3,12 +3,15 @@ package com.michrohm.qqref.quran
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.util.Log
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Room
 import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
 
 
 const val DB_NAME = "quran.db"
@@ -38,6 +41,7 @@ class DatabaseHelper : SQLiteOpenHelper {
         val data = mutableListOf<SuratInfo>()
         val suratInfos = SuratInfos("kokom", data)
         var db = this.readableDatabase
+        Log.d("fun getSuratInfos", ">>>>>>>Loading SuratInfos")
 
         val strcol =
             arrayOf("id", "suratname", "surattext", "suratterjemahan", "countayat", "juz")
@@ -59,6 +63,7 @@ class DatabaseHelper : SQLiteOpenHelper {
     fun getRootWord(qry: String): RootWord? {
         var rw: RootWord? = null
         var db = this.readableDatabase
+        Log.d("fun getRootWord", ">>>>>>>Loading RootWords")
 
         db.rawQuery("select * from quranRoots where rootletters = '$qry'", null)
             .use { cursor ->
@@ -113,6 +118,7 @@ class DatabaseHelper : SQLiteOpenHelper {
     ): List<Ayat> {
         val data = mutableListOf<Ayat>()
         var db = this.readableDatabase
+        Log.d("fun queryAyat", ">>>>>>>Loading Ayat")
 
         var qry =
             "select * from ayah where surahid = $nosurat and ayahnumber between $from and $to"
@@ -199,6 +205,9 @@ interface suratinfoDao {
     @Query("SELECT * FROM suratinfo")
     fun getAll(): List<SuratInfo>
 
+    @Query("SELECT * FROM suratinfo")
+    fun getAllAsFlow(): Flow<List<SuratInfo>>
+
     @Query("SELECT * FROM suratinfo WHERE id IN (:Ids)")
     fun loadAllByIds(Ids: IntArray): List<SuratInfo>
 
@@ -212,7 +221,46 @@ interface suratinfoDao {
     fun delete(user: SuratInfo)
 }
 
+interface DB {
+    fun clearAllTables() {}
+    fun initialize()
+}
+
+@Dao
+interface SuratInfoDao {
+    @Insert
+    suspend fun insert(items: List<SuratInfo>)
+
+    @Query("SELECT * FROM SuratInfo")
+    fun getAllAsFlow(): Flow<List<SuratInfo>>
+
+    @Query("SELECT count(*) FROM SuratInfo")
+    suspend fun count(): Int
+
+    @Query("SELECT * FROM SuratInfo")
+    fun getAll(): Flow<List<SuratInfo>>
+}
+
+
 @Database(entities = [SuratInfo::class], version = 1)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun suratinfoDao(): suratinfoDao
+    abstract fun suratInfoDao(): SuratInfoDao
+}
+
+fun createDb(context: Context): AppDatabase {
+    val db = Room.databaseBuilder(
+        context = context,
+        AppDatabase::class.java,
+        DB_NAME
+    ).build()
+    return db
+}
+
+suspend fun getSuratInfos(db: AppDatabase): SuratInfos {
+    val data = mutableListOf<SuratInfo>()
+    val kk = db.suratInfoDao().getAll().collect {
+        data.addAll(it)
+    }
+    val suratInfos = SuratInfos("kokom", data)
+    return suratInfos
 }

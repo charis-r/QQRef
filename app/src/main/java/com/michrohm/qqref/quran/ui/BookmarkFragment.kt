@@ -75,7 +75,7 @@ class BookmarkFragment : Fragment() {
     fun displayBookmarks(context: QuranActivity) {
         //clearBookmarks(context)
         if (Quran.isBookmarksBlank()) {
-            Quran.loadBookmarks(context)
+            Quran.loadBookmarks()
         }
         try {
             val state = binding.bookmarkListView.onSaveInstanceState()

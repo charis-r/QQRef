@@ -64,16 +64,16 @@ class RootLettersActivity : AppCompatActivity() {
         val context: Context = this
 
         CoroutineScope(Dispatchers.Main).launch {
-            loadRootAyahsList(context, qry!!)
+            loadRootAyahsList(qry!!)
         }
 
         btnRootLettersQ.setOnClickListener {
-            loadRootAyahsList(context, etRootLetersQ.text.toString())
+            loadRootAyahsList(etRootLetersQ.text.toString())
         }
 
         etRootLetersQ.setOnKeyListener(View.OnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
-                loadRootAyahsList(context, etRootLetersQ.text.toString())
+                loadRootAyahsList(etRootLetersQ.text.toString())
                 return@OnKeyListener false
             }
             false
@@ -96,7 +96,7 @@ class RootLettersActivity : AppCompatActivity() {
         }
     }
 
-    fun loadRootAyahsList(context: Context, qry: String) {
+    fun loadRootAyahsList(qry: String) {
         val rw = Quran.getRootWord(qry)
         txtTittle2.text = qry
 

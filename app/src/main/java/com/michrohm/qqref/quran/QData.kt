@@ -49,7 +49,7 @@ data class Word(
 
     @SerialName("id")
     @PrimaryKey(autoGenerate = true)
-    val id:Int = 0,
+    val id: Int = 0,
 
     @SerialName("surahid")
     @ColumnInfo(name = "surahid")
@@ -82,59 +82,53 @@ data class Word(
     @SerialName("ayahnumber")
     @ColumnInfo(name = "ayahnumber")
     val ayahnumber: Int = 0,
-    )
+)
 
 @Serializable
 data class RootWord(
     @SerialName("id")
-    var id: Int= 0,
+    var id: Int = 0,
 
     @SerialName("rootletters")
-    var rootletters : String?= null,
+    var rootletters: String? = null,
 
     @SerialName("generalmeaningen")
-    var generalmeaningen: String?= null,
+    var generalmeaningen: String? = null,
 
     @SerialName("generalmeaningid")
-    var generalmeaningid: String?= null,
+    var generalmeaningid: String? = null,
 
     @kotlinx.serialization.Transient
     var occurences: List<Word>? = null,
-    )
+)
 
 @Serializable
-data class SuratInfos (
+data class SuratInfos(
     val msg: String,
     val data: List<SuratInfo>
 )
 
 @Serializable
 @Entity(tableName = "suratinfo")
-data class SuratInfo (
+data class SuratInfo(
 
     @SerialName("id")
-    @PrimaryKey(autoGenerate = true)
-    val id: Int,
+    @PrimaryKey(autoGenerate = true) val id: Int,
 
     @SerialName("suratname")
-    @ColumnInfo(name = "suratname")
-    val suratname: String,
+    @ColumnInfo(name = "suratname") val suratname: String,
 
     @SerialName("surattext")
-    @ColumnInfo(name = "surattext")
-    val surattext: String,
+    @ColumnInfo(name = "surattext") val surattext: String,
 
     @SerialName("suratterjemahan")
-    @ColumnInfo(name = "suratterjemahan")
-    val suratterjemahan: String,
+    @ColumnInfo(name = "suratterjemahan") val suratterjemahan: String,
 
     @SerialName("countayat")
-    @ColumnInfo(name = "countayat")
-    val countayat: Int,
+    @ColumnInfo(name = "countayat") val countayat: Int,
 
     @SerialName("Juz")
-    @ColumnInfo(name = "juz")
-    val juz: String
+    @ColumnInfo(name = "juz") val juz: String
 )
 
 @Serializable
@@ -147,7 +141,7 @@ data class Bookmark(
 )
 
 @Serializable
-data class Bookmarks (
+data class Bookmarks(
     val data: ArrayList<Bookmark>
 ) {
 
