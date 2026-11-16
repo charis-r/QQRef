@@ -1,0 +1,1921 @@
+{
+  "data": [
+    {
+      "aya_id": 5849,
+      "aya_number": 1,
+      "aya_text": "وَيْلٌ لِّلْمُطَفِّفِيْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang)! ",
+      "words": [
+        {
+          "_id": 75793,
+          "surah_id": 83,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "وَيْلٌ",
+          "words_root": "و ي ل",
+          "translate_indo": "kecelakaan"
+        },
+        {
+          "_id": 75794,
+          "surah_id": 83,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "لِّلْمُطَفِّفِينَ",
+          "words_root": "ط ف ف",
+          "translate_indo": "bagi orang-orang yang curang"
+        }
+      ]
+    },
+    {
+      "aya_id": 5850,
+      "aya_number": 2,
+      "aya_text": "الَّذِيْنَ اِذَا اكْتَالُوْا عَلَى النَّاسِ يَسْتَوْفُوْنَۖ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "(Yaitu) orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan, ",
+      "words": [
+        {
+          "_id": 75795,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 75796,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 75797,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "ٱكْتَالُوا۟",
+          "words_root": "ك ي ل",
+          "translate_indo": "mereka menerima takaran"
+        },
+        {
+          "_id": 75798,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 4,
+          "words_ar": "عَلَى",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 75799,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 5,
+          "words_ar": "ٱلنَّاسِ",
+          "words_root": "ن و س",
+          "translate_indo": "manusia (orang lain)"
+        },
+        {
+          "_id": 75800,
+          "surah_id": 83,
+          "verse_id": 2,
+          "words_id": 6,
+          "words_ar": "يَسْتَوْفُونَ",
+          "words_root": "و ف ي",
+          "translate_indo": "mereka minta dipenuhi"
+        }
+      ]
+    },
+    {
+      "aya_id": 5851,
+      "aya_number": 3,
+      "aya_text": "وَاِذَا كَالُوْهُمْ اَوْ وَّزَنُوْهُمْ يُخْسِرُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "dan apabila mereka menakar atau menimbang (untuk orang lain), mereka mengurangi. ",
+      "words": [
+        {
+          "_id": 75801,
+          "surah_id": 83,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "وَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "dan apabila"
+        },
+        {
+          "_id": 75802,
+          "surah_id": 83,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "كَالُوهُمْ",
+          "words_root": "ك ي ل",
+          "translate_indo": "mereka menakar"
+        },
+        {
+          "_id": 75803,
+          "surah_id": 83,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "أَو",
+          "words_root": "ا و",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 75804,
+          "surah_id": 83,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "وَّزَنُوهُمْ",
+          "words_root": "و ز ن",
+          "translate_indo": "mereka menimbang"
+        },
+        {
+          "_id": 75805,
+          "surah_id": 83,
+          "verse_id": 3,
+          "words_id": 5,
+          "words_ar": "يُخْسِرُونَ",
+          "words_root": "خ س ر",
+          "translate_indo": "mengurangi"
+        }
+      ]
+    },
+    {
+      "aya_id": 5852,
+      "aya_number": 4,
+      "aya_text": "اَلَا يَظُنُّ اُولٰۤىِٕكَ اَنَّهُمْ مَّبْعُوْثُوْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "Tidakkah mereka itu mengira, bahwa sesungguhnya mereka akan dibangkitkan, ",
+      "words": [
+        {
+          "_id": 75806,
+          "surah_id": 83,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "أَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidakkah"
+        },
+        {
+          "_id": 75807,
+          "surah_id": 83,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "يَظُنُّ",
+          "words_root": "ظ ن ن",
+          "translate_indo": "mereka menyangka"
+        },
+        {
+          "_id": 75808,
+          "surah_id": 83,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "أُو۟لَٰٓئِكَ",
+          "words_root": "ا و ل ا",
+          "translate_indo": "mereka itu"
+        },
+        {
+          "_id": 75809,
+          "surah_id": 83,
+          "verse_id": 4,
+          "words_id": 4,
+          "words_ar": "أَنَّهُم",
+          "words_root": "ا ن ن",
+          "translate_indo": "bahwa sesungguhnya mereka"
+        },
+        {
+          "_id": 75810,
+          "surah_id": 83,
+          "verse_id": 4,
+          "words_id": 5,
+          "words_ar": "مَّبْعُوثُونَ",
+          "words_root": "ب ع ث",
+          "translate_indo": "orang-orang yang dibangkitkan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5853,
+      "aya_number": 5,
+      "aya_text": "لِيَوْمٍ عَظِيْمٍۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "pada suatu hari yang besar, ",
+      "words": [
+        {
+          "_id": 75811,
+          "surah_id": 83,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "لِيَوْمٍ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari"
+        },
+        {
+          "_id": 75812,
+          "surah_id": 83,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "عَظِيمٍ",
+          "words_root": "ع ظ م",
+          "translate_indo": "yang besar"
+        }
+      ]
+    },
+    {
+      "aya_id": 5854,
+      "aya_number": 6,
+      "aya_text": "يَّوْمَ يَقُوْمُ النَّاسُ لِرَبِّ الْعٰلَمِيْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 587,
+      "translation_aya_text": "(yaitu) pada hari (ketika) semua orang bangkit menghadap Tuhan seluruh alam.",
+      "words": [
+        {
+          "_id": 75813,
+          "surah_id": 83,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "يَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "hari"
+        },
+        {
+          "_id": 75814,
+          "surah_id": 83,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "يَقُومُ",
+          "words_root": "ق و م",
+          "translate_indo": "berdiri"
+        },
+        {
+          "_id": 75815,
+          "surah_id": 83,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "ٱلنَّاسُ",
+          "words_root": "ن و س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 75816,
+          "surah_id": 83,
+          "verse_id": 6,
+          "words_id": 4,
+          "words_ar": "لِرَبِّ",
+          "words_root": "ر ب ب",
+          "translate_indo": "kapada Tuhan/Pemelihara"
+        },
+        {
+          "_id": 75817,
+          "surah_id": 83,
+          "verse_id": 6,
+          "words_id": 5,
+          "words_ar": "ٱلْعَٰلَمِينَ",
+          "words_root": "ع ل م",
+          "translate_indo": "semesta alam"
+        }
+      ]
+    },
+    {
+      "aya_id": 5855,
+      "aya_number": 7,
+      "aya_text": "كَلَّآ اِنَّ كِتٰبَ الْفُجَّارِ لَفِيْ سِجِّيْنٍۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sekali-kali jangan begitu! Sesungguhnya catatan orang yang durhaka benar-benar tersimpan dalam Sijjin. ",
+      "words": [
+        {
+          "_id": 75818,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "كَلَّآ",
+          "words_root": "ك ل ل",
+          "translate_indo": "sekali-kali jangan begitu"
+        },
+        {
+          "_id": 75819,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75820,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "كِتَٰبَ",
+          "words_root": "ك ت ب",
+          "translate_indo": "catatan"
+        },
+        {
+          "_id": 75821,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "ٱلْفُجَّارِ",
+          "words_root": "ف ج ر",
+          "translate_indo": "orang-orang durhaka"
+        },
+        {
+          "_id": 75822,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 5,
+          "words_ar": "لَفِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 75823,
+          "surah_id": 83,
+          "verse_id": 7,
+          "words_id": 6,
+          "words_ar": "سِجِّينٍ",
+          "words_root": "س ج ن",
+          "translate_indo": "sijjin"
+        }
+      ]
+    },
+    {
+      "aya_id": 5856,
+      "aya_number": 8,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا سِجِّيْنٌۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan tahukah engkau apakah Sijjin itu? ",
+      "words": [
+        {
+          "_id": 75824,
+          "surah_id": 83,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 75825,
+          "surah_id": 83,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 75826,
+          "surah_id": 83,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 75827,
+          "surah_id": 83,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "سِجِّينٌ",
+          "words_root": "س ج ن",
+          "translate_indo": "sijjin"
+        }
+      ]
+    },
+    {
+      "aya_id": 5857,
+      "aya_number": 9,
+      "aya_text": "كِتٰبٌ مَّرْقُوْمٌۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "(Yaitu) Kitab yang berisi catatan (amal).",
+      "words": [
+        {
+          "_id": 75828,
+          "surah_id": 83,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "كِتَٰبٌ",
+          "words_root": "ك ت ب",
+          "translate_indo": "kitab/catatan"
+        },
+        {
+          "_id": 75829,
+          "surah_id": 83,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "مَّرْقُومٌ",
+          "words_root": "ر ق م",
+          "translate_indo": "tertulis"
+        }
+      ]
+    },
+    {
+      "aya_id": 5858,
+      "aya_number": 10,
+      "aya_text": "وَيْلٌ يَّوْمَىِٕذٍ لِّلْمُكَذِّبِيْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Celakalah pada hari itu, bagi orang-orang yang mendustakan! ",
+      "words": [
+        {
+          "_id": 75830,
+          "surah_id": 83,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "وَيْلٌ",
+          "words_root": "و ي ل",
+          "translate_indo": "dan kecelakaan"
+        },
+        {
+          "_id": 75831,
+          "surah_id": 83,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "يَوْمَئِذٍ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari itu"
+        },
+        {
+          "_id": 75832,
+          "surah_id": 83,
+          "verse_id": 10,
+          "words_id": 3,
+          "words_ar": "لِّلْمُكَذِّبِينَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "bagi orang-orang yang mendustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5859,
+      "aya_number": 11,
+      "aya_text": "الَّذِيْنَ يُكَذِّبُوْنَ بِيَوْمِ الدِّيْنِۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "(yaitu) orang-orang yang mendustakannya (hari pembalasan).",
+      "words": [
+        {
+          "_id": 75833,
+          "surah_id": 83,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 75834,
+          "surah_id": 83,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "يُكَذِّبُونَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "(mereka) mendustakan"
+        },
+        {
+          "_id": 75835,
+          "surah_id": 83,
+          "verse_id": 11,
+          "words_id": 3,
+          "words_ar": "بِيَوْمِ",
+          "words_root": "ي و م",
+          "translate_indo": "dengan hari"
+        },
+        {
+          "_id": 75836,
+          "surah_id": 83,
+          "verse_id": 11,
+          "words_id": 4,
+          "words_ar": "ٱلدِّينِ",
+          "words_root": "د ي ن",
+          "translate_indo": "pembalasan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5860,
+      "aya_number": 12,
+      "aya_text": "وَمَا يُكَذِّبُ بِهٖٓ اِلَّا كُلُّ مُعْتَدٍ اَثِيْمٍۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan tidak ada yang mendustakannya (hari pembalasan) kecuali setiap orang yang melampaui batas dan berdosa,",
+      "words": [
+        {
+          "_id": 75837,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 1,
+          "words_ar": "وَمَا",
+          "words_root": "م ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 75838,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 2,
+          "words_ar": "يُكَذِّبُ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "mendustakan"
+        },
+        {
+          "_id": 75839,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 3,
+          "words_ar": "بِهِۦٓ",
+          "words_root": "ب",
+          "translate_indo": "dengannya"
+        },
+        {
+          "_id": 75840,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 4,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 75841,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 5,
+          "words_ar": "كُلُّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "setiap"
+        },
+        {
+          "_id": 75842,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 6,
+          "words_ar": "مُعْتَدٍ",
+          "words_root": "ع د و",
+          "translate_indo": "orang yang melampui batas"
+        },
+        {
+          "_id": 75843,
+          "surah_id": 83,
+          "verse_id": 12,
+          "words_id": 7,
+          "words_ar": "أَثِيمٍ",
+          "words_root": "ا ث م",
+          "translate_indo": "orang yang berbuat dosa"
+        }
+      ]
+    },
+    {
+      "aya_id": 5861,
+      "aya_number": 13,
+      "aya_text": "اِذَا تُتْلٰى عَلَيْهِ اٰيٰتُنَا قَالَ اَسَاطِيْرُ الْاَوَّلِيْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "yang apabila dibacakan kepadanya ayat-ayat Kami, dia berkata, \u201CItu adalah dongeng orang-orang dahulu.\u201D ",
+      "words": [
+        {
+          "_id": 75844,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 1,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 75845,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 2,
+          "words_ar": "تُتْلَىٰ",
+          "words_root": "ت ل و",
+          "translate_indo": "dibacakan"
+        },
+        {
+          "_id": 75846,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 3,
+          "words_ar": "عَلَيْهِ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atasnya/kepadanya"
+        },
+        {
+          "_id": 75847,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 4,
+          "words_ar": "ءَايَٰتُنَا",
+          "words_root": "ا ي ي",
+          "translate_indo": "ayat-ayat Kami"
+        },
+        {
+          "_id": 75848,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 5,
+          "words_ar": "قَالَ",
+          "words_root": "ق و ل",
+          "translate_indo": "ia berkata"
+        },
+        {
+          "_id": 75849,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 6,
+          "words_ar": "أَسَٰطِيرُ",
+          "words_root": "س ط ر",
+          "translate_indo": "dongen-dongen"
+        },
+        {
+          "_id": 75850,
+          "surah_id": 83,
+          "verse_id": 13,
+          "words_id": 7,
+          "words_ar": "ٱلْأَوَّلِينَ",
+          "words_root": "ا و ل",
+          "translate_indo": "orang-orang dahulu"
+        }
+      ]
+    },
+    {
+      "aya_id": 5862,
+      "aya_number": 14,
+      "aya_text": "كَلَّا بَلْ ۜرَانَ عَلٰى قُلُوْبِهِمْ مَّا كَانُوْا يَكْسِبُوْنَ ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sekali-kali tidak! Bahkan apa yang mereka kerjakan itu telah menutupi hati mereka. ",
+      "words": [
+        {
+          "_id": 75851,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 1,
+          "words_ar": "كَلَّا",
+          "words_root": "ك ل ل",
+          "translate_indo": "sekali-kali jangan/tidak"
+        },
+        {
+          "_id": 75852,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 2,
+          "words_ar": "بَلْ",
+          "words_root": "ب ل",
+          "translate_indo": "bahkan"
+        },
+        {
+          "_id": 75853,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 3,
+          "words_ar": "رَانَ",
+          "words_root": "ر ي ن",
+          "translate_indo": "menutup"
+        },
+        {
+          "_id": 75854,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 4,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 75855,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 5,
+          "words_ar": "قُلُوبِهِم",
+          "words_root": "ق ل ب",
+          "translate_indo": "hati mereka"
+        },
+        {
+          "_id": 75856,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 6,
+          "words_ar": "مَّا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 75857,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 7,
+          "words_ar": "كَانُوا۟",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah mereka"
+        },
+        {
+          "_id": 75858,
+          "surah_id": 83,
+          "verse_id": 14,
+          "words_id": 8,
+          "words_ar": "يَكْسِبُونَ",
+          "words_root": "ك س ب",
+          "translate_indo": "mereka usahakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5863,
+      "aya_number": 15,
+      "aya_text": "كَلَّآ اِنَّهُمْ عَنْ رَّبِّهِمْ يَوْمَىِٕذٍ لَّمَحْجُوْبُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sekali-kali tidak! Sesungguhnya mereka pada hari itu benar-benar terhalang dari (melihat) Tuhannya. ",
+      "words": [
+        {
+          "_id": 75859,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 1,
+          "words_ar": "كَلَّآ",
+          "words_root": "ك ل ل",
+          "translate_indo": "sekali-kali jangan/tidak"
+        },
+        {
+          "_id": 75860,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 2,
+          "words_ar": "إِنَّهُمْ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75861,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 3,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 75862,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 4,
+          "words_ar": "رَّبِّهِمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 75863,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 5,
+          "words_ar": "يَوْمَئِذٍ",
+          "words_root": "ي و م",
+          "translate_indo": "pada hari itu"
+        },
+        {
+          "_id": 75864,
+          "surah_id": 83,
+          "verse_id": 15,
+          "words_id": 6,
+          "words_ar": "لَّمَحْجُوبُونَ",
+          "words_root": "ح ج ب",
+          "translate_indo": "benar-benar tertutup"
+        }
+      ]
+    },
+    {
+      "aya_id": 5864,
+      "aya_number": 16,
+      "aya_text": "ثُمَّ اِنَّهُمْ لَصَالُوا الْجَحِيْمِۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Kemudian, sesungguhnya mereka benar-benar masuk neraka. ",
+      "words": [
+        {
+          "_id": 75865,
+          "surah_id": 83,
+          "verse_id": 16,
+          "words_id": 1,
+          "words_ar": "ثُمَّ",
+          "words_root": "ث م م",
+          "translate_indo": "kemudian"
+        },
+        {
+          "_id": 75866,
+          "surah_id": 83,
+          "verse_id": 16,
+          "words_id": 2,
+          "words_ar": "إِنَّهُمْ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya mereka"
+        },
+        {
+          "_id": 75867,
+          "surah_id": 83,
+          "verse_id": 16,
+          "words_id": 3,
+          "words_ar": "لَصَالُوا۟",
+          "words_root": "ص ل ي",
+          "translate_indo": "benar-benar mereka masuk"
+        },
+        {
+          "_id": 75868,
+          "surah_id": 83,
+          "verse_id": 16,
+          "words_id": 4,
+          "words_ar": "ٱلْجَحِيمِ",
+          "words_root": "ج ح م",
+          "translate_indo": "neraka"
+        }
+      ]
+    },
+    {
+      "aya_id": 5865,
+      "aya_number": 17,
+      "aya_text": "ثُمَّ يُقَالُ هٰذَا الَّذِيْ كُنْتُمْ بِهٖ تُكَذِّبُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Kemudian, dikatakan (kepada mereka), \u201CInilah (azab) yang dahulu kamu dustakan.\u201D",
+      "words": [
+        {
+          "_id": 75869,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 1,
+          "words_ar": "ثُمَّ",
+          "words_root": "ث م م",
+          "translate_indo": "kemudian"
+        },
+        {
+          "_id": 75870,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 2,
+          "words_ar": "يُقَالُ",
+          "words_root": "ق و ل",
+          "translate_indo": "dikatakan"
+        },
+        {
+          "_id": 75871,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 3,
+          "words_ar": "هَٰذَا",
+          "words_root": "ه ا ذ",
+          "translate_indo": "ini"
+        },
+        {
+          "_id": 75872,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 4,
+          "words_ar": "ٱلَّذِى",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "yang (azab)"
+        },
+        {
+          "_id": 75873,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 5,
+          "words_ar": "كُنتُم",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah kamu"
+        },
+        {
+          "_id": 75874,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 6,
+          "words_ar": "بِهِۦ",
+          "words_root": "ب",
+          "translate_indo": "dengannya/padanya"
+        },
+        {
+          "_id": 75875,
+          "surah_id": 83,
+          "verse_id": 17,
+          "words_id": 7,
+          "words_ar": "تُكَذِّبُونَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu mendustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5866,
+      "aya_number": 18,
+      "aya_text": "كَلَّآ اِنَّ كِتٰبَ الْاَبْرَارِ لَفِيْ عِلِّيِّيْنَۗ ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sekali-kali tidak! Sesungguhnya catatan orang-orang yang berbakti benar-benar tersimpan dalam \u2019Illiyyin. ",
+      "words": [
+        {
+          "_id": 75876,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 1,
+          "words_ar": "كَلَّآ",
+          "words_root": "ك ل ل",
+          "translate_indo": "sekali-kali jangan/tidak"
+        },
+        {
+          "_id": 75877,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 2,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75878,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 3,
+          "words_ar": "كِتَٰبَ",
+          "words_root": "ك ت ب",
+          "translate_indo": "kitab/catatan"
+        },
+        {
+          "_id": 75879,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 4,
+          "words_ar": "ٱلْأَبْرَارِ",
+          "words_root": "ب ر ر",
+          "translate_indo": "orang-orang yang baik"
+        },
+        {
+          "_id": 75880,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 5,
+          "words_ar": "لَفِى",
+          "words_root": "ف ي",
+          "translate_indo": "benar-benar dalam"
+        },
+        {
+          "_id": 75881,
+          "surah_id": 83,
+          "verse_id": 18,
+          "words_id": 6,
+          "words_ar": "عِلِّيِّينَ",
+          "words_root": "ع ل و",
+          "translate_indo": "illiyyin"
+        }
+      ]
+    },
+    {
+      "aya_id": 5867,
+      "aya_number": 19,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا عِلِّيُّوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan tahukah engkau apakah \u2019Illiyyin itu?",
+      "words": [
+        {
+          "_id": 75882,
+          "surah_id": 83,
+          "verse_id": 19,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 75883,
+          "surah_id": 83,
+          "verse_id": 19,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 75884,
+          "surah_id": 83,
+          "verse_id": 19,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 75885,
+          "surah_id": 83,
+          "verse_id": 19,
+          "words_id": 4,
+          "words_ar": "عِلِّيُّونَ",
+          "words_root": "ع ل و",
+          "translate_indo": "illiyyin"
+        }
+      ]
+    },
+    {
+      "aya_id": 5868,
+      "aya_number": 20,
+      "aya_text": "كِتٰبٌ مَّرْقُوْمٌۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "(Yaitu) Kitab yang berisi catatan (amal),",
+      "words": [
+        {
+          "_id": 75886,
+          "surah_id": 83,
+          "verse_id": 20,
+          "words_id": 1,
+          "words_ar": "كِتَٰبٌ",
+          "words_root": "ك ت ب",
+          "translate_indo": "catatan/kitab"
+        },
+        {
+          "_id": 75887,
+          "surah_id": 83,
+          "verse_id": 20,
+          "words_id": 2,
+          "words_ar": "مَّرْقُومٌ",
+          "words_root": "ر ق م",
+          "translate_indo": "tertulis"
+        }
+      ]
+    },
+    {
+      "aya_id": 5869,
+      "aya_number": 21,
+      "aya_text": "يَّشْهَدُهُ الْمُقَرَّبُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "yang disaksikan oleh (malaikat-malaikat) yang didekatkan (kepada Allah). ",
+      "words": [
+        {
+          "_id": 75888,
+          "surah_id": 83,
+          "verse_id": 21,
+          "words_id": 1,
+          "words_ar": "يَشْهَدُهُ",
+          "words_root": "ش ه د",
+          "translate_indo": "menyaksikannya"
+        },
+        {
+          "_id": 75889,
+          "surah_id": 83,
+          "verse_id": 21,
+          "words_id": 2,
+          "words_ar": "ٱلْمُقَرَّبُونَ",
+          "words_root": "ق ر ب",
+          "translate_indo": "(mailaikat) yang didekatkan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5870,
+      "aya_number": 22,
+      "aya_text": "اِنَّ الْاَبْرَارَ لَفِيْ نَعِيْمٍۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan,",
+      "words": [
+        {
+          "_id": 75890,
+          "surah_id": 83,
+          "verse_id": 22,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75891,
+          "surah_id": 83,
+          "verse_id": 22,
+          "words_id": 2,
+          "words_ar": "ٱلْأَبْرَارَ",
+          "words_root": "ب ر ر",
+          "translate_indo": "orang-orang yang baik"
+        },
+        {
+          "_id": 75892,
+          "surah_id": 83,
+          "verse_id": 22,
+          "words_id": 3,
+          "words_ar": "لَفِى",
+          "words_root": "ف ي",
+          "translate_indo": "benar-benar dalam"
+        },
+        {
+          "_id": 75893,
+          "surah_id": 83,
+          "verse_id": 22,
+          "words_id": 4,
+          "words_ar": "نَعِيمٍ",
+          "words_root": "ن ع م",
+          "translate_indo": "kenikmatan/kesenangan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5871,
+      "aya_number": 23,
+      "aya_text": "عَلَى الْاَرَاۤىِٕكِ يَنْظُرُوْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "mereka (duduk) di atas dipan-dipan melepas pandangan. ",
+      "words": [
+        {
+          "_id": 75894,
+          "surah_id": 83,
+          "verse_id": 23,
+          "words_id": 1,
+          "words_ar": "عَلَى",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 75895,
+          "surah_id": 83,
+          "verse_id": 23,
+          "words_id": 2,
+          "words_ar": "ٱلْأَرَآئِكِ",
+          "words_root": "ا ر ك",
+          "translate_indo": "dipan"
+        },
+        {
+          "_id": 75896,
+          "surah_id": 83,
+          "verse_id": 23,
+          "words_id": 3,
+          "words_ar": "يَنظُرُونَ",
+          "words_root": "ن ظ ر",
+          "translate_indo": "mereka melihat/memandang"
+        }
+      ]
+    },
+    {
+      "aya_id": 5872,
+      "aya_number": 24,
+      "aya_text": "تَعْرِفُ فِيْ وُجُوْهِهِمْ نَضْرَةَ النَّعِيْمِۚ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Kamu dapat mengetahui dari wajah mereka kesenangan hidup yang penuh kenikmatan.",
+      "words": [
+        {
+          "_id": 75897,
+          "surah_id": 83,
+          "verse_id": 24,
+          "words_id": 1,
+          "words_ar": "تَعْرِفُ",
+          "words_root": "ع ر ف",
+          "translate_indo": "kamu mengenal/melihat"
+        },
+        {
+          "_id": 75898,
+          "surah_id": 83,
+          "verse_id": 24,
+          "words_id": 2,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 75899,
+          "surah_id": 83,
+          "verse_id": 24,
+          "words_id": 3,
+          "words_ar": "وُجُوهِهِمْ",
+          "words_root": "و ج ه",
+          "translate_indo": "wajah mereka"
+        },
+        {
+          "_id": 75900,
+          "surah_id": 83,
+          "verse_id": 24,
+          "words_id": 4,
+          "words_ar": "نَضْرَةَ",
+          "words_root": "ن ض ر",
+          "translate_indo": "bersinar/bercahaya"
+        },
+        {
+          "_id": 75901,
+          "surah_id": 83,
+          "verse_id": 24,
+          "words_id": 5,
+          "words_ar": "ٱلنَّعِيمِ",
+          "words_root": "ن ع م",
+          "translate_indo": "kesenangan/kenikmatan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5873,
+      "aya_number": 25,
+      "aya_text": "يُسْقَوْنَ مِنْ رَّحِيْقٍ مَّخْتُوْمٍۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Mereka diberi minum dari khamar murni (tidak memabukkan) yang (tempatnya) masih dilak (disegel), ",
+      "words": [
+        {
+          "_id": 75902,
+          "surah_id": 83,
+          "verse_id": 25,
+          "words_id": 1,
+          "words_ar": "يُسْقَوْنَ",
+          "words_root": "س ق ي",
+          "translate_indo": "mereka diberi minuman"
+        },
+        {
+          "_id": 75903,
+          "surah_id": 83,
+          "verse_id": 25,
+          "words_id": 2,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 75904,
+          "surah_id": 83,
+          "verse_id": 25,
+          "words_id": 3,
+          "words_ar": "رَّحِيقٍ",
+          "words_root": "ر ح ق",
+          "translate_indo": "minuman yang terpilih"
+        },
+        {
+          "_id": 75905,
+          "surah_id": 83,
+          "verse_id": 25,
+          "words_id": 4,
+          "words_ar": "مَّخْتُومٍ",
+          "words_root": "خ ت م",
+          "translate_indo": "dicap/dilak"
+        }
+      ]
+    },
+    {
+      "aya_id": 5874,
+      "aya_number": 26,
+      "aya_text": "خِتٰمُهٗ مِسْكٌ ۗوَفِيْ ذٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "laknya dari kasturi. Dan untuk yang demikian itu hendaknya orang berlomba-lomba. ",
+      "words": [
+        {
+          "_id": 75906,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 1,
+          "words_ar": "خِتَٰمُهُۥ",
+          "words_root": "خ ت م",
+          "translate_indo": "capnya/laknya"
+        },
+        {
+          "_id": 75907,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 2,
+          "words_ar": "مِسْكٌ",
+          "words_root": "م س ك",
+          "translate_indo": "kasturi"
+        },
+        {
+          "_id": 75908,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 3,
+          "words_ar": "وَفِى",
+          "words_root": "ف ي",
+          "translate_indo": "dan untuk"
+        },
+        {
+          "_id": 75909,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 4,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "itu adalah"
+        },
+        {
+          "_id": 75910,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 5,
+          "words_ar": "فَلْيَتَنَافَسِ",
+          "words_root": "ن ف س",
+          "translate_indo": "maka hendaklah berlomba-lomba"
+        },
+        {
+          "_id": 75911,
+          "surah_id": 83,
+          "verse_id": 26,
+          "words_id": 6,
+          "words_ar": "ٱلْمُتَنَٰفِسُونَ",
+          "words_root": "ن ف س",
+          "translate_indo": "orang-orang yang berlomba"
+        }
+      ]
+    },
+    {
+      "aya_id": 5875,
+      "aya_number": 27,
+      "aya_text": "وَمِزَاجُهٗ مِنْ تَسْنِيْمٍۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan campurannya dari tasnim, ",
+      "words": [
+        {
+          "_id": 75912,
+          "surah_id": 83,
+          "verse_id": 27,
+          "words_id": 1,
+          "words_ar": "وَمِزَاجُهُۥ",
+          "words_root": "م ز ج",
+          "translate_indo": "dan campurannya"
+        },
+        {
+          "_id": 75913,
+          "surah_id": 83,
+          "verse_id": 27,
+          "words_id": 2,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 75914,
+          "surah_id": 83,
+          "verse_id": 27,
+          "words_id": 3,
+          "words_ar": "تَسْنِيمٍ",
+          "words_root": "س ن م",
+          "translate_indo": "tasnim"
+        }
+      ]
+    },
+    {
+      "aya_id": 5876,
+      "aya_number": 28,
+      "aya_text": "عَيْنًا يَّشْرَبُ بِهَا الْمُقَرَّبُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "(yaitu) mata air yang diminum oleh mereka yang dekat (kepada Allah). ",
+      "words": [
+        {
+          "_id": 75915,
+          "surah_id": 83,
+          "verse_id": 28,
+          "words_id": 1,
+          "words_ar": "عَيْنًا",
+          "words_root": "ع ي ن",
+          "translate_indo": "mata air"
+        },
+        {
+          "_id": 75916,
+          "surah_id": 83,
+          "verse_id": 28,
+          "words_id": 2,
+          "words_ar": "يَشْرَبُ",
+          "words_root": "ش ر ب",
+          "translate_indo": "meminum"
+        },
+        {
+          "_id": 75917,
+          "surah_id": 83,
+          "verse_id": 28,
+          "words_id": 3,
+          "words_ar": "بِهَا",
+          "words_root": "ب",
+          "translate_indo": "dengannya/padanya"
+        },
+        {
+          "_id": 75918,
+          "surah_id": 83,
+          "verse_id": 28,
+          "words_id": 4,
+          "words_ar": "ٱلْمُقَرَّبُونَ",
+          "words_root": "ق ر ب",
+          "translate_indo": "orang-orang yang didekatkan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5877,
+      "aya_number": 29,
+      "aya_text": "اِنَّ الَّذِيْنَ اَجْرَمُوْا كَانُوْا مِنَ الَّذِيْنَ اٰمَنُوْا يَضْحَكُوْنَۖ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Sesungguhnya orang-orang yang berdosa adalah mereka yang dahulu menertawakan orang-orang yang beriman.",
+      "words": [
+        {
+          "_id": 75919,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75920,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 75921,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 3,
+          "words_ar": "أَجْرَمُوا۟",
+          "words_root": "ج ر م",
+          "translate_indo": "(mereka) berdosa"
+        },
+        {
+          "_id": 75922,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 4,
+          "words_ar": "كَانُوا۟",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah mereka"
+        },
+        {
+          "_id": 75923,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 5,
+          "words_ar": "مِنَ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 75924,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 6,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 75925,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 7,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 75926,
+          "surah_id": 83,
+          "verse_id": 29,
+          "words_id": 8,
+          "words_ar": "يَضْحَكُونَ",
+          "words_root": "ض ح ك",
+          "translate_indo": "menertawakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 5878,
+      "aya_number": 30,
+      "aya_text": "وَاِذَا مَرُّوْا بِهِمْ يَتَغَامَزُوْنَۖ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan apabila mereka (orang-orang yang beriman) melintas di hadapan mereka, mereka saling mengedip-ngedipkan matanya,",
+      "words": [
+        {
+          "_id": 75927,
+          "surah_id": 83,
+          "verse_id": 30,
+          "words_id": 1,
+          "words_ar": "وَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "dan apabila"
+        },
+        {
+          "_id": 75928,
+          "surah_id": 83,
+          "verse_id": 30,
+          "words_id": 2,
+          "words_ar": "مَرُّوا۟",
+          "words_root": "م ر ر",
+          "translate_indo": "(orang-orang beriman) lewat"
+        },
+        {
+          "_id": 75929,
+          "surah_id": 83,
+          "verse_id": 30,
+          "words_id": 3,
+          "words_ar": "بِهِمْ",
+          "words_root": "ب",
+          "translate_indo": "pada mereka"
+        },
+        {
+          "_id": 75930,
+          "surah_id": 83,
+          "verse_id": 30,
+          "words_id": 4,
+          "words_ar": "يَتَغَامَزُونَ",
+          "words_root": "غ م ز",
+          "translate_indo": "mereka saling mengedipkan mata"
+        }
+      ]
+    },
+    {
+      "aya_id": 5879,
+      "aya_number": 31,
+      "aya_text": "وَاِذَا انْقَلَبُوْٓا اِلٰٓى اَهْلِهِمُ انْقَلَبُوْا فَكِهِيْنَۖ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "dan apabila kembali kepada kaumnya, mereka kembali dengan gembira ria. ",
+      "words": [
+        {
+          "_id": 75931,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 1,
+          "words_ar": "وَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "dan apabila"
+        },
+        {
+          "_id": 75932,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 2,
+          "words_ar": "ٱنقَلَبُوٓا۟",
+          "words_root": "ق ل ب",
+          "translate_indo": "(orang-orang berdosa) kembali"
+        },
+        {
+          "_id": 75933,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 3,
+          "words_ar": "إِلَىٰٓ",
+          "words_root": "ا ل ي",
+          "translate_indo": "kepada"
+        },
+        {
+          "_id": 75934,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 4,
+          "words_ar": "أَهْلِهِمُ",
+          "words_root": "ا ه ل",
+          "translate_indo": "keluarganya/kaumnya"
+        },
+        {
+          "_id": 75935,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 5,
+          "words_ar": "ٱنقَلَبُوا۟",
+          "words_root": "ق ل ب",
+          "translate_indo": "mereka kembali"
+        },
+        {
+          "_id": 75936,
+          "surah_id": 83,
+          "verse_id": 31,
+          "words_id": 6,
+          "words_ar": "فَكِهِينَ",
+          "words_root": "ف ك ه",
+          "translate_indo": "riang gembira"
+        }
+      ]
+    },
+    {
+      "aya_id": 5880,
+      "aya_number": 32,
+      "aya_text": "وَاِذَا رَاَوْهُمْ قَالُوْٓا اِنَّ هٰٓؤُلَاۤءِ لَضَاۤلُّوْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Dan apabila mereka melihat (orang-orang mukmin), mereka mengatakan, \u201CSesungguhnya mereka benar-benar orang-orang sesat,\u201D",
+      "words": [
+        {
+          "_id": 75937,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 1,
+          "words_ar": "وَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "dan apabila"
+        },
+        {
+          "_id": 75938,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 2,
+          "words_ar": "رَأَوْهُمْ",
+          "words_root": "ر ا ي",
+          "translate_indo": "mereka melihat"
+        },
+        {
+          "_id": 75939,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 3,
+          "words_ar": "قَالُوٓا۟",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka berkata"
+        },
+        {
+          "_id": 75940,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 4,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 75941,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 5,
+          "words_ar": "هَٰٓؤُلَآءِ",
+          "words_root": "ا و ل ا",
+          "translate_indo": "mereka itu (orang-orang beriman)"
+        },
+        {
+          "_id": 75942,
+          "surah_id": 83,
+          "verse_id": 32,
+          "words_id": 6,
+          "words_ar": "لَضَآلُّونَ",
+          "words_root": "ض ل ل",
+          "translate_indo": "orang-orang sesat"
+        }
+      ]
+    },
+    {
+      "aya_id": 5881,
+      "aya_number": 33,
+      "aya_text": "وَمَآ اُرْسِلُوْا عَلَيْهِمْ حٰفِظِيْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "padahal (orang-orang yang berdosa itu), mereka tidak diutus sebagai penjaga (orang-orang mukmin). ",
+      "words": [
+        {
+          "_id": 75943,
+          "surah_id": 83,
+          "verse_id": 33,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 75944,
+          "surah_id": 83,
+          "verse_id": 33,
+          "words_id": 2,
+          "words_ar": "أُرْسِلُوا۟",
+          "words_root": "ر س ل",
+          "translate_indo": "dikirim"
+        },
+        {
+          "_id": 75945,
+          "surah_id": 83,
+          "verse_id": 33,
+          "words_id": 3,
+          "words_ar": "عَلَيْهِمْ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atasnya"
+        },
+        {
+          "_id": 75946,
+          "surah_id": 83,
+          "verse_id": 33,
+          "words_id": 4,
+          "words_ar": "حَٰفِظِينَ",
+          "words_root": "ح ف ظ",
+          "translate_indo": "penjaga-penjaga"
+        }
+      ]
+    },
+    {
+      "aya_id": 5882,
+      "aya_number": 34,
+      "aya_text": "فَالْيَوْمَ الَّذِيْنَ اٰمَنُوْا مِنَ الْكُفَّارِ يَضْحَكُوْنَۙ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 588,
+      "translation_aya_text": "Maka pada hari ini, orang-orang yang beriman yang menertawakan orang-orang kafir, ",
+      "words": [
+        {
+          "_id": 75947,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 1,
+          "words_ar": "فَٱلْيَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "maka pada hari"
+        },
+        {
+          "_id": 75948,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 75949,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 3,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 75950,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 4,
+          "words_ar": "مِنَ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 75951,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 5,
+          "words_ar": "ٱلْكُفَّارِ",
+          "words_root": "ك ف ر",
+          "translate_indo": "orang-orang kafir"
+        },
+        {
+          "_id": 75952,
+          "surah_id": 83,
+          "verse_id": 34,
+          "words_id": 6,
+          "words_ar": "يَضْحَكُونَ",
+          "words_root": "ض ح ك",
+          "translate_indo": "menertawakan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 5883,
+      "aya_number": 35,
+      "aya_text": "عَلَى الْاَرَاۤىِٕكِ يَنْظُرُوْنَۗ",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 589,
+      "translation_aya_text": "mereka (duduk) di atas dipan-dipan melepas pandangan.",
+      "words": [
+        {
+          "_id": 75953,
+          "surah_id": 83,
+          "verse_id": 35,
+          "words_id": 1,
+          "words_ar": "عَلَى",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 75954,
+          "surah_id": 83,
+          "verse_id": 35,
+          "words_id": 2,
+          "words_ar": "ٱلْأَرَآئِكِ",
+          "words_root": "ا ر ك",
+          "translate_indo": "dipan"
+        },
+        {
+          "_id": 75955,
+          "surah_id": 83,
+          "verse_id": 35,
+          "words_id": 3,
+          "words_ar": "يَنظُرُونَ",
+          "words_root": "ن ظ ر",
+          "translate_indo": "mereka memandang/melihat"
+        }
+      ]
+    },
+    {
+      "aya_id": 5884,
+      "aya_number": 36,
+      "aya_text": "هَلْ ثُوِّبَ الْكُفَّارُ مَا كَانُوْا يَفْعَلُوْنَ \u08D6",
+      "sura_id": 83,
+      "juz_id": 30,
+      "page_number": 589,
+      "translation_aya_text": "Apakah orang-orang kafir itu diberi balasan (hukuman) terhadap apa yang telah mereka perbuat? ",
+      "words": [
+        {
+          "_id": 75956,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 1,
+          "words_ar": "هَلْ",
+          "words_root": "ه ل",
+          "translate_indo": "apakah"
+        },
+        {
+          "_id": 75957,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 2,
+          "words_ar": "ثُوِّبَ",
+          "words_root": "ث و ب",
+          "translate_indo": "diberi ganjaran/balasan"
+        },
+        {
+          "_id": 75958,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 3,
+          "words_ar": "ٱلْكُفَّارُ",
+          "words_root": "ك ف ر",
+          "translate_indo": "orang-orang kafir"
+        },
+        {
+          "_id": 75959,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 4,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 75960,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 5,
+          "words_ar": "كَانُوا۟",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah mereka"
+        },
+        {
+          "_id": 75961,
+          "surah_id": 83,
+          "verse_id": 36,
+          "words_id": 6,
+          "words_ar": "يَفْعَلُونَ",
+          "words_root": "ف ع ل",
+          "translate_indo": "mereka kerjakan"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "data": [
+    {
+      "aya_id": 6158,
+      "aya_number": 1,
+      "aya_text": "اَلْقَارِعَةُۙ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Hari Kiamat,",
+      "words": [
+        {
+          "_id": 77120,
+          "surah_id": 101,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "ٱلْقَارِعَةُ",
+          "words_root": "ق ر ع",
+          "translate_indo": "hari kiamat"
+        }
+      ]
+    },
+    {
+      "aya_id": 6159,
+      "aya_number": 2,
+      "aya_text": "مَا الْقَارِعَةُ ۚ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Apakah hari Kiamat itu?",
+      "words": [
+        {
+          "_id": 77121,
+          "surah_id": 101,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apakah"
+        },
+        {
+          "_id": 77122,
+          "surah_id": 101,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "ٱلْقَارِعَةُ",
+          "words_root": "ق ر ع",
+          "translate_indo": "hari kiamat"
+        }
+      ]
+    },
+    {
+      "aya_id": 6160,
+      "aya_number": 3,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا الْقَارِعَةُ ۗ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Dan tahukah kamu apakah hari Kiamat itu?",
+      "words": [
+        {
+          "_id": 77123,
+          "surah_id": 101,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 77124,
+          "surah_id": 101,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 77125,
+          "surah_id": 101,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 77126,
+          "surah_id": 101,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "ٱلْقَارِعَةُ",
+          "words_root": "ق ر ع",
+          "translate_indo": "hari kiamat"
+        }
+      ]
+    },
+    {
+      "aya_id": 6161,
+      "aya_number": 4,
+      "aya_text": "يَوْمَ يَكُوْنُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوْثِۙ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Pada hari itu manusia seperti laron yang beterbangan,",
+      "words": [
+        {
+          "_id": 77127,
+          "surah_id": 101,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "يَوْمَ",
+          "words_root": "ي و م",
+          "translate_indo": "hari"
+        },
+        {
+          "_id": 77128,
+          "surah_id": 101,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "يَكُونُ",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah"
+        },
+        {
+          "_id": 77129,
+          "surah_id": 101,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "ٱلنَّاسُ",
+          "words_root": "ن و س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 77130,
+          "surah_id": 101,
+          "verse_id": 4,
+          "words_id": 4,
+          "words_ar": "كَٱلْفَرَاشِ",
+          "words_root": "ف ر ش",
+          "translate_indo": "seperti anai-anai"
+        },
+        {
+          "_id": 77131,
+          "surah_id": 101,
+          "verse_id": 4,
+          "words_id": 5,
+          "words_ar": "ٱلْمَبْثُوثِ",
+          "words_root": "ب ث ث",
+          "translate_indo": "bertebaran"
+        }
+      ]
+    },
+    {
+      "aya_id": 6162,
+      "aya_number": 5,
+      "aya_text": "وَتَكُوْنُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوْشِۗ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "dan gunung-gunung seperti bulu yang dihambur-hamburkan.",
+      "words": [
+        {
+          "_id": 77132,
+          "surah_id": 101,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "وَتَكُونُ",
+          "words_root": "ك و ن",
+          "translate_indo": "dan adalah"
+        },
+        {
+          "_id": 77133,
+          "surah_id": 101,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "ٱلْجِبَالُ",
+          "words_root": "ج ب ل",
+          "translate_indo": "gunung-gunung"
+        },
+        {
+          "_id": 77134,
+          "surah_id": 101,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "كَٱلْعِهْنِ",
+          "words_root": "ع ه ن",
+          "translate_indo": "seperti bulu"
+        },
+        {
+          "_id": 77135,
+          "surah_id": 101,
+          "verse_id": 5,
+          "words_id": 4,
+          "words_ar": "ٱلْمَنفُوشِ",
+          "words_root": "ن ف ش",
+          "translate_indo": "dihambur-hamburkan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6163,
+      "aya_number": 6,
+      "aya_text": "فَاَمَّا مَنْ ثَقُلَتْ مَوَازِينُهٗۙ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Maka adapun orang yang berat timbangan (kebaikan)nya,",
+      "words": [
+        {
+          "_id": 77136,
+          "surah_id": 101,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "فَأَمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "maka adapun"
+        },
+        {
+          "_id": 77137,
+          "surah_id": 101,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "مَن",
+          "words_root": "م ن",
+          "translate_indo": "siapa/orang"
+        },
+        {
+          "_id": 77138,
+          "surah_id": 101,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "ثَقُلَتْ",
+          "words_root": "ث ق ل",
+          "translate_indo": "berat"
+        },
+        {
+          "_id": 77139,
+          "surah_id": 101,
+          "verse_id": 6,
+          "words_id": 4,
+          "words_ar": "مَوَٰزِينُهُۥ",
+          "words_root": "و ز ن",
+          "translate_indo": "timbangannya"
+        }
+      ]
+    },
+    {
+      "aya_id": 6164,
+      "aya_number": 7,
+      "aya_text": "فَهُوَ فِيْ عِيْشَةٍ رَّاضِيَةٍۗ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "maka dia berada dalam kehidupan yang memuaskan (senang).",
+      "words": [
+        {
+          "_id": 77140,
+          "surah_id": 101,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "فَهُوَ",
+          "words_root": "ه و",
+          "translate_indo": "maka dia"
+        },
+        {
+          "_id": 77141,
+          "surah_id": 101,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 77142,
+          "surah_id": 101,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "عِيشَةٍ",
+          "words_root": "ع ي ش",
+          "translate_indo": "kehidupan"
+        },
+        {
+          "_id": 77143,
+          "surah_id": 101,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "رَّاضِيَةٍ",
+          "words_root": "ر ض و",
+          "translate_indo": "memuaskan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6165,
+      "aya_number": 8,
+      "aya_text": "وَاَمَّا مَنْ خَفَّتْ مَوَازِيْنُهٗۙ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Dan adapun orang yang ringan timbangan (kebaikan)nya,",
+      "words": [
+        {
+          "_id": 77144,
+          "surah_id": 101,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "وَأَمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "dan adapun"
+        },
+        {
+          "_id": 77145,
+          "surah_id": 101,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "مَنْ",
+          "words_root": "م ن",
+          "translate_indo": "orang"
+        },
+        {
+          "_id": 77146,
+          "surah_id": 101,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "خَفَّتْ",
+          "words_root": "خ ف ف",
+          "translate_indo": "ringan"
+        },
+        {
+          "_id": 77147,
+          "surah_id": 101,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "مَوَٰزِينُهُۥ",
+          "words_root": "و ز ن",
+          "translate_indo": "timbangannya"
+        }
+      ]
+    },
+    {
+      "aya_id": 6166,
+      "aya_number": 9,
+      "aya_text": "فَاُمُّهُ هَاوِيَةٌ  ۗ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "maka tempat kembalinya adalah neraka Hawiyah.",
+      "words": [
+        {
+          "_id": 77148,
+          "surah_id": 101,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "فَأُمُّهُۥ",
+          "words_root": "ا م م",
+          "translate_indo": "maka tempat kembalinya"
+        },
+        {
+          "_id": 77149,
+          "surah_id": 101,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "هَاوِيَةٌ",
+          "words_root": "ه و ي",
+          "translate_indo": "jurang yang dalam/neraka Hawiyah"
+        }
+      ]
+    },
+    {
+      "aya_id": 6167,
+      "aya_number": 10,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا هِيَهْۗ",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "Dan tahukah kamu apakah neraka Hawiyah itu?",
+      "words": [
+        {
+          "_id": 77150,
+          "surah_id": 101,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 77151,
+          "surah_id": 101,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 77152,
+          "surah_id": 101,
+          "verse_id": 10,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 77153,
+          "surah_id": 101,
+          "verse_id": 10,
+          "words_id": 4,
+          "words_ar": "هِيَهْ",
+          "words_root": "ه ي ه",
+          "translate_indo": "itu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6168,
+      "aya_number": 11,
+      "aya_text": "نَارٌ حَامِيَةٌ \u08D6",
+      "sura_id": 101,
+      "juz_id": 30,
+      "page_number": 600,
+      "translation_aya_text": "(Yaitu) api yang sangat panas.",
+      "words": [
+        {
+          "_id": 77154,
+          "surah_id": 101,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "نَارٌ",
+          "words_root": "ن و ر",
+          "translate_indo": "api"
+        },
+        {
+          "_id": 77155,
+          "surah_id": 101,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "حَامِيَةٌۢ",
+          "words_root": "ح م ي",
+          "translate_indo": "sangat panas"
+        }
+      ]
+    }
+  ]
+}

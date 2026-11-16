@@ -1,0 +1,5273 @@
+{
+  "data": [
+    {
+      "aya_id": 4546,
+      "aya_number": 1,
+      "aya_text": "اَلَّذِيْنَ كَفَرُوْا وَصَدُّوْا عَنْ سَبِيْلِ اللّٰهِ اَضَلَّ اَعْمَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Orang-orang yang kafir dan menghalang-halangi (manusia) dari jalan Allah, Allah menghapus segala amal mereka.",
+      "words": [
+        {
+          "_id": 65348,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65349,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65350,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "وَصَدُّوا۟",
+          "words_root": "ص د د",
+          "translate_indo": "dan mereka menghalang-halangi"
+        },
+        {
+          "_id": 65351,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 4,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65352,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 5,
+          "words_ar": "سَبِيلِ",
+          "words_root": "س ب ل",
+          "translate_indo": "jalan"
+        },
+        {
+          "_id": 65353,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 6,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65354,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 7,
+          "words_ar": "أَضَلَّ",
+          "words_root": "ض ل ل",
+          "translate_indo": "sesatkan"
+        },
+        {
+          "_id": 65355,
+          "surah_id": 47,
+          "verse_id": 1,
+          "words_id": 8,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4547,
+      "aya_number": 2,
+      "aya_text": "وَالَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ وَاٰمَنُوْا بِمَا نُزِّلَ عَلٰى مُحَمَّدٍ وَّهُوَ الْحَقُّ مِنْ رَّبِّهِمْ ۚ كَفَّرَ عَنْهُمْ سَيِّاٰتِهِمْ وَاَصْلَحَ بَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Dan orang-orang yang beriman (kepada Allah) dan mengerjakan kebajikan serta beriman kepada apa yang diturunkan kepada Muhammad; dan itulah kebenaran dari Tuhan mereka; Allah menghapus kesalahan-kesalahan mereka, dan memperbaiki keadaan mereka.",
+      "words": [
+        {
+          "_id": 65356,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 65357,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65358,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "وَعَمِلُوا۟",
+          "words_root": "ع م ل",
+          "translate_indo": "dan beramal"
+        },
+        {
+          "_id": 65359,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 4,
+          "words_ar": "ٱلصَّٰلِحَٰتِ",
+          "words_root": "ص ل ح",
+          "translate_indo": "shaleh/kebaikan"
+        },
+        {
+          "_id": 65360,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 5,
+          "words_ar": "وَءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "dan beriman"
+        },
+        {
+          "_id": 65361,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 6,
+          "words_ar": "بِمَا",
+          "words_root": "ب م ا",
+          "translate_indo": "dengan apa"
+        },
+        {
+          "_id": 65362,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 7,
+          "words_ar": "نُزِّلَ",
+          "words_root": "ن ز ل",
+          "translate_indo": "diturunkan"
+        },
+        {
+          "_id": 65363,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 8,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 65364,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 9,
+          "words_ar": "مُحَمَّدٍ",
+          "words_root": "ح م د",
+          "translate_indo": "Muhammad"
+        },
+        {
+          "_id": 65365,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 10,
+          "words_ar": "وَهُوَ",
+          "words_root": "ه و",
+          "translate_indo": "dan ia"
+        },
+        {
+          "_id": 65366,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 11,
+          "words_ar": "ٱلْحَقُّ",
+          "words_root": "ح ق ق",
+          "translate_indo": "benar"
+        },
+        {
+          "_id": 65367,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 12,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65368,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 13,
+          "words_ar": "رَّبِّهِمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 65369,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 14,
+          "words_ar": "كَفَّرَ",
+          "words_root": "ك ف ر",
+          "translate_indo": "menghapus"
+        },
+        {
+          "_id": 65370,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 15,
+          "words_ar": "عَنْهُمْ",
+          "words_root": "ع ن",
+          "translate_indo": "dari mereka"
+        },
+        {
+          "_id": 65371,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 16,
+          "words_ar": "سَيِّـَٔاتِهِمْ",
+          "words_root": "س و ا",
+          "translate_indo": "kesalahan-kesalahan mereka"
+        },
+        {
+          "_id": 65372,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 17,
+          "words_ar": "وَأَصْلَحَ",
+          "words_root": "ص ل ح",
+          "translate_indo": "dan memperbaiki"
+        },
+        {
+          "_id": 65373,
+          "surah_id": 47,
+          "verse_id": 2,
+          "words_id": 18,
+          "words_ar": "بَالَهُمْ",
+          "words_root": "ب و ل",
+          "translate_indo": "keadaan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4548,
+      "aya_number": 3,
+      "aya_text": "ذٰلِكَ بِاَنَّ الَّذِيْنَ كَفَرُوا اتَّبَعُوا الْبَاطِلَ وَاَنَّ الَّذِيْنَ اٰمَنُوا اتَّبَعُوا الْحَقَّ مِنْ رَّبِّهِمْ ۗ كَذٰلِكَ يَضْرِبُ اللّٰهُ لِلنَّاسِ اَمْثَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Yang demikian itu, karena sesungguhnya orang-orang kafir mengikuti yang batil (sesat) dan sesungguhnya orang-orang yang beriman mengikuti kebenaran dari Tuhan mereka. Demikianlah Allah membuat perumpamaan-perumpamaan bagi manusia.",
+      "words": [
+        {
+          "_id": 65374,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65375,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "بِأَنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "bahwa sesungguhnya"
+        },
+        {
+          "_id": 65376,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65377,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65378,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 5,
+          "words_ar": "ٱتَّبَعُوا۟",
+          "words_root": "ت ب ع",
+          "translate_indo": "mereka mengikuti"
+        },
+        {
+          "_id": 65379,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 6,
+          "words_ar": "ٱلْبَٰطِلَ",
+          "words_root": "ب ط ل",
+          "translate_indo": "yang bathil"
+        },
+        {
+          "_id": 65380,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 7,
+          "words_ar": "وَأَنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "dan sesungguhnya"
+        },
+        {
+          "_id": 65381,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 8,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65382,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 9,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65383,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 10,
+          "words_ar": "ٱتَّبَعُوا۟",
+          "words_root": "ت ب ع",
+          "translate_indo": "mereka mengikuti"
+        },
+        {
+          "_id": 65384,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 11,
+          "words_ar": "ٱلْحَقَّ",
+          "words_root": "ح ق ق",
+          "translate_indo": "yang benar"
+        },
+        {
+          "_id": 65385,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 12,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65386,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 13,
+          "words_ar": "رَّبِّهِمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 65387,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 14,
+          "words_ar": "كَذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65388,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 15,
+          "words_ar": "يَضْرِبُ",
+          "words_root": "ض ر ب",
+          "translate_indo": "menjadikan"
+        },
+        {
+          "_id": 65389,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 16,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65390,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 17,
+          "words_ar": "لِلنَّاسِ",
+          "words_root": "ن و س",
+          "translate_indo": "bagi manusia"
+        },
+        {
+          "_id": 65391,
+          "surah_id": 47,
+          "verse_id": 3,
+          "words_id": 18,
+          "words_ar": "أَمْثَٰلَهُمْ",
+          "words_root": "م ث ل",
+          "translate_indo": "peumpamaan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4549,
+      "aya_number": 4,
+      "aya_text": "فَاِذَا لَقِيْتُمُ الَّذِيْنَ كَفَرُوْا فَضَرْبَ الرِّقَابِۗ حَتّٰٓى اِذَآ اَثْخَنْتُمُوْهُمْ فَشُدُّوا الْوَثَاقَۖ فَاِمَّا مَنًّاۢ بَعْدُ وَاِمَّا فِدَاۤءً حَتّٰى تَضَعَ الْحَرْبُ اَوْزَارَهَا ەۛ ذٰلِكَ ۛ وَلَوْ يَشَاۤءُ اللّٰهُ لَانْتَصَرَ مِنْهُمْ وَلٰكِنْ لِّيَبْلُوَا۟ بَعْضَكُمْ بِبَعْضٍۗ وَالَّذِيْنَ قُتِلُوْا فِيْ سَبِيْلِ اللّٰهِ فَلَنْ يُّضِلَّ اَعْمَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Maka apabila kamu bertemu dengan orang-orang yang kafir (di medan perang), maka pukullah batang leher mereka. Selanjutnya apabila kamu telah mengalahkan mereka, tawanlah mereka, dan setelah itu kamu boleh membebaskan mereka atau menerima tebusan sampai perang selesai. Demikianlah, dan sekiranya Allah menghendaki niscaya Dia membinasakan mereka, tetapi Dia hendak menguji kamu satu sama lain. Dan orang-orang yang gugur di jalan Allah, Allah tidak menyia-nyiakan amal mereka.",
+      "words": [
+        {
+          "_id": 65392,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "فَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "maka apabila"
+        },
+        {
+          "_id": 65393,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "لَقِيتُمُ",
+          "words_root": "ل ق ي",
+          "translate_indo": "kamu bertemu"
+        },
+        {
+          "_id": 65394,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65395,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 4,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65396,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 5,
+          "words_ar": "فَضَرْبَ",
+          "words_root": "ض ر ب",
+          "translate_indo": "maka pancunglah"
+        },
+        {
+          "_id": 65397,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 6,
+          "words_ar": "ٱلرِّقَابِ",
+          "words_root": "ر ق ب",
+          "translate_indo": "batang leher"
+        },
+        {
+          "_id": 65398,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 7,
+          "words_ar": "حَتَّىٰٓ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "sehingga"
+        },
+        {
+          "_id": 65399,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 8,
+          "words_ar": "إِذَآ",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 65400,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 9,
+          "words_ar": "أَثْخَنتُمُوهُمْ",
+          "words_root": "ث خ ن",
+          "translate_indo": "kamu mengalahkan mereka"
+        },
+        {
+          "_id": 65401,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 10,
+          "words_ar": "فَشُدُّوا۟",
+          "words_root": "ش د د",
+          "translate_indo": "maka keraskan"
+        },
+        {
+          "_id": 65402,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 11,
+          "words_ar": "ٱلْوَثَاقَ",
+          "words_root": "و ث ق",
+          "translate_indo": "ikatan"
+        },
+        {
+          "_id": 65403,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 12,
+          "words_ar": "فَإِمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "maka adapun"
+        },
+        {
+          "_id": 65404,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 13,
+          "words_ar": "مَنًّۢا",
+          "words_root": "م ن ن",
+          "translate_indo": "kebebasan"
+        },
+        {
+          "_id": 65405,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 14,
+          "words_ar": "بَعْدُ",
+          "words_root": "ب ع د",
+          "translate_indo": "sesudah itu"
+        },
+        {
+          "_id": 65406,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 15,
+          "words_ar": "وَإِمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "dan adapun"
+        },
+        {
+          "_id": 65407,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 16,
+          "words_ar": "فِدَآءً",
+          "words_root": "ف د ي",
+          "translate_indo": "tebusan"
+        },
+        {
+          "_id": 65408,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 17,
+          "words_ar": "حَتَّىٰ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "sehingga"
+        },
+        {
+          "_id": 65409,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 18,
+          "words_ar": "تَضَعَ",
+          "words_root": "و ض ع",
+          "translate_indo": "meletakkan"
+        },
+        {
+          "_id": 65410,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 19,
+          "words_ar": "ٱلْحَرْبُ",
+          "words_root": "ح ر ب",
+          "translate_indo": "perang"
+        },
+        {
+          "_id": 65411,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 20,
+          "words_ar": "أَوْزَارَهَا",
+          "words_root": "و ز ر",
+          "translate_indo": "menerima tebusan"
+        },
+        {
+          "_id": 65412,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 21,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikianlah"
+        },
+        {
+          "_id": 65413,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 22,
+          "words_ar": "وَلَوْ",
+          "words_root": "ل و",
+          "translate_indo": "dan jika"
+        },
+        {
+          "_id": 65414,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 23,
+          "words_ar": "يَشَآءُ",
+          "words_root": "ش ي ا",
+          "translate_indo": "menghendaki"
+        },
+        {
+          "_id": 65415,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 24,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65416,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 25,
+          "words_ar": "لَٱنتَصَرَ",
+          "words_root": "ن ص ر",
+          "translate_indo": "Dia tidak menolong"
+        },
+        {
+          "_id": 65417,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 26,
+          "words_ar": "مِنْهُمْ",
+          "words_root": "م ن",
+          "translate_indo": "dari mereka"
+        },
+        {
+          "_id": 65418,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 27,
+          "words_ar": "وَلَٰكِن",
+          "words_root": "ل ك ن",
+          "translate_indo": "tetapi"
+        },
+        {
+          "_id": 65419,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 28,
+          "words_ar": "لِّيَبْلُوَا۟",
+          "words_root": "ب ل و",
+          "translate_indo": "Dia hendak menguji"
+        },
+        {
+          "_id": 65420,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 29,
+          "words_ar": "بَعْضَكُم",
+          "words_root": "ب ع ض",
+          "translate_indo": "sebagian kamu"
+        },
+        {
+          "_id": 65421,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 30,
+          "words_ar": "بِبَعْضٍ",
+          "words_root": "ب ع ض",
+          "translate_indo": "dengan sebagian"
+        },
+        {
+          "_id": 65422,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 31,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 65423,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 32,
+          "words_ar": "قُتِلُوا۟",
+          "words_root": "ق ت ل",
+          "translate_indo": "gugur"
+        },
+        {
+          "_id": 65424,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 33,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "di"
+        },
+        {
+          "_id": 65425,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 34,
+          "words_ar": "سَبِيلِ",
+          "words_root": "س ب ل",
+          "translate_indo": "jalan"
+        },
+        {
+          "_id": 65426,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 35,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65427,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 36,
+          "words_ar": "فَلَن",
+          "words_root": "ل ن",
+          "translate_indo": "maka tidak"
+        },
+        {
+          "_id": 65428,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 37,
+          "words_ar": "يُضِلَّ",
+          "words_root": "ض ل ل",
+          "translate_indo": "Dia menghilangkan"
+        },
+        {
+          "_id": 65429,
+          "surah_id": 47,
+          "verse_id": 4,
+          "words_id": 38,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4550,
+      "aya_number": 5,
+      "aya_text": "سَيَهْدِيْهِمْ وَيُصْلِحُ بَالَهُمْۚ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Allah akan memberi petunjuk kepada mereka dan memperbaiki keadaan mereka,",
+      "words": [
+        {
+          "_id": 65430,
+          "surah_id": 47,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "سَيَهْدِيهِمْ",
+          "words_root": "ه د ي",
+          "translate_indo": "Dia akan memberi petunjuk mereka"
+        },
+        {
+          "_id": 65431,
+          "surah_id": 47,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "وَيُصْلِحُ",
+          "words_root": "ص ل ح",
+          "translate_indo": "dan Dia akan memperbaiki"
+        },
+        {
+          "_id": 65432,
+          "surah_id": 47,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "بَالَهُمْ",
+          "words_root": "ب و ل",
+          "translate_indo": "keadaan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4551,
+      "aya_number": 6,
+      "aya_text": "وَيُدْخِلُهُمُ الْجَنَّةَ عَرَّفَهَا لَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "dan memasukkan mereka ke dalam surga yang telah diperkenalkan-Nya kepada mereka.",
+      "words": [
+        {
+          "_id": 65433,
+          "surah_id": 47,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "وَيُدْخِلُهُمُ",
+          "words_root": "د خ ل",
+          "translate_indo": "dan Dia akan memasukkan mereka"
+        },
+        {
+          "_id": 65434,
+          "surah_id": 47,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "ٱلْجَنَّةَ",
+          "words_root": "ج ن ن",
+          "translate_indo": "surga"
+        },
+        {
+          "_id": 65435,
+          "surah_id": 47,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "عَرَّفَهَا",
+          "words_root": "ع ر ف",
+          "translate_indo": "telah Dia perkenalkannya"
+        },
+        {
+          "_id": 65436,
+          "surah_id": 47,
+          "verse_id": 6,
+          "words_id": 4,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4552,
+      "aya_number": 7,
+      "aya_text": "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِنْ تَنْصُرُوا اللّٰهَ يَنْصُرْكُمْ وَيُثَبِّتْ اَقْدَامَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Wahai orang-orang yang beriman! Jika kamu menolong (agama) Allah, niscaya Dia akan menolongmu dan meneguhkan kedudukanmu.",
+      "words": [
+        {
+          "_id": 65437,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "يَٰٓأَيُّهَا",
+          "words_root": "",
+          "translate_indo": "wahai"
+        },
+        {
+          "_id": 65438,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65439,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "ءَامَنُوٓا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65440,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "إِن",
+          "words_root": "ا ن",
+          "translate_indo": "jika"
+        },
+        {
+          "_id": 65441,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 5,
+          "words_ar": "تَنصُرُوا۟",
+          "words_root": "ن ص ر",
+          "translate_indo": "menolong"
+        },
+        {
+          "_id": 65442,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 6,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65443,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 7,
+          "words_ar": "يَنصُرْكُمْ",
+          "words_root": "ن ص ر",
+          "translate_indo": "Dia akan menolongmu"
+        },
+        {
+          "_id": 65444,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 8,
+          "words_ar": "وَيُثَبِّتْ",
+          "words_root": "ث ب ت",
+          "translate_indo": "dan Dia akan meneguhkan"
+        },
+        {
+          "_id": 65445,
+          "surah_id": 47,
+          "verse_id": 7,
+          "words_id": 9,
+          "words_ar": "أَقْدَامَكُمْ",
+          "words_root": "ق د م",
+          "translate_indo": "kedudukanmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4553,
+      "aya_number": 8,
+      "aya_text": "وَالَّذِيْنَ كَفَرُوْا فَتَعْسًا لَّهُمْ وَاَضَلَّ اَعْمَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Dan orang-orang yang kafir maka celakalah mereka dan Allah menghapus segala amalnya.",
+      "words": [
+        {
+          "_id": 65446,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 65447,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65448,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "فَتَعْسًا",
+          "words_root": "ت ع س",
+          "translate_indo": "maka kesengsaraan"
+        },
+        {
+          "_id": 65449,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "لَّهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 65450,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 5,
+          "words_ar": "وَأَضَلَّ",
+          "words_root": "ض ل ل",
+          "translate_indo": "dan Dia menyesatkan"
+        },
+        {
+          "_id": 65451,
+          "surah_id": 47,
+          "verse_id": 8,
+          "words_id": 6,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4554,
+      "aya_number": 9,
+      "aya_text": "ذٰلِكَ بِاَنَّهُمْ كَرِهُوْا مَآ اَنْزَلَ اللّٰهُ فَاَحْبَطَ اَعْمَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Yang demikian itu karena mereka membenci apa (Al-Qur\u0027an) yang diturunkan Allah, maka Allah menghapus segala amal mereka.",
+      "words": [
+        {
+          "_id": 65452,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65453,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "بِأَنَّهُمْ",
+          "words_root": "ا ن ن",
+          "translate_indo": "karena sesungguhnya mereka"
+        },
+        {
+          "_id": 65454,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 3,
+          "words_ar": "كَرِهُوا۟",
+          "words_root": "ك ر ه",
+          "translate_indo": "mereka benci"
+        },
+        {
+          "_id": 65455,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 4,
+          "words_ar": "مَآ",
+          "words_root": "م ا",
+          "translate_indo": "apa yang"
+        },
+        {
+          "_id": 65456,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 5,
+          "words_ar": "أَنزَلَ",
+          "words_root": "ن ز ل",
+          "translate_indo": "menurunkan"
+        },
+        {
+          "_id": 65457,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 6,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65458,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 7,
+          "words_ar": "فَأَحْبَطَ",
+          "words_root": "ح ب ط",
+          "translate_indo": "maka Dia menghapus"
+        },
+        {
+          "_id": 65459,
+          "surah_id": 47,
+          "verse_id": 9,
+          "words_id": 8,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4555,
+      "aya_number": 10,
+      "aya_text": "۞ اَفَلَمْ يَسِيْرُوْا فِى الْاَرْضِ فَيَنْظُرُوْا كَيْفَ كَانَ عَاقِبَةُ الَّذِيْنَ مِنْ قَبْلِهِمْ ۗ دَمَّرَ اللّٰهُ عَلَيْهِمْ ۖوَلِلْكٰفِرِيْنَ اَمْثَالُهَا ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Maka apakah mereka tidak pernah mengadakan perjalanan di bumi sehingga dapat memperhatikan bagaimana kesudahan orang-orang yang sebelum mereka. Allah telah membinasakan mereka, dan bagi orang-orang kafir akan menerima (nasib) yang serupa itu.",
+      "words": [
+        {
+          "_id": 65460,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "أَفَلَمْ",
+          "words_root": "ل م",
+          "translate_indo": "apakah maka tidak"
+        },
+        {
+          "_id": 65461,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "يَسِيرُوا۟",
+          "words_root": "س ي ر",
+          "translate_indo": "mereka berjalan"
+        },
+        {
+          "_id": 65462,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "di muka"
+        },
+        {
+          "_id": 65463,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 4,
+          "words_ar": "ٱلْأَرْضِ",
+          "words_root": "ا ر ض",
+          "translate_indo": "bumi"
+        },
+        {
+          "_id": 65464,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 5,
+          "words_ar": "فَيَنظُرُوا۟",
+          "words_root": "ن ظ ر",
+          "translate_indo": "lalu mereka memperhatikan"
+        },
+        {
+          "_id": 65465,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 6,
+          "words_ar": "كَيْفَ",
+          "words_root": "ك ي ف",
+          "translate_indo": "bagaimana"
+        },
+        {
+          "_id": 65466,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 7,
+          "words_ar": "كَانَ",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah"
+        },
+        {
+          "_id": 65467,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 8,
+          "words_ar": "عَٰقِبَةُ",
+          "words_root": "ع ق ب",
+          "translate_indo": "akibat"
+        },
+        {
+          "_id": 65468,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 9,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "oarang-orang yang"
+        },
+        {
+          "_id": 65469,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 10,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65470,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 11,
+          "words_ar": "قَبْلِهِمْ",
+          "words_root": "ق ب ل",
+          "translate_indo": "sebelum mereka"
+        },
+        {
+          "_id": 65471,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 12,
+          "words_ar": "دَمَّرَ",
+          "words_root": "د م ر",
+          "translate_indo": "membinasakan"
+        },
+        {
+          "_id": 65472,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 13,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65473,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 14,
+          "words_ar": "عَلَيْهِمْ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas mereka"
+        },
+        {
+          "_id": 65474,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 15,
+          "words_ar": "وَلِلْكَٰفِرِينَ",
+          "words_root": "ك ف ر",
+          "translate_indo": "dan bagi orang-orang yang kafir"
+        },
+        {
+          "_id": 65475,
+          "surah_id": 47,
+          "verse_id": 10,
+          "words_id": 16,
+          "words_ar": "أَمْثَٰلُهَا",
+          "words_root": "م ث ل",
+          "translate_indo": "seperti itu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4556,
+      "aya_number": 11,
+      "aya_text": "ذٰلِكَ بِاَنَّ اللّٰهَ مَوْلَى الَّذِيْنَ اٰمَنُوْا وَاَنَّ الْكٰفِرِيْنَ لَا مَوْلٰى لَهُمْ \u08D6",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 507,
+      "translation_aya_text": "Yang demikian itu karena Allah pelindung bagi orang-orang yang beriman; sedang orang-orang kafir tidak ada pelindung bagi mereka.",
+      "words": [
+        {
+          "_id": 65476,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65477,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "بِأَنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "karena sesungguhnya"
+        },
+        {
+          "_id": 65478,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 3,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65479,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 4,
+          "words_ar": "مَوْلَى",
+          "words_root": "و ل ي",
+          "translate_indo": "pelindung"
+        },
+        {
+          "_id": 65480,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 5,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65481,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 6,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65482,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 7,
+          "words_ar": "وَأَنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "dan sesungguhnya"
+        },
+        {
+          "_id": 65483,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 8,
+          "words_ar": "ٱلْكَٰفِرِينَ",
+          "words_root": "ك ف ر",
+          "translate_indo": "orang-orang yang kafir"
+        },
+        {
+          "_id": 65484,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 9,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak ada"
+        },
+        {
+          "_id": 65485,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 10,
+          "words_ar": "مَوْلَىٰ",
+          "words_root": "و ل ي",
+          "translate_indo": "pelindung"
+        },
+        {
+          "_id": 65486,
+          "surah_id": 47,
+          "verse_id": 11,
+          "words_id": 11,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4557,
+      "aya_number": 12,
+      "aya_text": "اِنَّ اللّٰهَ يُدْخِلُ الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ جَنّٰتٍ تَجْرِيْ مِنْ تَحْتِهَا الْاَنْهٰرُ ۗوَالَّذِيْنَ كَفَرُوْا يَتَمَتَّعُوْنَ وَيَأْكُلُوْنَ كَمَا تَأْكُلُ الْاَنْعَامُ وَالنَّارُ مَثْوًى لَّهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Sungguh, Allah akan memasukkan orang-orang yang beriman dan mengerjakan kebajikan ke dalam surga yang mengalir di bawahnya sungai-sungai. Dan orang-orang yang kafir menikmati kesenangan (dunia) dan mereka makan seperti hewan makan; dan (kelak) nerakalah tempat tinggal bagi mereka.",
+      "words": [
+        {
+          "_id": 65487,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 65488,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 2,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65489,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 3,
+          "words_ar": "يُدْخِلُ",
+          "words_root": "د خ ل",
+          "translate_indo": "Dia memasukkan"
+        },
+        {
+          "_id": 65490,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 4,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65491,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 5,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65492,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 6,
+          "words_ar": "وَعَمِلُوا۟",
+          "words_root": "ع م ل",
+          "translate_indo": "dan mereka beramal"
+        },
+        {
+          "_id": 65493,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 7,
+          "words_ar": "ٱلصَّٰلِحَٰتِ",
+          "words_root": "ص ل ح",
+          "translate_indo": "shaleh"
+        },
+        {
+          "_id": 65494,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 8,
+          "words_ar": "جَنَّٰتٍ",
+          "words_root": "ج ن ن",
+          "translate_indo": "surga"
+        },
+        {
+          "_id": 65495,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 9,
+          "words_ar": "تَجْرِى",
+          "words_root": "ج ر ي",
+          "translate_indo": "mengalir"
+        },
+        {
+          "_id": 65496,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 10,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65497,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 11,
+          "words_ar": "تَحْتِهَا",
+          "words_root": "ت ح ت",
+          "translate_indo": "bawahnya"
+        },
+        {
+          "_id": 65498,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 12,
+          "words_ar": "ٱلْأَنْهَٰرُ",
+          "words_root": "ن ه ر",
+          "translate_indo": "sungai-sungai"
+        },
+        {
+          "_id": 65499,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 13,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 65500,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 14,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65501,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 15,
+          "words_ar": "يَتَمَتَّعُونَ",
+          "words_root": "م ت ع",
+          "translate_indo": "mereka bersenang-senang"
+        },
+        {
+          "_id": 65502,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 16,
+          "words_ar": "وَيَأْكُلُونَ",
+          "words_root": "ا ك ل",
+          "translate_indo": "dan mereka makan"
+        },
+        {
+          "_id": 65503,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 17,
+          "words_ar": "كَمَا",
+          "words_root": "ك م ا",
+          "translate_indo": "sebagaimana"
+        },
+        {
+          "_id": 65504,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 18,
+          "words_ar": "تَأْكُلُ",
+          "words_root": "ا ك ل",
+          "translate_indo": "memakan"
+        },
+        {
+          "_id": 65505,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 19,
+          "words_ar": "ٱلْأَنْعَٰمُ",
+          "words_root": "ن ع م",
+          "translate_indo": "binatang"
+        },
+        {
+          "_id": 65506,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 20,
+          "words_ar": "وَٱلنَّارُ",
+          "words_root": "ن و ر",
+          "translate_indo": "dan api/neraka"
+        },
+        {
+          "_id": 65507,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 21,
+          "words_ar": "مَثْوًى",
+          "words_root": "ث و ي",
+          "translate_indo": "tempat tinggal"
+        },
+        {
+          "_id": 65508,
+          "surah_id": 47,
+          "verse_id": 12,
+          "words_id": 22,
+          "words_ar": "لَّهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4558,
+      "aya_number": 13,
+      "aya_text": "وَكَاَيِّنْ مِّنْ قَرْيَةٍ هِيَ اَشَدُّ قُوَّةً مِّنْ قَرْيَتِكَ الَّتِيْٓ اَخْرَجَتْكَۚ اَهْلَكْنٰهُمْ فَلَا نَاصِرَ لَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Dan betapa banyak negeri yang (penduduknya) lebih kuat dari (penduduk) negerimu (Muhammad) yang telah mengusirmu itu. Kami telah membinasakan mereka; maka tidak ada seorang pun yang menolong mereka.",
+      "words": [
+        {
+          "_id": 65509,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 1,
+          "words_ar": "وَكَأَيِّن",
+          "words_root": "ك ا ي",
+          "translate_indo": "dan berapa banyak"
+        },
+        {
+          "_id": 65510,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 2,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65511,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 3,
+          "words_ar": "قَرْيَةٍ",
+          "words_root": "ق ر ي",
+          "translate_indo": "negeri-negeri"
+        },
+        {
+          "_id": 65512,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 4,
+          "words_ar": "هِىَ",
+          "words_root": "ه ي",
+          "translate_indo": "ia/negeri itu"
+        },
+        {
+          "_id": 65513,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 5,
+          "words_ar": "أَشَدُّ",
+          "words_root": "ش د د",
+          "translate_indo": "sangat"
+        },
+        {
+          "_id": 65514,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 6,
+          "words_ar": "قُوَّةً",
+          "words_root": "ق و ي",
+          "translate_indo": "kekuatan"
+        },
+        {
+          "_id": 65515,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 7,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari pada"
+        },
+        {
+          "_id": 65516,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 8,
+          "words_ar": "قَرْيَتِكَ",
+          "words_root": "ق ر ي",
+          "translate_indo": "negerimu"
+        },
+        {
+          "_id": 65517,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 9,
+          "words_ar": "ٱلَّتِىٓ",
+          "words_root": "ا ل ل ت",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 65518,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 10,
+          "words_ar": "أَخْرَجَتْكَ",
+          "words_root": "خ ر ج",
+          "translate_indo": "mengusirmu"
+        },
+        {
+          "_id": 65519,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 11,
+          "words_ar": "أَهْلَكْنَٰهُمْ",
+          "words_root": "ه ل ك",
+          "translate_indo": "Kami membinasakan mereka"
+        },
+        {
+          "_id": 65520,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 12,
+          "words_ar": "فَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "maka tidak ada"
+        },
+        {
+          "_id": 65521,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 13,
+          "words_ar": "نَاصِرَ",
+          "words_root": "ن ص ر",
+          "translate_indo": "seorang penolong"
+        },
+        {
+          "_id": 65522,
+          "surah_id": 47,
+          "verse_id": 13,
+          "words_id": 14,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4559,
+      "aya_number": 14,
+      "aya_text": "اَفَمَنْ كَانَ عَلٰى بَيِّنَةٍ مِّنْ رَّبِّهٖ كَمَنْ زُيِّنَ لَهٗ سُوْۤءُ عَمَلِهٖ وَاتَّبَعُوْٓا اَهْوَاۤءَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Maka apakah orang yang berpegang pada keterangan yang datang dari Tuhannya sama dengan orang yang dijadikan terasa indah baginya perbuatan buruknya itu dan mengikuti keinginannya?",
+      "words": [
+        {
+          "_id": 65523,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 1,
+          "words_ar": "أَفَمَن",
+          "words_root": "م ن",
+          "translate_indo": "apakah maka orang"
+        },
+        {
+          "_id": 65524,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 2,
+          "words_ar": "كَانَ",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah ia"
+        },
+        {
+          "_id": 65525,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 3,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 65526,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 4,
+          "words_ar": "بَيِّنَةٍ",
+          "words_root": "ب ي ن",
+          "translate_indo": "keterangan yang nyata"
+        },
+        {
+          "_id": 65527,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 5,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65528,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 6,
+          "words_ar": "رَّبِّهِۦ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhannya"
+        },
+        {
+          "_id": 65529,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 7,
+          "words_ar": "كَمَن",
+          "words_root": "م ن",
+          "translate_indo": "seperti"
+        },
+        {
+          "_id": 65530,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 8,
+          "words_ar": "زُيِّنَ",
+          "words_root": "ز ي ن",
+          "translate_indo": "dijadikan memandang baik"
+        },
+        {
+          "_id": 65531,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 9,
+          "words_ar": "لَهُۥ",
+          "words_root": "ل",
+          "translate_indo": "baginya"
+        },
+        {
+          "_id": 65532,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 10,
+          "words_ar": "سُوٓءُ",
+          "words_root": "س و ا",
+          "translate_indo": "jahat/buruk"
+        },
+        {
+          "_id": 65533,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 11,
+          "words_ar": "عَمَلِهِۦ",
+          "words_root": "ع م ل",
+          "translate_indo": "perbuatannya"
+        },
+        {
+          "_id": 65534,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 12,
+          "words_ar": "وَٱتَّبَعُوٓا۟",
+          "words_root": "ت ب ع",
+          "translate_indo": "dan mereka mengikuti"
+        },
+        {
+          "_id": 65535,
+          "surah_id": 47,
+          "verse_id": 14,
+          "words_id": 13,
+          "words_ar": "أَهْوَآءَهُم",
+          "words_root": "ه و ي",
+          "translate_indo": "hawa nafsu mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4560,
+      "aya_number": 15,
+      "aya_text": "مَثَلُ الْجَنَّةِ الَّتِيْ وُعِدَ الْمُتَّقُوْنَ ۗفِيْهَآ اَنْهٰرٌ مِّنْ مَّاۤءٍ غَيْرِ اٰسِنٍۚ وَاَنْهٰرٌ مِّنْ لَّبَنٍ لَّمْ يَتَغَيَّرْ طَعْمُهٗ ۚوَاَنْهٰرٌ مِّنْ خَمْرٍ لَّذَّةٍ لِّلشّٰرِبِيْنَ ەۚ وَاَنْهٰرٌ مِّنْ عَسَلٍ مُّصَفًّى ۗوَلَهُمْ فِيْهَا مِنْ كُلِّ الثَّمَرٰتِ وَمَغْفِرَةٌ مِّنْ رَّبِّهِمْ ۗ كَمَنْ هُوَ خَالِدٌ فِى النَّارِ وَسُقُوْا مَاۤءً حَمِيْمًا فَقَطَّعَ اَمْعَاۤءَهُمْ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Perumpamaan taman surga yang dijanjikan kepada orang-orang yang bertakwa; di sana ada sungai-sungai yang airnya tidak payau, dan sungai-sungai air susu yang tidak berubah rasanya, dan sungai-sungai khamar (anggur yang tidak memabukkan) yang lezat rasanya bagi peminumnya dan sungai-sungai madu yang murni. Di dalamnya mereka memperoleh segala macam buah-buahan dan ampunan dari Tuhan mereka. Samakah mereka dengan orang yang kekal dalam neraka, dan diberi minuman dengan air yang mendidih sehingga ususnya terpotong-potong?",
+      "words": [
+        {
+          "_id": 65536,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 1,
+          "words_ar": "مَّثَلُ",
+          "words_root": "م ث ل",
+          "translate_indo": "perumpamaan"
+        },
+        {
+          "_id": 65537,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 2,
+          "words_ar": "ٱلْجَنَّةِ",
+          "words_root": "ج ن ن",
+          "translate_indo": "surga"
+        },
+        {
+          "_id": 65538,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 3,
+          "words_ar": "ٱلَّتِى",
+          "words_root": "ا ل ل ت",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 65539,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 4,
+          "words_ar": "وُعِدَ",
+          "words_root": "و ع د",
+          "translate_indo": "dijanjikan"
+        },
+        {
+          "_id": 65540,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 5,
+          "words_ar": "ٱلْمُتَّقُونَ",
+          "words_root": "و ق ي",
+          "translate_indo": "orang-orang yang bertakwa"
+        },
+        {
+          "_id": 65541,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 6,
+          "words_ar": "فِيهَآ",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya"
+        },
+        {
+          "_id": 65542,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 7,
+          "words_ar": "أَنْهَٰرٌ",
+          "words_root": "ن ه ر",
+          "translate_indo": "sungai-sungai"
+        },
+        {
+          "_id": 65543,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 8,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65544,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 9,
+          "words_ar": "مَّآءٍ",
+          "words_root": "م و ه",
+          "translate_indo": "air"
+        },
+        {
+          "_id": 65545,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 10,
+          "words_ar": "غَيْرِ",
+          "words_root": "غ ي ر",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 65546,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 11,
+          "words_ar": "ءَاسِنٍ",
+          "words_root": "ا س ن",
+          "translate_indo": "berubah"
+        },
+        {
+          "_id": 65547,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 12,
+          "words_ar": "وَأَنْهَٰرٌ",
+          "words_root": "ن ه ر",
+          "translate_indo": "dan sungai-sungai"
+        },
+        {
+          "_id": 65548,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 13,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65549,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 14,
+          "words_ar": "لَّبَنٍ",
+          "words_root": "ل ب ن",
+          "translate_indo": "air susu"
+        },
+        {
+          "_id": 65550,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 15,
+          "words_ar": "لَّمْ",
+          "words_root": "ل م",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 65551,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 16,
+          "words_ar": "يَتَغَيَّرْ",
+          "words_root": "غ ي ر",
+          "translate_indo": "berubah"
+        },
+        {
+          "_id": 65552,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 17,
+          "words_ar": "طَعْمُهُۥ",
+          "words_root": "ط ع م",
+          "translate_indo": "rasanya"
+        },
+        {
+          "_id": 65553,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 18,
+          "words_ar": "وَأَنْهَٰرٌ",
+          "words_root": "ن ه ر",
+          "translate_indo": "dan sungai-sungai"
+        },
+        {
+          "_id": 65554,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 19,
+          "words_ar": "مِّنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65555,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 20,
+          "words_ar": "خَمْرٍ",
+          "words_root": "خ م ر",
+          "translate_indo": "kahmar"
+        },
+        {
+          "_id": 65556,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 21,
+          "words_ar": "لَّذَّةٍ",
+          "words_root": "ل ذ ذ",
+          "translate_indo": "lezat rasanya"
+        },
+        {
+          "_id": 65557,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 22,
+          "words_ar": "لِّلشَّٰرِبِينَ",
+          "words_root": "ش ر ب",
+          "translate_indo": "bagi orang-orang yang meminum"
+        },
+        {
+          "_id": 65558,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 23,
+          "words_ar": "وَأَنْهَٰرٌ",
+          "words_root": "ن ه ر",
+          "translate_indo": "dan sungai-sungai"
+        },
+        {
+          "_id": 65559,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 24,
+          "words_ar": "مِّنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65560,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 25,
+          "words_ar": "عَسَلٍ",
+          "words_root": "ع س ل",
+          "translate_indo": "madu"
+        },
+        {
+          "_id": 65561,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 26,
+          "words_ar": "مُّصَفًّى",
+          "words_root": "ص ف و",
+          "translate_indo": "jernih/bening"
+        },
+        {
+          "_id": 65562,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 27,
+          "words_ar": "وَلَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "dan bagi mereka"
+        },
+        {
+          "_id": 65563,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 28,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya"
+        },
+        {
+          "_id": 65564,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 29,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65565,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 30,
+          "words_ar": "كُلِّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "segala"
+        },
+        {
+          "_id": 65566,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 31,
+          "words_ar": "ٱلثَّمَرَٰتِ",
+          "words_root": "ث م ر",
+          "translate_indo": "buah-buahan"
+        },
+        {
+          "_id": 65567,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 32,
+          "words_ar": "وَمَغْفِرَةٌ",
+          "words_root": "غ ف ر",
+          "translate_indo": "dan ampunan"
+        },
+        {
+          "_id": 65568,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 33,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65569,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 34,
+          "words_ar": "رَّبِّهِمْ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan mereka"
+        },
+        {
+          "_id": 65570,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 35,
+          "words_ar": "كَمَنْ",
+          "words_root": "م ن",
+          "translate_indo": "seperti orang"
+        },
+        {
+          "_id": 65571,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 36,
+          "words_ar": "هُوَ",
+          "words_root": "ه و",
+          "translate_indo": "ia"
+        },
+        {
+          "_id": 65572,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 37,
+          "words_ar": "خَٰلِدٌ",
+          "words_root": "خ ل د",
+          "translate_indo": "kekal"
+        },
+        {
+          "_id": 65573,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 38,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "di dalam"
+        },
+        {
+          "_id": 65574,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 39,
+          "words_ar": "ٱلنَّارِ",
+          "words_root": "ن و ر",
+          "translate_indo": "neraka"
+        },
+        {
+          "_id": 65575,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 40,
+          "words_ar": "وَسُقُوا۟",
+          "words_root": "س ق ي",
+          "translate_indo": "dan mereka diberi minum"
+        },
+        {
+          "_id": 65576,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 41,
+          "words_ar": "مَآءً",
+          "words_root": "م و ه",
+          "translate_indo": "air"
+        },
+        {
+          "_id": 65577,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 42,
+          "words_ar": "حَمِيمًا",
+          "words_root": "ح م م",
+          "translate_indo": "mendidih"
+        },
+        {
+          "_id": 65578,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 43,
+          "words_ar": "فَقَطَّعَ",
+          "words_root": "ق ط ع",
+          "translate_indo": "maka terpotong-potong"
+        },
+        {
+          "_id": 65579,
+          "surah_id": 47,
+          "verse_id": 15,
+          "words_id": 44,
+          "words_ar": "أَمْعَآءَهُمْ",
+          "words_root": "م ع ي",
+          "translate_indo": "isi perut mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4561,
+      "aya_number": 16,
+      "aya_text": "وَمِنْهُمْ مَّنْ يَّسْتَمِعُ اِلَيْكَۚ حَتّٰىٓ اِذَا خَرَجُوْا مِنْ عِنْدِكَ قَالُوْا لِلَّذِيْنَ اُوْتُوا الْعِلْمَ مَاذَا قَالَ اٰنِفًا ۗ اُولٰۤىِٕكَ الَّذِيْنَ طَبَعَ اللّٰهُ عَلٰى قُلُوْبِهِمْ وَاتَّبَعُوْٓا اَهْوَاۤءَهُمْ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Dan di antara mereka ada orang yang mendengarkan perkataanmu (Muhammad), tetapi apabila mereka telah keluar dari sisimu mereka berkata kepada orang yang telah diberi ilmu (sahabat-sahabat Nabi), \u201CApakah yang dikatakannya tadi?\u201D Mereka itulah orang-orang yang dikunci hatinya oleh Allah dan mengikuti keinginannya.",
+      "words": [
+        {
+          "_id": 65580,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 1,
+          "words_ar": "وَمِنْهُم",
+          "words_root": "م ن",
+          "translate_indo": "dan diantara mereka"
+        },
+        {
+          "_id": 65581,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 2,
+          "words_ar": "مَّن",
+          "words_root": "م ن",
+          "translate_indo": "orang"
+        },
+        {
+          "_id": 65582,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 3,
+          "words_ar": "يَسْتَمِعُ",
+          "words_root": "س م ع",
+          "translate_indo": "dia mendengarkan"
+        },
+        {
+          "_id": 65583,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 4,
+          "words_ar": "إِلَيْكَ",
+          "words_root": "ا ل ي",
+          "translate_indo": "kepadamu"
+        },
+        {
+          "_id": 65584,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 5,
+          "words_ar": "حَتَّىٰٓ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "sehingga"
+        },
+        {
+          "_id": 65585,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 6,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 65586,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 7,
+          "words_ar": "خَرَجُوا۟",
+          "words_root": "خ ر ج",
+          "translate_indo": "mereka keluar"
+        },
+        {
+          "_id": 65587,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 8,
+          "words_ar": "مِنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65588,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 9,
+          "words_ar": "عِندِكَ",
+          "words_root": "ع ن د",
+          "translate_indo": "sisimu"
+        },
+        {
+          "_id": 65589,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 10,
+          "words_ar": "قَالُوا۟",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka berkata"
+        },
+        {
+          "_id": 65590,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 11,
+          "words_ar": "لِلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "kepada orang-orang yang"
+        },
+        {
+          "_id": 65591,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 12,
+          "words_ar": "أُوتُوا۟",
+          "words_root": "ا ت ي",
+          "translate_indo": "mereka di beri"
+        },
+        {
+          "_id": 65592,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 13,
+          "words_ar": "ٱلْعِلْمَ",
+          "words_root": "ع ل م",
+          "translate_indo": "pengetahuan"
+        },
+        {
+          "_id": 65593,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 14,
+          "words_ar": "مَاذَا",
+          "words_root": "م ا ذ ا",
+          "translate_indo": "apakah"
+        },
+        {
+          "_id": 65594,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 15,
+          "words_ar": "قَالَ",
+          "words_root": "ق و ل",
+          "translate_indo": "berkata"
+        },
+        {
+          "_id": 65595,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 16,
+          "words_ar": "ءَانِفًا",
+          "words_root": "ا ن ف",
+          "translate_indo": "kemarin/tadi"
+        },
+        {
+          "_id": 65596,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 17,
+          "words_ar": "أُو۟لَٰٓئِكَ",
+          "words_root": "ا و ل ا",
+          "translate_indo": "mereka itu"
+        },
+        {
+          "_id": 65597,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 18,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65598,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 19,
+          "words_ar": "طَبَعَ",
+          "words_root": "ط ب ع",
+          "translate_indo": "menutup mati"
+        },
+        {
+          "_id": 65599,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 20,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65600,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 21,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 65601,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 22,
+          "words_ar": "قُلُوبِهِمْ",
+          "words_root": "ق ل ب",
+          "translate_indo": "hati mereka"
+        },
+        {
+          "_id": 65602,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 23,
+          "words_ar": "وَٱتَّبَعُوٓا۟",
+          "words_root": "ت ب ع",
+          "translate_indo": "dan mereka mengikuti"
+        },
+        {
+          "_id": 65603,
+          "surah_id": 47,
+          "verse_id": 16,
+          "words_id": 24,
+          "words_ar": "أَهْوَآءَهُمْ",
+          "words_root": "ه و ي",
+          "translate_indo": "hawa nafsu mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4562,
+      "aya_number": 17,
+      "aya_text": "وَالَّذِيْنَ اهْتَدَوْا زَادَهُمْ هُدًى وَّاٰتٰىهُمْ تَقْوٰىهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Dan orang-orang yang mendapat petunjuk, Allah akan menambah petunjuk kepada mereka dan menganugerahi ketakwaan mereka.",
+      "words": [
+        {
+          "_id": 65604,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 1,
+          "words_ar": "وَٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "dan orang-orang yang"
+        },
+        {
+          "_id": 65605,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 2,
+          "words_ar": "ٱهْتَدَوْا۟",
+          "words_root": "ه د ي",
+          "translate_indo": "mereka mendapat petunjuk"
+        },
+        {
+          "_id": 65606,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 3,
+          "words_ar": "زَادَهُمْ",
+          "words_root": "ز ي د",
+          "translate_indo": "Dia menambah mereka"
+        },
+        {
+          "_id": 65607,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 4,
+          "words_ar": "هُدًى",
+          "words_root": "ه د ي",
+          "translate_indo": "petunjuk"
+        },
+        {
+          "_id": 65608,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 5,
+          "words_ar": "وَءَاتَىٰهُمْ",
+          "words_root": "ا ت ي",
+          "translate_indo": "dan Dia memberi mereka"
+        },
+        {
+          "_id": 65609,
+          "surah_id": 47,
+          "verse_id": 17,
+          "words_id": 6,
+          "words_ar": "تَقْوَىٰهُمْ",
+          "words_root": "و ق ي",
+          "translate_indo": "ketakwaan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4563,
+      "aya_number": 18,
+      "aya_text": "فَهَلْ يَنْظُرُوْنَ اِلَّا السَّاعَةَ اَنْ تَأْتِيَهُمْ بَغْتَةً ۚ فَقَدْ جَاۤءَ اَشْرَاطُهَا ۚ فَاَنّٰى لَهُمْ اِذَا جَاۤءَتْهُمْ ذِكْرٰىهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Maka apalagi yang mereka tunggu-tunggu selain hari Kiamat, yang akan datang kepada mereka secara tiba-tiba, karena tanda-tandanya sungguh telah datang. Maka apa gunanya bagi mereka kesadaran mereka itu apabila (hari Kiamat) itu sudah datang?",
+      "words": [
+        {
+          "_id": 65610,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 1,
+          "words_ar": "فَهَلْ",
+          "words_root": "ه ل",
+          "translate_indo": "maka tidaklah"
+        },
+        {
+          "_id": 65611,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 2,
+          "words_ar": "يَنظُرُونَ",
+          "words_root": "ن ظ ر",
+          "translate_indo": "mereka menunggu-nunggu"
+        },
+        {
+          "_id": 65612,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 3,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 65613,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 4,
+          "words_ar": "ٱلسَّاعَةَ",
+          "words_root": "س و ع",
+          "translate_indo": "hari kiamat"
+        },
+        {
+          "_id": 65614,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 5,
+          "words_ar": "أَن",
+          "words_root": "ا ن",
+          "translate_indo": "bahwa"
+        },
+        {
+          "_id": 65615,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 6,
+          "words_ar": "تَأْتِيَهُم",
+          "words_root": "ا ت ي",
+          "translate_indo": "ia datang kepada mereka"
+        },
+        {
+          "_id": 65616,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 7,
+          "words_ar": "بَغْتَةً",
+          "words_root": "ب غ ت",
+          "translate_indo": "tiba-tiba"
+        },
+        {
+          "_id": 65617,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 8,
+          "words_ar": "فَقَدْ",
+          "words_root": "ق د",
+          "translate_indo": "maka sesungguhnya"
+        },
+        {
+          "_id": 65618,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 9,
+          "words_ar": "جَآءَ",
+          "words_root": "ج ي ا",
+          "translate_indo": "telah datang"
+        },
+        {
+          "_id": 65619,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 10,
+          "words_ar": "أَشْرَاطُهَا",
+          "words_root": "ش ر ط",
+          "translate_indo": "syarat-syarat"
+        },
+        {
+          "_id": 65620,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 11,
+          "words_ar": "فَأَنَّىٰ",
+          "words_root": "ا ن ن ي",
+          "translate_indo": "maka bagaimana"
+        },
+        {
+          "_id": 65621,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 12,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 65622,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 13,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 65623,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 14,
+          "words_ar": "جَآءَتْهُمْ",
+          "words_root": "ج ي ا",
+          "translate_indo": "ia datang kepada mereka"
+        },
+        {
+          "_id": 65624,
+          "surah_id": 47,
+          "verse_id": 18,
+          "words_id": 15,
+          "words_ar": "ذِكْرَىٰهُمْ",
+          "words_root": "ذ ك ر",
+          "translate_indo": "peringatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4564,
+      "aya_number": 19,
+      "aya_text": "فَاعْلَمْ اَنَّهٗ لَآ اِلٰهَ اِلَّا اللّٰهُ وَاسْتَغْفِرْ لِذَنْۢبِكَ وَلِلْمُؤْمِنِيْنَ وَالْمُؤْمِنٰتِۚ وَاللّٰهُ يَعْلَمُ مُتَقَلَّبَكُمْ وَمَثْوٰىكُمْ \u08D6",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 508,
+      "translation_aya_text": "Maka ketahuilah, bahwa tidak ada tuhan (yang patut disembah) selain Allah dan mohonlah ampunan atas dosamu dan atas (dosa) orang-orang mukmin, laki-laki dan perempuan. Dan Allah mengetahui tempat usaha dan tempat tinggalmu.",
+      "words": [
+        {
+          "_id": 65625,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 1,
+          "words_ar": "فَٱعْلَمْ",
+          "words_root": "ع ل م",
+          "translate_indo": "maka ketahuilah"
+        },
+        {
+          "_id": 65626,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 2,
+          "words_ar": "أَنَّهُۥ",
+          "words_root": "ا ن ن",
+          "translate_indo": "bahwa sesungguhnya"
+        },
+        {
+          "_id": 65627,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 3,
+          "words_ar": "لَآ",
+          "words_root": "ل ا",
+          "translate_indo": "tidak ada"
+        },
+        {
+          "_id": 65628,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 4,
+          "words_ar": "إِلَٰهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Tuhan"
+        },
+        {
+          "_id": 65629,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 5,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 65630,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 6,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65631,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 7,
+          "words_ar": "وَٱسْتَغْفِرْ",
+          "words_root": "غ ف ر",
+          "translate_indo": "dan mohonlah ampun"
+        },
+        {
+          "_id": 65632,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 8,
+          "words_ar": "لِذَنۢبِكَ",
+          "words_root": "ذ ن ب",
+          "translate_indo": "bagi dosamu"
+        },
+        {
+          "_id": 65633,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 9,
+          "words_ar": "وَلِلْمُؤْمِنِينَ",
+          "words_root": "ا م ن",
+          "translate_indo": "dan bagi orang-orang mukmin"
+        },
+        {
+          "_id": 65634,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 10,
+          "words_ar": "وَٱلْمُؤْمِنَٰتِ",
+          "words_root": "ا م ن",
+          "translate_indo": "dan orang-orang perempuan beriman"
+        },
+        {
+          "_id": 65635,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 11,
+          "words_ar": "وَٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "dan Allah"
+        },
+        {
+          "_id": 65636,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 12,
+          "words_ar": "يَعْلَمُ",
+          "words_root": "ع ل م",
+          "translate_indo": "mengetahui"
+        },
+        {
+          "_id": 65637,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 13,
+          "words_ar": "مُتَقَلَّبَكُمْ",
+          "words_root": "ق ل ب",
+          "translate_indo": "tempat berpindahmu"
+        },
+        {
+          "_id": 65638,
+          "surah_id": 47,
+          "verse_id": 19,
+          "words_id": 14,
+          "words_ar": "وَمَثْوَىٰكُمْ",
+          "words_root": "ث و ي",
+          "translate_indo": "dan tempat tinggalmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4565,
+      "aya_number": 20,
+      "aya_text": "وَيَقُوْلُ الَّذِيْنَ اٰمَنُوْا لَوْلَا نُزِّلَتْ سُوْرَةٌ ۚفَاِذَآ اُنْزِلَتْ سُوْرَةٌ مُّحْكَمَةٌ وَّذُكِرَ فِيْهَا الْقِتَالُ ۙرَاَيْتَ الَّذِيْنَ فِيْ قُلُوْبِهِمْ مَّرَضٌ يَّنْظُرُوْنَ اِلَيْكَ نَظَرَ الْمَغْشِيِّ عَلَيْهِ مِنَ الْمَوْتِۗ فَاَوْلٰى لَهُمْۚ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Dan orang-orang yang beriman berkata, \u201CMengapa tidak ada suatu surah (tentang perintah jihad) yang diturunkan?\u201D Maka apabila ada suatu surah diturunkan yang jelas maksudnya dan di dalamnya tersebut (perintah) perang, engkau melihat orang-orang yang di dalam hatinya ada penyakit akan memandang kepadamu seperti pandangan orang yang pingsan karena takut mati. Tetapi itu lebih pantas bagi mereka.",
+      "words": [
+        {
+          "_id": 65639,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 1,
+          "words_ar": "وَيَقُولُ",
+          "words_root": "ق و ل",
+          "translate_indo": "dan berkata"
+        },
+        {
+          "_id": 65640,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65641,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 3,
+          "words_ar": "ءَامَنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65642,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 4,
+          "words_ar": "لَوْلَا",
+          "words_root": "ل و ل ا",
+          "translate_indo": "mengapa tidak"
+        },
+        {
+          "_id": 65643,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 5,
+          "words_ar": "نُزِّلَتْ",
+          "words_root": "ن ز ل",
+          "translate_indo": "diturunkan"
+        },
+        {
+          "_id": 65644,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 6,
+          "words_ar": "سُورَةٌ",
+          "words_root": "س و ر",
+          "translate_indo": "suatu surat"
+        },
+        {
+          "_id": 65645,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 7,
+          "words_ar": "فَإِذَآ",
+          "words_root": "ا ذ ا",
+          "translate_indo": "maka apabila"
+        },
+        {
+          "_id": 65646,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 8,
+          "words_ar": "أُنزِلَتْ",
+          "words_root": "ن ز ل",
+          "translate_indo": "diturunkan"
+        },
+        {
+          "_id": 65647,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 9,
+          "words_ar": "سُورَةٌ",
+          "words_root": "س و ر",
+          "translate_indo": "suatu surat"
+        },
+        {
+          "_id": 65648,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 10,
+          "words_ar": "مُّحْكَمَةٌ",
+          "words_root": "ح ك م",
+          "translate_indo": "jelas maksudnya"
+        },
+        {
+          "_id": 65649,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 11,
+          "words_ar": "وَذُكِرَ",
+          "words_root": "ذ ك ر",
+          "translate_indo": "dan disebutkan"
+        },
+        {
+          "_id": 65650,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 12,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya"
+        },
+        {
+          "_id": 65651,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 13,
+          "words_ar": "ٱلْقِتَالُ",
+          "words_root": "ق ت ل",
+          "translate_indo": "perang"
+        },
+        {
+          "_id": 65652,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 14,
+          "words_ar": "رَأَيْتَ",
+          "words_root": "ر ا ي",
+          "translate_indo": "kamu lihat"
+        },
+        {
+          "_id": 65653,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 15,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65654,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 16,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "didalam"
+        },
+        {
+          "_id": 65655,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 17,
+          "words_ar": "قُلُوبِهِم",
+          "words_root": "ق ل ب",
+          "translate_indo": "hati mereka"
+        },
+        {
+          "_id": 65656,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 18,
+          "words_ar": "مَّرَضٌ",
+          "words_root": "م ر ض",
+          "translate_indo": "penyakit"
+        },
+        {
+          "_id": 65657,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 19,
+          "words_ar": "يَنظُرُونَ",
+          "words_root": "ن ظ ر",
+          "translate_indo": "mereka memandang"
+        },
+        {
+          "_id": 65658,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 20,
+          "words_ar": "إِلَيْكَ",
+          "words_root": "ا ل ي",
+          "translate_indo": "kepadamu"
+        },
+        {
+          "_id": 65659,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 21,
+          "words_ar": "نَظَرَ",
+          "words_root": "ن ظ ر",
+          "translate_indo": "pandangan"
+        },
+        {
+          "_id": 65660,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 22,
+          "words_ar": "ٱلْمَغْشِىِّ",
+          "words_root": "غ ش ي",
+          "translate_indo": "pingsan"
+        },
+        {
+          "_id": 65661,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 23,
+          "words_ar": "عَلَيْهِ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atasnya"
+        },
+        {
+          "_id": 65662,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 24,
+          "words_ar": "مِنَ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65663,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 25,
+          "words_ar": "ٱلْمَوْتِ",
+          "words_root": "م و ت",
+          "translate_indo": "kematian"
+        },
+        {
+          "_id": 65664,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 26,
+          "words_ar": "فَأَوْلَىٰ",
+          "words_root": "و ل ي",
+          "translate_indo": "maka lebih utama"
+        },
+        {
+          "_id": 65665,
+          "surah_id": 47,
+          "verse_id": 20,
+          "words_id": 27,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4566,
+      "aya_number": 21,
+      "aya_text": "طَاعَةٌ وَّقَوْلٌ مَّعْرُوْفٌۗ فَاِذَا عَزَمَ الْاَمْرُۗ فَلَوْ صَدَقُوا اللّٰهَ لَكَانَ خَيْرًا لَّهُمْۚ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "(Yang lebih baik bagi mereka adalah) taat (kepada Allah) dan bertutur kata yang baik. Sebab apabila perintah (perang) ditetapkan (mereka tidak menyukainya). Padahal jika mereka benar-benar (beriman) kepada Allah, niscaya yang demikian itu lebih baik bagi mereka.",
+      "words": [
+        {
+          "_id": 65666,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 1,
+          "words_ar": "طَاعَةٌ",
+          "words_root": "ط و ع",
+          "translate_indo": "ketaatan"
+        },
+        {
+          "_id": 65667,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 2,
+          "words_ar": "وَقَوْلٌ",
+          "words_root": "ق و ل",
+          "translate_indo": "dan perkataan"
+        },
+        {
+          "_id": 65668,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 3,
+          "words_ar": "مَّعْرُوفٌ",
+          "words_root": "ع ر ف",
+          "translate_indo": "yang baik"
+        },
+        {
+          "_id": 65669,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 4,
+          "words_ar": "فَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "maka apabila"
+        },
+        {
+          "_id": 65670,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 5,
+          "words_ar": "عَزَمَ",
+          "words_root": "ع ز م",
+          "translate_indo": "menjadi ketetapan"
+        },
+        {
+          "_id": 65671,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 6,
+          "words_ar": "ٱلْأَمْرُ",
+          "words_root": "ا م ر",
+          "translate_indo": "perintah"
+        },
+        {
+          "_id": 65672,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 7,
+          "words_ar": "فَلَوْ",
+          "words_root": "ل و",
+          "translate_indo": "maka jika"
+        },
+        {
+          "_id": 65673,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 8,
+          "words_ar": "صَدَقُوا۟",
+          "words_root": "ص د ق",
+          "translate_indo": "mereka benar"
+        },
+        {
+          "_id": 65674,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 9,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65675,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 10,
+          "words_ar": "لَكَانَ",
+          "words_root": "ك و ن",
+          "translate_indo": "tentu adalah"
+        },
+        {
+          "_id": 65676,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 11,
+          "words_ar": "خَيْرًا",
+          "words_root": "خ ي ر",
+          "translate_indo": "lebih baik"
+        },
+        {
+          "_id": 65677,
+          "surah_id": 47,
+          "verse_id": 21,
+          "words_id": 12,
+          "words_ar": "لَّهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4567,
+      "aya_number": 22,
+      "aya_text": "فَهَلْ عَسَيْتُمْ اِنْ تَوَلَّيْتُمْ اَنْ تُفْسِدُوْا فِى الْاَرْضِ وَتُقَطِّعُوْٓا اَرْحَامَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Maka apakah sekiranya kamu berkuasa, kamu akan berbuat kerusakan di bumi dan memutuskan hubungan kekeluargaan?",
+      "words": [
+        {
+          "_id": 65678,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 1,
+          "words_ar": "فَهَلْ",
+          "words_root": "ه ل",
+          "translate_indo": "maka apakah"
+        },
+        {
+          "_id": 65679,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 2,
+          "words_ar": "عَسَيْتُمْ",
+          "words_root": "ع س ي",
+          "translate_indo": "sekiranya kamu"
+        },
+        {
+          "_id": 65680,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 3,
+          "words_ar": "إِن",
+          "words_root": "ا ن",
+          "translate_indo": "jika"
+        },
+        {
+          "_id": 65681,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 4,
+          "words_ar": "تَوَلَّيْتُمْ",
+          "words_root": "و ل ي",
+          "translate_indo": "kamu berkuasa"
+        },
+        {
+          "_id": 65682,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 5,
+          "words_ar": "أَن",
+          "words_root": "ا ن",
+          "translate_indo": "bahwa"
+        },
+        {
+          "_id": 65683,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 6,
+          "words_ar": "تُفْسِدُوا۟",
+          "words_root": "ف س د",
+          "translate_indo": "kamu berbuat kerusakan"
+        },
+        {
+          "_id": 65684,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 7,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "di muka"
+        },
+        {
+          "_id": 65685,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 8,
+          "words_ar": "ٱلْأَرْضِ",
+          "words_root": "ا ر ض",
+          "translate_indo": "bumi"
+        },
+        {
+          "_id": 65686,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 9,
+          "words_ar": "وَتُقَطِّعُوٓا۟",
+          "words_root": "ق ط ع",
+          "translate_indo": "dan kamu memutuskan"
+        },
+        {
+          "_id": 65687,
+          "surah_id": 47,
+          "verse_id": 22,
+          "words_id": 10,
+          "words_ar": "أَرْحَامَكُمْ",
+          "words_root": "ر ح م",
+          "translate_indo": "hubungan keluargamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4568,
+      "aya_number": 23,
+      "aya_text": "اُولٰۤىِٕكَ الَّذِيْنَ لَعَنَهُمُ اللّٰهُ فَاَصَمَّهُمْ وَاَعْمٰٓى اَبْصَارَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Mereka itulah orang-orang yang dikutuk Allah; lalu dibuat tuli (pendengarannya) dan dibutakan penglihatannya.",
+      "words": [
+        {
+          "_id": 65688,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 1,
+          "words_ar": "أُو۟لَٰٓئِكَ",
+          "words_root": "ا و ل ا",
+          "translate_indo": "mereka itu"
+        },
+        {
+          "_id": 65689,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65690,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 3,
+          "words_ar": "لَعَنَهُمُ",
+          "words_root": "ل ع ن",
+          "translate_indo": "mengutuk mereka"
+        },
+        {
+          "_id": 65691,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 4,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65692,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 5,
+          "words_ar": "فَأَصَمَّهُمْ",
+          "words_root": "ص م م",
+          "translate_indo": "lalu Dia tulikan mereka"
+        },
+        {
+          "_id": 65693,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 6,
+          "words_ar": "وَأَعْمَىٰٓ",
+          "words_root": "ع م ي",
+          "translate_indo": "dan membutakan"
+        },
+        {
+          "_id": 65694,
+          "surah_id": 47,
+          "verse_id": 23,
+          "words_id": 7,
+          "words_ar": "أَبْصَٰرَهُمْ",
+          "words_root": "ب ص ر",
+          "translate_indo": "mata mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4569,
+      "aya_number": 24,
+      "aya_text": "اَفَلَا يَتَدَبَّرُوْنَ الْقُرْاٰنَ اَمْ عَلٰى قُلُوْبٍ اَقْفَالُهَا ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Maka tidakkah mereka menghayati Al-Qur\u0027an ataukah hati mereka sudah terkunci?",
+      "words": [
+        {
+          "_id": 65695,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 1,
+          "words_ar": "أَفَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "apakah maka tidak"
+        },
+        {
+          "_id": 65696,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 2,
+          "words_ar": "يَتَدَبَّرُونَ",
+          "words_root": "د ب ر",
+          "translate_indo": "mereka memperhatikan"
+        },
+        {
+          "_id": 65697,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 3,
+          "words_ar": "ٱلْقُرْءَانَ",
+          "words_root": "ق ر ا",
+          "translate_indo": "Al Qur\u0027an"
+        },
+        {
+          "_id": 65698,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 4,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 65699,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 5,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 65700,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 6,
+          "words_ar": "قُلُوبٍ",
+          "words_root": "ق ل ب",
+          "translate_indo": "hati"
+        },
+        {
+          "_id": 65701,
+          "surah_id": 47,
+          "verse_id": 24,
+          "words_id": 7,
+          "words_ar": "أَقْفَالُهَآ",
+          "words_root": "ق ف ل",
+          "translate_indo": "kuncinya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4570,
+      "aya_number": 25,
+      "aya_text": "اِنَّ الَّذِيْنَ ارْتَدُّوْا عَلٰٓى اَدْبَارِهِمْ مِّنْۢ بَعْدِ مَا تَبَيَّنَ لَهُمُ الْهُدَى الشَّيْطٰنُ سَوَّلَ لَهُمْۗ وَاَمْلٰى لَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Sesungguhnya orang-orang yang berbalik (kepada kekafiran) setelah petunjuk itu jelas bagi mereka, setanlah yang merayu mereka dan memanjangkan angan-angan mereka.",
+      "words": [
+        {
+          "_id": 65702,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 65703,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65704,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 3,
+          "words_ar": "ٱرْتَدُّوا۟",
+          "words_root": "ر د د",
+          "translate_indo": "mereka kembali"
+        },
+        {
+          "_id": 65705,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 4,
+          "words_ar": "عَلَىٰٓ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 65706,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 5,
+          "words_ar": "أَدْبَٰرِهِم",
+          "words_root": "د ب ر",
+          "translate_indo": "belakang mereka"
+        },
+        {
+          "_id": 65707,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 6,
+          "words_ar": "مِّنۢ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65708,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 7,
+          "words_ar": "بَعْدِ",
+          "words_root": "ب ع د",
+          "translate_indo": "sesudah"
+        },
+        {
+          "_id": 65709,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 8,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 65710,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 9,
+          "words_ar": "تَبَيَّنَ",
+          "words_root": "ب ي ن",
+          "translate_indo": "menjadi jelas"
+        },
+        {
+          "_id": 65711,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 10,
+          "words_ar": "لَهُمُ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 65712,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 11,
+          "words_ar": "ٱلْهُدَى",
+          "words_root": "ه د ي",
+          "translate_indo": "petunjuk"
+        },
+        {
+          "_id": 65713,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 12,
+          "words_ar": "ٱلشَّيْطَٰنُ",
+          "words_root": "ش ط ن",
+          "translate_indo": "syaitan"
+        },
+        {
+          "_id": 65714,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 13,
+          "words_ar": "سَوَّلَ",
+          "words_root": "س و ل",
+          "translate_indo": "menggoda"
+        },
+        {
+          "_id": 65715,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 14,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 65716,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 15,
+          "words_ar": "وَأَمْلَىٰ",
+          "words_root": "م ل و",
+          "translate_indo": "dan memanjangkan angan-angan"
+        },
+        {
+          "_id": 65717,
+          "surah_id": 47,
+          "verse_id": 25,
+          "words_id": 16,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4571,
+      "aya_number": 26,
+      "aya_text": "ذٰلِكَ بِاَنَّهُمْ قَالُوْا لِلَّذِيْنَ كَرِهُوْا مَا نَزَّلَ اللّٰهُ سَنُطِيْعُكُمْ فِيْ بَعْضِ الْاَمْرِۚ وَاللّٰهُ يَعْلَمُ اِسْرَارَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Yang demikian itu, karena sesungguhnya mereka telah mengatakan kepada orang-orang (Yahudi) yang tidak senang kepada apa yang diturunkan Allah, \u201CKami akan mematuhi kamu dalam beberapa urusan,\u201D tetapi Allah mengetahui rahasia mereka.",
+      "words": [
+        {
+          "_id": 65718,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 1,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65719,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 2,
+          "words_ar": "بِأَنَّهُمْ",
+          "words_root": "ا ن ن",
+          "translate_indo": "karena sesungguhnya mereka"
+        },
+        {
+          "_id": 65720,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 3,
+          "words_ar": "قَالُوا۟",
+          "words_root": "ق و ل",
+          "translate_indo": "mereka berkata"
+        },
+        {
+          "_id": 65721,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 4,
+          "words_ar": "لِلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "kepada orang-orang"
+        },
+        {
+          "_id": 65722,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 5,
+          "words_ar": "كَرِهُوا۟",
+          "words_root": "ك ر ه",
+          "translate_indo": "mereka benci"
+        },
+        {
+          "_id": 65723,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 6,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa-apa"
+        },
+        {
+          "_id": 65724,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 7,
+          "words_ar": "نَزَّلَ",
+          "words_root": "ن ز ل",
+          "translate_indo": "yang menurunkan"
+        },
+        {
+          "_id": 65725,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 8,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65726,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 9,
+          "words_ar": "سَنُطِيعُكُمْ",
+          "words_root": "ط و ع",
+          "translate_indo": "kami akan mematuhi kamu"
+        },
+        {
+          "_id": 65727,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 10,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 65728,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 11,
+          "words_ar": "بَعْضِ",
+          "words_root": "ب ع ض",
+          "translate_indo": "sebagian"
+        },
+        {
+          "_id": 65729,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 12,
+          "words_ar": "ٱلْأَمْرِ",
+          "words_root": "ا م ر",
+          "translate_indo": "urusan/perkara"
+        },
+        {
+          "_id": 65730,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 13,
+          "words_ar": "وَٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "dan Allah"
+        },
+        {
+          "_id": 65731,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 14,
+          "words_ar": "يَعْلَمُ",
+          "words_root": "ع ل م",
+          "translate_indo": "mengetahui"
+        },
+        {
+          "_id": 65732,
+          "surah_id": 47,
+          "verse_id": 26,
+          "words_id": 15,
+          "words_ar": "إِسْرَارَهُمْ",
+          "words_root": "س ر ر",
+          "translate_indo": "rahasia mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4572,
+      "aya_number": 27,
+      "aya_text": "فَكَيْفَ اِذَا تَوَفَّتْهُمُ الْمَلٰۤىِٕكَةُ يَضْرِبُوْنَ وُجُوْهَهُمْ وَاَدْبَارَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Maka bagaimana (nasib mereka) apabila malaikat (maut) mencabut nyawa mereka, memukul wajah dan punggung mereka?",
+      "words": [
+        {
+          "_id": 65733,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 1,
+          "words_ar": "فَكَيْفَ",
+          "words_root": "ك ي ف",
+          "translate_indo": "maka bagaimana"
+        },
+        {
+          "_id": 65734,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 2,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 65735,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 3,
+          "words_ar": "تَوَفَّتْهُمُ",
+          "words_root": "و ف ي",
+          "translate_indo": "mewafatkan mereka"
+        },
+        {
+          "_id": 65736,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 4,
+          "words_ar": "ٱلْمَلَٰٓئِكَةُ",
+          "words_root": "م ل ك",
+          "translate_indo": "malaikat"
+        },
+        {
+          "_id": 65737,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 5,
+          "words_ar": "يَضْرِبُونَ",
+          "words_root": "ض ر ب",
+          "translate_indo": "mereka memukul"
+        },
+        {
+          "_id": 65738,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 6,
+          "words_ar": "وُجُوهَهُمْ",
+          "words_root": "و ج ه",
+          "translate_indo": "muka mereka"
+        },
+        {
+          "_id": 65739,
+          "surah_id": 47,
+          "verse_id": 27,
+          "words_id": 7,
+          "words_ar": "وَأَدْبَٰرَهُمْ",
+          "words_root": "د ب ر",
+          "translate_indo": "dan punggung mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4573,
+      "aya_number": 28,
+      "aya_text": "ذٰلِكَ بِاَنَّهُمُ اتَّبَعُوْا مَآ اَسْخَطَ اللّٰهَ وَكَرِهُوْا رِضْوَانَهٗ فَاَحْبَطَ اَعْمَالَهُمْ \u08D6 ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Yang demikian itu, karena sesungguhnya mereka mengikuti apa yang menimbulkan kemurkaan Allah dan membenci (apa yang menimbulkan) keridaan-Nya; sebab itu Allah menghapus segala amal mereka.",
+      "words": [
+        {
+          "_id": 65740,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 1,
+          "words_ar": "ذَٰلِكَ",
+          "words_root": "ذ ل ك",
+          "translate_indo": "demikian itu"
+        },
+        {
+          "_id": 65741,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 2,
+          "words_ar": "بِأَنَّهُمُ",
+          "words_root": "ا ن ن",
+          "translate_indo": "karena sesungguhnya mereka"
+        },
+        {
+          "_id": 65742,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 3,
+          "words_ar": "ٱتَّبَعُوا۟",
+          "words_root": "ت ب ع",
+          "translate_indo": "mereka mengikuti"
+        },
+        {
+          "_id": 65743,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 4,
+          "words_ar": "مَآ",
+          "words_root": "م ا",
+          "translate_indo": "apa-apa"
+        },
+        {
+          "_id": 65744,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 5,
+          "words_ar": "أَسْخَطَ",
+          "words_root": "س خ ط",
+          "translate_indo": "yang menjadikan kemurkaan"
+        },
+        {
+          "_id": 65745,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 6,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65746,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 7,
+          "words_ar": "وَكَرِهُوا۟",
+          "words_root": "ك ر ه",
+          "translate_indo": "dan mereka benci"
+        },
+        {
+          "_id": 65747,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 8,
+          "words_ar": "رِضْوَٰنَهُۥ",
+          "words_root": "ر ض و",
+          "translate_indo": "keridaan-Nya"
+        },
+        {
+          "_id": 65748,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 9,
+          "words_ar": "فَأَحْبَطَ",
+          "words_root": "ح ب ط",
+          "translate_indo": "maka (Allah) menghapus"
+        },
+        {
+          "_id": 65749,
+          "surah_id": 47,
+          "verse_id": 28,
+          "words_id": 10,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4574,
+      "aya_number": 29,
+      "aya_text": "اَمْ حَسِبَ الَّذِيْنَ فِيْ قُلُوْبِهِمْ مَّرَضٌ اَنْ لَّنْ يُّخْرِجَ اللّٰهُ اَضْغَانَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 509,
+      "translation_aya_text": "Atau apakah orang-orang yang dalam hatinya ada penyakit mengira bahwa Allah tidak akan menampakkan kedengkian mereka?",
+      "words": [
+        {
+          "_id": 65750,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 1,
+          "words_ar": "أَمْ",
+          "words_root": "ا م",
+          "translate_indo": "atau"
+        },
+        {
+          "_id": 65751,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 2,
+          "words_ar": "حَسِبَ",
+          "words_root": "ح س ب",
+          "translate_indo": "mengira"
+        },
+        {
+          "_id": 65752,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 3,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65753,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 4,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 65754,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 5,
+          "words_ar": "قُلُوبِهِم",
+          "words_root": "ق ل ب",
+          "translate_indo": "hati mereka"
+        },
+        {
+          "_id": 65755,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 6,
+          "words_ar": "مَّرَضٌ",
+          "words_root": "م ر ض",
+          "translate_indo": "penyakit"
+        },
+        {
+          "_id": 65756,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 7,
+          "words_ar": "أَن",
+          "words_root": "ا ن",
+          "translate_indo": "bahwa"
+        },
+        {
+          "_id": 65757,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 8,
+          "words_ar": "لَّن",
+          "words_root": "ل ن",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 65758,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 9,
+          "words_ar": "يُخْرِجَ",
+          "words_root": "خ ر ج",
+          "translate_indo": "mengeluarkan"
+        },
+        {
+          "_id": 65759,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 10,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65760,
+          "surah_id": 47,
+          "verse_id": 29,
+          "words_id": 11,
+          "words_ar": "أَضْغَٰنَهُمْ",
+          "words_root": "ض غ ن",
+          "translate_indo": "kedengkian mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4575,
+      "aya_number": 30,
+      "aya_text": "وَلَوْ نَشَاۤءُ لَاَرَيْنٰكَهُمْ فَلَعَرَفْتَهُمْ بِسِيْمٰهُمْ ۗوَلَتَعْرِفَنَّهُمْ فِيْ لَحْنِ الْقَوْلِۗ وَاللّٰهُ يَعْلَمُ اَعْمَالَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Dan sekiranya Kami menghendaki, niscaya Kami perlihatkan mereka kepadamu (Muhammad) sehingga engkau benar-benar dapat mengenal mereka dengan tanda-tandanya. Dan engkau benar-benar akan mengenal mereka dari nada bicaranya, dan Allah mengetahui segala amal perbuatan kamu.",
+      "words": [
+        {
+          "_id": 65761,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 1,
+          "words_ar": "وَلَوْ",
+          "words_root": "ل و",
+          "translate_indo": "dan walaupun"
+        },
+        {
+          "_id": 65762,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 2,
+          "words_ar": "نَشَآءُ",
+          "words_root": "ش ي ا",
+          "translate_indo": "Kami menghendaki"
+        },
+        {
+          "_id": 65763,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 3,
+          "words_ar": "لَأَرَيْنَٰكَهُمْ",
+          "words_root": "ر ا ي",
+          "translate_indo": "sungguh Kami perlihatkan mereka kepadamu"
+        },
+        {
+          "_id": 65764,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 4,
+          "words_ar": "فَلَعَرَفْتَهُم",
+          "words_root": "ع ر ف",
+          "translate_indo": "maka sungguh kamu mengenal mereka"
+        },
+        {
+          "_id": 65765,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 5,
+          "words_ar": "بِسِيمَٰهُمْ",
+          "words_root": "س و م",
+          "translate_indo": "dengan tanda-tanda mereka"
+        },
+        {
+          "_id": 65766,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 6,
+          "words_ar": "وَلَتَعْرِفَنَّهُمْ",
+          "words_root": "ع ر ف",
+          "translate_indo": "dan sungguh kamu mengenal mereka"
+        },
+        {
+          "_id": 65767,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 7,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 65768,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 8,
+          "words_ar": "لَحْنِ",
+          "words_root": "ل ح ن",
+          "translate_indo": "lagu/tata bahasa"
+        },
+        {
+          "_id": 65769,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 9,
+          "words_ar": "ٱلْقَوْلِ",
+          "words_root": "ق و ل",
+          "translate_indo": "perkataan"
+        },
+        {
+          "_id": 65770,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 10,
+          "words_ar": "وَٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "dan Allah"
+        },
+        {
+          "_id": 65771,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 11,
+          "words_ar": "يَعْلَمُ",
+          "words_root": "ع ل م",
+          "translate_indo": "mengetahui"
+        },
+        {
+          "_id": 65772,
+          "surah_id": 47,
+          "verse_id": 30,
+          "words_id": 12,
+          "words_ar": "أَعْمَٰلَكُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "perbuatan/amalan kamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4576,
+      "aya_number": 31,
+      "aya_text": "وَلَنَبْلُوَنَّكُمْ حَتّٰى نَعْلَمَ الْمُجٰهِدِيْنَ مِنْكُمْ وَالصّٰبِرِيْنَۙ وَنَبْلُوَا۟ اَخْبَارَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Dan sungguh, Kami benar-benar akan menguji kamu sehingga Kami mengetahui orang-orang yang benar-benar berjihad dan bersabar di antara kamu; dan akan Kami uji perihal kamu.",
+      "words": [
+        {
+          "_id": 65773,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 1,
+          "words_ar": "وَلَنَبْلُوَنَّكُمْ",
+          "words_root": "ب ل و",
+          "translate_indo": "dan sungguh Kami akan menguji kamu"
+        },
+        {
+          "_id": 65774,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 2,
+          "words_ar": "حَتَّىٰ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "hingga"
+        },
+        {
+          "_id": 65775,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 3,
+          "words_ar": "نَعْلَمَ",
+          "words_root": "ع ل م",
+          "translate_indo": "Kami mengetahui"
+        },
+        {
+          "_id": 65776,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 4,
+          "words_ar": "ٱلْمُجَٰهِدِينَ",
+          "words_root": "ج ه د",
+          "translate_indo": "orang-orang yang berjihad/berjuang"
+        },
+        {
+          "_id": 65777,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 5,
+          "words_ar": "مِنكُمْ",
+          "words_root": "م ن",
+          "translate_indo": "diantara kamu"
+        },
+        {
+          "_id": 65778,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 6,
+          "words_ar": "وَٱلصَّٰبِرِينَ",
+          "words_root": "ص ب ر",
+          "translate_indo": "dan orang-orang yang sabar"
+        },
+        {
+          "_id": 65779,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 7,
+          "words_ar": "وَنَبْلُوَا۟",
+          "words_root": "ب ل و",
+          "translate_indo": "dan Kami akan menguji"
+        },
+        {
+          "_id": 65780,
+          "surah_id": 47,
+          "verse_id": 31,
+          "words_id": 8,
+          "words_ar": "أَخْبَارَكُمْ",
+          "words_root": "خ ب ر",
+          "translate_indo": "beritahu/hal ihwalmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4577,
+      "aya_number": 32,
+      "aya_text": "اِنَّ الَّذِيْنَ كَفَرُوْا وَصَدُّوْا عَنْ سَبِيْلِ اللّٰهِ وَشَاۤقُّوا الرَّسُوْلَ مِنْۢ بَعْدِ مَا تَبَيَّنَ لَهُمُ الْهُدٰى لَنْ يَّضُرُّوا اللّٰهَ شَيْـًٔاۗ وَسَيُحْبِطُ اَعْمَالَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Sesungguhnya orang-orang yang kafir dan menghalang-halangi (orang lain) dari jalan Allah serta memusuhi rasul setelah ada petunjuk yang jelas bagi mereka, mereka tidak akan dapat memberi mudarat (bahaya) kepada Allah sedikit pun. Dan kelak Allah menghapus segala amal mereka.",
+      "words": [
+        {
+          "_id": 65781,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 65782,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65783,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 3,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "(mereka) kafir"
+        },
+        {
+          "_id": 65784,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 4,
+          "words_ar": "وَصَدُّوا۟",
+          "words_root": "ص د د",
+          "translate_indo": "dan mereka menghalangi"
+        },
+        {
+          "_id": 65785,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 5,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65786,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 6,
+          "words_ar": "سَبِيلِ",
+          "words_root": "س ب ل",
+          "translate_indo": "jalan"
+        },
+        {
+          "_id": 65787,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 7,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65788,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 8,
+          "words_ar": "وَشَآقُّوا۟",
+          "words_root": "ش ق ق",
+          "translate_indo": "dan mereka menentang"
+        },
+        {
+          "_id": 65789,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 9,
+          "words_ar": "ٱلرَّسُولَ",
+          "words_root": "ر س ل",
+          "translate_indo": "rasul"
+        },
+        {
+          "_id": 65790,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 10,
+          "words_ar": "مِنۢ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65791,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 11,
+          "words_ar": "بَعْدِ",
+          "words_root": "ب ع د",
+          "translate_indo": "sesudah"
+        },
+        {
+          "_id": 65792,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 12,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa-apa"
+        },
+        {
+          "_id": 65793,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 13,
+          "words_ar": "تَبَيَّنَ",
+          "words_root": "ب ي ن",
+          "translate_indo": "menjadi jelas"
+        },
+        {
+          "_id": 65794,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 14,
+          "words_ar": "لَهُمُ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        },
+        {
+          "_id": 65795,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 15,
+          "words_ar": "ٱلْهُدَىٰ",
+          "words_root": "ه د ي",
+          "translate_indo": "petunjuk"
+        },
+        {
+          "_id": 65796,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 16,
+          "words_ar": "لَن",
+          "words_root": "ل ن",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 65797,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 17,
+          "words_ar": "يَضُرُّوا۟",
+          "words_root": "ض ر ر",
+          "translate_indo": "mereka dapat memberi mudarat"
+        },
+        {
+          "_id": 65798,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 18,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65799,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 19,
+          "words_ar": "شَيْـًٔا",
+          "words_root": "ش ي ا",
+          "translate_indo": "sesuatu"
+        },
+        {
+          "_id": 65800,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 20,
+          "words_ar": "وَسَيُحْبِطُ",
+          "words_root": "ح ب ط",
+          "translate_indo": "dan (Allah) akan menghapuskan"
+        },
+        {
+          "_id": 65801,
+          "surah_id": 47,
+          "verse_id": 32,
+          "words_id": 21,
+          "words_ar": "أَعْمَٰلَهُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4578,
+      "aya_number": 33,
+      "aya_text": "۞ يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اَطِيْعُوا اللّٰهَ وَاَطِيْعُوا الرَّسُوْلَ وَلَا تُبْطِلُوْٓا اَعْمَالَكُمْ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Wahai orang-orang yang beriman! Taatlah kepada Allah dan taatlah kepada Rasul dan janganlah kamu merusakkan segala amalmu.",
+      "words": [
+        {
+          "_id": 65802,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 1,
+          "words_ar": "يَٰٓأَيُّهَا",
+          "words_root": "",
+          "translate_indo": "wahai"
+        },
+        {
+          "_id": 65803,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65804,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 3,
+          "words_ar": "ءَامَنُوٓا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "beriman"
+        },
+        {
+          "_id": 65805,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 4,
+          "words_ar": "أَطِيعُوا۟",
+          "words_root": "ط و ع",
+          "translate_indo": "taatlah kamu"
+        },
+        {
+          "_id": 65806,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 5,
+          "words_ar": "ٱللَّهَ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65807,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 6,
+          "words_ar": "وَأَطِيعُوا۟",
+          "words_root": "ط و ع",
+          "translate_indo": "dan taatlah"
+        },
+        {
+          "_id": 65808,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 7,
+          "words_ar": "ٱلرَّسُولَ",
+          "words_root": "ر س ل",
+          "translate_indo": "rasul"
+        },
+        {
+          "_id": 65809,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 8,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 65810,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 9,
+          "words_ar": "تُبْطِلُوٓا۟",
+          "words_root": "ب ط ل",
+          "translate_indo": "kamu merusakkan"
+        },
+        {
+          "_id": 65811,
+          "surah_id": 47,
+          "verse_id": 33,
+          "words_id": 10,
+          "words_ar": "أَعْمَٰلَكُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatan kamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4579,
+      "aya_number": 34,
+      "aya_text": "اِنَّ الَّذِيْنَ كَفَرُوْا وَصَدُّوْا عَنْ سَبِيْلِ اللّٰهِ ثُمَّ مَاتُوْا وَهُمْ كُفَّارٌ فَلَنْ يَّغْفِرَ اللّٰهُ لَهُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Sesungguhnya orang-orang yang kafir dan menghalang-halangi (orang lain) dari jalan Allah kemudian mereka mati dalam keadaan kafir, maka Allah tidak akan mengampuni mereka.",
+      "words": [
+        {
+          "_id": 65812,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 65813,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 2,
+          "words_ar": "ٱلَّذِينَ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 65814,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 3,
+          "words_ar": "كَفَرُوا۟",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir"
+        },
+        {
+          "_id": 65815,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 4,
+          "words_ar": "وَصَدُّوا۟",
+          "words_root": "ص د د",
+          "translate_indo": "dan mereka menghalangi"
+        },
+        {
+          "_id": 65816,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 5,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65817,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 6,
+          "words_ar": "سَبِيلِ",
+          "words_root": "س ب ل",
+          "translate_indo": "jalan"
+        },
+        {
+          "_id": 65818,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 7,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65819,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 8,
+          "words_ar": "ثُمَّ",
+          "words_root": "ث م م",
+          "translate_indo": "kemudian"
+        },
+        {
+          "_id": 65820,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 9,
+          "words_ar": "مَاتُوا۟",
+          "words_root": "م و ت",
+          "translate_indo": "mati"
+        },
+        {
+          "_id": 65821,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 10,
+          "words_ar": "وَهُمْ",
+          "words_root": "ه م",
+          "translate_indo": "dan mereka"
+        },
+        {
+          "_id": 65822,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 11,
+          "words_ar": "كُفَّارٌ",
+          "words_root": "ك ف ر",
+          "translate_indo": "kafir/membangkang"
+        },
+        {
+          "_id": 65823,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 12,
+          "words_ar": "فَلَن",
+          "words_root": "ل ن",
+          "translate_indo": "maka tidak"
+        },
+        {
+          "_id": 65824,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 13,
+          "words_ar": "يَغْفِرَ",
+          "words_root": "غ ف ر",
+          "translate_indo": "mengampuni"
+        },
+        {
+          "_id": 65825,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 14,
+          "words_ar": "ٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65826,
+          "surah_id": 47,
+          "verse_id": 34,
+          "words_id": 15,
+          "words_ar": "لَهُمْ",
+          "words_root": "ل",
+          "translate_indo": "bagi mereka"
+        }
+      ]
+    },
+    {
+      "aya_id": 4580,
+      "aya_number": 35,
+      "aya_text": "فَلَا تَهِنُوْا وَتَدْعُوْٓا اِلَى السَّلْمِۖ وَاَنْتُمُ الْاَعْلَوْنَۗ وَاللّٰهُ مَعَكُمْ وَلَنْ يَّتِرَكُمْ اَعْمَالَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Maka janganlah kamu lemah dan mengajak damai karena kamulah yang lebih unggul dan Allah (pun) beserta kamu dan Dia tidak akan mengurangi segala amalmu.",
+      "words": [
+        {
+          "_id": 65827,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 1,
+          "words_ar": "فَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "maka janganlah"
+        },
+        {
+          "_id": 65828,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 2,
+          "words_ar": "تَهِنُوا۟",
+          "words_root": "و ه ن",
+          "translate_indo": "kamu lemah"
+        },
+        {
+          "_id": 65829,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 3,
+          "words_ar": "وَتَدْعُوٓا۟",
+          "words_root": "د ع و",
+          "translate_indo": "dan kamu menyeru/minta"
+        },
+        {
+          "_id": 65830,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 4,
+          "words_ar": "إِلَى",
+          "words_root": "ا ل ي",
+          "translate_indo": "kepada"
+        },
+        {
+          "_id": 65831,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 5,
+          "words_ar": "ٱلسَّلْمِ",
+          "words_root": "س ل م",
+          "translate_indo": "damai"
+        },
+        {
+          "_id": 65832,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 6,
+          "words_ar": "وَأَنتُمُ",
+          "words_root": "ا ن ت م",
+          "translate_indo": "dan kamu"
+        },
+        {
+          "_id": 65833,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 7,
+          "words_ar": "ٱلْأَعْلَوْنَ",
+          "words_root": "ع ل و",
+          "translate_indo": "yang diatas"
+        },
+        {
+          "_id": 65834,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 8,
+          "words_ar": "وَٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "dan Allah"
+        },
+        {
+          "_id": 65835,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 9,
+          "words_ar": "مَعَكُمْ",
+          "words_root": "م ع",
+          "translate_indo": "beserta kamu"
+        },
+        {
+          "_id": 65836,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 10,
+          "words_ar": "وَلَن",
+          "words_root": "ل ن",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 65837,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 11,
+          "words_ar": "يَتِرَكُمْ",
+          "words_root": "و ت ر",
+          "translate_indo": "akan mengurangi kamu"
+        },
+        {
+          "_id": 65838,
+          "surah_id": 47,
+          "verse_id": 35,
+          "words_id": 12,
+          "words_ar": "أَعْمَٰلَكُمْ",
+          "words_root": "ع م ل",
+          "translate_indo": "amal perbuatanmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4581,
+      "aya_number": 36,
+      "aya_text": "اِنَّمَا الْحَيٰوةُ الدُّنْيَا لَعِبٌ وَّلَهْوٌ ۗوَاِنْ تُؤْمِنُوْا وَتَتَّقُوْا يُؤْتِكُمْ اُجُوْرَكُمْ وَلَا يَسْـَٔلْكُمْ اَمْوَالَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Sesungguhnya kehidupan dunia itu hanyalah permainan dan senda gurau. Jika kamu beriman serta bertakwa, Allah akan memberikan pahala kepadamu dan Dia tidak akan meminta hartamu.",
+      "words": [
+        {
+          "_id": 65839,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 1,
+          "words_ar": "إِنَّمَا",
+          "words_root": "ا ن ن م",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 65840,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 2,
+          "words_ar": "ٱلْحَيَوٰةُ",
+          "words_root": "ح ي ي",
+          "translate_indo": "kehidupan"
+        },
+        {
+          "_id": 65841,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 3,
+          "words_ar": "ٱلدُّنْيَا",
+          "words_root": "د ن و",
+          "translate_indo": "dunia"
+        },
+        {
+          "_id": 65842,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 4,
+          "words_ar": "لَعِبٌ",
+          "words_root": "ل ع ب",
+          "translate_indo": "permainan"
+        },
+        {
+          "_id": 65843,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 5,
+          "words_ar": "وَلَهْوٌ",
+          "words_root": "ل ه و",
+          "translate_indo": "dan senda gurau"
+        },
+        {
+          "_id": 65844,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 6,
+          "words_ar": "وَإِن",
+          "words_root": "ا ن",
+          "translate_indo": "dan jika"
+        },
+        {
+          "_id": 65845,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 7,
+          "words_ar": "تُؤْمِنُوا۟",
+          "words_root": "ا م ن",
+          "translate_indo": "kamu beriman"
+        },
+        {
+          "_id": 65846,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 8,
+          "words_ar": "وَتَتَّقُوا۟",
+          "words_root": "و ق ي",
+          "translate_indo": "dan bertaqwa"
+        },
+        {
+          "_id": 65847,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 9,
+          "words_ar": "يُؤْتِكُمْ",
+          "words_root": "ا ت ي",
+          "translate_indo": "Dia akan memberi padamu"
+        },
+        {
+          "_id": 65848,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 10,
+          "words_ar": "أُجُورَكُمْ",
+          "words_root": "ا ج ر",
+          "translate_indo": "pahalamu"
+        },
+        {
+          "_id": 65849,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 11,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 65850,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 12,
+          "words_ar": "يَسْـَٔلْكُمْ",
+          "words_root": "س ا ل",
+          "translate_indo": "meminta kepadamu"
+        },
+        {
+          "_id": 65851,
+          "surah_id": 47,
+          "verse_id": 36,
+          "words_id": 13,
+          "words_ar": "أَمْوَٰلَكُمْ",
+          "words_root": "م و ل",
+          "translate_indo": "harta-harta kamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4582,
+      "aya_number": 37,
+      "aya_text": "اِنْ يَّسْـَٔلْكُمُوْهَا فَيُحْفِكُمْ تَبْخَلُوْا وَيُخْرِجْ اَضْغَانَكُمْ ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Sekiranya Dia meminta harta kepadamu lalu mendesak kamu (agar memberikan semuanya) niscaya kamu akan kikir dan Dia akan menampakkan kedengkianmu.",
+      "words": [
+        {
+          "_id": 65852,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 1,
+          "words_ar": "إِن",
+          "words_root": "ا ن",
+          "translate_indo": "jika"
+        },
+        {
+          "_id": 65853,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 2,
+          "words_ar": "يَسْـَٔلْكُمُوهَا",
+          "words_root": "س ا ل",
+          "translate_indo": "Dia meminta kepadamu"
+        },
+        {
+          "_id": 65854,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 3,
+          "words_ar": "فَيُحْفِكُمْ",
+          "words_root": "ح ف ي",
+          "translate_indo": "lalu Dia mendesakmu"
+        },
+        {
+          "_id": 65855,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 4,
+          "words_ar": "تَبْخَلُوا۟",
+          "words_root": "ب خ ل",
+          "translate_indo": "kamu akan kikir"
+        },
+        {
+          "_id": 65856,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 5,
+          "words_ar": "وَيُخْرِجْ",
+          "words_root": "خ ر ج",
+          "translate_indo": "dan Dia mengeluarkan/menampakkan"
+        },
+        {
+          "_id": 65857,
+          "surah_id": 47,
+          "verse_id": 37,
+          "words_id": 6,
+          "words_ar": "أَضْغَٰنَكُمْ",
+          "words_root": "ض غ ن",
+          "translate_indo": "kedengkianmu/kebencianmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4583,
+      "aya_number": 38,
+      "aya_text": "هٰٓاَنْتُمْ هٰٓؤُلَاۤءِ تُدْعَوْنَ لِتُنْفِقُوْا فِيْ سَبِيْلِ اللّٰهِۚ فَمِنْكُمْ مَّنْ يَّبْخَلُ ۚوَمَنْ يَّبْخَلْ فَاِنَّمَا يَبْخَلُ عَنْ نَّفْسِهٖ ۗوَاللّٰهُ الْغَنِيُّ وَاَنْتُمُ الْفُقَرَاۤءُ ۗ وَاِنْ تَتَوَلَّوْا يَسْتَبْدِلْ قَوْمًا غَيْرَكُمْۙ ثُمَّ لَا يَكُوْنُوْٓا اَمْثَالَكُمْ \u08D6 ",
+      "sura_id": 47,
+      "juz_id": 26,
+      "page_number": 510,
+      "translation_aya_text": "Ingatlah, kamu adalah orang-orang yang diajak untuk menginfakkan (hartamu) di jalan Allah. Lalu di antara kamu ada orang yang kikir, dan barangsiapa kikir maka sesungguhnya dia kikir terhadap dirinya sendiri. Dan Allah-lah Yang Mahakaya dan kamulah yang membutuhkan (karunia-Nya). Dan jika kamu berpaling (dari jalan yang benar) Dia akan menggantikan (kamu) dengan kaum yang lain, dan mereka tidak akan (durhaka) seperti kamu (ini).",
+      "words": [
+        {
+          "_id": 65858,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 1,
+          "words_ar": "هَٰٓأَنتُمْ",
+          "words_root": "ا ن ت م",
+          "translate_indo": "ingatlah kamu"
+        },
+        {
+          "_id": 65859,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 2,
+          "words_ar": "هَٰٓؤُلَآءِ",
+          "words_root": "ا و ل ا",
+          "translate_indo": "mereka/orang-orang ini"
+        },
+        {
+          "_id": 65860,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 3,
+          "words_ar": "تُدْعَوْنَ",
+          "words_root": "د ع و",
+          "translate_indo": "kamu diseru/diajak"
+        },
+        {
+          "_id": 65861,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 4,
+          "words_ar": "لِتُنفِقُوا۟",
+          "words_root": "ن ف ق",
+          "translate_indo": "untuk/agar kamu menafkahkan"
+        },
+        {
+          "_id": 65862,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 5,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 65863,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 6,
+          "words_ar": "سَبِيلِ",
+          "words_root": "س ب ل",
+          "translate_indo": "jalan"
+        },
+        {
+          "_id": 65864,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 7,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 65865,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 8,
+          "words_ar": "فَمِنكُم",
+          "words_root": "م ن",
+          "translate_indo": "maka diantara kamu"
+        },
+        {
+          "_id": 65866,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 9,
+          "words_ar": "مَّن",
+          "words_root": "م ن",
+          "translate_indo": "orang-orang"
+        },
+        {
+          "_id": 65867,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 10,
+          "words_ar": "يَبْخَلُ",
+          "words_root": "ب خ ل",
+          "translate_indo": "ia kirik"
+        },
+        {
+          "_id": 65868,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 11,
+          "words_ar": "وَمَن",
+          "words_root": "م ن",
+          "translate_indo": "dan orang-orang"
+        },
+        {
+          "_id": 65869,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 12,
+          "words_ar": "يَبْخَلْ",
+          "words_root": "ب خ ل",
+          "translate_indo": "ia kirik"
+        },
+        {
+          "_id": 65870,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 13,
+          "words_ar": "فَإِنَّمَا",
+          "words_root": "ا ن ن م",
+          "translate_indo": "maka sesungguhnya hanyalah"
+        },
+        {
+          "_id": 65871,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 14,
+          "words_ar": "يَبْخَلُ",
+          "words_root": "ب خ ل",
+          "translate_indo": "ia kikir"
+        },
+        {
+          "_id": 65872,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 15,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 65873,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 16,
+          "words_ar": "نَّفْسِهِۦ",
+          "words_root": "ن ف س",
+          "translate_indo": "dirinya sendiri"
+        },
+        {
+          "_id": 65874,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 17,
+          "words_ar": "وَٱللَّهُ",
+          "words_root": "ا ل ه",
+          "translate_indo": "dan Allah"
+        },
+        {
+          "_id": 65875,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 18,
+          "words_ar": "ٱلْغَنِىُّ",
+          "words_root": "غ ن ي",
+          "translate_indo": "Maha Kaya"
+        },
+        {
+          "_id": 65876,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 19,
+          "words_ar": "وَأَنتُمُ",
+          "words_root": "ا ن ت م",
+          "translate_indo": "dan kamu"
+        },
+        {
+          "_id": 65877,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 20,
+          "words_ar": "ٱلْفُقَرَآءُ",
+          "words_root": "ف ق ر",
+          "translate_indo": "fakir/berkeperluan"
+        },
+        {
+          "_id": 65878,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 21,
+          "words_ar": "وَإِن",
+          "words_root": "ا ن",
+          "translate_indo": "dan jika"
+        },
+        {
+          "_id": 65879,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 22,
+          "words_ar": "تَتَوَلَّوْا۟",
+          "words_root": "و ل ي",
+          "translate_indo": "kamu berpaling"
+        },
+        {
+          "_id": 65880,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 23,
+          "words_ar": "يَسْتَبْدِلْ",
+          "words_root": "ب د ل",
+          "translate_indo": "Dia mengganti"
+        },
+        {
+          "_id": 65881,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 24,
+          "words_ar": "قَوْمًا",
+          "words_root": "ق و م",
+          "translate_indo": "kaum"
+        },
+        {
+          "_id": 65882,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 25,
+          "words_ar": "غَيْرَكُمْ",
+          "words_root": "غ ي ر",
+          "translate_indo": "selain kamu"
+        },
+        {
+          "_id": 65883,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 26,
+          "words_ar": "ثُمَّ",
+          "words_root": "ث م م",
+          "translate_indo": "kemudian"
+        },
+        {
+          "_id": 65884,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 27,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 65885,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 28,
+          "words_ar": "يَكُونُوٓا۟",
+          "words_root": "ك و ن",
+          "translate_indo": "adalah mereka"
+        },
+        {
+          "_id": 65886,
+          "surah_id": 47,
+          "verse_id": 38,
+          "words_id": 29,
+          "words_ar": "أَمْثَٰلَكُم",
+          "words_root": "م ث ل",
+          "translate_indo": "seperti kamu"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "data": [
+    {
+      "aya_id": 6091,
+      "aya_number": 1,
+      "aya_text": "اَلَمْ نَشْرَحْ لَكَ صَدْرَكَۙ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "Bukankah Kami telah melapangkan dadamu (Muhammad)?",
+      "words": [
+        {
+          "_id": 76787,
+          "surah_id": 94,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "أَلَمْ",
+          "words_root": "ل م",
+          "translate_indo": "apakah tidak/bukankah"
+        },
+        {
+          "_id": 76788,
+          "surah_id": 94,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "نَشْرَحْ",
+          "words_root": "ش ر ح",
+          "translate_indo": "Kami melapangkan"
+        },
+        {
+          "_id": 76789,
+          "surah_id": 94,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "لَكَ",
+          "words_root": "ل",
+          "translate_indo": "bagimu"
+        },
+        {
+          "_id": 76790,
+          "surah_id": 94,
+          "verse_id": 1,
+          "words_id": 4,
+          "words_ar": "صَدْرَكَ",
+          "words_root": "ص د ر",
+          "translate_indo": "dadamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6092,
+      "aya_number": 2,
+      "aya_text": "وَوَضَعْنَا عَنْكَ وِزْرَكَۙ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "dan Kami pun telah menurunkan bebanmu darimu,",
+      "words": [
+        {
+          "_id": 76791,
+          "surah_id": 94,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "وَوَضَعْنَا",
+          "words_root": "و ض ع",
+          "translate_indo": "dan Kami letakkan/turunkan"
+        },
+        {
+          "_id": 76792,
+          "surah_id": 94,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "عَنكَ",
+          "words_root": "ع ن",
+          "translate_indo": "dari kamu"
+        },
+        {
+          "_id": 76793,
+          "surah_id": 94,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "وِزْرَكَ",
+          "words_root": "و ز ر",
+          "translate_indo": "bebanmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6093,
+      "aya_number": 3,
+      "aya_text": "الَّذِيْٓ اَنْقَضَ ظَهْرَكَۙ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "yang memberatkan punggungmu, ",
+      "words": [
+        {
+          "_id": 76794,
+          "surah_id": 94,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِىٓ",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 76795,
+          "surah_id": 94,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "أَنقَضَ",
+          "words_root": "ن ق ض",
+          "translate_indo": "memberatkan"
+        },
+        {
+          "_id": 76796,
+          "surah_id": 94,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "ظَهْرَكَ",
+          "words_root": "ظ ه ر",
+          "translate_indo": "punggungmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6094,
+      "aya_number": 4,
+      "aya_text": "وَرَفَعْنَا لَكَ ذِكْرَكَۗ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "dan Kami tinggikan sebutan (nama)mu bagimu.",
+      "words": [
+        {
+          "_id": 76797,
+          "surah_id": 94,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "وَرَفَعْنَا",
+          "words_root": "ر ف ع",
+          "translate_indo": "dan Kami tinggikan"
+        },
+        {
+          "_id": 76798,
+          "surah_id": 94,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "لَكَ",
+          "words_root": "ل",
+          "translate_indo": "bagimu"
+        },
+        {
+          "_id": 76799,
+          "surah_id": 94,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "ذِكْرَكَ",
+          "words_root": "ذ ك ر",
+          "translate_indo": "sebutanmu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6095,
+      "aya_number": 5,
+      "aya_text": "فَاِنَّ مَعَ الْعُسْرِ يُسْرًاۙ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "Maka sesungguhnya beserta kesulitan ada kemudahan,",
+      "words": [
+        {
+          "_id": 76800,
+          "surah_id": 94,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "فَإِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "maka sesungguhnya"
+        },
+        {
+          "_id": 76801,
+          "surah_id": 94,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "مَعَ",
+          "words_root": "م ع",
+          "translate_indo": "beserta"
+        },
+        {
+          "_id": 76802,
+          "surah_id": 94,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "ٱلْعُسْرِ",
+          "words_root": "ع س ر",
+          "translate_indo": "kesulitan"
+        },
+        {
+          "_id": 76803,
+          "surah_id": 94,
+          "verse_id": 5,
+          "words_id": 4,
+          "words_ar": "يُسْرًا",
+          "words_root": "ي س ر",
+          "translate_indo": "kemudahan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6096,
+      "aya_number": 6,
+      "aya_text": "اِنَّ مَعَ الْعُسْرِ يُسْرًاۗ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "sesungguhnya beserta kesulitan itu ada kemudahan.",
+      "words": [
+        {
+          "_id": 76804,
+          "surah_id": 94,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 76805,
+          "surah_id": 94,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "مَعَ",
+          "words_root": "م ع",
+          "translate_indo": "beserta"
+        },
+        {
+          "_id": 76806,
+          "surah_id": 94,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "ٱلْعُسْرِ",
+          "words_root": "ع س ر",
+          "translate_indo": "kesulitan"
+        },
+        {
+          "_id": 76807,
+          "surah_id": 94,
+          "verse_id": 6,
+          "words_id": 4,
+          "words_ar": "يُسْرًا",
+          "words_root": "ي س ر",
+          "translate_indo": "kemudahan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6097,
+      "aya_number": 7,
+      "aya_text": "فَاِذَا فَرَغْتَ فَانْصَبْۙ",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "Maka apabila engkau telah selesai (dari sesuatu urusan), tetaplah bekerja keras (untuk urusan yang lain),",
+      "words": [
+        {
+          "_id": 76808,
+          "surah_id": 94,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "فَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "maka apabila"
+        },
+        {
+          "_id": 76809,
+          "surah_id": 94,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "فَرَغْتَ",
+          "words_root": "ف ر غ",
+          "translate_indo": "kamu telah selesai"
+        },
+        {
+          "_id": 76810,
+          "surah_id": 94,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "فَٱنصَبْ",
+          "words_root": "ن ص ب",
+          "translate_indo": "maka kerja keraslah kamu"
+        }
+      ]
+    },
+    {
+      "aya_id": 6098,
+      "aya_number": 8,
+      "aya_text": "وَاِلٰى رَبِّكَ فَارْغَبْ \u08D6",
+      "sura_id": 94,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "dan hanya kepada Tuhanmulah engkau berharap.",
+      "words": [
+        {
+          "_id": 76811,
+          "surah_id": 94,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "وَإِلَىٰ",
+          "words_root": "ا ل ي",
+          "translate_indo": "dan hanya"
+        },
+        {
+          "_id": 76812,
+          "surah_id": 94,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 76813,
+          "surah_id": 94,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "فَٱرْغَب",
+          "words_root": "ر غ ب",
+          "translate_indo": "maka kamu berharap"
+        }
+      ]
+    }
+  ]
+}

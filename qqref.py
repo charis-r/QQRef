@@ -1,0 +1,954 @@
+#!/usr/bin/env python3
+"""Quick Qur'an Ref (desktop) — a PyQt6 port of the QQRef Android app.
+
+All data comes from quran.db:
+    suratinfo, ayah, word   -> surah list, verses, word-by-word
+    dict (+ word.rootletters) -> root words (Kata Dasar)
+    bookmark                 -> created on first run, holds user bookmarks
+
+Usage:  python3 qqref.py [path/to/quran.db]
+"""
+import bisect
+import html
+import os
+import re
+import sqlite3
+import sys
+
+from PyQt6.QtCore import QEvent, QPoint, Qt, QTimer, QUrl
+from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontMetrics, QGuiApplication, QKeySequence, QPalette
+from PyQt6.QtWidgets import (
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
+    QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPushButton,
+    QSpinBox, QSplitter, QTableWidget, QTableWidgetItem, QTabWidget, QTextBrowser, QTreeWidget,
+    QTreeWidgetItem, QVBoxLayout, QWidget,
+)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+AR_FAMILY = "LPMQ Isep Misbah"
+FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "src/main/res/font/lpmq.ttf")]
+AR_PT = 22          # verse text
+AR_WORD_PT = 20     # word-by-word
+AR_INLINE_PT = 16   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
+LATIN_PT = 13       # translations and dictionary text
+WTR_PT = 11         # word meaning under each word (per kata)
+SMALL_PT = 11       # footnotes, references
+BASMALAH = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+BASMALAH_TR = "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+
+AR_CHARS = "؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿"
+AR_RUN = re.compile(rf"[{AR_CHARS}]+(?:[\s‌‍،؛\-–]+[{AR_CHARS}]+)*")
+HAS_AR = re.compile(rf"[{AR_CHARS}]")
+
+# Text is always black (light mode) or white (dark mode); kinds differ only by background.
+THEMES = {
+    False: dict(text="#000000", quran=("#3c8d5a", "#e3f2e7"), hadith=("#c8952e", "#faefd6"),
+                poem=("#8a6cbf", "#ece5f6"), mark="#ffe08a"),
+    True: dict(text="#ffffff", quran=("#4caf75", "#1d3527"), hadith=("#d6a54a", "#3a2f1a"),
+               poem=("#a58ad6", "#2c2540"), mark="#7a5c00"),
+}
+
+
+def theme():
+    return THEMES[QApplication.palette().color(QPalette.ColorRole.Base).lightness() < 128]
+
+
+# ---------------------------------------------------------------- helpers
+def esc(s):
+    return html.escape(s or "", quote=False)
+
+
+def ar_num(n):
+    return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
+def levenshtein(x, y):
+    prev = list(range(len(y) + 1))
+    for i, cx in enumerate(x, 1):
+        cur = [i]
+        for j, cy in enumerate(y, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (cx != cy)))
+        prev = cur
+    return prev[-1]
+
+
+def similarity(x, y):
+    m = max(len(x), len(y))
+    return 1.0 if m == 0 else (m - levenshtein(x, y)) / m
+
+
+_MARKS = re.compile("[ً-ِْ-ٰٟۖ-ۭـ]")
+_HAMZA = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ء": "ا", "ؤ": "ا", "ئ": "ا",
+                        "ى": "ي", "ی": "ي", "ک": "ك"})
+
+
+def arabic_key(text):
+    """Letters only: no vowel marks, hamza forms -> ا, shadda -> doubled letter, no spaces."""
+    out = []
+    for ch in _MARKS.sub("", text).translate(_HAMZA):
+        if ch == "ّ":
+            if out:
+                out.append(out[-1])
+        elif "ء" <= ch <= "ي":
+            out.append(ch)
+    return "".join(out)
+
+
+def wrap_arabic(escaped_text):
+    """Wrap Arabic runs inside (already escaped) Latin text with the Arabic font."""
+    return AR_RUN.sub(lambda m: f'<span class="arin">{m.group(0)}</span>', escaped_text)
+
+
+# ---------------------------------------------------------------- data layer
+class QuranDB:
+    def __init__(self, path):
+        self.con = sqlite3.connect(path)
+        self.con.execute("""CREATE TABLE IF NOT EXISTS bookmark (
+            surahid INTEGER NOT NULL, ayahnumber INTEGER NOT NULL, description TEXT,
+            PRIMARY KEY (surahid, ayahnumber))""")
+        self.con.commit()
+        # Word text: Kemenag spelling (same as ayah.ayahar) when available, Madinah (wordar) otherwise
+        cols = [r[1] for r in self.con.execute("PRAGMA table_info(word)")]
+        self.war = "COALESCE(wordar_kemenag, wordar)" if "wordar_kemenag" in cols else "wordar"
+        self.surahs = [dict(id=r[0], name=r[1], ar=(r[2] or "").strip(), arti=r[3], count=r[4], juz=r[5])
+                       for r in self.con.execute(
+                "SELECT id, suratname, surattext, suratterjemahan, countayat, juz FROM suratinfo ORDER BY id")]
+        roots = [r[0] for r in self.con.execute("SELECT DISTINCT rootletters FROM word WHERE rootletters <> ''")]
+        roots += [r[0] for r in self.con.execute("SELECT DISTINCT root FROM dict WHERE root IS NOT NULL")]
+        self.root_by_key = {arabic_key(r): r for r in roots}
+        self.root_by_headword = {}
+        for hw, root in self.con.execute("SELECT headword, root FROM dict WHERE root IS NOT NULL"):
+            for part in re.split(r"\s+(?:dan|atau)\s+|\s*/\s*", hw):
+                k = arabic_key(part)
+                self.root_by_headword.setdefault(k, root)
+                if k.startswith("ال") and len(k) > 3:
+                    self.root_by_headword.setdefault(k[2:], root)
+
+    # -- surah / ayah
+    def surah(self, no):
+        return self.surahs[no - 1]
+
+    def most_similar_surah(self, name):
+        name = name.lower()
+        bare = re.sub(r"^a[a-z]-|[^a-z]", "", name)
+        best, score = None, 0.0
+        for s in self.surahs:
+            full = s["name"].lower()
+            # same comparison as the Android app, plus one without the "Al-"/"An-" prefix and punctuation
+            sim = max(similarity(name, full), similarity(bare, re.sub(r"^a[a-z]-|[^a-z]", "", full)))
+            if sim > score:
+                best, score = s, sim
+        return best if score >= 0.6 else None
+
+    def ayahs(self, surah_no, numbers=None, with_words=False):
+        if numbers is None:
+            rows = self.con.execute("SELECT id, surahid, ayahnumber, ayahar, translateindo FROM ayah "
+                                    "WHERE surahid=? ORDER BY ayahnumber", (surah_no,)).fetchall()
+        else:
+            q = ",".join("?" * len(numbers))
+            found = {r[2]: r for r in self.con.execute(
+                f"SELECT id, surahid, ayahnumber, ayahar, translateindo FROM ayah "
+                f"WHERE surahid=? AND ayahnumber IN ({q})", (surah_no, *numbers))}
+            rows = [found[n] for n in numbers]
+        ayahs = [dict(id=r[0], surah=r[1], no=r[2], ar=r[3], tr=r[4], words=[]) for r in rows]
+        if with_words and ayahs:
+            by_id = {a["id"]: a for a in ayahs}
+            q = ",".join("?" * len(by_id))
+            for wid, aid, pos, war, wtr, root in self.con.execute(
+                    f"SELECT id, ayahid, position, {self.war}, translateindo, rootletters FROM word "
+                    f"WHERE ayahid IN ({q}) ORDER BY ayahid, position", tuple(by_id)):
+                by_id[aid]["words"].append(dict(id=wid, ar=war, tr=wtr, root=root))
+        return ayahs
+
+    def run_query(self, query, with_words):
+        """Port of Quran.loadAyahsList / processSurat:  'surat:ayat[,ayat|a-b]...;...'"""
+        result = []
+        for part in query.replace(" ", "").lower().split(";"):
+            if not part:
+                continue
+            if ":" not in part:
+                raise ValueError(f"Format salah '{part}'. Gunakan surat:ayat, contoh 2:255 atau baqarah:1-5")
+            s_str, a_str = part.split(":", 1)
+            if s_str[:1].isalpha():
+                s = self.most_similar_surah(s_str)
+                if s is None:
+                    raise ValueError(f"Nama surat {s_str} tidak ditemukan")
+            else:
+                if not s_str.isdigit() or not 1 <= int(s_str) <= 114:
+                    raise ValueError(f"Nomor surat {s_str}. Nomor surat harus antara 1-114")
+                s = self.surah(int(s_str))
+            numbers = []
+            for a in a_str.split(","):
+                rng = a.split("-")
+                try:
+                    if len(rng) > 1:
+                        numbers += list(range(int(rng[0]), int(rng[1]) + 1))
+                    else:
+                        numbers.append(int(a))
+                except ValueError:
+                    raise ValueError(f"Nomor ayat '{a}' tidak valid")
+            bad = [n for n in numbers if not 1 <= n <= s["count"]]
+            if bad:
+                raise ValueError(f"Surat {s['name']} hanya {s['count']} ayat (ayat {bad[0]} tidak ada)")
+            result += self.ayahs(s["id"], numbers, with_words)
+        return result
+
+    # -- words / roots
+    def word(self, wid):
+        r = self.con.execute(f"SELECT id, surahid, ayahnumber, position, {self.war}, translateindo, rootletters "
+                             "FROM word WHERE id=?", (wid,)).fetchone()
+        return dict(id=r[0], surah=r[1], ayah=r[2], pos=r[3], ar=r[4], tr=r[5], root=r[6]) if r else None
+
+    def resolve_root(self, text):
+        k = arabic_key(text)
+        return self.root_by_key.get(k) or self.root_by_headword.get(k)
+
+    def dict_entries(self, root):
+        return self.con.execute("SELECT headword, id_trans, body FROM dict WHERE root=? ORDER BY rowid",
+                                (root,)).fetchall()
+
+    def occurrences(self, root):
+        return self.con.execute(f"SELECT id, surahid, ayahnumber, position, {self.war}, translateindo FROM word "
+                                "WHERE rootletters=? ORDER BY id", (root,)).fetchall()
+
+    # -- bookmarks
+    def bookmarks(self):
+        return self.con.execute("SELECT surahid, ayahnumber, description FROM bookmark ORDER BY rowid").fetchall()
+
+    def add_bookmark(self, s, a, desc):
+        try:
+            self.con.execute("INSERT INTO bookmark VALUES (?,?,?)", (s, a, desc))
+            self.con.commit()
+            return True
+        except sqlite3.IntegrityError:
+            return False
+
+    def edit_bookmark(self, s, a, desc):
+        self.con.execute("UPDATE bookmark SET description=? WHERE surahid=? AND ayahnumber=?", (desc, s, a))
+        self.con.commit()
+
+    def delete_bookmark(self, s, a):
+        self.con.execute("DELETE FROM bookmark WHERE surahid=? AND ayahnumber=?", (s, a))
+        self.con.commit()
+
+    def clear_bookmarks(self):
+        self.con.execute("DELETE FROM bookmark")
+        self.con.commit()
+
+
+# ---------------------------------------------------------------- dict body -> HTML
+_QURAN_LINE = re.compile(r"^\{(.*)\}[\s.,;:]*$")
+_HADITH_LINE = re.compile(r"^\(\((.*)\)\)[\s.,;:]*$")
+_POEM_LINE = re.compile(r"^<(.*)>[\s.,;:]*$")
+_FOOTNOTE = re.compile(r"^(\d{1,3})\s+(?=[A-Za-z‘'“\"(])")
+_QS_REF = re.compile(r"(\(QS\.[^)]*\)?)")
+_FN_REF = re.compile(r"(?<=[”\".,;:)a-z])(\d{1,2})(?=[\s,.;:]|$)")
+_INLINE_Q = re.compile(r"\{([^{}]+)\}")
+_INLINE_H = re.compile(r"\(\(([^()]+)\)\)")
+
+
+def _text_html(line):
+    t = esc(line)
+    t = _INLINE_Q.sub(lambda m: f'<span class="qin">﴿{m.group(1)}﴾</span>', t)
+    t = _INLINE_H.sub(lambda m: f'<span class="hin">(({m.group(1)}))</span>', t)
+    t = wrap_arabic(t)
+    t = _QS_REF.sub(r'<span class="ref">\1</span>', t)
+    return _FN_REF.sub(r"<sup>\1</sup>", t)
+
+
+def _box(kind, ar_lines, tr_lines):
+    bar, bg = theme()[kind]
+    label = {"quran": "Al-Qur'an", "hadith": "Hadits", "poem": "Syair"}[kind]
+    align = "center" if kind == "poem" else "right"
+    inner = f'<p class="boxlabel">{label}</p>'
+    for a in ar_lines:
+        inner += f'<p dir="rtl" align="{align}" class="ar{kind}">{esc(a)}</p>'
+    for t in tr_lines:
+        cls = "trpoem" if kind == "poem" else "trbox"
+        inner += f'<p class="{cls}" align="{"center" if kind == "poem" else "left"}">{_text_html(t)}</p>'
+    return (f'<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:6px; margin-bottom:6px">'
+            f'<tr><td width="4" bgcolor="{bar}"></td>'
+            f'<td bgcolor="{bg}" style="padding:6px 10px">{inner}</td></tr></table>')
+
+
+def body_to_html(body):
+    lines = [l.strip() for l in (body or "").split("\n")]
+    out, box, i = [], None, 0
+
+    def flush():
+        nonlocal box
+        if box:
+            out.append(_box(*box))
+            box = None
+
+    while i < len(lines):
+        s = lines[i]
+        i += 1
+        if not s:
+            continue
+        if s == "{":                                   # verse split over several lines
+            buf = []
+            while i < len(lines) and not lines[i].endswith("}"):
+                buf.append(lines[i]); i += 1
+            if i < len(lines):
+                buf.append(lines[i].rstrip("}")); i += 1
+            s = "{" + " ".join(buf) + "}"
+        for kind, pat in (("quran", _QURAN_LINE), ("hadith", _HADITH_LINE), ("poem", _POEM_LINE)):
+            m = pat.match(s)
+            if m:
+                if box and box[0] == kind and not box[2]:
+                    box[1].append(m.group(1))         # consecutive Arabic lines of the same quote
+                else:
+                    flush()
+                    box = [kind, [m.group(1)], []]
+                break
+        else:
+            if box and box[0] in ("quran", "hadith") and s[:1] in "“\"":
+                box[2].append(s)                        # translation of the verse / hadith
+                continue
+            if box and box[0] == "poem":
+                if not box[2] and (s == "*" or not re.sub(rf"[{AR_CHARS}\s*.,]", "", s)):
+                    if s != "*":
+                        box[1].append(s)                # poem continues without <> markers
+                    continue
+                if not box[2] and not HAS_AR.search(s) and len(s) < 400:
+                    box[2].append(s)                    # poem translation
+                    continue
+            flush()
+            m = _FOOTNOTE.match(s)
+            if m:
+                out.append(f'<p class="fn"><sup>{m.group(1)}</sup> {_text_html(s[m.end():])}</p>')
+            else:
+                out.append(f'<p class="txt">{_text_html(s)}</p>')
+    flush()
+    return "\n".join(out)
+
+
+def entries_html(entries, root=None):
+    if not entries:
+        msg = f"Belum ada entri kamus untuk akar <b>{esc(root)}</b>." if root else "Belum ada entri kamus."
+        return f'<p class="txt"><i>{msg}</i></p>'
+    parts = []
+    for n, (hw, trans, body) in enumerate(entries):
+        if n:
+            parts.append("<hr/>")
+        parts.append(f'<p dir="rtl" align="right"><span class="headword">{esc(hw)}</span></p>'
+                     f'<p class="idtrans">{esc(trans)}</p>')
+        parts.append(body_to_html(body))
+    return "\n".join(parts)
+
+
+def dict_css():
+    t = theme()
+    return f"""
+p, td, span, a, sup {{ color:{t['text']}; }}
+p.txt {{ font-size:{LATIN_PT}pt; margin-top:3px; margin-bottom:3px; line-height:140%; }}
+p.fn {{ font-size:{SMALL_PT}pt; margin-top:1px; margin-bottom:1px; }}
+p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-weight:bold; margin:0px; }}
+p.arquran, p.arhadith, p.arpoem {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT - 2}pt; margin-top:2px; margin-bottom:2px; }}
+p.trbox {{ font-size:{LATIN_PT}pt; margin-top:2px; margin-bottom:2px; }}
+p.trpoem {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
+span.ref {{ font-size:{SMALL_PT}pt; font-weight:bold; }}
+span.arin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; }}
+span.qin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; background-color:{t['quran'][1]}; }}
+span.hin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; background-color:{t['hadith'][1]}; }}
+span.headword {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT + 4}pt; }}
+p.idtrans {{ font-weight:bold; font-size:{LATIN_PT + 2}pt; margin-top:0px; }}
+"""
+
+
+def verse_css():
+    t = theme()
+    return f"""
+p, td, span, a {{ color:{t['text']}; }}
+a {{ text-decoration:none; }}
+a.label {{ font-weight:bold; font-size:{SMALL_PT}pt; }}
+p.ar {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT}pt; margin-top:4px; margin-bottom:4px; }}
+p.tr {{ font-size:{LATIN_PT}pt; margin-top:2px; margin-bottom:14px; }}
+span.war {{ font-family:'{AR_FAMILY}'; font-size:{AR_WORD_PT}pt; }}
+span.wtr {{ font-size:{WTR_PT}pt; }}
+"""
+
+
+# ---------------------------------------------------------------- verse view
+class VerseView(QTextBrowser):
+    """Shows a list of ayahs (whole or word-by-word). Links: ayah:s:a, w:<wordid>."""
+
+    def __init__(self, main, show_labels=True):
+        super().__init__()
+        self.main = main
+        self.show_labels = show_labels
+        self.setOpenLinks(False)
+        self.anchorClicked.connect(self._on_link)
+        self.ayah_list, self.by_word, self.highlight = [], False, None
+        self._anchor_pos, self._anchor_ayah = [], []
+        self._last_width = 0
+        self._resize_timer = QTimer(self, singleShot=True, interval=250, timeout=self._rewrap)
+        self.f_ar = QFontMetrics(QFont(AR_FAMILY, AR_WORD_PT))
+        self.f_tr = QFontMetrics(QFont(self.font().family(), WTR_PT))
+
+    def show_ayahs(self, ayahs, by_word, highlight=None, scroll_to=None):
+        self.ayah_list, self.by_word, self.highlight = ayahs, by_word, highlight
+        self._render()
+        if scroll_to is not None:
+            self.scroll_to(*scroll_to)
+
+    def _label(self, a):
+        if a["surah"] == 0:
+            return f'<a name="a0_0"> </a>'
+        name = self.main.db.surah(a["surah"])["name"]
+        return (f'<a class="label" name="a{a["surah"]}_{a["no"]}" href="ayah:{a["surah"]}:{a["no"]}">'
+                f'{esc(name)}({a["surah"]}):{a["no"]}</a>')
+
+    def _word_rows(self, words, num_suffix):
+        avail = max(200, self.viewport().width() - 40)
+        cells, row, used = [], [], 0
+        for n, w in enumerate(words):
+            ar = w["ar"] + (num_suffix if n == len(words) - 1 else "")
+            width = max(self.f_ar.horizontalAdvance(ar), min(self.f_tr.horizontalAdvance(w["tr"] or ""), 180)) + 18
+            if row and used + width > avail:
+                cells.append(row); row, used = [], 0
+            row.append((w, ar, width)); used += width
+        if row:
+            cells.append(row)
+        html_rows = []
+        for row in cells:
+            tds = []
+            for w, ar, width in reversed(row):         # right-to-left
+                mark = f' bgcolor="{theme()["mark"]}"' if w["id"] == self.highlight else ""
+                href = f'w:{w["id"]}' if w["id"] else "#"
+                tds.append(f'<td align="center" valign="top" width="{width}"{mark}><a href="{href}">'
+                           f'<span class="war">{esc(ar)}</span><br/>'
+                           f'<span class="wtr">{esc(w["tr"])}</span></a></td>')
+            html_rows.append(f'<table align="right" cellspacing="0" cellpadding="3"><tr>{"".join(tds)}</tr></table>')
+        return "".join(html_rows)
+
+    def _render(self):
+        parts = []
+        for a in self.ayah_list:
+            num = f'({ar_num(a["no"])})' if a["no"] > 0 else ""
+            if self.show_labels or a["surah"]:
+                parts.append(f"<p>{self._label(a)}</p>")
+            if self.by_word and a["words"]:
+                parts.append(self._word_rows(a["words"], num))
+                parts.append('<p style="margin:0px"> </p>')
+            else:
+                parts.append(f'<p class="ar" dir="rtl" align="right">{esc(a["ar"])}{num}</p>')
+            parts.append(f'<p class="tr">{esc(a["tr"])}</p>')
+        self._last_width = self.viewport().width()
+        self.document().setDefaultStyleSheet(verse_css())
+        self.setHtml("".join(parts))
+        self._index_anchors()
+
+    def _index_anchors(self):
+        self._anchor_pos, self._anchor_ayah = [], []
+        block = self.document().begin()
+        while block.isValid():
+            it = block.begin()
+            while not it.atEnd():
+                frag = it.fragment()
+                for name in frag.charFormat().anchorNames():
+                    m = re.match(r"a(\d+)_(\d+)$", name)
+                    if m:
+                        self._anchor_pos.append(frag.position())
+                        self._anchor_ayah.append((int(m.group(1)), int(m.group(2))))
+                it += 1
+            block = block.next()
+
+    def ayah_at(self, viewport_pos):
+        pos = self.cursorForPosition(viewport_pos).position()
+        i = bisect.bisect_right(self._anchor_pos, pos) - 1
+        return self._anchor_ayah[i] if i >= 0 else None
+
+    def top_ayah(self):
+        return self.ayah_at(QPoint(10, 10))
+
+    def scroll_to(self, s, a):
+        self.scrollToAnchor(f"a{s}_{a}")
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self.by_word and abs(self.viewport().width() - self._last_width) > 30:
+            self._resize_timer.start()
+
+    def restyle(self):
+        if self.ayah_list:
+            self._rewrap()
+
+    def _rewrap(self):
+        top = self.top_ayah()
+        self._render()
+        if top:
+            self.scroll_to(*top)
+
+    def _on_link(self, url: QUrl):
+        link = url.toString()
+        if link.startswith("w:"):
+            self.main.show_root_dialog(int(link[2:]))
+        elif link.startswith("ayah:") and self.show_labels:
+            _, s, a = link.split(":")
+            self.main.open_surah(int(s), int(a))
+
+    def contextMenuEvent(self, e):
+        menu = self.createStandardContextMenu(e.pos())
+        found = self.ayah_at(e.pos())
+        if found and found[0] > 0:
+            s, a = found
+            menu.insertSeparator(menu.actions()[0] if menu.actions() else None)
+            act_bm = QAction(f"Tambah bookmark {s}:{a}", menu)
+            act_bm.triggered.connect(lambda: self.main.add_bookmark_dialog(s, a))
+            act_cp = QAction(f"Salin ayat {s}:{a}", menu)
+            act_cp.triggered.connect(lambda: self.main.copy_ayah(s, a))
+            first = menu.actions()[0]
+            menu.insertAction(first, act_cp)
+            menu.insertAction(first, act_bm)
+        menu.exec(e.globalPos())
+
+
+class DictBrowser(QTextBrowser):
+    """Dictionary view; keeps a content builder so it can re-render when the theme changes."""
+
+    def __init__(self):
+        super().__init__()
+        self.setOpenLinks(False)
+        self._build = None
+
+    def set_content(self, build):
+        self._build = build
+        self.restyle()
+
+    def restyle(self):
+        if self._build:
+            pos = self.verticalScrollBar().value()
+            self.document().setDefaultStyleSheet(dict_css())
+            self.setHtml(self._build())
+            self.verticalScrollBar().setValue(pos)
+
+
+def dict_browser():
+    return DictBrowser()
+
+
+# ---------------------------------------------------------------- tabs
+class SurahListTab(QWidget):
+    def __init__(self, main):
+        super().__init__()
+        self.main = main
+        lay = QVBoxLayout(self)
+        top = QHBoxLayout()
+        self.ed_no = QLineEdit(placeholderText="No. surat")
+        self.ed_no.setMaximumWidth(90)
+        self.ed_name = QLineEdit(placeholderText="Nama surat (boleh tidak persis)")
+        btn = QPushButton("Buka")
+        for w in (QLabel("Nomor:"), self.ed_no, QLabel("Nama:"), self.ed_name, btn):
+            top.addWidget(w)
+        lay.addLayout(top)
+        self.table = QTableWidget(len(main.db.surahs), 5)
+        self.table.setHorizontalHeaderLabels(["No", "Nama", "Arti", "Ayat", "Juz"])
+        self.table.verticalHeader().hide()
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        for r, s in enumerate(main.db.surahs):
+            for c, v in enumerate([s["id"], f'{s["name"]}   {s["ar"]}', s["arti"], s["count"], s["juz"]]):
+                it = QTableWidgetItem(str(v))
+                if c == 1:
+                    it.setFont(QFont(AR_FAMILY, 13))
+                self.table.setItem(r, c, it)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        self.table.resizeRowsToContents()
+        lay.addWidget(self.table)
+        self.table.cellDoubleClicked.connect(lambda r, _: main.open_surah(r + 1, 1))
+        self.table.cellClicked.connect(lambda r, _: self._sync(r + 1))
+        self.ed_no.returnPressed.connect(self.by_number)
+        self.ed_name.returnPressed.connect(self.by_name)
+        btn.clicked.connect(lambda: self.by_name() if self.ed_name.hasFocus() or
+                            (self.ed_name.text() and not self.ed_no.text()) else self.by_number())
+
+    def _sync(self, no):
+        s = self.main.db.surah(no)
+        self.ed_no.setText(str(no))
+        self.ed_name.setText(s["name"])
+        self.table.selectRow(no - 1)
+
+    def by_number(self):
+        t = self.ed_no.text().strip()
+        if not t.isdigit() or not 1 <= int(t) <= 114:
+            self.main.error(f"Nomor surat {t}. Nomor surat harus antara 1-114")
+            return
+        self._sync(int(t))
+        self.main.open_surah(int(t), 1)
+
+    def by_name(self):
+        s = self.main.db.most_similar_surah(self.ed_name.text().strip())
+        if not s:
+            self.main.error(f"Nama surat {self.ed_name.text()} tidak ditemukan")
+            return
+        self._sync(s["id"])
+        self.main.open_surah(s["id"], 1)
+
+
+class SurahTab(QWidget):
+    def __init__(self, main):
+        super().__init__()
+        self.main = main
+        self.surah_no = 1
+        lay = QVBoxLayout(self)
+        top = QHBoxLayout()
+        self.cb = QComboBox()
+        for s in main.db.surahs:
+            self.cb.addItem(f'{s["id"]}. {s["name"]} ({s["arti"]})')
+        self.spin = QSpinBox(minimum=1, maximum=7)
+        btn = QPushButton("Ke ayat")
+        self.chk = QCheckBox("Per kata")
+        for w in (QLabel("Surat:"), self.cb, QLabel("Ayat:"), self.spin, btn, self.chk):
+            top.addWidget(w)
+        top.addStretch()
+        lay.addLayout(top)
+        self.view = VerseView(main, show_labels=False)
+        lay.addWidget(self.view)
+        self.cb.activated.connect(lambda i: self.show_surah(i + 1, 1))
+        btn.clicked.connect(lambda: self.view.scroll_to(self.surah_no, self.spin.value()))
+        self.spin.editingFinished.connect(lambda: self.view.scroll_to(self.surah_no, self.spin.value()))
+        self.chk.toggled.connect(self._toggle)
+
+    def show_surah(self, no, ayah=1, highlight=None):
+        self.surah_no = no
+        s = self.main.db.surah(no)
+        self.cb.setCurrentIndex(no - 1)
+        self.spin.setMaximum(s["count"])
+        self.spin.setValue(max(1, ayah))
+        ayahs = self.main.db.ayahs(no, with_words=self.chk.isChecked())
+        if no not in (1, 9):
+            ayahs.insert(0, dict(id=0, surah=0, no=0, ar=BASMALAH, tr=BASMALAH_TR,
+                                 words=[dict(id=0, ar=BASMALAH, tr="", root="")]))
+        self.view.show_ayahs(ayahs, self.chk.isChecked(), highlight,
+                             scroll_to=(no, ayah) if ayah > 1 else None)
+
+    def _toggle(self):
+        top = self.view.top_ayah()
+        ayah = top[1] if top and top[0] == self.surah_no else 1
+        self.show_surah(self.surah_no, ayah, self.view.highlight)
+
+
+class QueryTab(QWidget):
+    def __init__(self, main):
+        super().__init__()
+        self.main = main
+        lay = QVBoxLayout(self)
+        top = QHBoxLayout()
+        self.ed = QLineEdit(placeholderText="contoh: 2:255;3:1-5,7;yasin:1-12")
+        btn = QPushButton("Tampilkan")
+        self.chk = QCheckBox("Per kata")
+        for w in (QLabel("Ayat:"), self.ed, btn, self.chk):
+            top.addWidget(w)
+        lay.addLayout(top)
+        self.view = VerseView(main, show_labels=True)
+        lay.addWidget(self.view)
+        lay.addWidget(QLabel("Klik label ayat untuk membuka suratnya. Klik kanan untuk salin/bookmark."))
+        self.ed.returnPressed.connect(self.run)
+        btn.clicked.connect(self.run)
+        self.chk.toggled.connect(self._toggle)
+
+    def run(self, keep=None):
+        try:
+            ayahs = self.main.db.run_query(self.ed.text(), self.chk.isChecked())
+        except ValueError as ex:
+            self.main.error(f"Query Error. {ex}")
+            return
+        self.view.show_ayahs(ayahs, self.chk.isChecked(), scroll_to=keep)
+
+    def _toggle(self):
+        if self.ed.text().strip():
+            self.run(keep=self.view.top_ayah())
+
+
+class BookmarkTab(QWidget):
+    def __init__(self, main):
+        super().__init__()
+        self.main = main
+        lay = QVBoxLayout(self)
+        self.tree = QTreeWidget()
+        self.tree.setHeaderHidden(True)
+        self.tree.setWordWrap(True)
+        self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        lay.addWidget(self.tree)
+        bottom = QHBoxLayout()
+        bottom.addWidget(QLabel("Klik dua kali untuk membuka. Klik kanan untuk ubah/hapus."))
+        bottom.addStretch()
+        btn_clear = QPushButton("Hapus semua")
+        bottom.addWidget(btn_clear)
+        lay.addLayout(bottom)
+        btn_clear.clicked.connect(self.clear_all)
+        self.tree.itemDoubleClicked.connect(self._open)
+        self.tree.customContextMenuRequested.connect(self._menu)
+        self.refresh()
+
+    def refresh(self):
+        self.tree.clear()
+        db = self.main.db
+        for s, a, desc in db.bookmarks():
+            ayah = db.ayahs(s, [a])[0]
+            top = QTreeWidgetItem([f'{desc} → {db.surah(s)["name"]}({s}):{a}'])
+            top.setData(0, Qt.ItemDataRole.UserRole, (s, a))
+            f = top.font(0); f.setBold(True); top.setFont(0, f)
+            ar = QTreeWidgetItem([f'{ayah["ar"]}({ar_num(a)})'])
+            ar.setFont(0, QFont(AR_FAMILY, 18))
+            ar.setTextAlignment(0, Qt.AlignmentFlag.AlignRight)
+            tr = QTreeWidgetItem([ayah["tr"]])
+            tr.setFont(0, QFont(self.font().family(), LATIN_PT))
+            for child in (ar, tr):
+                child.setData(0, Qt.ItemDataRole.UserRole, (s, a))
+                top.addChild(child)
+            self.tree.addTopLevelItem(top)
+
+    def _open(self, item):
+        s, a = item.data(0, Qt.ItemDataRole.UserRole)
+        self.main.open_surah(s, a)
+
+    def _menu(self, pos):
+        item = self.tree.itemAt(pos)
+        if not item:
+            return
+        s, a = item.data(0, Qt.ItemDataRole.UserRole)
+        menu = QMenu(self)
+        act_open = menu.addAction("Buka")
+        act_edit = menu.addAction("Ubah keterangan")
+        act_del = menu.addAction("Hapus bookmark")
+        act = menu.exec(self.tree.viewport().mapToGlobal(pos))
+        if act == act_open:
+            self.main.open_surah(s, a)
+        elif act == act_edit:
+            old = next((d for bs, ba, d in self.main.db.bookmarks() if (bs, ba) == (s, a)), "")
+            desc, ok = QInputDialog.getText(self, "Ubah bookmark", f"Keterangan untuk {s}:{a}", text=old)
+            if ok:
+                self.main.db.edit_bookmark(s, a, desc)
+                self.refresh()
+                self.main.status("Bookmark diubah")
+        elif act == act_del:
+            self.main.db.delete_bookmark(s, a)
+            self.refresh()
+            self.main.status(f"Bookmark {s}:{a} dihapus")
+
+    def clear_all(self):
+        if QMessageBox.question(self, "Hapus bookmark", "Anda yakin hapus semua bookmarks?") \
+                == QMessageBox.StandardButton.Yes:
+            self.main.db.clear_bookmarks()
+            self.refresh()
+            self.main.status("Bookmarks dihapus")
+
+
+class RootTab(QWidget):
+    def __init__(self, main):
+        super().__init__()
+        self.main = main
+        lay = QVBoxLayout(self)
+        top = QHBoxLayout()
+        self.ed = QLineEdit("ا د م")
+        self.ed.setFont(QFont(AR_FAMILY, 16))
+        self.ed.setPlaceholderText("akar kata (mis. ر ح م) atau kata kamus (mis. أَبَى)")
+        btn = QPushButton("Cari")
+        for w in (QLabel("Kata dasar:"), self.ed, btn):
+            top.addWidget(w)
+        lay.addLayout(top)
+        self.header = QLabel()
+        self.header.setFont(QFont(AR_FAMILY, 20))
+        lay.addWidget(self.header)
+        split = QSplitter(Qt.Orientation.Vertical)
+        self.browser = dict_browser()
+        split.addWidget(self.browser)
+        occ = QWidget()
+        ol = QVBoxLayout(occ)
+        ol.setContentsMargins(0, 0, 0, 0)
+        self.count = QLabel()
+        ol.addWidget(self.count)
+        self.table = QTableWidget(0, 3)
+        self.table.setHorizontalHeaderLabels(["Lokasi", "Kata", "Arti"])
+        self.table.verticalHeader().hide()
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        ol.addWidget(self.table)
+        ol.addWidget(QLabel("Klik dua kali untuk membuka ayat (kata yang dicari disorot)."))
+        split.addWidget(occ)
+        split.setSizes([500, 300])
+        lay.addWidget(split)
+        self.ed.returnPressed.connect(self.search)
+        btn.clicked.connect(self.search)
+        self.table.cellDoubleClicked.connect(self._open)
+        self._rows = []
+
+    def search(self, text=None):
+        text = text if isinstance(text, str) else self.ed.text()
+        self.ed.setText(text)
+        root = self.main.db.resolve_root(text)
+        if not root:
+            self.header.setText(text)
+            self.browser.set_content(lambda: f'<p class="txt"><i>Akar kata "{esc(text)}" tidak ditemukan.</i></p>')
+            self.table.setRowCount(0)
+            self.count.setText("Ditemukan: 0")
+            return
+        self.header.setText(root)
+        entries = self.main.db.dict_entries(root)
+        self.browser.set_content(lambda: entries_html(entries, root))
+        self._rows = self.main.db.occurrences(root)
+        self.count.setText(f"Ditemukan: {len(self._rows)}")
+        self.table.setRowCount(len(self._rows))
+        ar_font = QFont(AR_FAMILY, 16)
+        for r, (wid, s, a, p, war, wtr) in enumerate(self._rows):
+            self.table.setItem(r, 0, QTableWidgetItem(f"{s}:{a}:{p}"))
+            it = QTableWidgetItem(war)
+            it.setFont(ar_font)
+            it.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            self.table.setItem(r, 1, it)
+            it = QTableWidgetItem(wtr)
+            it.setFont(QFont(self.font().family(), LATIN_PT))
+            self.table.setItem(r, 2, it)
+        self.table.resizeColumnToContents(0)
+        self.table.setColumnWidth(1, 200)
+
+    def _open(self, row, _col):
+        wid, s, a = self._rows[row][:3]
+        self.main.open_surah(s, a, by_word=True, highlight=wid)
+
+
+class RootDialog(QDialog):
+    def __init__(self, main, word):
+        super().__init__(main)
+        self.setWindowTitle("Kata dasar")
+        self.resize(640, 560)
+        lay = QVBoxLayout(self)
+        root = word["root"]
+        head = QLabel(f'Kata {word["surah"]}:{word["ayah"]}:{word["pos"]} &nbsp; '
+                      f'<span style="font-family:\'{AR_FAMILY}\'; font-size:24pt">{esc(word["ar"])}</span>'
+                      f' &nbsp; <b>{esc(word["tr"])}</b><br/>Akar kata: '
+                      f'<span style="font-family:\'{AR_FAMILY}\'; font-size:18pt">{esc(root) or "(tidak ada)"}</span>')
+        head.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        lay.addWidget(head)
+        b = dict_browser()
+        if root:
+            entries = main.db.dict_entries(root)
+            glosses = " · ".join(esc(t) for _, t, _ in entries)
+            b.set_content(lambda: (f'<p class="idtrans">{glosses}</p><hr/>' if glosses else "") + entries_html(entries, root))
+        else:
+            b.set_content(lambda: '<p class="txt"><i>Kata ini tidak memiliki akar kata.</i></p>')
+        lay.addWidget(b)
+        btns = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        btns.button(QDialogButtonBox.StandardButton.Close).setText("Tutup")
+        if root:
+            go = btns.addButton("Buka di Kata Dasar", QDialogButtonBox.ButtonRole.ActionRole)
+            go.clicked.connect(lambda: (self.accept(), main.open_root(root)))
+        btns.rejected.connect(self.reject)
+        lay.addWidget(btns)
+
+
+# ---------------------------------------------------------------- main window
+class MainWindow(QMainWindow):
+    def __init__(self, db):
+        super().__init__()
+        self.db = db
+        self.setWindowTitle("Quick Qur'an Ref")
+        self.resize(1000, 760)
+        self.tabs = QTabWidget()
+        self.setCentralWidget(self.tabs)
+        self.t_list = SurahListTab(self)
+        self.t_surah = SurahTab(self)
+        self.t_query = QueryTab(self)
+        self.t_bm = BookmarkTab(self)
+        self.t_root = RootTab(self)
+        for w, name in ((self.t_list, "Daftar Surat"), (self.t_surah, "Surat"), (self.t_query, "Pilih Ayat"),
+                        (self.t_bm, "Bookmarks"), (self.t_root, "Kata Dasar")):
+            self.tabs.addTab(w, name)
+        about = QAction("Tentang", self, triggered=self.about)
+        self.menuBar().addAction(about)
+        for i in range(5):
+            act = QAction(self)
+            act.setShortcut(QKeySequence(f"Alt+{i + 1}"))
+            act.triggered.connect(lambda _=False, i=i: self.tabs.setCurrentIndex(i))
+            self.addAction(act)
+        self.t_surah.show_surah(1)
+        self.t_root.search()
+
+    # -- theme: re-render HTML views when the system switches light/dark
+    def changeEvent(self, e):
+        if e.type() in (QEvent.Type.ApplicationPaletteChange, QEvent.Type.PaletteChange):
+            if not hasattr(self, "_restyle_timer"):
+                self._restyle_timer = QTimer(self, singleShot=True, interval=100, timeout=self.restyle)
+            self._restyle_timer.start()
+        super().changeEvent(e)
+
+    def restyle(self):
+        for v in self.findChildren(VerseView) + self.findChildren(DictBrowser):
+            v.restyle()
+
+    # -- navigation
+    def open_surah(self, s, a=1, by_word=None, highlight=None):
+        if by_word is not None and self.t_surah.chk.isChecked() != by_word:
+            self.t_surah.chk.blockSignals(True)
+            self.t_surah.chk.setChecked(by_word)
+            self.t_surah.chk.blockSignals(False)
+        self.tabs.setCurrentWidget(self.t_surah)
+        self.t_surah.show_surah(s, a, highlight)
+
+    def open_root(self, root):
+        self.tabs.setCurrentWidget(self.t_root)
+        self.t_root.search(root)
+
+    def show_root_dialog(self, word_id):
+        w = self.db.word(word_id)
+        if w:
+            RootDialog(self, w).exec()
+
+    # -- ayah actions
+    def copy_ayah(self, s, a):
+        ayah = self.db.ayahs(s, [a])[0]
+        txt = f'{ayah["ar"]}({ar_num(a)})\r\n{ayah["tr"]}\r\n({self.db.surah(s)["name"]} {s}:{a})'
+        QGuiApplication.clipboard().setText(txt)
+        self.status("Teks disalin ke clipboard")
+
+    def add_bookmark_dialog(self, s, a):
+        desc, ok = QInputDialog.getText(self, "Tambah bookmark", f"Keterangan untuk {s}:{a}")
+        if not ok:
+            return
+        if self.db.add_bookmark(s, a, desc):
+            self.status("Bookmark ditambahkan")
+        else:
+            self.status("Bookmark sudah ada")
+        self.t_bm.refresh()
+        self.tabs.setCurrentWidget(self.t_bm)
+
+    # -- messages
+    def status(self, msg):
+        self.statusBar().showMessage(msg, 4000)
+
+    def error(self, msg):
+        QMessageBox.warning(self, "Quick Qur'an Ref", msg)
+
+    def about(self):
+        QMessageBox.about(self, "Tentang", (
+            "<b>Quick Qur'an Ref</b> (desktop)<br/><br/>"
+            "<b>Format Pilih Ayat</b>: <code>surat:ayat</code>, dipisah <code>;</code><br/>"
+            "contoh: <code>2:255</code> &nbsp; <code>3:1-5,7</code> &nbsp; <code>yasin:1-12;2:1-5</code><br/>"
+            "Nama surat boleh tidak persis (mis. <code>baqoroh</code>).<br/><br/>"
+            "Klik kata (mode per kata) untuk melihat kata dasarnya.<br/>"
+            "Alt+1…5 untuk berpindah tab."))
+
+
+def main():
+    db_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "quran.db")
+    if not os.path.exists(db_path):
+        sys.exit(f"Database tidak ditemukan: {db_path}")
+    app = QApplication(sys.argv)
+    for f in FONT_FILES:
+        if os.path.exists(f):
+            QFontDatabase.addApplicationFont(f)
+    if AR_FAMILY not in QFontDatabase.families():
+        QMessageBox.warning(None, "Font", f"Font '{AR_FAMILY}' tidak ditemukan; teks Arab memakai font lain.")
+    win = MainWindow(QuranDB(db_path))
+    win.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

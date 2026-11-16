@@ -1,0 +1,4021 @@
+{
+  "data": [
+    {
+      "aya_id": 4902,
+      "aya_number": 1,
+      "aya_text": "اَلرَّحْمٰنُۙ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "(Allah) Yang Maha Pengasih,",
+      "words": [
+        {
+          "_id": 68541,
+          "surah_id": 55,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "ٱلرَّحْمَٰنُ",
+          "words_root": "ر ح م",
+          "translate_indo": "Yang Maha Pemurah"
+        }
+      ]
+    },
+    {
+      "aya_id": 4903,
+      "aya_number": 2,
+      "aya_text": "عَلَّمَ الْقُرْاٰنَۗ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Yang telah mengajarkan Al-Qur\u0027an.",
+      "words": [
+        {
+          "_id": 68542,
+          "surah_id": 55,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "عَلَّمَ",
+          "words_root": "ع ل م",
+          "translate_indo": "Dia telah mengajarkan"
+        },
+        {
+          "_id": 68543,
+          "surah_id": 55,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "ٱلْقُرْءَانَ",
+          "words_root": "ق ر ا",
+          "translate_indo": "Al Quran"
+        }
+      ]
+    },
+    {
+      "aya_id": 4904,
+      "aya_number": 3,
+      "aya_text": "خَلَقَ الْاِنْسَانَۙ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Dia menciptakan manusia, ",
+      "words": [
+        {
+          "_id": 68544,
+          "surah_id": 55,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "خَلَقَ",
+          "words_root": "خ ل ق",
+          "translate_indo": "Dia telah menciptakan"
+        },
+        {
+          "_id": 68545,
+          "surah_id": 55,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "ٱلْإِنسَٰنَ",
+          "words_root": "ا ن س",
+          "translate_indo": "manusia"
+        }
+      ]
+    },
+    {
+      "aya_id": 4905,
+      "aya_number": 4,
+      "aya_text": "عَلَّمَهُ الْبَيَانَ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "mengajarnya pandai berbicara.",
+      "words": [
+        {
+          "_id": 68546,
+          "surah_id": 55,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "عَلَّمَهُ",
+          "words_root": "ع ل م",
+          "translate_indo": "Dia mengajarkannya"
+        },
+        {
+          "_id": 68547,
+          "surah_id": 55,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "ٱلْبَيَانَ",
+          "words_root": "ب ي ن",
+          "translate_indo": "jelas/terang"
+        }
+      ]
+    },
+    {
+      "aya_id": 4906,
+      "aya_number": 5,
+      "aya_text": "اَلشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍۙ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Matahari dan bulan beredar menurut perhitungan,",
+      "words": [
+        {
+          "_id": 68548,
+          "surah_id": 55,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "ٱلشَّمْسُ",
+          "words_root": "ش م س",
+          "translate_indo": "matahari"
+        },
+        {
+          "_id": 68549,
+          "surah_id": 55,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "وَٱلْقَمَرُ",
+          "words_root": "ق م ر",
+          "translate_indo": "dan bulan"
+        },
+        {
+          "_id": 68550,
+          "surah_id": 55,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "بِحُسْبَانٍ",
+          "words_root": "ح س ب",
+          "translate_indo": "dengan/menurut perhitungan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4907,
+      "aya_number": 6,
+      "aya_text": "وَّالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "dan tetumbuhan dan pepohonan, keduanya tunduk (kepada-Nya). ",
+      "words": [
+        {
+          "_id": 68551,
+          "surah_id": 55,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "وَٱلنَّجْمُ",
+          "words_root": "ن ج م",
+          "translate_indo": "dan bintang/tumbuh-tumbuhan"
+        },
+        {
+          "_id": 68552,
+          "surah_id": 55,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "وَٱلشَّجَرُ",
+          "words_root": "ش ج ر",
+          "translate_indo": "dan pohon-pohonan"
+        },
+        {
+          "_id": 68553,
+          "surah_id": 55,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "يَسْجُدَانِ",
+          "words_root": "س ج د",
+          "translate_indo": "keduanya tunduk/sujud"
+        }
+      ]
+    },
+    {
+      "aya_id": 4908,
+      "aya_number": 7,
+      "aya_text": "وَالسَّمَاۤءَ رَفَعَهَا وَوَضَعَ الْمِيْزَانَۙ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Dan langit telah ditinggikan-Nya dan Dia ciptakan keseimbangan,",
+      "words": [
+        {
+          "_id": 68554,
+          "surah_id": 55,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "وَٱلسَّمَآءَ",
+          "words_root": "س م و",
+          "translate_indo": "dan langit"
+        },
+        {
+          "_id": 68555,
+          "surah_id": 55,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "رَفَعَهَا",
+          "words_root": "ر ف ع",
+          "translate_indo": "Dia tinggikannya"
+        },
+        {
+          "_id": 68556,
+          "surah_id": 55,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "وَوَضَعَ",
+          "words_root": "و ض ع",
+          "translate_indo": "dan Dia letakkan"
+        },
+        {
+          "_id": 68557,
+          "surah_id": 55,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "ٱلْمِيزَانَ",
+          "words_root": "و ز ن",
+          "translate_indo": "timbangan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4909,
+      "aya_number": 8,
+      "aya_text": "اَلَّا تَطْغَوْا فِى الْمِيْزَانِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "agar kamu jangan merusak keseimbangan itu, ",
+      "words": [
+        {
+          "_id": 68558,
+          "surah_id": 55,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "أَلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "supaya jangan"
+        },
+        {
+          "_id": 68559,
+          "surah_id": 55,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "تَطْغَوْا۟",
+          "words_root": "ط غ و",
+          "translate_indo": "kamu melampui batas"
+        },
+        {
+          "_id": 68560,
+          "surah_id": 55,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 68561,
+          "surah_id": 55,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "ٱلْمِيزَانِ",
+          "words_root": "و ز ن",
+          "translate_indo": "neraca/timbangan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4910,
+      "aya_number": 9,
+      "aya_text": "وَاَقِيْمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيْزَانَ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "dan tegakkanlah keseimbangan itu dengan adil dan janganlah kamu mengurangi keseimbangan itu. ",
+      "words": [
+        {
+          "_id": 68562,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "وَأَقِيمُوا۟",
+          "words_root": "ق و م",
+          "translate_indo": "dan tegakkanlah"
+        },
+        {
+          "_id": 68563,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "ٱلْوَزْنَ",
+          "words_root": "و ز ن",
+          "translate_indo": "neraca/timbangan"
+        },
+        {
+          "_id": 68564,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 3,
+          "words_ar": "بِٱلْقِسْطِ",
+          "words_root": "ق س ط",
+          "translate_indo": "dengan adil"
+        },
+        {
+          "_id": 68565,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 4,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan janganlah"
+        },
+        {
+          "_id": 68566,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 5,
+          "words_ar": "تُخْسِرُوا۟",
+          "words_root": "خ س ر",
+          "translate_indo": "kamu mengurangi"
+        },
+        {
+          "_id": 68567,
+          "surah_id": 55,
+          "verse_id": 9,
+          "words_id": 6,
+          "words_ar": "ٱلْمِيزَانَ",
+          "words_root": "و ز ن",
+          "translate_indo": "neraca/timbangan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4911,
+      "aya_number": 10,
+      "aya_text": "وَالْاَرْضَ وَضَعَهَا لِلْاَنَامِۙ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Dan bumi telah dibentangkan-Nya untuk makhluk(-Nya), ",
+      "words": [
+        {
+          "_id": 68568,
+          "surah_id": 55,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "وَٱلْأَرْضَ",
+          "words_root": "ا ر ض",
+          "translate_indo": "dan bumi"
+        },
+        {
+          "_id": 68569,
+          "surah_id": 55,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "وَضَعَهَا",
+          "words_root": "و ض ع",
+          "translate_indo": "Dia letakkan/hamparkannya"
+        },
+        {
+          "_id": 68570,
+          "surah_id": 55,
+          "verse_id": 10,
+          "words_id": 3,
+          "words_ar": "لِلْأَنَامِ",
+          "words_root": "ا ن م",
+          "translate_indo": "untuk makhluk"
+        }
+      ]
+    },
+    {
+      "aya_id": 4912,
+      "aya_number": 11,
+      "aya_text": "فِيْهَا فَاكِهَةٌ وَّالنَّخْلُ ذَاتُ الْاَكْمَامِۖ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "di dalamnya ada buah-buahan dan pohon kurma yang mempunyai kelopak mayang, ",
+      "words": [
+        {
+          "_id": 68571,
+          "surah_id": 55,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalamnya/padanya"
+        },
+        {
+          "_id": 68572,
+          "surah_id": 55,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "فَٰكِهَةٌ",
+          "words_root": "ف ك ه",
+          "translate_indo": "buah-buahan"
+        },
+        {
+          "_id": 68573,
+          "surah_id": 55,
+          "verse_id": 11,
+          "words_id": 3,
+          "words_ar": "وَٱلنَّخْلُ",
+          "words_root": "ن خ ل",
+          "translate_indo": "dan pohon kurma"
+        },
+        {
+          "_id": 68574,
+          "surah_id": 55,
+          "verse_id": 11,
+          "words_id": 4,
+          "words_ar": "ذَاتُ",
+          "words_root": "ذ و",
+          "translate_indo": "yang mempunyai"
+        },
+        {
+          "_id": 68575,
+          "surah_id": 55,
+          "verse_id": 11,
+          "words_id": 5,
+          "words_ar": "ٱلْأَكْمَامِ",
+          "words_root": "ك م م",
+          "translate_indo": "kelopak mayang"
+        }
+      ]
+    },
+    {
+      "aya_id": 4913,
+      "aya_number": 12,
+      "aya_text": "وَالْحَبُّ ذُو الْعَصْفِ وَالرَّيْحَانُۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "dan biji-bijian yang berkulit dan bunga-bunga yang harum baunya. ",
+      "words": [
+        {
+          "_id": 68576,
+          "surah_id": 55,
+          "verse_id": 12,
+          "words_id": 1,
+          "words_ar": "وَٱلْحَبُّ",
+          "words_root": "ح ب ب",
+          "translate_indo": "dan biji-bijian"
+        },
+        {
+          "_id": 68577,
+          "surah_id": 55,
+          "verse_id": 12,
+          "words_id": 2,
+          "words_ar": "ذُو",
+          "words_root": "ذ و",
+          "translate_indo": "mempunyai"
+        },
+        {
+          "_id": 68578,
+          "surah_id": 55,
+          "verse_id": 12,
+          "words_id": 3,
+          "words_ar": "ٱلْعَصْفِ",
+          "words_root": "ع ص ف",
+          "translate_indo": "kulit"
+        },
+        {
+          "_id": 68579,
+          "surah_id": 55,
+          "verse_id": 12,
+          "words_id": 4,
+          "words_ar": "وَٱلرَّيْحَانُ",
+          "words_root": "ر و ح",
+          "translate_indo": "dan harum baunya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4914,
+      "aya_number": 13,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan? ",
+      "words": [
+        {
+          "_id": 68580,
+          "surah_id": 55,
+          "verse_id": 13,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68581,
+          "surah_id": 55,
+          "verse_id": 13,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68582,
+          "surah_id": 55,
+          "verse_id": 13,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68583,
+          "surah_id": 55,
+          "verse_id": 13,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4915,
+      "aya_number": 14,
+      "aya_text": "خَلَقَ الْاِنْسَانَ مِنْ صَلْصَالٍ كَالْفَخَّارِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Dia menciptakan manusia dari tanah kering seperti tembikar,",
+      "words": [
+        {
+          "_id": 68584,
+          "surah_id": 55,
+          "verse_id": 14,
+          "words_id": 1,
+          "words_ar": "خَلَقَ",
+          "words_root": "خ ل ق",
+          "translate_indo": "Dia menciptakan"
+        },
+        {
+          "_id": 68585,
+          "surah_id": 55,
+          "verse_id": 14,
+          "words_id": 2,
+          "words_ar": "ٱلْإِنسَٰنَ",
+          "words_root": "ا ن س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 68586,
+          "surah_id": 55,
+          "verse_id": 14,
+          "words_id": 3,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68587,
+          "surah_id": 55,
+          "verse_id": 14,
+          "words_id": 4,
+          "words_ar": "صَلْصَٰلٍ",
+          "words_root": "ص ل ص ل",
+          "translate_indo": "tanah liat"
+        },
+        {
+          "_id": 68588,
+          "surah_id": 55,
+          "verse_id": 14,
+          "words_id": 5,
+          "words_ar": "كَٱلْفَخَّارِ",
+          "words_root": "ف خ ر",
+          "translate_indo": "seperti tembikar"
+        }
+      ]
+    },
+    {
+      "aya_id": 4916,
+      "aya_number": 15,
+      "aya_text": "وَخَلَقَ الْجَاۤنَّ مِنْ مَّارِجٍ مِّنْ نَّارٍۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "dan Dia menciptakan jin dari nyala api tanpa asap.",
+      "words": [
+        {
+          "_id": 68589,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 1,
+          "words_ar": "وَخَلَقَ",
+          "words_root": "خ ل ق",
+          "translate_indo": "dan Dia menciptakan"
+        },
+        {
+          "_id": 68590,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 2,
+          "words_ar": "ٱلْجَآنَّ",
+          "words_root": "ج ن ن",
+          "translate_indo": "jin"
+        },
+        {
+          "_id": 68591,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 3,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68592,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 4,
+          "words_ar": "مَّارِجٍ",
+          "words_root": "م ر ج",
+          "translate_indo": "nyala api"
+        },
+        {
+          "_id": 68593,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 5,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68594,
+          "surah_id": 55,
+          "verse_id": 15,
+          "words_id": 6,
+          "words_ar": "نَّارٍ",
+          "words_root": "ن و ر",
+          "translate_indo": "api"
+        }
+      ]
+    },
+    {
+      "aya_id": 4917,
+      "aya_number": 16,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 531,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68595,
+          "surah_id": 55,
+          "verse_id": 16,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68596,
+          "surah_id": 55,
+          "verse_id": 16,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68597,
+          "surah_id": 55,
+          "verse_id": 16,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan kamu berdua"
+        },
+        {
+          "_id": 68598,
+          "surah_id": 55,
+          "verse_id": 16,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4918,
+      "aya_number": 17,
+      "aya_text": "رَبُّ الْمَشْرِقَيْنِ وَرَبُّ الْمَغْرِبَيْنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Tuhan (yang memelihara) dua timur dan Tuhan (yang memelihara) dua barat.",
+      "words": [
+        {
+          "_id": 68599,
+          "surah_id": 55,
+          "verse_id": 17,
+          "words_id": 1,
+          "words_ar": "رَبُّ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhan/Pemelihara"
+        },
+        {
+          "_id": 68600,
+          "surah_id": 55,
+          "verse_id": 17,
+          "words_id": 2,
+          "words_ar": "ٱلْمَشْرِقَيْنِ",
+          "words_root": "ش ر ق",
+          "translate_indo": "dua timur/dua tempat terbit matahari"
+        },
+        {
+          "_id": 68601,
+          "surah_id": 55,
+          "verse_id": 17,
+          "words_id": 3,
+          "words_ar": "وَرَبُّ",
+          "words_root": "ر ب ب",
+          "translate_indo": "dan Tuhan/Pemelihara"
+        },
+        {
+          "_id": 68602,
+          "surah_id": 55,
+          "verse_id": 17,
+          "words_id": 4,
+          "words_ar": "ٱلْمَغْرِبَيْنِ",
+          "words_root": "غ ر ب",
+          "translate_indo": "dua barat/dua tempat terbenamnya matahari"
+        }
+      ]
+    },
+    {
+      "aya_id": 4919,
+      "aya_number": 18,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68603,
+          "surah_id": 55,
+          "verse_id": 18,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68604,
+          "surah_id": 55,
+          "verse_id": 18,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68605,
+          "surah_id": 55,
+          "verse_id": 18,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68606,
+          "surah_id": 55,
+          "verse_id": 18,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4920,
+      "aya_number": 19,
+      "aya_text": "مَرَجَ الْبَحْرَيْنِ يَلْتَقِيٰنِۙ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Dia membiarkan dua laut mengalir yang (kemudian) keduanya bertemu, ",
+      "words": [
+        {
+          "_id": 68607,
+          "surah_id": 55,
+          "verse_id": 19,
+          "words_id": 1,
+          "words_ar": "مَرَجَ",
+          "words_root": "م ر ج",
+          "translate_indo": "Dia alirkan"
+        },
+        {
+          "_id": 68608,
+          "surah_id": 55,
+          "verse_id": 19,
+          "words_id": 2,
+          "words_ar": "ٱلْبَحْرَيْنِ",
+          "words_root": "ب ح ر",
+          "translate_indo": "dua lautan"
+        },
+        {
+          "_id": 68609,
+          "surah_id": 55,
+          "verse_id": 19,
+          "words_id": 3,
+          "words_ar": "يَلْتَقِيَانِ",
+          "words_root": "ل ق ي",
+          "translate_indo": "keduanya bertemu"
+        }
+      ]
+    },
+    {
+      "aya_id": 4921,
+      "aya_number": 20,
+      "aya_text": "بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيٰنِۚ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "di antara keduanya ada batas yang tidak dilampaui oleh masing-masing.",
+      "words": [
+        {
+          "_id": 68610,
+          "surah_id": 55,
+          "verse_id": 20,
+          "words_id": 1,
+          "words_ar": "بَيْنَهُمَا",
+          "words_root": "ب ي ن",
+          "translate_indo": "diantara keduanya"
+        },
+        {
+          "_id": 68611,
+          "surah_id": 55,
+          "verse_id": 20,
+          "words_id": 2,
+          "words_ar": "بَرْزَخٌ",
+          "words_root": "ب ر ز خ",
+          "translate_indo": "batas"
+        },
+        {
+          "_id": 68612,
+          "surah_id": 55,
+          "verse_id": 20,
+          "words_id": 3,
+          "words_ar": "لَّا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 68613,
+          "surah_id": 55,
+          "verse_id": 20,
+          "words_id": 4,
+          "words_ar": "يَبْغِيَانِ",
+          "words_root": "ب غ ي",
+          "translate_indo": "keduanya melampui"
+        }
+      ]
+    },
+    {
+      "aya_id": 4922,
+      "aya_number": 21,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68614,
+          "surah_id": 55,
+          "verse_id": 21,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68615,
+          "surah_id": 55,
+          "verse_id": 21,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "nikmat"
+        },
+        {
+          "_id": 68616,
+          "surah_id": 55,
+          "verse_id": 21,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68617,
+          "surah_id": 55,
+          "verse_id": 21,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4923,
+      "aya_number": 22,
+      "aya_text": "يَخْرُجُ مِنْهُمَا اللُّؤْلُؤُ وَالْمَرْجَانُۚ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Dari keduanya keluar mutiara dan marjan.",
+      "words": [
+        {
+          "_id": 68618,
+          "surah_id": 55,
+          "verse_id": 22,
+          "words_id": 1,
+          "words_ar": "يَخْرُجُ",
+          "words_root": "خ ر ج",
+          "translate_indo": "keluar"
+        },
+        {
+          "_id": 68619,
+          "surah_id": 55,
+          "verse_id": 22,
+          "words_id": 2,
+          "words_ar": "مِنْهُمَا",
+          "words_root": "م ن",
+          "translate_indo": "dari keduanya"
+        },
+        {
+          "_id": 68620,
+          "surah_id": 55,
+          "verse_id": 22,
+          "words_id": 3,
+          "words_ar": "ٱللُّؤْلُؤُ",
+          "words_root": "ل ا ل ا",
+          "translate_indo": "mutiara"
+        },
+        {
+          "_id": 68621,
+          "surah_id": 55,
+          "verse_id": 22,
+          "words_id": 4,
+          "words_ar": "وَٱلْمَرْجَانُ",
+          "words_root": "م ر ج",
+          "translate_indo": "dan marjan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4924,
+      "aya_number": 23,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan? ",
+      "words": [
+        {
+          "_id": 68622,
+          "surah_id": 55,
+          "verse_id": 23,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68623,
+          "surah_id": 55,
+          "verse_id": 23,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68624,
+          "surah_id": 55,
+          "verse_id": 23,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68625,
+          "surah_id": 55,
+          "verse_id": 23,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua mendustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4925,
+      "aya_number": 24,
+      "aya_text": "وَلَهُ الْجَوَارِ الْمُنْشَاٰتُ فِى الْبَحْرِ كَالْاَعْلَامِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Milik-Nyalah kapal-kapal yang berlayar di lautan bagaikan gunung-gunung.",
+      "words": [
+        {
+          "_id": 68626,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 1,
+          "words_ar": "وَلَهُ",
+          "words_root": "ل",
+          "translate_indo": "dan bagi-Nya"
+        },
+        {
+          "_id": 68627,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 2,
+          "words_ar": "ٱلْجَوَارِ",
+          "words_root": "ج ر ي",
+          "translate_indo": "kapal-kapal"
+        },
+        {
+          "_id": 68628,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 3,
+          "words_ar": "ٱلْمُنشَـَٔاتُ",
+          "words_root": "ن ش ا",
+          "translate_indo": "yang timbul/tinggi"
+        },
+        {
+          "_id": 68629,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 4,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 68630,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 5,
+          "words_ar": "ٱلْبَحْرِ",
+          "words_root": "ب ح ر",
+          "translate_indo": "lautan"
+        },
+        {
+          "_id": 68631,
+          "surah_id": 55,
+          "verse_id": 24,
+          "words_id": 6,
+          "words_ar": "كَٱلْأَعْلَٰمِ",
+          "words_root": "ع ل م",
+          "translate_indo": "laksana gunung-gunung"
+        }
+      ]
+    },
+    {
+      "aya_id": 4926,
+      "aya_number": 25,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ \u08D6 ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan? ",
+      "words": [
+        {
+          "_id": 68632,
+          "surah_id": 55,
+          "verse_id": 25,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68633,
+          "surah_id": 55,
+          "verse_id": 25,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68634,
+          "surah_id": 55,
+          "verse_id": 25,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68635,
+          "surah_id": 55,
+          "verse_id": 25,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4927,
+      "aya_number": 26,
+      "aya_text": "كُلُّ مَنْ عَلَيْهَا فَانٍۖ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Semua yang ada di bumi itu akan binasa, ",
+      "words": [
+        {
+          "_id": 68636,
+          "surah_id": 55,
+          "verse_id": 26,
+          "words_id": 1,
+          "words_ar": "كُلُّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "tiap-tiap/segala"
+        },
+        {
+          "_id": 68637,
+          "surah_id": 55,
+          "verse_id": 26,
+          "words_id": 2,
+          "words_ar": "مَنْ",
+          "words_root": "م ن",
+          "translate_indo": "siapa/apa"
+        },
+        {
+          "_id": 68638,
+          "surah_id": 55,
+          "verse_id": 26,
+          "words_id": 3,
+          "words_ar": "عَلَيْهَا",
+          "words_root": "ع ل ي",
+          "translate_indo": "atasnya"
+        },
+        {
+          "_id": 68639,
+          "surah_id": 55,
+          "verse_id": 26,
+          "words_id": 4,
+          "words_ar": "فَانٍ",
+          "words_root": "ف ن ي",
+          "translate_indo": "binasa"
+        }
+      ]
+    },
+    {
+      "aya_id": 4928,
+      "aya_number": 27,
+      "aya_text": "وَّيَبْقٰى وَجْهُ رَبِّكَ ذُو الْجَلٰلِ وَالْاِكْرَامِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "tetapi wajah Tuhanmu yang memiliki kebesaran dan kemuliaan tetap kekal. ",
+      "words": [
+        {
+          "_id": 68640,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 1,
+          "words_ar": "وَيَبْقَىٰ",
+          "words_root": "ب ق ي",
+          "translate_indo": "dan tetap/kekal"
+        },
+        {
+          "_id": 68641,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 2,
+          "words_ar": "وَجْهُ",
+          "words_root": "و ج ه",
+          "translate_indo": "wajah/zat"
+        },
+        {
+          "_id": 68642,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 3,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 68643,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 4,
+          "words_ar": "ذُو",
+          "words_root": "ذ و",
+          "translate_indo": "mempunyai"
+        },
+        {
+          "_id": 68644,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 5,
+          "words_ar": "ٱلْجَلَٰلِ",
+          "words_root": "ج ل ل",
+          "translate_indo": "kebesaran"
+        },
+        {
+          "_id": 68645,
+          "surah_id": 55,
+          "verse_id": 27,
+          "words_id": 6,
+          "words_ar": "وَٱلْإِكْرَامِ",
+          "words_root": "ك ر م",
+          "translate_indo": "dan kemudian"
+        }
+      ]
+    },
+    {
+      "aya_id": 4929,
+      "aya_number": 28,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68646,
+          "surah_id": 55,
+          "verse_id": 28,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68647,
+          "surah_id": 55,
+          "verse_id": 28,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68648,
+          "surah_id": 55,
+          "verse_id": 28,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68649,
+          "surah_id": 55,
+          "verse_id": 28,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4930,
+      "aya_number": 29,
+      "aya_text": "يَسْـَٔلُهٗ مَنْ فِى السَّمٰوٰتِ وَالْاَرْضِۗ  كُلَّ يَوْمٍ هُوَ فِيْ شَأْنٍۚ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Apa yang di langit dan di bumi selalu meminta kepada-Nya. Setiap waktu Dia dalam kesibukan. ",
+      "words": [
+        {
+          "_id": 68650,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 1,
+          "words_ar": "يَسْـَٔلُهُۥ",
+          "words_root": "س ا ل",
+          "translate_indo": "akan meminta kepada-Nya"
+        },
+        {
+          "_id": 68651,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 2,
+          "words_ar": "مَن",
+          "words_root": "م ن",
+          "translate_indo": "orang/makhluk"
+        },
+        {
+          "_id": 68652,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 68653,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 4,
+          "words_ar": "ٱلسَّمَٰوَٰتِ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 68654,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 5,
+          "words_ar": "وَٱلْأَرْضِ",
+          "words_root": "ا ر ض",
+          "translate_indo": "dan bumi"
+        },
+        {
+          "_id": 68655,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 6,
+          "words_ar": "كُلَّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "setiap"
+        },
+        {
+          "_id": 68656,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 7,
+          "words_ar": "يَوْمٍ",
+          "words_root": "ي و م",
+          "translate_indo": "hari"
+        },
+        {
+          "_id": 68657,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 8,
+          "words_ar": "هُوَ",
+          "words_root": "ه و",
+          "translate_indo": "Dia"
+        },
+        {
+          "_id": 68658,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 9,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 68659,
+          "surah_id": 55,
+          "verse_id": 29,
+          "words_id": 10,
+          "words_ar": "شَأْنٍ",
+          "words_root": "ش ا ن",
+          "translate_indo": "kesibukan/urusan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4931,
+      "aya_number": 30,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68660,
+          "surah_id": 55,
+          "verse_id": 30,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68661,
+          "surah_id": 55,
+          "verse_id": 30,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68662,
+          "surah_id": 55,
+          "verse_id": 30,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68663,
+          "surah_id": 55,
+          "verse_id": 30,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4932,
+      "aya_number": 31,
+      "aya_text": "سَنَفْرُغُ لَكُمْ اَيُّهَ الثَّقَلٰنِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Kami akan memberi perhatian sepenuhnya kepadamu wahai (golongan) manusia dan jin! ",
+      "words": [
+        {
+          "_id": 68664,
+          "surah_id": 55,
+          "verse_id": 31,
+          "words_id": 1,
+          "words_ar": "سَنَفْرُغُ",
+          "words_root": "ف ر غ",
+          "translate_indo": "Kami akan berurusan/bertindak"
+        },
+        {
+          "_id": 68665,
+          "surah_id": 55,
+          "verse_id": 31,
+          "words_id": 2,
+          "words_ar": "لَكُمْ",
+          "words_root": "ل",
+          "translate_indo": "terhadap kamu"
+        },
+        {
+          "_id": 68666,
+          "surah_id": 55,
+          "verse_id": 31,
+          "words_id": 3,
+          "words_ar": "أَيُّهَ",
+          "words_root": "",
+          "translate_indo": "wahai"
+        },
+        {
+          "_id": 68667,
+          "surah_id": 55,
+          "verse_id": 31,
+          "words_id": 4,
+          "words_ar": "ٱلثَّقَلَانِ",
+          "words_root": "ث ق ل",
+          "translate_indo": "manusia dan jin"
+        }
+      ]
+    },
+    {
+      "aya_id": 4933,
+      "aya_number": 32,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68668,
+          "surah_id": 55,
+          "verse_id": 32,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68669,
+          "surah_id": 55,
+          "verse_id": 32,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "nikmat"
+        },
+        {
+          "_id": 68670,
+          "surah_id": 55,
+          "verse_id": 32,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68671,
+          "surah_id": 55,
+          "verse_id": 32,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4934,
+      "aya_number": 33,
+      "aya_text": "يٰمَعْشَرَ الْجِنِّ وَالْاِنْسِ اِنِ اسْتَطَعْتُمْ اَنْ تَنْفُذُوْا مِنْ اَقْطَارِ السَّمٰوٰتِ وَالْاَرْضِ فَانْفُذُوْاۗ  لَا تَنْفُذُوْنَ اِلَّا بِسُلْطٰنٍۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Wahai golongan jin dan manusia! Jika kamu sanggup menembus (melintasi) penjuru langit dan bumi, maka tembuslah. Kamu tidak akan mampu menembusnya kecuali dengan kekuatan (dari Allah). ",
+      "words": [
+        {
+          "_id": 68672,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 1,
+          "words_ar": "يَٰمَعْشَرَ",
+          "words_root": "ع ش ر",
+          "translate_indo": "Hai golongan"
+        },
+        {
+          "_id": 68673,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 2,
+          "words_ar": "ٱلْجِنِّ",
+          "words_root": "ج ن ن",
+          "translate_indo": "jin"
+        },
+        {
+          "_id": 68674,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 3,
+          "words_ar": "وَٱلْإِنسِ",
+          "words_root": "ا ن س",
+          "translate_indo": "dan manusia"
+        },
+        {
+          "_id": 68675,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 4,
+          "words_ar": "إِنِ",
+          "words_root": "ا ن",
+          "translate_indo": "jika"
+        },
+        {
+          "_id": 68676,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 5,
+          "words_ar": "ٱسْتَطَعْتُمْ",
+          "words_root": "ط و ع",
+          "translate_indo": "kamu mampu/sanggup"
+        },
+        {
+          "_id": 68677,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 6,
+          "words_ar": "أَن",
+          "words_root": "ا ن",
+          "translate_indo": "bahwa"
+        },
+        {
+          "_id": 68678,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 7,
+          "words_ar": "تَنفُذُوا۟",
+          "words_root": "ن ف ذ",
+          "translate_indo": "kamu menembus/melintasi"
+        },
+        {
+          "_id": 68679,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 8,
+          "words_ar": "مِنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68680,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 9,
+          "words_ar": "أَقْطَارِ",
+          "words_root": "ق ط ر",
+          "translate_indo": "penjuru"
+        },
+        {
+          "_id": 68681,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 10,
+          "words_ar": "ٱلسَّمَٰوَٰتِ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 68682,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 11,
+          "words_ar": "وَٱلْأَرْضِ",
+          "words_root": "ا ر ض",
+          "translate_indo": "dan bumi"
+        },
+        {
+          "_id": 68683,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 12,
+          "words_ar": "فَٱنفُذُوا۟",
+          "words_root": "ن ف ذ",
+          "translate_indo": "maka tembuslah/lintasilah"
+        },
+        {
+          "_id": 68684,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 13,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 68685,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 14,
+          "words_ar": "تَنفُذُونَ",
+          "words_root": "ن ف ذ",
+          "translate_indo": "kamu menembusnya"
+        },
+        {
+          "_id": 68686,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 15,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 68687,
+          "surah_id": 55,
+          "verse_id": 33,
+          "words_id": 16,
+          "words_ar": "بِسُلْطَٰنٍ",
+          "words_root": "س ل ط",
+          "translate_indo": "dengan kekuasaan/kekuatan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4935,
+      "aya_number": 34,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68688,
+          "surah_id": 55,
+          "verse_id": 34,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68689,
+          "surah_id": 55,
+          "verse_id": 34,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68690,
+          "surah_id": 55,
+          "verse_id": 34,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68691,
+          "surah_id": 55,
+          "verse_id": 34,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4936,
+      "aya_number": 35,
+      "aya_text": "يُرْسَلُ عَلَيْكُمَا شُوَاظٌ مِّنْ نَّارٍۙ وَّنُحَاسٌ فَلَا تَنْتَصِرَانِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Kepada kamu (jin dan manusia), akan dikirim nyala api dan cairan tembaga (panas) sehingga kamu tidak dapat menyelamatkan diri (darinya).",
+      "words": [
+        {
+          "_id": 68692,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 1,
+          "words_ar": "يُرْسَلُ",
+          "words_root": "ر س ل",
+          "translate_indo": "akan dikirimkan"
+        },
+        {
+          "_id": 68693,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 2,
+          "words_ar": "عَلَيْكُمَا",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas kamu berdua"
+        },
+        {
+          "_id": 68694,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 3,
+          "words_ar": "شُوَاظٌ",
+          "words_root": "ش و ظ",
+          "translate_indo": "nyala"
+        },
+        {
+          "_id": 68695,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 4,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68696,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 5,
+          "words_ar": "نَّارٍ",
+          "words_root": "ن و ر",
+          "translate_indo": "api"
+        },
+        {
+          "_id": 68697,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 6,
+          "words_ar": "وَنُحَاسٌ",
+          "words_root": "ن ح س",
+          "translate_indo": "dan cairan tembaga"
+        },
+        {
+          "_id": 68698,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 7,
+          "words_ar": "فَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "maka tidak"
+        },
+        {
+          "_id": 68699,
+          "surah_id": 55,
+          "verse_id": 35,
+          "words_id": 8,
+          "words_ar": "تَنتَصِرَانِ",
+          "words_root": "ن ص ر",
+          "translate_indo": "kamu berdua menolong/menyelamatkan diri"
+        }
+      ]
+    },
+    {
+      "aya_id": 4937,
+      "aya_number": 36,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68700,
+          "surah_id": 55,
+          "verse_id": 36,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68701,
+          "surah_id": 55,
+          "verse_id": 36,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68702,
+          "surah_id": 55,
+          "verse_id": 36,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68703,
+          "surah_id": 55,
+          "verse_id": 36,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4938,
+      "aya_number": 37,
+      "aya_text": "فَاِذَا انْشَقَّتِ السَّمَاۤءُ فَكَانَتْ وَرْدَةً كَالدِّهَانِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka apabila langit telah terbelah dan menjadi merah mawar seperti (kilauan) minyak. ",
+      "words": [
+        {
+          "_id": 68704,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 1,
+          "words_ar": "فَإِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "maka apabila"
+        },
+        {
+          "_id": 68705,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 2,
+          "words_ar": "ٱنشَقَّتِ",
+          "words_root": "ش ق ق",
+          "translate_indo": "terbelah"
+        },
+        {
+          "_id": 68706,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 3,
+          "words_ar": "ٱلسَّمَآءُ",
+          "words_root": "س م و",
+          "translate_indo": "langit"
+        },
+        {
+          "_id": 68707,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 4,
+          "words_ar": "فَكَانَتْ",
+          "words_root": "ك و ن",
+          "translate_indo": "lalu adalah/menjadi ia"
+        },
+        {
+          "_id": 68708,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 5,
+          "words_ar": "وَرْدَةً",
+          "words_root": "و ر د",
+          "translate_indo": "mawar merah"
+        },
+        {
+          "_id": 68709,
+          "surah_id": 55,
+          "verse_id": 37,
+          "words_id": 6,
+          "words_ar": "كَٱلدِّهَانِ",
+          "words_root": "د ه ن",
+          "translate_indo": "seperti minyak"
+        }
+      ]
+    },
+    {
+      "aya_id": 4939,
+      "aya_number": 38,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68710,
+          "surah_id": 55,
+          "verse_id": 38,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68711,
+          "surah_id": 55,
+          "verse_id": 38,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68712,
+          "surah_id": 55,
+          "verse_id": 38,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68713,
+          "surah_id": 55,
+          "verse_id": 38,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4940,
+      "aya_number": 39,
+      "aya_text": "فَيَوْمَئِذٍ لَّا يُسْـَٔلُ عَنْ ذَنْۢبِهٖٓ اِنْسٌ وَّلَا جَاۤنٌّۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka pada hari itu manusia dan jin tidak ditanya tentang dosanya. ",
+      "words": [
+        {
+          "_id": 68714,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 1,
+          "words_ar": "فَيَوْمَئِذٍ",
+          "words_root": "ي و م",
+          "translate_indo": "maka pada hari itu"
+        },
+        {
+          "_id": 68715,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 2,
+          "words_ar": "لَّا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 68716,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 3,
+          "words_ar": "يُسْـَٔلُ",
+          "words_root": "س ا ل",
+          "translate_indo": "ditanya"
+        },
+        {
+          "_id": 68717,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 4,
+          "words_ar": "عَن",
+          "words_root": "ع ن",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 68718,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 5,
+          "words_ar": "ذَنۢبِهِۦٓ",
+          "words_root": "ذ ن ب",
+          "translate_indo": "dosanya"
+        },
+        {
+          "_id": 68719,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 6,
+          "words_ar": "إِنسٌ",
+          "words_root": "ا ن س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 68720,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 7,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 68721,
+          "surah_id": 55,
+          "verse_id": 39,
+          "words_id": 8,
+          "words_ar": "جَآنٌّ",
+          "words_root": "ج ن ن",
+          "translate_indo": "jin"
+        }
+      ]
+    },
+    {
+      "aya_id": 4941,
+      "aya_number": 40,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 532,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68722,
+          "surah_id": 55,
+          "verse_id": 40,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68723,
+          "surah_id": 55,
+          "verse_id": 40,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68724,
+          "surah_id": 55,
+          "verse_id": 40,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68725,
+          "surah_id": 55,
+          "verse_id": 40,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4942,
+      "aya_number": 41,
+      "aya_text": "يُعْرَفُ الْمُجْرِمُوْنَ بِسِيْمٰهُمْ فَيُؤْخَذُ بِالنَّوَاصِيْ وَالْاَقْدَامِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Orang-orang yang berdosa itu diketahui dengan tanda-tandanya, lalu direnggut ubun-ubun dan kakinya.",
+      "words": [
+        {
+          "_id": 68726,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 1,
+          "words_ar": "يُعْرَفُ",
+          "words_root": "ع ر ف",
+          "translate_indo": "diketahui/dikenal"
+        },
+        {
+          "_id": 68727,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 2,
+          "words_ar": "ٱلْمُجْرِمُونَ",
+          "words_root": "ج ر م",
+          "translate_indo": "orang-orang yang berdosa"
+        },
+        {
+          "_id": 68728,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 3,
+          "words_ar": "بِسِيمَٰهُمْ",
+          "words_root": "س و م",
+          "translate_indo": "dengan tanda-tanda mereka"
+        },
+        {
+          "_id": 68729,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 4,
+          "words_ar": "فَيُؤْخَذُ",
+          "words_root": "ا خ ذ",
+          "translate_indo": "lalu dipegang/diambil"
+        },
+        {
+          "_id": 68730,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 5,
+          "words_ar": "بِٱلنَّوَٰصِى",
+          "words_root": "ن ص و",
+          "translate_indo": "dengan umbun-umbun"
+        },
+        {
+          "_id": 68731,
+          "surah_id": 55,
+          "verse_id": 41,
+          "words_id": 6,
+          "words_ar": "وَٱلْأَقْدَامِ",
+          "words_root": "ق د م",
+          "translate_indo": "dan kaki-kaki"
+        }
+      ]
+    },
+    {
+      "aya_id": 4943,
+      "aya_number": 42,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68732,
+          "surah_id": 55,
+          "verse_id": 42,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68733,
+          "surah_id": 55,
+          "verse_id": 42,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68734,
+          "surah_id": 55,
+          "verse_id": 42,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68735,
+          "surah_id": 55,
+          "verse_id": 42,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4944,
+      "aya_number": 43,
+      "aya_text": "هٰذِهٖ جَهَنَّمُ الَّتِيْ يُكَذِّبُ بِهَا الْمُجْرِمُوْنَۘ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Inilah neraka Jahanam yang didustakan oleh orang-orang yang berdosa.",
+      "words": [
+        {
+          "_id": 68736,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 1,
+          "words_ar": "هَٰذِهِۦ",
+          "words_root": "ه ا ذ",
+          "translate_indo": "inilah"
+        },
+        {
+          "_id": 68737,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 2,
+          "words_ar": "جَهَنَّمُ",
+          "words_root": "ج ه ن م",
+          "translate_indo": "neraka jahanam"
+        },
+        {
+          "_id": 68738,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 3,
+          "words_ar": "ٱلَّتِى",
+          "words_root": "ا ل ل ت",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 68739,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 4,
+          "words_ar": "يُكَذِّبُ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "mendustakan"
+        },
+        {
+          "_id": 68740,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 5,
+          "words_ar": "بِهَا",
+          "words_root": "ب",
+          "translate_indo": "dengannya/padanya"
+        },
+        {
+          "_id": 68741,
+          "surah_id": 55,
+          "verse_id": 43,
+          "words_id": 6,
+          "words_ar": "ٱلْمُجْرِمُونَ",
+          "words_root": "ج ر م",
+          "translate_indo": "orang-orang yang berdosa"
+        }
+      ]
+    },
+    {
+      "aya_id": 4945,
+      "aya_number": 44,
+      "aya_text": "يَطُوْفُوْنَ بَيْنَهَا وَبَيْنَ حَمِيْمٍ اٰنٍۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Mereka berkeliling di sana dan di antara air yang mendidih. ",
+      "words": [
+        {
+          "_id": 68742,
+          "surah_id": 55,
+          "verse_id": 44,
+          "words_id": 1,
+          "words_ar": "يَطُوفُونَ",
+          "words_root": "ط و ف",
+          "translate_indo": "mereka berkeliling"
+        },
+        {
+          "_id": 68743,
+          "surah_id": 55,
+          "verse_id": 44,
+          "words_id": 2,
+          "words_ar": "بَيْنَهَا",
+          "words_root": "ب ي ن",
+          "translate_indo": "diantaranya"
+        },
+        {
+          "_id": 68744,
+          "surah_id": 55,
+          "verse_id": 44,
+          "words_id": 3,
+          "words_ar": "وَبَيْنَ",
+          "words_root": "ب ي ن",
+          "translate_indo": "dan antara"
+        },
+        {
+          "_id": 68745,
+          "surah_id": 55,
+          "verse_id": 44,
+          "words_id": 4,
+          "words_ar": "حَمِيمٍ",
+          "words_root": "ح م م",
+          "translate_indo": "air mendidih"
+        },
+        {
+          "_id": 68746,
+          "surah_id": 55,
+          "verse_id": 44,
+          "words_id": 5,
+          "words_ar": "ءَانٍ",
+          "words_root": "ا ن و",
+          "translate_indo": "sangat panas"
+        }
+      ]
+    },
+    {
+      "aya_id": 4946,
+      "aya_number": 45,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ \u08D6",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68747,
+          "surah_id": 55,
+          "verse_id": 45,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68748,
+          "surah_id": 55,
+          "verse_id": 45,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68749,
+          "surah_id": 55,
+          "verse_id": 45,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68750,
+          "surah_id": 55,
+          "verse_id": 45,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4947,
+      "aya_number": 46,
+      "aya_text": "وَلِمَنْ خَافَ مَقَامَ رَبِّهٖ جَنَّتٰنِۚ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Dan bagi siapa yang takut akan saat menghadap Tuhannya ada dua surga.",
+      "words": [
+        {
+          "_id": 68751,
+          "surah_id": 55,
+          "verse_id": 46,
+          "words_id": 1,
+          "words_ar": "وَلِمَنْ",
+          "words_root": "م ن",
+          "translate_indo": "dan bagi orang"
+        },
+        {
+          "_id": 68752,
+          "surah_id": 55,
+          "verse_id": 46,
+          "words_id": 2,
+          "words_ar": "خَافَ",
+          "words_root": "خ و ف",
+          "translate_indo": "ia takut"
+        },
+        {
+          "_id": 68753,
+          "surah_id": 55,
+          "verse_id": 46,
+          "words_id": 3,
+          "words_ar": "مَقَامَ",
+          "words_root": "ق و م",
+          "translate_indo": "tempat berdiri/menghadap"
+        },
+        {
+          "_id": 68754,
+          "surah_id": 55,
+          "verse_id": 46,
+          "words_id": 4,
+          "words_ar": "رَبِّهِۦ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhannya"
+        },
+        {
+          "_id": 68755,
+          "surah_id": 55,
+          "verse_id": 46,
+          "words_id": 5,
+          "words_ar": "جَنَّتَانِ",
+          "words_root": "ج ن ن",
+          "translate_indo": "dan surga"
+        }
+      ]
+    },
+    {
+      "aya_id": 4948,
+      "aya_number": 47,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۙ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68756,
+          "surah_id": 55,
+          "verse_id": 47,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68757,
+          "surah_id": 55,
+          "verse_id": 47,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68758,
+          "surah_id": 55,
+          "verse_id": 47,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68759,
+          "surah_id": 55,
+          "verse_id": 47,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4949,
+      "aya_number": 48,
+      "aya_text": "ذَوَاتَآ اَفْنَانٍۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "kedua surga itu mempunyai aneka pepohonan dan buah-buahan.",
+      "words": [
+        {
+          "_id": 68760,
+          "surah_id": 55,
+          "verse_id": 48,
+          "words_id": 1,
+          "words_ar": "ذَوَاتَآ",
+          "words_root": "ذ و",
+          "translate_indo": "keduanya mempunyai"
+        },
+        {
+          "_id": 68761,
+          "surah_id": 55,
+          "verse_id": 48,
+          "words_id": 2,
+          "words_ar": "أَفْنَانٍ",
+          "words_root": "ف ن ن",
+          "translate_indo": "bermacam-macam ragam"
+        }
+      ]
+    },
+    {
+      "aya_id": 4950,
+      "aya_number": 49,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68762,
+          "surah_id": 55,
+          "verse_id": 49,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68763,
+          "surah_id": 55,
+          "verse_id": 49,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68764,
+          "surah_id": 55,
+          "verse_id": 49,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68765,
+          "surah_id": 55,
+          "verse_id": 49,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4951,
+      "aya_number": 50,
+      "aya_text": "فِيْهِمَا عَيْنٰنِ تَجْرِيٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Di dalam kedua surga itu ada dua buah mata air yang memancar.",
+      "words": [
+        {
+          "_id": 68766,
+          "surah_id": 55,
+          "verse_id": 50,
+          "words_id": 1,
+          "words_ar": "فِيهِمَا",
+          "words_root": "ف ي",
+          "translate_indo": "didalam keduanya"
+        },
+        {
+          "_id": 68767,
+          "surah_id": 55,
+          "verse_id": 50,
+          "words_id": 2,
+          "words_ar": "عَيْنَانِ",
+          "words_root": "ع ي ن",
+          "translate_indo": "dua mata air"
+        },
+        {
+          "_id": 68768,
+          "surah_id": 55,
+          "verse_id": 50,
+          "words_id": 3,
+          "words_ar": "تَجْرِيَانِ",
+          "words_root": "ج ر ي",
+          "translate_indo": "mengalir keduanya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4952,
+      "aya_number": 51,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68769,
+          "surah_id": 55,
+          "verse_id": 51,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68770,
+          "surah_id": 55,
+          "verse_id": 51,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68771,
+          "surah_id": 55,
+          "verse_id": 51,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68772,
+          "surah_id": 55,
+          "verse_id": 51,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4953,
+      "aya_number": 52,
+      "aya_text": "فِيْهِمَا مِنْ كُلِّ فَاكِهَةٍ زَوْجٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Di dalam kedua surga itu terdapat aneka buah-buahan yang berpasang-pasangan. ",
+      "words": [
+        {
+          "_id": 68773,
+          "surah_id": 55,
+          "verse_id": 52,
+          "words_id": 1,
+          "words_ar": "فِيهِمَا",
+          "words_root": "ف ي",
+          "translate_indo": "di dalam keduanya"
+        },
+        {
+          "_id": 68774,
+          "surah_id": 55,
+          "verse_id": 52,
+          "words_id": 2,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68775,
+          "surah_id": 55,
+          "verse_id": 52,
+          "words_id": 3,
+          "words_ar": "كُلِّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "setiap/segala"
+        },
+        {
+          "_id": 68776,
+          "surah_id": 55,
+          "verse_id": 52,
+          "words_id": 4,
+          "words_ar": "فَٰكِهَةٍ",
+          "words_root": "ف ك ه",
+          "translate_indo": "buah-buahan"
+        },
+        {
+          "_id": 68777,
+          "surah_id": 55,
+          "verse_id": 52,
+          "words_id": 5,
+          "words_ar": "زَوْجَانِ",
+          "words_root": "ز و ج",
+          "translate_indo": "berpasangan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4954,
+      "aya_number": 53,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68778,
+          "surah_id": 55,
+          "verse_id": 53,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68779,
+          "surah_id": 55,
+          "verse_id": 53,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68780,
+          "surah_id": 55,
+          "verse_id": 53,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68781,
+          "surah_id": 55,
+          "verse_id": 53,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4955,
+      "aya_number": 54,
+      "aya_text": "مُتَّكِـِٕيْنَ عَلٰى فُرُشٍۢ بَطَاۤىِٕنُهَا مِنْ اِسْتَبْرَقٍۗ وَجَنَا الْجَنَّتَيْنِ دَانٍۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Mereka bersandar di atas permadani yang bagian dalamnya dari sutera tebal. Dan buah-buahan di kedua surga itu dapat (dipetik) dari dekat. ",
+      "words": [
+        {
+          "_id": 68782,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 1,
+          "words_ar": "مُتَّكِـِٔينَ",
+          "words_root": "و ك ا",
+          "translate_indo": "mereka bersandar"
+        },
+        {
+          "_id": 68783,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 2,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas"
+        },
+        {
+          "_id": 68784,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 3,
+          "words_ar": "فُرُشٍۭ",
+          "words_root": "ف ر ش",
+          "translate_indo": "permadani"
+        },
+        {
+          "_id": 68785,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 4,
+          "words_ar": "بَطَآئِنُهَا",
+          "words_root": "ب ط ن",
+          "translate_indo": "sebelah dalamnya"
+        },
+        {
+          "_id": 68786,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 5,
+          "words_ar": "مِنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 68787,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 6,
+          "words_ar": "إِسْتَبْرَقٍ",
+          "words_root": "ب ر ق",
+          "translate_indo": "sutera"
+        },
+        {
+          "_id": 68788,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 7,
+          "words_ar": "وَجَنَى",
+          "words_root": "ج ن ي",
+          "translate_indo": "dan memetik"
+        },
+        {
+          "_id": 68789,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 8,
+          "words_ar": "ٱلْجَنَّتَيْنِ",
+          "words_root": "ج ن ن",
+          "translate_indo": "dua surga"
+        },
+        {
+          "_id": 68790,
+          "surah_id": 55,
+          "verse_id": 54,
+          "words_id": 9,
+          "words_ar": "دَانٍ",
+          "words_root": "د ن و",
+          "translate_indo": "dekat"
+        }
+      ]
+    },
+    {
+      "aya_id": 4956,
+      "aya_number": 55,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68791,
+          "surah_id": 55,
+          "verse_id": 55,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68792,
+          "surah_id": 55,
+          "verse_id": 55,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68793,
+          "surah_id": 55,
+          "verse_id": 55,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68794,
+          "surah_id": 55,
+          "verse_id": 55,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4957,
+      "aya_number": 56,
+      "aya_text": "فِيْهِنَّ قٰصِرٰتُ الطَّرْفِۙ لَمْ يَطْمِثْهُنَّ اِنْسٌ قَبْلَهُمْ وَلَا جَاۤنٌّۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Di dalam surga itu ada bidadari-bidadari yang membatasi pandangan, yang tidak pernah disentuh oleh manusia maupun jin sebelumnya. ",
+      "words": [
+        {
+          "_id": 68795,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 1,
+          "words_ar": "فِيهِنَّ",
+          "words_root": "ف ي",
+          "translate_indo": "didalammya mereka (bidadari)"
+        },
+        {
+          "_id": 68796,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 2,
+          "words_ar": "قَٰصِرَٰتُ",
+          "words_root": "ق ص ر",
+          "translate_indo": "pendek/menundukkan"
+        },
+        {
+          "_id": 68797,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 3,
+          "words_ar": "ٱلطَّرْفِ",
+          "words_root": "ط ر ف",
+          "translate_indo": "pandangan"
+        },
+        {
+          "_id": 68798,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 4,
+          "words_ar": "لَمْ",
+          "words_root": "ل م",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 68799,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 5,
+          "words_ar": "يَطْمِثْهُنَّ",
+          "words_root": "ط م ث",
+          "translate_indo": "menyetentuh mereka"
+        },
+        {
+          "_id": 68800,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 6,
+          "words_ar": "إِنسٌ",
+          "words_root": "ا ن س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 68801,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 7,
+          "words_ar": "قَبْلَهُمْ",
+          "words_root": "ق ب ل",
+          "translate_indo": "sebelum mereka"
+        },
+        {
+          "_id": 68802,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 8,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 68803,
+          "surah_id": 55,
+          "verse_id": 56,
+          "words_id": 9,
+          "words_ar": "جَآنٌّ",
+          "words_root": "ج ن ن",
+          "translate_indo": "jin"
+        }
+      ]
+    },
+    {
+      "aya_id": 4958,
+      "aya_number": 57,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68804,
+          "surah_id": 55,
+          "verse_id": 57,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68805,
+          "surah_id": 55,
+          "verse_id": 57,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68806,
+          "surah_id": 55,
+          "verse_id": 57,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68807,
+          "surah_id": 55,
+          "verse_id": 57,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4959,
+      "aya_number": 58,
+      "aya_text": "كَاَنَّهُنَّ الْيَاقُوْتُ وَالْمَرْجَانُۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Seakan-akan mereka itu permata yakut dan marjan. ",
+      "words": [
+        {
+          "_id": 68808,
+          "surah_id": 55,
+          "verse_id": 58,
+          "words_id": 1,
+          "words_ar": "كَأَنَّهُنَّ",
+          "words_root": "ك ا ن",
+          "translate_indo": "seakan-akan mereka"
+        },
+        {
+          "_id": 68809,
+          "surah_id": 55,
+          "verse_id": 58,
+          "words_id": 2,
+          "words_ar": "ٱلْيَاقُوتُ",
+          "words_root": "ي ق ت",
+          "translate_indo": "yakut"
+        },
+        {
+          "_id": 68810,
+          "surah_id": 55,
+          "verse_id": 58,
+          "words_id": 3,
+          "words_ar": "وَٱلْمَرْجَانُ",
+          "words_root": "م ر ج",
+          "translate_indo": "dan marjan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4960,
+      "aya_number": 59,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68811,
+          "surah_id": 55,
+          "verse_id": 59,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68812,
+          "surah_id": 55,
+          "verse_id": 59,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68813,
+          "surah_id": 55,
+          "verse_id": 59,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68814,
+          "surah_id": 55,
+          "verse_id": 59,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4961,
+      "aya_number": 60,
+      "aya_text": "هَلْ جَزَاۤءُ الْاِحْسَانِ اِلَّا الْاِحْسَانُۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Tidak ada balasan untuk kebaikan selain kebaikan (pula).",
+      "words": [
+        {
+          "_id": 68815,
+          "surah_id": 55,
+          "verse_id": 60,
+          "words_id": 1,
+          "words_ar": "هَلْ",
+          "words_root": "ه ل",
+          "translate_indo": "bukankah"
+        },
+        {
+          "_id": 68816,
+          "surah_id": 55,
+          "verse_id": 60,
+          "words_id": 2,
+          "words_ar": "جَزَآءُ",
+          "words_root": "ج ز ي",
+          "translate_indo": "balasan"
+        },
+        {
+          "_id": 68817,
+          "surah_id": 55,
+          "verse_id": 60,
+          "words_id": 3,
+          "words_ar": "ٱلْإِحْسَٰنِ",
+          "words_root": "ح س ن",
+          "translate_indo": "kebaikan"
+        },
+        {
+          "_id": 68818,
+          "surah_id": 55,
+          "verse_id": 60,
+          "words_id": 4,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 68819,
+          "surah_id": 55,
+          "verse_id": 60,
+          "words_id": 5,
+          "words_ar": "ٱلْإِحْسَٰنُ",
+          "words_root": "ح س ن",
+          "translate_indo": "kebaikan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4962,
+      "aya_number": 61,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68820,
+          "surah_id": 55,
+          "verse_id": 61,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68821,
+          "surah_id": 55,
+          "verse_id": 61,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68822,
+          "surah_id": 55,
+          "verse_id": 61,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68823,
+          "surah_id": 55,
+          "verse_id": 61,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4963,
+      "aya_number": 62,
+      "aya_text": "وَمِنْ دُوْنِهِمَا جَنَّتٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Dan selain dari dua surga itu ada dua surga lagi.",
+      "words": [
+        {
+          "_id": 68824,
+          "surah_id": 55,
+          "verse_id": 62,
+          "words_id": 1,
+          "words_ar": "وَمِن",
+          "words_root": "م ن",
+          "translate_indo": "dan dari"
+        },
+        {
+          "_id": 68825,
+          "surah_id": 55,
+          "verse_id": 62,
+          "words_id": 2,
+          "words_ar": "دُونِهِمَا",
+          "words_root": "د و ن",
+          "translate_indo": "selain keduanya"
+        },
+        {
+          "_id": 68826,
+          "surah_id": 55,
+          "verse_id": 62,
+          "words_id": 3,
+          "words_ar": "جَنَّتَانِ",
+          "words_root": "ج ن ن",
+          "translate_indo": "dua surga"
+        }
+      ]
+    },
+    {
+      "aya_id": 4964,
+      "aya_number": 63,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۙ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan,",
+      "words": [
+        {
+          "_id": 68827,
+          "surah_id": 55,
+          "verse_id": 63,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68828,
+          "surah_id": 55,
+          "verse_id": 63,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68829,
+          "surah_id": 55,
+          "verse_id": 63,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68830,
+          "surah_id": 55,
+          "verse_id": 63,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4965,
+      "aya_number": 64,
+      "aya_text": "مُدْهَاۤمَّتٰنِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "kedua surga itu (kelihatan) hijau tua warnanya.",
+      "words": [
+        {
+          "_id": 68831,
+          "surah_id": 55,
+          "verse_id": 64,
+          "words_id": 1,
+          "words_ar": "مُدْهَآمَّتَانِ",
+          "words_root": "د ه م",
+          "translate_indo": "keduanya hijau tua"
+        }
+      ]
+    },
+    {
+      "aya_id": 4966,
+      "aya_number": 65,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68832,
+          "surah_id": 55,
+          "verse_id": 65,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68833,
+          "surah_id": 55,
+          "verse_id": 65,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68834,
+          "surah_id": 55,
+          "verse_id": 65,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68835,
+          "surah_id": 55,
+          "verse_id": 65,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4967,
+      "aya_number": 66,
+      "aya_text": "فِيْهِمَا عَيْنٰنِ نَضَّاخَتٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Di dalam keduanya (surga itu) ada dua buah mata air yang memancar.",
+      "words": [
+        {
+          "_id": 68836,
+          "surah_id": 55,
+          "verse_id": 66,
+          "words_id": 1,
+          "words_ar": "فِيهِمَا",
+          "words_root": "ف ي",
+          "translate_indo": "di dalam keduanya"
+        },
+        {
+          "_id": 68837,
+          "surah_id": 55,
+          "verse_id": 66,
+          "words_id": 2,
+          "words_ar": "عَيْنَانِ",
+          "words_root": "ع ي ن",
+          "translate_indo": "dua mata air"
+        },
+        {
+          "_id": 68838,
+          "surah_id": 55,
+          "verse_id": 66,
+          "words_id": 3,
+          "words_ar": "نَضَّاخَتَانِ",
+          "words_root": "ن ض خ",
+          "translate_indo": "memancarkan keduanya"
+        }
+      ]
+    },
+    {
+      "aya_id": 4968,
+      "aya_number": 67,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 533,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68839,
+          "surah_id": 55,
+          "verse_id": 67,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68840,
+          "surah_id": 55,
+          "verse_id": 67,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68841,
+          "surah_id": 55,
+          "verse_id": 67,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68842,
+          "surah_id": 55,
+          "verse_id": 67,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4969,
+      "aya_number": 68,
+      "aya_text": "فِيْهِمَا فَاكِهَةٌ وَّنَخْلٌ وَّرُمَّانٌۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Di dalam kedua surga itu ada buah-buahan, kurma dan delima.",
+      "words": [
+        {
+          "_id": 68843,
+          "surah_id": 55,
+          "verse_id": 68,
+          "words_id": 1,
+          "words_ar": "فِيهِمَا",
+          "words_root": "ف ي",
+          "translate_indo": "di dalam keduanya"
+        },
+        {
+          "_id": 68844,
+          "surah_id": 55,
+          "verse_id": 68,
+          "words_id": 2,
+          "words_ar": "فَٰكِهَةٌ",
+          "words_root": "ف ك ه",
+          "translate_indo": "buah-buahan"
+        },
+        {
+          "_id": 68845,
+          "surah_id": 55,
+          "verse_id": 68,
+          "words_id": 3,
+          "words_ar": "وَنَخْلٌ",
+          "words_root": "ن خ ل",
+          "translate_indo": "dan kurma"
+        },
+        {
+          "_id": 68846,
+          "surah_id": 55,
+          "verse_id": 68,
+          "words_id": 4,
+          "words_ar": "وَرُمَّانٌ",
+          "words_root": "ر م ن",
+          "translate_indo": "dan delima"
+        }
+      ]
+    },
+    {
+      "aya_id": 4970,
+      "aya_number": 69,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68847,
+          "surah_id": 55,
+          "verse_id": 69,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68848,
+          "surah_id": 55,
+          "verse_id": 69,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "nikmat"
+        },
+        {
+          "_id": 68849,
+          "surah_id": 55,
+          "verse_id": 69,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68850,
+          "surah_id": 55,
+          "verse_id": 69,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4971,
+      "aya_number": 70,
+      "aya_text": "فِيْهِنَّ خَيْرٰتٌ حِسَانٌۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Di dalam surga-surga itu ada bidadari-bidadari yang baik-baik dan jelita.",
+      "words": [
+        {
+          "_id": 68851,
+          "surah_id": 55,
+          "verse_id": 70,
+          "words_id": 1,
+          "words_ar": "فِيهِنَّ",
+          "words_root": "ف ي",
+          "translate_indo": "di dalamnya mereka"
+        },
+        {
+          "_id": 68852,
+          "surah_id": 55,
+          "verse_id": 70,
+          "words_id": 2,
+          "words_ar": "خَيْرَٰتٌ",
+          "words_root": "خ ي ر",
+          "translate_indo": "baik-baik"
+        },
+        {
+          "_id": 68853,
+          "surah_id": 55,
+          "verse_id": 70,
+          "words_id": 3,
+          "words_ar": "حِسَانٌ",
+          "words_root": "ح س ن",
+          "translate_indo": "bagus-bagus/cantik-cantik"
+        }
+      ]
+    },
+    {
+      "aya_id": 4972,
+      "aya_number": 71,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68854,
+          "surah_id": 55,
+          "verse_id": 71,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68855,
+          "surah_id": 55,
+          "verse_id": 71,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68856,
+          "surah_id": 55,
+          "verse_id": 71,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68857,
+          "surah_id": 55,
+          "verse_id": 71,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4973,
+      "aya_number": 72,
+      "aya_text": "حُوْرٌ مَّقْصُوْرٰتٌ فِى الْخِيَامِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Bidadari-bidadari yang dipelihara di dalam kemah-kemah.",
+      "words": [
+        {
+          "_id": 68858,
+          "surah_id": 55,
+          "verse_id": 72,
+          "words_id": 1,
+          "words_ar": "حُورٌ",
+          "words_root": "ح و ر",
+          "translate_indo": "yang putih/jelita"
+        },
+        {
+          "_id": 68859,
+          "surah_id": 55,
+          "verse_id": 72,
+          "words_id": 2,
+          "words_ar": "مَّقْصُورَٰتٌ",
+          "words_root": "ق ص ر",
+          "translate_indo": "tersimpan/terpingit"
+        },
+        {
+          "_id": 68860,
+          "surah_id": 55,
+          "verse_id": 72,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 68861,
+          "surah_id": 55,
+          "verse_id": 72,
+          "words_id": 4,
+          "words_ar": "ٱلْخِيَامِ",
+          "words_root": "خ ي م",
+          "translate_indo": "mahligai/rumah"
+        }
+      ]
+    },
+    {
+      "aya_id": 4974,
+      "aya_number": 73,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68862,
+          "surah_id": 55,
+          "verse_id": 73,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68863,
+          "surah_id": 55,
+          "verse_id": 73,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "nikmat"
+        },
+        {
+          "_id": 68864,
+          "surah_id": 55,
+          "verse_id": 73,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68865,
+          "surah_id": 55,
+          "verse_id": 73,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4975,
+      "aya_number": 74,
+      "aya_text": "لَمْ يَطْمِثْهُنَّ اِنْسٌ قَبْلَهُمْ وَلَا جَاۤنٌّۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Mereka tidak pernah disentuh oleh manusia maupun oleh jin sebelumnya.",
+      "words": [
+        {
+          "_id": 68866,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 1,
+          "words_ar": "لَمْ",
+          "words_root": "ل م",
+          "translate_indo": "tidak/belum"
+        },
+        {
+          "_id": 68867,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 2,
+          "words_ar": "يَطْمِثْهُنَّ",
+          "words_root": "ط م ث",
+          "translate_indo": "menyentuh mereka"
+        },
+        {
+          "_id": 68868,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 3,
+          "words_ar": "إِنسٌ",
+          "words_root": "ا ن س",
+          "translate_indo": "manusia"
+        },
+        {
+          "_id": 68869,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 4,
+          "words_ar": "قَبْلَهُمْ",
+          "words_root": "ق ب ل",
+          "translate_indo": "sebelum mereka"
+        },
+        {
+          "_id": 68870,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 5,
+          "words_ar": "وَلَا",
+          "words_root": "ل ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 68871,
+          "surah_id": 55,
+          "verse_id": 74,
+          "words_id": 6,
+          "words_ar": "جَآنٌّ",
+          "words_root": "ج ن ن",
+          "translate_indo": "jin"
+        }
+      ]
+    },
+    {
+      "aya_id": 4976,
+      "aya_number": 75,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68872,
+          "surah_id": 55,
+          "verse_id": 75,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68873,
+          "surah_id": 55,
+          "verse_id": 75,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68874,
+          "surah_id": 55,
+          "verse_id": 75,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68875,
+          "surah_id": 55,
+          "verse_id": 75,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu berdua dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4977,
+      "aya_number": 76,
+      "aya_text": "مُتَّكِـِٕيْنَ عَلٰى رَفْرَفٍ خُضْرٍ وَّعَبْقَرِيٍّ حِسَانٍۚ  ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Mereka bersandar pada bantal-bantal yang hijau dan permadani-permadani yang indah.",
+      "words": [
+        {
+          "_id": 68876,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 1,
+          "words_ar": "مُتَّكِـِٔينَ",
+          "words_root": "و ك ا",
+          "translate_indo": "mereka bersandar"
+        },
+        {
+          "_id": 68877,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 2,
+          "words_ar": "عَلَىٰ",
+          "words_root": "ع ل ي",
+          "translate_indo": "diatas"
+        },
+        {
+          "_id": 68878,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 3,
+          "words_ar": "رَفْرَفٍ",
+          "words_root": "ر ف ر ف",
+          "translate_indo": "bantal-bantal"
+        },
+        {
+          "_id": 68879,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 4,
+          "words_ar": "خُضْرٍ",
+          "words_root": "خ ض ر",
+          "translate_indo": "hijau"
+        },
+        {
+          "_id": 68880,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 5,
+          "words_ar": "وَعَبْقَرِىٍّ",
+          "words_root": "ع ب ق ر",
+          "translate_indo": "dan permandani"
+        },
+        {
+          "_id": 68881,
+          "surah_id": 55,
+          "verse_id": 76,
+          "words_id": 6,
+          "words_ar": "حِسَانٍ",
+          "words_root": "ح س ن",
+          "translate_indo": "bagus indah"
+        }
+      ]
+    },
+    {
+      "aya_id": 4978,
+      "aya_number": 77,
+      "aya_text": "فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا تُكَذِّبٰنِۚ ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Maka nikmat Tuhanmu yang manakah yang kamu dustakan?",
+      "words": [
+        {
+          "_id": 68882,
+          "surah_id": 55,
+          "verse_id": 77,
+          "words_id": 1,
+          "words_ar": "فَبِأَىِّ",
+          "words_root": "",
+          "translate_indo": "maka yang mana"
+        },
+        {
+          "_id": 68883,
+          "surah_id": 55,
+          "verse_id": 77,
+          "words_id": 2,
+          "words_ar": "ءَالَآءِ",
+          "words_root": "ا ل و ل",
+          "translate_indo": "ni\u0027mat"
+        },
+        {
+          "_id": 68884,
+          "surah_id": 55,
+          "verse_id": 77,
+          "words_id": 3,
+          "words_ar": "رَبِّكُمَا",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu berdua"
+        },
+        {
+          "_id": 68885,
+          "surah_id": 55,
+          "verse_id": 77,
+          "words_id": 4,
+          "words_ar": "تُكَذِّبَانِ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "kamu dustakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 4979,
+      "aya_number": 78,
+      "aya_text": "تَبٰرَكَ اسْمُ رَبِّكَ ذِى الْجَلٰلِ وَالْاِكْرَامِ \u08D6 ",
+      "sura_id": 55,
+      "juz_id": 27,
+      "page_number": 534,
+      "translation_aya_text": "Mahasuci nama Tuhanmu Pemilik Keagungan dan Kemuliaan.",
+      "words": [
+        {
+          "_id": 68886,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 1,
+          "words_ar": "تَبَٰرَكَ",
+          "words_root": "ب ر ك",
+          "translate_indo": "Maha Tinggi/Agung"
+        },
+        {
+          "_id": 68887,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 2,
+          "words_ar": "ٱسْمُ",
+          "words_root": "س م و",
+          "translate_indo": "nama"
+        },
+        {
+          "_id": 68888,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 3,
+          "words_ar": "رَبِّكَ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhanmu"
+        },
+        {
+          "_id": 68889,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 4,
+          "words_ar": "ذِى",
+          "words_root": "ذ و",
+          "translate_indo": "memiliki/mempunyai"
+        },
+        {
+          "_id": 68890,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 5,
+          "words_ar": "ٱلْجَلَٰلِ",
+          "words_root": "ج ل ل",
+          "translate_indo": "Kebesaran"
+        },
+        {
+          "_id": 68891,
+          "surah_id": 55,
+          "verse_id": 78,
+          "words_id": 6,
+          "words_ar": "وَٱلْإِكْرَامِ",
+          "words_root": "ك ر م",
+          "translate_indo": "dan Kemuliaan"
+        }
+      ]
+    }
+  ]
+}

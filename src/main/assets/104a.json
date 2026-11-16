@@ -1,0 +1,400 @@
+{
+  "data": [
+    {
+      "aya_id": 6180,
+      "aya_number": 1,
+      "aya_text": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍۙ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "Celakalah bagi setiap pengumpat dan pencela,",
+      "words": [
+        {
+          "_id": 77198,
+          "surah_id": 104,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "وَيْلٌ",
+          "words_root": "و ي ل",
+          "translate_indo": "kecelakaan"
+        },
+        {
+          "_id": 77199,
+          "surah_id": 104,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "لِّكُلِّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "bagi setiap"
+        },
+        {
+          "_id": 77200,
+          "surah_id": 104,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "هُمَزَةٍ",
+          "words_root": "ه م ز",
+          "translate_indo": "pengumpat"
+        },
+        {
+          "_id": 77201,
+          "surah_id": 104,
+          "verse_id": 1,
+          "words_id": 4,
+          "words_ar": "لُّمَزَةٍ",
+          "words_root": "ل م ز",
+          "translate_indo": "pencela"
+        }
+      ]
+    },
+    {
+      "aya_id": 6181,
+      "aya_number": 2,
+      "aya_text": " ۨالَّذِيْ جَمَعَ مَالًا وَّعَدَّدَهٗۙ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "yang mengumpulkan harta dan menghitung-hitungnya,",
+      "words": [
+        {
+          "_id": 77202,
+          "surah_id": 104,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِى",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 77203,
+          "surah_id": 104,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "جَمَعَ",
+          "words_root": "ج م ع",
+          "translate_indo": "mengumpulkan"
+        },
+        {
+          "_id": 77204,
+          "surah_id": 104,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "مَالًا",
+          "words_root": "م و ل",
+          "translate_indo": "harta"
+        },
+        {
+          "_id": 77205,
+          "surah_id": 104,
+          "verse_id": 2,
+          "words_id": 4,
+          "words_ar": "وَعَدَّدَهُۥ",
+          "words_root": "ع د د",
+          "translate_indo": "dan dia menghitungnya"
+        }
+      ]
+    },
+    {
+      "aya_id": 6182,
+      "aya_number": 3,
+      "aya_text": "يَحْسَبُ اَنَّ مَالَهٗٓ اَخْلَدَهٗۚ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "dia (manusia) mengira bahwa hartanya itu dapat mengekalkannya.",
+      "words": [
+        {
+          "_id": 77206,
+          "surah_id": 104,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "يَحْسَبُ",
+          "words_root": "ح س ب",
+          "translate_indo": "dia mengira"
+        },
+        {
+          "_id": 77207,
+          "surah_id": 104,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "أَنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "bahwasanya"
+        },
+        {
+          "_id": 77208,
+          "surah_id": 104,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "مَالَهُۥٓ",
+          "words_root": "م و ل",
+          "translate_indo": "hartanya"
+        },
+        {
+          "_id": 77209,
+          "surah_id": 104,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "أَخْلَدَهُۥ",
+          "words_root": "خ ل د",
+          "translate_indo": "mengekalkannya"
+        }
+      ]
+    },
+    {
+      "aya_id": 6183,
+      "aya_number": 4,
+      "aya_text": "كَلَّا لَيُنْۢبَذَنَّ فِى الْحُطَمَةِۖ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "Sekali-kali tidak! Pasti dia akan dilemparkan ke dalam (neraka) Hutamah.",
+      "words": [
+        {
+          "_id": 77210,
+          "surah_id": 104,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "كَلَّا",
+          "words_root": "ك ل ل",
+          "translate_indo": "sekali-kali tidak"
+        },
+        {
+          "_id": 77211,
+          "surah_id": 104,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "لَيُنۢبَذَنَّ",
+          "words_root": "ن ب ذ",
+          "translate_indo": "sungguh dia akan dilemparkan"
+        },
+        {
+          "_id": 77212,
+          "surah_id": 104,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam"
+        },
+        {
+          "_id": 77213,
+          "surah_id": 104,
+          "verse_id": 4,
+          "words_id": 4,
+          "words_ar": "ٱلْحُطَمَةِ",
+          "words_root": "ح ط م",
+          "translate_indo": "Hutamah"
+        }
+      ]
+    },
+    {
+      "aya_id": 6184,
+      "aya_number": 5,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا الْحُطَمَةُ ۗ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "Dan tahukah kamu apakah (neraka) Hutamah itu?",
+      "words": [
+        {
+          "_id": 77214,
+          "surah_id": 104,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 77215,
+          "surah_id": 104,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 77216,
+          "surah_id": 104,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 77217,
+          "surah_id": 104,
+          "verse_id": 5,
+          "words_id": 4,
+          "words_ar": "ٱلْحُطَمَةُ",
+          "words_root": "ح ط م",
+          "translate_indo": "Hutamah"
+        }
+      ]
+    },
+    {
+      "aya_id": 6185,
+      "aya_number": 6,
+      "aya_text": "نَارُ اللّٰهِ الْمُوْقَدَةُۙ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "(Yaitu) api  (azab) Allah yang dinyalakan,",
+      "words": [
+        {
+          "_id": 77218,
+          "surah_id": 104,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "نَارُ",
+          "words_root": "ن و ر",
+          "translate_indo": "api"
+        },
+        {
+          "_id": 77219,
+          "surah_id": 104,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "ٱللَّهِ",
+          "words_root": "ا ل ه",
+          "translate_indo": "Allah"
+        },
+        {
+          "_id": 77220,
+          "surah_id": 104,
+          "verse_id": 6,
+          "words_id": 3,
+          "words_ar": "ٱلْمُوقَدَةُ",
+          "words_root": "و ق د",
+          "translate_indo": "dinyalakan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6186,
+      "aya_number": 7,
+      "aya_text": "الَّتِيْ تَطَّلِعُ عَلَى الْاَفْـِٕدَةِۗ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "yang (membakar) sampai ke hati.",
+      "words": [
+        {
+          "_id": 77221,
+          "surah_id": 104,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "ٱلَّتِى",
+          "words_root": "ا ل ل ت",
+          "translate_indo": "yang"
+        },
+        {
+          "_id": 77222,
+          "surah_id": 104,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "تَطَّلِعُ",
+          "words_root": "ط ل ع",
+          "translate_indo": "naik"
+        },
+        {
+          "_id": 77223,
+          "surah_id": 104,
+          "verse_id": 7,
+          "words_id": 3,
+          "words_ar": "عَلَى",
+          "words_root": "ع ل ي",
+          "translate_indo": "ke atas/sampai"
+        },
+        {
+          "_id": 77224,
+          "surah_id": 104,
+          "verse_id": 7,
+          "words_id": 4,
+          "words_ar": "ٱلْأَفْـِٔدَةِ",
+          "words_root": "ف ا د",
+          "translate_indo": "hati"
+        }
+      ]
+    },
+    {
+      "aya_id": 6187,
+      "aya_number": 8,
+      "aya_text": "اِنَّهَا عَلَيْهِمْ مُّؤْصَدَةٌۙ",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "Sungguh, api itu ditutup rapat atas (diri) mereka,",
+      "words": [
+        {
+          "_id": 77225,
+          "surah_id": 104,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "إِنَّهَا",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya ia (api)"
+        },
+        {
+          "_id": 77226,
+          "surah_id": 104,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "عَلَيْهِم",
+          "words_root": "ع ل ي",
+          "translate_indo": "atas mereka"
+        },
+        {
+          "_id": 77227,
+          "surah_id": 104,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "مُّؤْصَدَةٌ",
+          "words_root": "و ص د",
+          "translate_indo": "terikat/ditutup rapat"
+        }
+      ]
+    },
+    {
+      "aya_id": 6188,
+      "aya_number": 9,
+      "aya_text": "فِيْ عَمَدٍ مُّمَدَّدَةٍ \u08D6",
+      "sura_id": 104,
+      "juz_id": 30,
+      "page_number": 601,
+      "translation_aya_text": "(sedang mereka itu) diikat pada tiang-tiang yang panjang.",
+      "words": [
+        {
+          "_id": 77228,
+          "surah_id": 104,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "dalam/pada"
+        },
+        {
+          "_id": 77229,
+          "surah_id": 104,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "عَمَدٍ",
+          "words_root": "ع م د",
+          "translate_indo": "tiang"
+        },
+        {
+          "_id": 77230,
+          "surah_id": 104,
+          "verse_id": 9,
+          "words_id": 3,
+          "words_ar": "مُّمَدَّدَةٍۭ",
+          "words_root": "م د د",
+          "translate_indo": "panjang"
+        }
+      ]
+    }
+  ]
+}

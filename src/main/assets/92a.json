@@ -1,0 +1,874 @@
+{
+  "data": [
+    {
+      "aya_id": 6059,
+      "aya_number": 1,
+      "aya_text": "وَالَّيْلِ اِذَا يَغْشٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "Demi malam apabila menutupi (cahaya siang),",
+      "words": [
+        {
+          "_id": 76676,
+          "surah_id": 92,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "وَٱلَّيْلِ",
+          "words_root": "ل ي ل",
+          "translate_indo": "demi malam"
+        },
+        {
+          "_id": 76677,
+          "surah_id": 92,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 76678,
+          "surah_id": 92,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "يَغْشَىٰ",
+          "words_root": "غ ش ي",
+          "translate_indo": "ia menutup"
+        }
+      ]
+    },
+    {
+      "aya_id": 6060,
+      "aya_number": 2,
+      "aya_text": "وَالنَّهَارِ اِذَا تَجَلّٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "demi siang apabila terang benderang,",
+      "words": [
+        {
+          "_id": 76679,
+          "surah_id": 92,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "وَٱلنَّهَارِ",
+          "words_root": "ن ه ر",
+          "translate_indo": "dan siang"
+        },
+        {
+          "_id": 76680,
+          "surah_id": 92,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 76681,
+          "surah_id": 92,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "تَجَلَّىٰ",
+          "words_root": "ج ل ي",
+          "translate_indo": "terang benderang"
+        }
+      ]
+    },
+    {
+      "aya_id": 6061,
+      "aya_number": 3,
+      "aya_text": "وَمَا خَلَقَ الذَّكَرَ وَالْاُنْثٰىٓ ۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "demi penciptaan laki-laki dan perempuan,",
+      "words": [
+        {
+          "_id": 76682,
+          "surah_id": 92,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "وَمَا",
+          "words_root": "م ا",
+          "translate_indo": "dan apa"
+        },
+        {
+          "_id": 76683,
+          "surah_id": 92,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "خَلَقَ",
+          "words_root": "خ ل ق",
+          "translate_indo": "ciptakan"
+        },
+        {
+          "_id": 76684,
+          "surah_id": 92,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "ٱلذَّكَرَ",
+          "words_root": "ذ ك ر",
+          "translate_indo": "laki-laki"
+        },
+        {
+          "_id": 76685,
+          "surah_id": 92,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "وَٱلْأُنثَىٰٓ",
+          "words_root": "ا ن ث",
+          "translate_indo": "dan perempuan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6062,
+      "aya_number": 4,
+      "aya_text": "اِنَّ سَعْيَكُمْ لَشَتّٰىۗ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "sungguh, usahamu memang beraneka macam.",
+      "words": [
+        {
+          "_id": 76686,
+          "surah_id": 92,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 76687,
+          "surah_id": 92,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "سَعْيَكُمْ",
+          "words_root": "س ع ي",
+          "translate_indo": "usahamu"
+        },
+        {
+          "_id": 76688,
+          "surah_id": 92,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "لَشَتَّىٰ",
+          "words_root": "ش ت ت",
+          "translate_indo": "sungguh berbeda-beda"
+        }
+      ]
+    },
+    {
+      "aya_id": 6063,
+      "aya_number": 5,
+      "aya_text": "فَاَمَّا مَنْ اَعْطٰى وَاتَّقٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "Maka barangsiapa memberikan (hartanya di jalan Allah) dan bertakwa,",
+      "words": [
+        {
+          "_id": 76689,
+          "surah_id": 92,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "فَأَمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "maka adapun"
+        },
+        {
+          "_id": 76690,
+          "surah_id": 92,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "مَنْ",
+          "words_root": "م ن",
+          "translate_indo": "orang"
+        },
+        {
+          "_id": 76691,
+          "surah_id": 92,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "أَعْطَىٰ",
+          "words_root": "ع ط و",
+          "translate_indo": "ia memberikan"
+        },
+        {
+          "_id": 76692,
+          "surah_id": 92,
+          "verse_id": 5,
+          "words_id": 4,
+          "words_ar": "وَٱتَّقَىٰ",
+          "words_root": "و ق ي",
+          "translate_indo": "dan bertaqwa"
+        }
+      ]
+    },
+    {
+      "aya_id": 6064,
+      "aya_number": 6,
+      "aya_text": "وَصَدَّقَ بِالْحُسْنٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "dan membenarkan (adanya pahala) yang terbaik (surga),",
+      "words": [
+        {
+          "_id": 76693,
+          "surah_id": 92,
+          "verse_id": 6,
+          "words_id": 1,
+          "words_ar": "وَصَدَّقَ",
+          "words_root": "ص د ق",
+          "translate_indo": "dan ia membenarkan/akui"
+        },
+        {
+          "_id": 76694,
+          "surah_id": 92,
+          "verse_id": 6,
+          "words_id": 2,
+          "words_ar": "بِٱلْحُسْنَىٰ",
+          "words_root": "ح س ن",
+          "translate_indo": "dengan kebaikan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6065,
+      "aya_number": 7,
+      "aya_text": "فَسَنُيَسِّرُهٗ لِلْيُسْرٰىۗ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "maka akan Kami mudahkan baginya jalan menuju kemudahan (kebahagiaan),",
+      "words": [
+        {
+          "_id": 76695,
+          "surah_id": 92,
+          "verse_id": 7,
+          "words_id": 1,
+          "words_ar": "فَسَنُيَسِّرُهُۥ",
+          "words_root": "ي س ر",
+          "translate_indo": "maka Kami akan memudahkannya"
+        },
+        {
+          "_id": 76696,
+          "surah_id": 92,
+          "verse_id": 7,
+          "words_id": 2,
+          "words_ar": "لِلْيُسْرَىٰ",
+          "words_root": "ي س ر",
+          "translate_indo": "pada yang mudah"
+        }
+      ]
+    },
+    {
+      "aya_id": 6066,
+      "aya_number": 8,
+      "aya_text": "وَاَمَّا مَنْۢ بَخِلَ وَاسْتَغْنٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "dan adapun orang yang kikir dan merasa dirinya cukup (tidak perlu pertolongan Allah),",
+      "words": [
+        {
+          "_id": 76697,
+          "surah_id": 92,
+          "verse_id": 8,
+          "words_id": 1,
+          "words_ar": "وَأَمَّا",
+          "words_root": "ا م م ا",
+          "translate_indo": "dan adapun"
+        },
+        {
+          "_id": 76698,
+          "surah_id": 92,
+          "verse_id": 8,
+          "words_id": 2,
+          "words_ar": "مَنۢ",
+          "words_root": "م ن",
+          "translate_indo": "orang"
+        },
+        {
+          "_id": 76699,
+          "surah_id": 92,
+          "verse_id": 8,
+          "words_id": 3,
+          "words_ar": "بَخِلَ",
+          "words_root": "ب خ ل",
+          "translate_indo": "ia kikir"
+        },
+        {
+          "_id": 76700,
+          "surah_id": 92,
+          "verse_id": 8,
+          "words_id": 4,
+          "words_ar": "وَٱسْتَغْنَىٰ",
+          "words_root": "غ ن ي",
+          "translate_indo": "dan ia merasa cukup"
+        }
+      ]
+    },
+    {
+      "aya_id": 6067,
+      "aya_number": 9,
+      "aya_text": "وَكَذَّبَ بِالْحُسْنٰىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "serta mendustakan (pahala) yang terbaik,",
+      "words": [
+        {
+          "_id": 76701,
+          "surah_id": 92,
+          "verse_id": 9,
+          "words_id": 1,
+          "words_ar": "وَكَذَّبَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "dan ia mendustakan"
+        },
+        {
+          "_id": 76702,
+          "surah_id": 92,
+          "verse_id": 9,
+          "words_id": 2,
+          "words_ar": "بِٱلْحُسْنَىٰ",
+          "words_root": "ح س ن",
+          "translate_indo": "dengan kebaikan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6068,
+      "aya_number": 10,
+      "aya_text": "فَسَنُيَسِّرُهٗ لِلْعُسْرٰىۗ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "maka akan Kami mudahkan baginya jalan menuju kesukaran (kesengsaraan),",
+      "words": [
+        {
+          "_id": 76703,
+          "surah_id": 92,
+          "verse_id": 10,
+          "words_id": 1,
+          "words_ar": "فَسَنُيَسِّرُهُۥ",
+          "words_root": "ي س ر",
+          "translate_indo": "maka Kami akan memudahkan"
+        },
+        {
+          "_id": 76704,
+          "surah_id": 92,
+          "verse_id": 10,
+          "words_id": 2,
+          "words_ar": "لِلْعُسْرَىٰ",
+          "words_root": "ع س ر",
+          "translate_indo": "pada yang sukar"
+        }
+      ]
+    },
+    {
+      "aya_id": 6069,
+      "aya_number": 11,
+      "aya_text": "وَمَا يُغْنِيْ عَنْهُ مَالُهٗٓ اِذَا تَرَدّٰىٓۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "dan hartanya tidak bermanfaat baginya apabila dia telah binasa.",
+      "words": [
+        {
+          "_id": 76705,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 1,
+          "words_ar": "وَمَا",
+          "words_root": "م ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 76706,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 2,
+          "words_ar": "يُغْنِى",
+          "words_root": "غ ن ي",
+          "translate_indo": "mencukupi/berguna"
+        },
+        {
+          "_id": 76707,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 3,
+          "words_ar": "عَنْهُ",
+          "words_root": "ع ن",
+          "translate_indo": "dari padanya/baginya"
+        },
+        {
+          "_id": 76708,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 4,
+          "words_ar": "مَالُهُۥٓ",
+          "words_root": "م و ل",
+          "translate_indo": "hartanya"
+        },
+        {
+          "_id": 76709,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 5,
+          "words_ar": "إِذَا",
+          "words_root": "ا ذ ا",
+          "translate_indo": "apabila"
+        },
+        {
+          "_id": 76710,
+          "surah_id": 92,
+          "verse_id": 11,
+          "words_id": 6,
+          "words_ar": "تَرَدَّىٰٓ",
+          "words_root": "ر د ي",
+          "translate_indo": "ia telah binasa"
+        }
+      ]
+    },
+    {
+      "aya_id": 6070,
+      "aya_number": 12,
+      "aya_text": "اِنَّ عَلَيْنَا لَلْهُدٰىۖ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "Sesungguhnya Kamilah yang memberi petunjuk,",
+      "words": [
+        {
+          "_id": 76711,
+          "surah_id": 92,
+          "verse_id": 12,
+          "words_id": 1,
+          "words_ar": "إِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 76712,
+          "surah_id": 92,
+          "verse_id": 12,
+          "words_id": 2,
+          "words_ar": "عَلَيْنَا",
+          "words_root": "ع ل ي",
+          "translate_indo": "bagi Kami"
+        },
+        {
+          "_id": 76713,
+          "surah_id": 92,
+          "verse_id": 12,
+          "words_id": 3,
+          "words_ar": "لَلْهُدَىٰ",
+          "words_root": "ه د ي",
+          "translate_indo": "kesudahan/akherat"
+        }
+      ]
+    },
+    {
+      "aya_id": 6071,
+      "aya_number": 13,
+      "aya_text": "وَاِنَّ لَنَا لَلْاٰخِرَةَ وَالْاُوْلٰىۗ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "dan sesungguhnya milik Kamilah akhirat dan dunia itu.",
+      "words": [
+        {
+          "_id": 76714,
+          "surah_id": 92,
+          "verse_id": 13,
+          "words_id": 1,
+          "words_ar": "وَإِنَّ",
+          "words_root": "ا ن ن",
+          "translate_indo": "dan sesungguhnya akherat dan dunia itu adalah bagi Kami"
+        },
+        {
+          "_id": 76715,
+          "surah_id": 92,
+          "verse_id": 13,
+          "words_id": 2,
+          "words_ar": "لَنَا",
+          "words_root": "ل",
+          "translate_indo": "maka Aku peringatkan kamu"
+        },
+        {
+          "_id": 76716,
+          "surah_id": 92,
+          "verse_id": 13,
+          "words_id": 3,
+          "words_ar": "لَلْءَاخِرَةَ",
+          "words_root": "ا خ ر",
+          "translate_indo": "api/neraka"
+        },
+        {
+          "_id": 76717,
+          "surah_id": 92,
+          "verse_id": 13,
+          "words_id": 4,
+          "words_ar": "وَٱلْأُولَىٰ",
+          "words_root": "ا و ل",
+          "translate_indo": "menyala-nyala"
+        }
+      ]
+    },
+    {
+      "aya_id": 6072,
+      "aya_number": 14,
+      "aya_text": "فَاَنْذَرْتُكُمْ نَارًا تَلَظّٰىۚ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 595,
+      "translation_aya_text": "Maka Aku memperingatkan kamu dengan neraka yang menyala-nyala,",
+      "words": [
+        {
+          "_id": 76718,
+          "surah_id": 92,
+          "verse_id": 14,
+          "words_id": 1,
+          "words_ar": "فَأَنذَرْتُكُمْ",
+          "words_root": "ن ذ ر",
+          "translate_indo": "maka peringatkanlah"
+        },
+        {
+          "_id": 76719,
+          "surah_id": 92,
+          "verse_id": 14,
+          "words_id": 2,
+          "words_ar": "نَارًا",
+          "words_root": "ن و ر",
+          "translate_indo": "api neraka"
+        },
+        {
+          "_id": 76720,
+          "surah_id": 92,
+          "verse_id": 14,
+          "words_id": 3,
+          "words_ar": "تَلَظَّىٰ",
+          "words_root": "ل ظ ي",
+          "translate_indo": "menyala-nyala"
+        }
+      ]
+    },
+    {
+      "aya_id": 6073,
+      "aya_number": 15,
+      "aya_text": "لَا يَصْلٰىهَآ اِلَّا الْاَشْقَىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "yang hanya dimasuki oleh orang yang paling celaka,",
+      "words": [
+        {
+          "_id": 76721,
+          "surah_id": 92,
+          "verse_id": 15,
+          "words_id": 1,
+          "words_ar": "لَا",
+          "words_root": "ل ا",
+          "translate_indo": "tidak"
+        },
+        {
+          "_id": 76722,
+          "surah_id": 92,
+          "verse_id": 15,
+          "words_id": 2,
+          "words_ar": "يَصْلَىٰهَآ",
+          "words_root": "ص ل ي",
+          "translate_indo": "masuk kedalamnya"
+        },
+        {
+          "_id": 76723,
+          "surah_id": 92,
+          "verse_id": 15,
+          "words_id": 3,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 76724,
+          "surah_id": 92,
+          "verse_id": 15,
+          "words_id": 4,
+          "words_ar": "ٱلْأَشْقَى",
+          "words_root": "ش ق ي",
+          "translate_indo": "paling celaka"
+        }
+      ]
+    },
+    {
+      "aya_id": 6074,
+      "aya_number": 16,
+      "aya_text": "الَّذِيْ كَذَّبَ وَتَوَلّٰىۗ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "yang mendustakan (kebenaran) dan berpaling (dari iman).",
+      "words": [
+        {
+          "_id": 76725,
+          "surah_id": 92,
+          "verse_id": 16,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِى",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 76726,
+          "surah_id": 92,
+          "verse_id": 16,
+          "words_id": 2,
+          "words_ar": "كَذَّبَ",
+          "words_root": "ك ذ ب",
+          "translate_indo": "mendustakan"
+        },
+        {
+          "_id": 76727,
+          "surah_id": 92,
+          "verse_id": 16,
+          "words_id": 3,
+          "words_ar": "وَتَوَلَّىٰ",
+          "words_root": "و ل ي",
+          "translate_indo": "dan berpaling"
+        }
+      ]
+    },
+    {
+      "aya_id": 6075,
+      "aya_number": 17,
+      "aya_text": "وَسَيُجَنَّبُهَا الْاَتْقَىۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "Dan akan dijauhkan darinya (neraka) orang yang paling bertakwa, ",
+      "words": [
+        {
+          "_id": 76728,
+          "surah_id": 92,
+          "verse_id": 17,
+          "words_id": 1,
+          "words_ar": "وَسَيُجَنَّبُهَا",
+          "words_root": "ج ن ب",
+          "translate_indo": "dan akan dijauhkan-dia"
+        },
+        {
+          "_id": 76729,
+          "surah_id": 92,
+          "verse_id": 17,
+          "words_id": 2,
+          "words_ar": "ٱلْأَتْقَى",
+          "words_root": "و ق ي",
+          "translate_indo": "berbakti"
+        }
+      ]
+    },
+    {
+      "aya_id": 6076,
+      "aya_number": 18,
+      "aya_text": "الَّذِيْ يُؤْتِيْ مَالَهٗ يَتَزَكّٰىۚ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "yang menginfakkan hartanya (di jalan Allah) untuk membersihkan (dirinya),",
+      "words": [
+        {
+          "_id": 76730,
+          "surah_id": 92,
+          "verse_id": 18,
+          "words_id": 1,
+          "words_ar": "ٱلَّذِى",
+          "words_root": "ا ل ل ذ",
+          "translate_indo": "orang-orang yang"
+        },
+        {
+          "_id": 76731,
+          "surah_id": 92,
+          "verse_id": 18,
+          "words_id": 2,
+          "words_ar": "يُؤْتِى",
+          "words_root": "ا ت ي",
+          "translate_indo": "mendermakan"
+        },
+        {
+          "_id": 76732,
+          "surah_id": 92,
+          "verse_id": 18,
+          "words_id": 3,
+          "words_ar": "مَالَهُۥ",
+          "words_root": "م و ل",
+          "translate_indo": "apa yang dia miliki (hartanya)"
+        },
+        {
+          "_id": 76733,
+          "surah_id": 92,
+          "verse_id": 18,
+          "words_id": 4,
+          "words_ar": "يَتَزَكَّىٰ",
+          "words_root": "ز ك و",
+          "translate_indo": "mensucikan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6077,
+      "aya_number": 19,
+      "aya_text": "وَمَا لِاَحَدٍ عِنْدَهٗ مِنْ نِّعْمَةٍ تُجْزٰىٓۙ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "dan tidak ada seorang pun memberikan suatu nikmat padanya yang harus dibalasnya,",
+      "words": [
+        {
+          "_id": 76734,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 1,
+          "words_ar": "وَمَا",
+          "words_root": "م ا",
+          "translate_indo": "dan tidak"
+        },
+        {
+          "_id": 76735,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 2,
+          "words_ar": "لِأَحَدٍ",
+          "words_root": "ا ح د",
+          "translate_indo": "satupun"
+        },
+        {
+          "_id": 76736,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 3,
+          "words_ar": "عِندَهُۥ",
+          "words_root": "ع ن د",
+          "translate_indo": "pada sisinya"
+        },
+        {
+          "_id": 76737,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 4,
+          "words_ar": "مِن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 76738,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 5,
+          "words_ar": "نِّعْمَةٍ",
+          "words_root": "ن ع م",
+          "translate_indo": "nikmat"
+        },
+        {
+          "_id": 76739,
+          "surah_id": 92,
+          "verse_id": 19,
+          "words_id": 6,
+          "words_ar": "تُجْزَىٰٓ",
+          "words_root": "ج ز ي",
+          "translate_indo": "patut dibalas"
+        }
+      ]
+    },
+    {
+      "aya_id": 6078,
+      "aya_number": 20,
+      "aya_text": "اِلَّا ابْتِغَاۤءَ وَجْهِ رَبِّهِ الْاَعْلٰىۚ",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "tetapi (dia memberikan itu semata-mata) karena mencari keridaan Tuhannya Yang Mahatinggi.",
+      "words": [
+        {
+          "_id": 76740,
+          "surah_id": 92,
+          "verse_id": 20,
+          "words_id": 1,
+          "words_ar": "إِلَّا",
+          "words_root": "ا ل ل ا",
+          "translate_indo": "kecuali"
+        },
+        {
+          "_id": 76741,
+          "surah_id": 92,
+          "verse_id": 20,
+          "words_id": 2,
+          "words_ar": "ٱبْتِغَآءَ",
+          "words_root": "ب غ ي",
+          "translate_indo": "mencari"
+        },
+        {
+          "_id": 76742,
+          "surah_id": 92,
+          "verse_id": 20,
+          "words_id": 3,
+          "words_ar": "وَجْهِ",
+          "words_root": "و ج ه",
+          "translate_indo": "keridhaan"
+        },
+        {
+          "_id": 76743,
+          "surah_id": 92,
+          "verse_id": 20,
+          "words_id": 4,
+          "words_ar": "رَبِّهِ",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhannya"
+        },
+        {
+          "_id": 76744,
+          "surah_id": 92,
+          "verse_id": 20,
+          "words_id": 5,
+          "words_ar": "ٱلْأَعْلَىٰ",
+          "words_root": "ع ل و",
+          "translate_indo": "yang Maha Tinggi"
+        }
+      ]
+    },
+    {
+      "aya_id": 6079,
+      "aya_number": 21,
+      "aya_text": "وَلَسَوْفَ يَرْضٰى \u08D6",
+      "sura_id": 92,
+      "juz_id": 30,
+      "page_number": 596,
+      "translation_aya_text": "Dan niscaya kelak dia akan mendapat kesenangan (yang sempurna).",
+      "words": [
+        {
+          "_id": 76745,
+          "surah_id": 92,
+          "verse_id": 21,
+          "words_id": 1,
+          "words_ar": "وَلَسَوْفَ",
+          "words_root": "س و ف",
+          "translate_indo": "dan kelak"
+        },
+        {
+          "_id": 76746,
+          "surah_id": 92,
+          "verse_id": 21,
+          "words_id": 2,
+          "words_ar": "يَرْضَىٰ",
+          "words_root": "ر ض و",
+          "translate_indo": "ridha"
+        }
+      ]
+    }
+  ]
+}

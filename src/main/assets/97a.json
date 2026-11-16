@@ -1,0 +1,329 @@
+{
+  "data": [
+    {
+      "aya_id": 6126,
+      "aya_number": 1,
+      "aya_text": "اِنَّآ اَنْزَلْنٰهُ فِيْ لَيْلَةِ الْقَدْرِ ",
+      "sura_id": 97,
+      "juz_id": 30,
+      "page_number": 598,
+      "translation_aya_text": "Sesungguhnya Kami telah menurunkannya (Al-Qur\u0027an) pada malam qadar.",
+      "words": [
+        {
+          "_id": 76920,
+          "surah_id": 97,
+          "verse_id": 1,
+          "words_id": 1,
+          "words_ar": "إِنَّآ",
+          "words_root": "ا ن ن",
+          "translate_indo": "sesungguhnya"
+        },
+        {
+          "_id": 76921,
+          "surah_id": 97,
+          "verse_id": 1,
+          "words_id": 2,
+          "words_ar": "أَنزَلْنَٰهُ",
+          "words_root": "ن ز ل",
+          "translate_indo": "Kami telah menurunkannya"
+        },
+        {
+          "_id": 76922,
+          "surah_id": 97,
+          "verse_id": 1,
+          "words_id": 3,
+          "words_ar": "فِى",
+          "words_root": "ف ي",
+          "translate_indo": "pada"
+        },
+        {
+          "_id": 76923,
+          "surah_id": 97,
+          "verse_id": 1,
+          "words_id": 4,
+          "words_ar": "لَيْلَةِ",
+          "words_root": "ل ي ل",
+          "translate_indo": "malam"
+        },
+        {
+          "_id": 76924,
+          "surah_id": 97,
+          "verse_id": 1,
+          "words_id": 5,
+          "words_ar": "ٱلْقَدْرِ",
+          "words_root": "ق د ر",
+          "translate_indo": "kemuliaan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6127,
+      "aya_number": 2,
+      "aya_text": "وَمَآ اَدْرٰىكَ مَا لَيْلَةُ الْقَدْرِۗ",
+      "sura_id": 97,
+      "juz_id": 30,
+      "page_number": 598,
+      "translation_aya_text": "Dan tahukah kamu apakah malam kemuliaan itu?",
+      "words": [
+        {
+          "_id": 76925,
+          "surah_id": 97,
+          "verse_id": 2,
+          "words_id": 1,
+          "words_ar": "وَمَآ",
+          "words_root": "م ا",
+          "translate_indo": "dan apakah"
+        },
+        {
+          "_id": 76926,
+          "surah_id": 97,
+          "verse_id": 2,
+          "words_id": 2,
+          "words_ar": "أَدْرَىٰكَ",
+          "words_root": "د ر ي",
+          "translate_indo": "kamu tahu"
+        },
+        {
+          "_id": 76927,
+          "surah_id": 97,
+          "verse_id": 2,
+          "words_id": 3,
+          "words_ar": "مَا",
+          "words_root": "م ا",
+          "translate_indo": "apa"
+        },
+        {
+          "_id": 76928,
+          "surah_id": 97,
+          "verse_id": 2,
+          "words_id": 4,
+          "words_ar": "لَيْلَةُ",
+          "words_root": "ل ي ل",
+          "translate_indo": "malam"
+        },
+        {
+          "_id": 76929,
+          "surah_id": 97,
+          "verse_id": 2,
+          "words_id": 5,
+          "words_ar": "ٱلْقَدْرِ",
+          "words_root": "ق د ر",
+          "translate_indo": "kemuliaan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6128,
+      "aya_number": 3,
+      "aya_text": "لَيْلَةُ الْقَدْرِ ەۙ خَيْرٌ مِّنْ اَلْفِ شَهْرٍۗ",
+      "sura_id": 97,
+      "juz_id": 30,
+      "page_number": 598,
+      "translation_aya_text": "Malam kemuliaan itu lebih baik daripada seribu bulan.",
+      "words": [
+        {
+          "_id": 76930,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 1,
+          "words_ar": "لَيْلَةُ",
+          "words_root": "ل ي ل",
+          "translate_indo": "malam"
+        },
+        {
+          "_id": 76931,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 2,
+          "words_ar": "ٱلْقَدْرِ",
+          "words_root": "ق د ر",
+          "translate_indo": "kemuliaan"
+        },
+        {
+          "_id": 76932,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 3,
+          "words_ar": "خَيْرٌ",
+          "words_root": "خ ي ر",
+          "translate_indo": "lebih baik"
+        },
+        {
+          "_id": 76933,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 4,
+          "words_ar": "مِّنْ",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 76934,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 5,
+          "words_ar": "أَلْفِ",
+          "words_root": "ا ل ف",
+          "translate_indo": "seribu"
+        },
+        {
+          "_id": 76935,
+          "surah_id": 97,
+          "verse_id": 3,
+          "words_id": 6,
+          "words_ar": "شَهْرٍ",
+          "words_root": "ش ه ر",
+          "translate_indo": "bulan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6129,
+      "aya_number": 4,
+      "aya_text": "تَنَزَّلُ الْمَلٰۤىِٕكَةُ وَالرُّوْحُ فِيْهَا بِاِذْنِ رَبِّهِمْۚ مِنْ كُلِّ اَمْرٍۛ",
+      "sura_id": 97,
+      "juz_id": 30,
+      "page_number": 598,
+      "translation_aya_text": "Pada malam itu turun para malaikat dan Ruh (Jibril) dengan izin Tuhannya untuk mengatur semua urusan.",
+      "words": [
+        {
+          "_id": 76936,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 1,
+          "words_ar": "تَنَزَّلُ",
+          "words_root": "ن ز ل",
+          "translate_indo": "turun"
+        },
+        {
+          "_id": 76937,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 2,
+          "words_ar": "ٱلْمَلَٰٓئِكَةُ",
+          "words_root": "م ل ك",
+          "translate_indo": "para malaikat"
+        },
+        {
+          "_id": 76938,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 3,
+          "words_ar": "وَٱلرُّوحُ",
+          "words_root": "ر و ح",
+          "translate_indo": "dan Roh/Jibril"
+        },
+        {
+          "_id": 76939,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 4,
+          "words_ar": "فِيهَا",
+          "words_root": "ف ي",
+          "translate_indo": "padanya/pada malam"
+        },
+        {
+          "_id": 76940,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 5,
+          "words_ar": "بِإِذْنِ",
+          "words_root": "ا ذ ن",
+          "translate_indo": "dengan izin"
+        },
+        {
+          "_id": 76941,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 6,
+          "words_ar": "رَبِّهِم",
+          "words_root": "ر ب ب",
+          "translate_indo": "Tuhannya"
+        },
+        {
+          "_id": 76942,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 7,
+          "words_ar": "مِّن",
+          "words_root": "م ن",
+          "translate_indo": "dari"
+        },
+        {
+          "_id": 76943,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 8,
+          "words_ar": "كُلِّ",
+          "words_root": "ك ل ل",
+          "translate_indo": "segala"
+        },
+        {
+          "_id": 76944,
+          "surah_id": 97,
+          "verse_id": 4,
+          "words_id": 9,
+          "words_ar": "أَمْرٍ",
+          "words_root": "ا م ر",
+          "translate_indo": "urusan"
+        }
+      ]
+    },
+    {
+      "aya_id": 6130,
+      "aya_number": 5,
+      "aya_text": "سَلٰمٌ ۛهِيَ حَتّٰى مَطْلَعِ الْفَجْرِ \u08D6",
+      "sura_id": 97,
+      "juz_id": 30,
+      "page_number": 598,
+      "translation_aya_text": "Sejahteralah (malam itu) sampai terbit fajar.",
+      "words": [
+        {
+          "_id": 76945,
+          "surah_id": 97,
+          "verse_id": 5,
+          "words_id": 1,
+          "words_ar": "سَلَٰمٌ",
+          "words_root": "س ل م",
+          "translate_indo": "sejahtera"
+        },
+        {
+          "_id": 76946,
+          "surah_id": 97,
+          "verse_id": 5,
+          "words_id": 2,
+          "words_ar": "هِىَ",
+          "words_root": "ه ي",
+          "translate_indo": "ia/malam itu"
+        },
+        {
+          "_id": 76947,
+          "surah_id": 97,
+          "verse_id": 5,
+          "words_id": 3,
+          "words_ar": "حَتَّىٰ",
+          "words_root": "ح ت ت ي",
+          "translate_indo": "hingga"
+        },
+        {
+          "_id": 76948,
+          "surah_id": 97,
+          "verse_id": 5,
+          "words_id": 4,
+          "words_ar": "مَطْلَعِ",
+          "words_root": "ط ل ع",
+          "translate_indo": "terbit"
+        },
+        {
+          "_id": 76949,
+          "surah_id": 97,
+          "verse_id": 5,
+          "words_id": 5,
+          "words_ar": "ٱلْفَجْرِ",
+          "words_root": "ف ج ر",
+          "translate_indo": "fajar"
+        }
+      ]
+    }
+  ]
+}
