@@ -51,10 +51,9 @@ _Last updated: 2026-11-18_
   applied** (the owner chose to keep this as rough data prep for now). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
 - `word.wordar_kemenag` added. Exceptions are in `notes.txt` section K.
-- Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist. `qqref_tk.py` and `QQRefWin/` are
-  not committed yet.
-- `android/` created: Android app on `quran.db` (notes.txt section M). Not yet built or tested
-  on a device. Not committed. Open: juz fix for An-Nisa' (M.1), `'null'` translations (M.2).
+- Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist and are committed.
+- `android/` created: Android app on `quran.db` (notes.txt section M). Committed. Tested on the
+  emulator, not yet on a real device. Open: juz fix for An-Nisa' (M.1), `'null'` translations (M.2).
 - `android/` root detail (word dialog + Kata Dasar) now reads `dict` via `quran/DictHtml.kt`
   (port of qqref.py `body_to_html`); panel is half the screen high. Builds; not checked on a device.
   Roots without a `dict` entry (324) fall back to the old `quranRoots` meaning (M.4).
@@ -63,5 +62,11 @@ _Last updated: 2026-11-18_
 - Shell build works with Android Studio's JDK 21 (system JDK 25 is too new for Gradle 8.7):
   `cd android && JAVA_HOME=~/.jdks/jbr-21.0.11 ./gradlew installDebug`. Debug package is
   `com.michrohm.qqref.dbtest`; emulator AVD `Medium_Phone_API_37.0`.
+- `quran.db` is now compressed inside the APK (`noCompress` removed from `build.gradle.kts`):
+  debug APK 25.6 MB -> 13.6 MB. Still to check: the first-run copy from the compressed asset
+  (fresh install on the emulator or the test tablet).
+- Test devices: the emulator, and a Samsung tablet (SM-T720) on USB kept for this development.
+  Installing and clearing app data on the tablet is fine. When both are connected, pick one with
+  `adb -s <serial>` (check `adb devices`).
 
 ### Next steps / ideas
