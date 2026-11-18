@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:theme="@style/ConstraintLayoutGreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".rootletters.RootLettersActivity">
+
+    <TextView
+        android:id="@+id/tvRootLettersTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:text="@string/root_letters_akar_kata"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.563"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/etRootLetersQ"
+        android:layout_width="130dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:ems="13"
+        android:hint="@string/root_letters_dummy"
+        android:inputType="textPersonName"
+        android:singleLine="true"
+        android:minHeight="48dp"
+        android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
+        android:drawablePadding="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvRootLettersTitle"
+        tools:ignore="Autofill,SpeakableTextPresentCheck" />
+
+    <Button
+        android:id="@+id/btnRootLettersQ"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/btnGo_label"
+        app:layout_constraintTop_toTopOf="@id/etRootLetersQ"
+        app:layout_constraintStart_toEndOf="@+id/etRootLetersQ"
+
+        />
+
+    <TextView
+        android:id="@+id/txtRootLettersHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text= "@string/ar_text_dummy"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textSize="38sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etRootLetersQ" />
+
+    <WebView
+        android:id="@+id/wvRootLettersGeneralMeaning"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.5"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:scrollIndicators="bottom|end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersHeader" />
+
+    <TextView
+        android:id="@+id/txtRootLettersCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/found_dummy"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/wvRootLettersGeneralMeaning" />
+
+    <ListView
+        android:id="@+id/lvRootLettersAyahs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:divider="#3f51b5"
+        android:dividerHeight="1dp"
+        android:scrollbarAlwaysDrawHorizontalTrack="true"
+        android:scrollbarStyle="outsideInset"
+        android:smoothScrollbar="true"
+        android:background="@android:color/transparent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersCount" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

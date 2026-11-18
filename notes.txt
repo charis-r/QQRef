@@ -495,3 +495,63 @@ K.3 Kemenag joins two Madinah words in one token -> cut apart (55 words)
 K.4 Ayahs where the two standards differ by a و or ي (matched with that letter ignored) (26)
 
     3:102, 4:171, 6:143, 11:70, 12:24, 12:28, 12:39, 12:41, 12:43, 18:31, 19:30, 20:76, 20:122, 23:2, 28:20, 33:14, 37:52, 37:105, 38:8, 38:85, 39:34, 40:58, 52:19, 55:54, 68:50, 90:19
+
+
+====================================================================
+M. ANDROID APP ON quran.db (android/), 2026-11-18
+====================================================================
+The new Gradle project android/ is the old src/main with the 116 JSON data assets
+(1a..114a.json, daftar_surat.json, quranRoots2.json) replaced by quran.db.
+asmaulhusna.json is kept (Asmaul Husna is not in quran.db). quran.db itself is NOT copied
+into android/: the build task copyQuranDb bundles ../quran.db at build time.
+quran.db was not modified.
+
+Old JSON vs quran.db, checked by script (everything else is identical: all 6236 ayahs
+(id, text, translation, juz) and all 77431 words (id, Arabic, position)):
+
+M.1 Juz ranges in suratinfo differ in 2 surahs
+    4  An-Nisa'     JSON '4-6'    DB '4-5'   <- DB looks WRONG (juz 6 starts at 4:148)
+    45 Al-Jasiyah   JSON '25-26'  DB '25'    <- DB looks right (45 is fully in juz 25)
+    Not fixed. Please confirm before a tools/ script changes it.
+
+M.2 word.translateindo holds the TEXT 'null' in 10 rows (JSON had real null):
+    2:179:5, 2:197:28, 5:100:12, 18:83:4, 18:86:15, 18:86:16, 18:94:2, 18:94:3,
+    59:2:39, 65:10:8.  The Android app reads NULLIF(translateindo,'null').
+    Better fix later: set them to NULL in the DB (also helps the desktop ports).
+
+M.3 word.rootletters differs in 5 words (DB is the cleaned version, kept as is):
+    2:1:1 'الۤمّۤ', 3:1:1 'ا ل م', 7:1:1 'ا ل م ص' -> '' (muqatta'at are not roots)
+    5:32:22 'م ن   ا' -> 'م ن',  5:32:23 'ح ي ي  ا' -> 'ح ي ي'  (trailing junk removed)
+    Effect: root search for 'م ن' and 'ح ي ي' now also finds 5:32.
+
+M.4 Behaviour choices in the Android port
+    - Word spelling shown: COALESCE(wordar_kemenag, wordar), same as the desktop ports.
+      The old Android app showed Madinah (wordar).
+    - Root occurrences: word WHERE rootletters = root (old: quranRoots2.json "occurences").
+      Identical for all roots except M.3.
+    - Bookmarks: separate userdata.db (table bookmark, same layout as the desktop one), so
+      a new quran.db can replace the old one without losing them. On first run the old
+      files/bookmarks.json is imported and renamed to bookmarks.json.imported.
+    - page_number (only in JSON) is gone; it was never displayed.
+    - Root detail text (word-tap dialog and Kata Dasar screen) comes from table dict,
+      no longer from quranRoots.generalmeaningindo (2026-11-18). Rendering is a port of
+      qqref.py body_to_html (quran/DictHtml.kt). Choices:
+      * Fallback to quranRoots (2026-11-18): a root without dict entries (324 of the
+        1792 roots in word.rootletters) shows quranRoots.generalmeaningindo under a small
+        note "Belum ada entri kamus ... Arti umum (data lama)". The text holds HTML and is
+        shown as HTML, like the old app. All 324 have quranRoots text. Applies to the
+        word dialog and Kata Dasar. Desktop apps still show only "Belum ada entri kamus".
+        The 3 roots only in quranRoots (ا ل م ص, المص, الۤمّۤ: muqatta'at) are now in the
+        search index too (added first, so they never override a word/dict spelling).
+      * Kata Dasar search: forgiving lookup ported from qqref.py resolve_root
+        (quran/RootIndex.kt, 2026-11-18). Accepts "رحم", "رَحِمَ", "ر ح م" or a dict
+        headword ("أَبَى" -> ا ب ي). Unknown text shows "Akar kata ... tidak ditemukan".
+        Checked: no two root spellings collapse to the same key, so every word root
+        still resolves to itself. "الرحمن" is not found (not a headword), same as desktop.
+    - Surah names in the verse query: the extra comparison from qqref.py
+      most_similar_surah was added (also without "Al-"/"An-" prefix and punctuation), so
+      "nisa", "ikhlas" now match. The original comparison is kept; only more names match.
+      Fixed 2026-11-18 (Android, qqref.py, qqref_tk.py; NOT yet QQRefWin): "al-imran" gave
+      Al-Isra' because the input lost "al-" but "Ali 'Imran" kept "ali '". "Ali" now counts
+      as a prefix: ^(?:a[a-z]|ali)[-' ]+|[^a-z]. Tested 241 spellings of all surah names:
+      only "al-imran" changed result.

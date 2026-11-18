@@ -94,6 +94,11 @@ def arabic_key(text):
     return "".join(out)
 
 
+# Prefix "Al-", "An-", ... or "Ali '" (Ali 'Imran), and anything that is not a-z.
+# "Ali" is a prefix so that "al-imran" finds Ali 'Imran and not Al-Isra'.
+_SURAH_NOISE = re.compile(r"^(?:a[a-z]|ali)[-' ]+|[^a-z]")
+
+
 def wrap_arabic(escaped_text):
     """Wrap Arabic runs inside (already escaped) Latin text with the Arabic font."""
     return AR_RUN.sub(lambda m: f'<span class="arin">{m.group(0)}</span>', escaped_text)
@@ -130,12 +135,12 @@ class QuranDB:
 
     def most_similar_surah(self, name):
         name = name.lower()
-        bare = re.sub(r"^a[a-z]-|[^a-z]", "", name)
+        bare = _SURAH_NOISE.sub("", name)
         best, score = None, 0.0
         for s in self.surahs:
             full = s["name"].lower()
             # same comparison as the Android app, plus one without the "Al-"/"An-" prefix and punctuation
-            sim = max(similarity(name, full), similarity(bare, re.sub(r"^a[a-z]-|[^a-z]", "", full)))
+            sim = max(similarity(name, full), similarity(bare, _SURAH_NOISE.sub("", full)))
             if sim > score:
                 best, score = s, sim
         return best if score >= 0.6 else None

@@ -1,0 +1,67 @@
+# QQRef — Quick Qur'an Ref
+
+A personal Qur'an reference app, in use for years. The original is an Android app; desktop ports
+are being built on top of one shared SQLite database (`quran.db`).
+
+**The most important feature is the verse query syntax** (e.g. `2:255;3:1-5`, fuzzy surah names).
+No other Qur'an app has it. Protect it in every change. Root words and the dictionary are secondary.
+
+## Owner and working style
+- Veteran programmer (from the assembly era), new to Android. Explain the *why* behind Android or
+  platform conventions.
+- Work in small steps. Explore and propose first, then change. The owner likes to think things over
+  before committing.
+- The owner reads Arabic and can check roots and spelling. Ask instead of guessing on Arabic data.
+- UI and translation language is Indonesian (Kemenag translation).
+
+## Layout
+| Path | What it is |
+|---|---|
+| `src/main/` | Original Android app (Kotlin, package `com.michrohm.qqref`), reads JSON assets. Query parsing: `quran/Quran.kt` (`loadAyahsList`, `processSurat`) |
+| `android/` | New Android app: Gradle project, same code but reads `quran.db` (`quran/QuranDb.kt`). Build bundles `../quran.db` (task `copyQuranDb`) |
+| `qqref.py` | Desktop port, PyQt6. Reads everything from `quran.db` |
+| `qqref_tk.py` | Desktop port, Tkinter (same features, no PyQt needed) |
+| `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8, Microsoft.Data.Sqlite) |
+| `quran.db` | Shared database (see below) |
+| `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
+| `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview) |
+| `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
+| `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
+| `src/main/res/font/lpmq.ttf` | Arabic font (LPMQ Isep Misbah), also used by the desktop ports |
+
+## Database (`quran.db`)
+- `suratinfo` (114): surah names, translation, ayah count, juz
+- `ayah` (6236): `ayahar` (Kemenag Arabic text), `translateindo`
+- `word` (77431): word by word. `wordar` = Madinah spelling, `wordar_kemenag` = Kemenag spelling
+  cut from `ayah.ayahar`. The apps show `COALESCE(wordar_kemenag, wordar)`. Also has `rootletters`
+- `quranRoots` (1796): root letters with general meaning (EN/ID)
+- `dict` (1563): `headword, root, id_trans, body`, built from KamusAlQuran.txt
+- `bookmark`: created by the desktop apps on first run
+
+## Rules
+- **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
+  Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`).
+- Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
+- Record exceptions and judgment calls in `notes.txt`, not just in chat.
+- `quran.db` is tracked in git. Commit only when asked.
+
+## Status (update at the end of each session)
+_Last updated: 2026-11-18_
+- `dict` table built. Root fixes in `notes.txt` sections 2–3 are **confirmed correct but not yet
+  applied** (the owner chose to keep this as rough data prep for now). 7 suggested roots are
+  missing from `quranRoots`. Still open: add them there, or only to `dict`?
+- `word.wordar_kemenag` added. Exceptions are in `notes.txt` section K.
+- Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist. `qqref_tk.py` and `QQRefWin/` are
+  not committed yet.
+- `android/` created: Android app on `quran.db` (notes.txt section M). Not yet built or tested
+  on a device. Not committed. Open: juz fix for An-Nisa' (M.1), `'null'` translations (M.2).
+- `android/` root detail (word dialog + Kata Dasar) now reads `dict` via `quran/DictHtml.kt`
+  (port of qqref.py `body_to_html`); panel is half the screen high. Builds; not checked on a device.
+  Roots without a `dict` entry (324) fall back to the old `quranRoots` meaning (M.4).
+- `android/` now has the desktop's forgiving root lookup (`quran/RootIndex.kt`) and fuzzy surah
+  names without "Al-" prefix (`Quran.getMostSimilar`). Tested on the emulator.
+- Shell build works with Android Studio's JDK 21 (system JDK 25 is too new for Gradle 8.7):
+  `cd android && JAVA_HOME=~/.jdks/jbr-21.0.11 ./gradlew installDebug`. Debug package is
+  `com.michrohm.qqref.dbtest`; emulator AVD `Medium_Phone_API_37.0`.
+
+### Next steps / ideas
