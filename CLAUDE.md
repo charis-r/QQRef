@@ -85,5 +85,7 @@ _Last updated: 2026-11-19_
 - `dict` rebuilt 2026-11-19 from the proofread `KamusAlQuran.txt` (1562 entries, was 1563): 775 entries
   changed, 8 headwords renamed and 1 dropped (e.g. `الأَرْضُ`→`أَرْضٌ`). `الإِرَمُ` is not a headword (its text now belongs to
   `أَرِيْكٌ`). `سَبْطٌ`/`سَبْعٌ` swap fixed. Debug APK rebuilt and installed on the tablet. `غَضَّ` still has an empty body.
+- `dict` rebuilt again 2026-11-20 (backup `.bak4`): new entry `شَرَى` (split from `شَرَك`), `-----` added in `شَطَا`.
+  1563 entries. Debug APK (with the new launcher icons) installed on the tablet; checked OK by the owner.
 
 ### Next steps / ideas

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=qqref
+Exec=python3 /media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref.py
+Path=/media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/
+Icon=/media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/src/main/ic_launcher-playstore.png
+Terminal=false
+

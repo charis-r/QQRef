@@ -28,14 +28,15 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnQqref"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/round_corner"
                 android:contentDescription="@string/app_name"
                 android:cropToPadding="true"
-                android:src="@drawable/ic_quran_majeed_icon_png_14"
+                android:scaleType="fitXY"
+                android:src="@mipmap/qqref2_round"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -60,15 +61,16 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnAsma"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/round_corner"
                 android:contentDescription="@string/app_name"
                 android:cropToPadding="true"
                 android:maxLines="2"
-                android:src="@drawable/asma"
+                android:scaleType="fitCenter"
+                android:src="@drawable/asmaicon"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -103,7 +105,7 @@
                 android:contentDescription="@string/app_name"
                 android:cropToPadding="true"
                 android:maxLines="2"
-                android:src="@drawable/ic_root_letter_launcher_foreground"
+                android:src="@drawable/rooticon"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -123,17 +125,5 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="@string/info"
-        android:lines="10"
-        android:maxLines="15"
-        android:singleLine="false"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
