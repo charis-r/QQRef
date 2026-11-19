@@ -40,13 +40,27 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
-  Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`).
+  Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
+  `.bak3` (before the 2026-11-19 `dict` rebuild).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
+- **`KamusAlQuran.txt` is the source of truth for `dict`. Never edit `dict` in `quran.db` directly**:
+  `build_dict.py` drops and rebuilds the whole table, so direct edits are lost (a direct edit once
+  also cut entry `أَتَى` short).
+
+## Editing the dictionary (workflow)
+1. The owner fixes text in `KamusAlQuran.txt` while using the app (git keeps track of the edits).
+2. When enough changes have built up, the owner asks for a rebuild. Then:
+   - back up `quran.db` to the next `quran.db.bakN`;
+   - `python3 tools/build_dict.py KamusAlQuran.txt <scratch copy of quran.db>` and compare the
+     scratch `dict` with the real one entry by entry; show the owner which entries changed;
+   - on approval, run it on `quran.db` itself:
+     `python3 tools/build_dict.py KamusAlQuran.txt quran.db` (`--dry` as 3rd arg = preview only);
+   - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-18_
+_Last updated: 2026-11-19_
 - `dict` table built. Root fixes in `notes.txt` sections 2–3 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
@@ -68,5 +82,8 @@ _Last updated: 2026-11-18_
 - Test devices: the emulator, and a Samsung tablet (SM-T720) on USB kept for this development.
   Installing and clearing app data on the tablet is fine. When both are connected, pick one with
   `adb -s <serial>` (check `adb devices`).
+- `dict` rebuilt 2026-11-19 from the proofread `KamusAlQuran.txt` (1562 entries, was 1563): 775 entries
+  changed, 8 headwords renamed and 1 dropped (e.g. `الأَرْضُ`→`أَرْضٌ`). `الإِرَمُ` is not a headword (its text now belongs to
+  `أَرِيْكٌ`). `سَبْطٌ`/`سَبْعٌ` swap fixed. Debug APK rebuilt and installed on the tablet. `غَضَّ` still has an empty body.
 
 ### Next steps / ideas
