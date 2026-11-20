@@ -10,6 +10,7 @@ Usage:  python3 qqref.py [path/to/quran.db]
 """
 import bisect
 import html
+import math
 import os
 import re
 import sqlite3
@@ -20,16 +21,16 @@ from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontMetrics, QGuiApplica
 from PyQt6.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPushButton,
-    QSpinBox, QSplitter, QTableWidget, QTableWidgetItem, QTabWidget, QTextBrowser, QTreeWidget,
+    QSizePolicy, QSpinBox, QSplitter, QTableWidget, QTableWidgetItem, QTabWidget, QTextBrowser, QTreeWidget,
     QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR_FAMILY = "LPMQ Isep Misbah"
 FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "src/main/res/font/lpmq.ttf")]
-AR_PT = 22          # verse text
-AR_WORD_PT = 20     # word-by-word
-AR_INLINE_PT = 16   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
+AR_PT = 16          # verse text
+AR_WORD_PT = 16     # word-by-word
+AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
 LATIN_PT = 13       # translations and dictionary text
 WTR_PT = 11         # word meaning under each word (per kata)
 SMALL_PT = 11       # footnotes, references
@@ -99,6 +100,100 @@ def arabic_key(text):
 _SURAH_NOISE = re.compile(r"^(?:a[a-z]|ali)[-' ]+|[^a-z]")
 
 
+# ---------------------------------------------------------------- Latin (Indonesian spelling) -> root
+# A word as Indonesians spell it (ramadhan, sholat, dzikir) is split into consonant slots, each with
+# the Arabic letters it may stand for (first = most likely).  Every root is then scored by an
+# edit-style alignment against the slots; lower is better.
+LAT_DIGRAPHS = {"kh": "خ", "gh": "غ", "sy": "ش", "sh": "صش", "ts": "ث", "th": "طث",
+                "dz": "ذ", "dh": "ضذ", "zh": "ظ"}
+LAT_SINGLE = {"b": "ب", "p": "فب", "t": "تط", "j": "ج", "h": "حهخ", "d": "دض", "r": "ر",
+              "z": "زذظ", "s": "سصثش", "g": "غج", "f": "ف", "v": "ف", "q": "ق", "k": "كق",
+              "l": "ل", "m": "م", "n": "ن", "w": "و", "y": "ي", "c": "ش", "x": "خ",
+              "'": "عا", "`": "ع"}
+LAT_VOWELS = set("aiueo")
+# Two vowels side by side often hide a letter: tauhid (و), malaikat (ي), doa / kiamat (ع, hamza)
+LAT_HIATUS = {"au": "و", "aw": "و", "ai": "ي", "ay": "ي", "ia": "يعا", "io": "يعا", "iu": "يعا",
+              "ua": "وعا", "ue": "وعا"}
+LAT_AFFIX = set("متنساويل")   # letters that often come from the word pattern, not from the root
+LAT_WEAK = set("اوي")
+
+
+def latin_slots(word):
+    """Split a Latin word into slots: list of (arabic options, kind).
+    kind: 'c' consonant, 'dbl' doubled consonant, 'fin' final -ah/-at (ta marbuta), 'opt' optional."""
+    w, out, i = word, [], 0
+    if w[:1] in LAT_VOWELS:
+        out.append(("اع", "c"))                       # starts with a vowel: alif/hamza or 'ain
+    while i < len(w):
+        if w[i] in LAT_VOWELS:
+            j = i
+            while j < len(w) and w[j] in LAT_VOWELS:
+                j += 1
+            if i > 0 and j - i >= 2:
+                out.append((LAT_HIATUS.get(w[i:i + 2], "عا"), "opt"))
+            i = j
+            continue
+        tok = w[i:i + 2] if w[i:i + 2] in LAT_DIGRAPHS else w[i]
+        opts = LAT_DIGRAPHS.get(tok) or LAT_SINGLE.get(tok)
+        i += len(tok)
+        if not opts:
+            continue
+        kind = "c"
+        if w[i:i + len(tok)] == tok:                  # doubled: jannah, tawakkal
+            i += len(tok)
+            kind = "dbl"
+        elif i >= len(w) and tok in ("h", "t") and w[i - 2:i - 1] == "a":
+            kind = "fin"
+        if not out and tok == "t":
+            opts += "و"                               # taqwa, turats: initial t from root waw
+        out.append((opts, kind))
+    return out
+
+
+def latin_variants(text):
+    """Normalized forms of the input to try: as typed, and without an Arabic article (al-, ash-, ...)."""
+    clean = lambda s: re.sub(r"[^a-z'`]", "", s)
+    t = text.lower().strip()
+    out = [clean(t)]
+    if re.match(r"^[ae][a-z]{1,2}[-\s]", t):          # al-quran, ar-rahman, ash-shalat
+        out.append(clean(re.split(r"[-\s]", t, 1)[1]))
+    elif re.match(r"^[ae]l[a-z']{3,}", t):            # alquran, alhamdu
+        out.append(clean(t[2:]))
+    return [w for w in out if w]
+
+
+def latin_cost(slots, letters):
+    """Alignment cost of Latin slots against root letters (list of Arabic letters)."""
+    n, m, inf = len(slots), len(letters), 1e9
+    D = [[inf] * (m + 1) for _ in range(n + 1)]
+    D[0][0] = 0.0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            d = D[i][j]
+            if d >= inf:
+                continue
+            if i < n:                                 # word letter not in the root
+                opts, kind = slots[i]
+                skip = (0.0 if kind == "opt" else 0.2 if kind == "fin"
+                        else 0.6 if any(c in LAT_AFFIX for c in opts) else 1.8)
+                D[i + 1][j] = min(D[i + 1][j], d + skip)
+            if j < m:                                 # root letter missing from the word
+                c = letters[j]
+                miss = 0.3 if j and letters[j - 1] == c else 0.4 if c in LAT_WEAK else 3.0
+                D[i][j + 1] = min(D[i][j + 1], d + miss)
+            if i < n and j < m:
+                opts, kind = slots[i]
+                c = letters[j]
+                if c == opts[0]:
+                    sub = 0.3 if kind == "fin" and c == "ح" else 0.0
+                else:
+                    sub = 0.15 if c in opts else 2.5
+                D[i + 1][j + 1] = min(D[i + 1][j + 1], d + sub)
+                if kind == "dbl" and j + 1 < m and letters[j + 1] == c and c in opts:
+                    D[i + 1][j + 2] = min(D[i + 1][j + 2], d + sub)
+    return D[n][m]
+
+
 def wrap_arabic(escaped_text):
     """Wrap Arabic runs inside (already escaped) Latin text with the Arabic font."""
     return AR_RUN.sub(lambda m: f'<span class="arin">{m.group(0)}</span>', escaped_text)
@@ -128,6 +223,20 @@ class QuranDB:
                 self.root_by_headword.setdefault(k, root)
                 if k.startswith("ال") and len(k) > 3:
                     self.root_by_headword.setdefault(k[2:], root)
+        # for the Latin search: how often each root occurs, and a short meaning
+        self.root_freq = dict(self.con.execute(
+            "SELECT rootletters, COUNT(*) FROM word WHERE rootletters <> '' GROUP BY rootletters"))
+        for r in roots:
+            self.root_freq.setdefault(r, 0)
+        self.root_gloss = {}
+        for root, tr in self.con.execute("SELECT root, id_trans FROM dict WHERE root IS NOT NULL ORDER BY rowid"):
+            if tr:
+                self.root_gloss.setdefault(root, tr)
+        for root, meaning in self.con.execute("SELECT rootletters, generalmeaningindo FROM quranRoots"):
+            if root not in self.root_gloss and meaning:
+                text = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", meaning)).strip()
+                self.root_gloss[root] = text[:70] + ("…" if len(text) > 70 else "")
+        self._root_letters = {r: r.split() for r in self.root_freq}
 
     # -- surah / ayah
     def surah(self, no):
@@ -208,6 +317,22 @@ class QuranDB:
         k = arabic_key(text)
         return self.root_by_key.get(k) or self.root_by_headword.get(k)
 
+    def latin_roots(self, text, limit=10):
+        """Candidate roots for a word in Indonesian Latin spelling, best first: [(root, score)]."""
+        variants = [latin_slots(v) for v in latin_variants(text)]
+        variants = [s for s in variants if s]
+        if not variants:
+            return []
+        scored = []
+        for root, letters in self._root_letters.items():
+            c = min(latin_cost(s, letters) for s in variants)
+            c -= 0.15 * math.log10(1 + self.root_freq[root])     # prefer common roots
+            if len(letters) < 3:
+                c += 0.3                                         # most roots have 3 letters
+            scored.append((c, root))
+        scored.sort()
+        return [(r, c) for c, r in scored[:limit]]
+
     def dict_entries(self, root):
         return self.con.execute("SELECT headword, id_trans, body FROM dict WHERE root=? ORDER BY rowid",
                                 (root,)).fetchall()
@@ -271,7 +396,7 @@ def _box(kind, ar_lines, tr_lines):
     for t in tr_lines:
         cls = "trpoem" if kind == "poem" else "trbox"
         inner += f'<p class="{cls}" align="{"center" if kind == "poem" else "left"}">{_text_html(t)}</p>'
-    return (f'<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:6px; margin-bottom:6px">'
+    return (f'<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:2px; margin-bottom:2px">'
             f'<tr><td width="4" bgcolor="{bar}"></td>'
             f'<td bgcolor="{bg}" style="padding:6px 10px">{inner}</td></tr></table>')
 
@@ -752,14 +877,35 @@ class RootTab(QWidget):
         top = QHBoxLayout()
         self.ed = QLineEdit("ا د م")
         self.ed.setFont(QFont(AR_FAMILY, 16))
-        self.ed.setPlaceholderText("akar kata (mis. ر ح م) atau kata kamus (mis. أَبَى)")
+        self.ed.setPlaceholderText("akar kata (mis. ر ح م), kata kamus (mis. أَبَى), atau kata Latin (mis. ramadhan)")
         btn = QPushButton("Cari")
         for w in (QLabel("Kata dasar:"), self.ed, btn):
             top.addWidget(w)
         lay.addLayout(top)
+        lay.setSpacing(2)
         self.header = QLabel()
-        self.header.setFont(QFont(AR_FAMILY, 20))
+        self.header.setFont(QFont(AR_FAMILY, 14))
+        self.header.setContentsMargins(4, 0, 0, 0)
+        self.header.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         lay.addWidget(self.header)
+        # candidate roots for a Latin word (hidden for Arabic input)
+        self.cand = QWidget()
+        cl = QVBoxLayout(self.cand)
+        cl.setContentsMargins(0, 0, 0, 0)
+        self.cand_label = QLabel()
+        cl.addWidget(self.cand_label)
+        self.cand_table = QTableWidget(0, 3)
+        self.cand_table.setHorizontalHeaderLabels(["Akar", "Arti", "Jumlah"])
+        self.cand_table.verticalHeader().hide()
+        self.cand_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.cand_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.cand_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.cand_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        cl.addWidget(self.cand_table)
+        self.cand.hide()
+        self.cand_table.itemSelectionChanged.connect(self._pick_candidate)
+        outer = QSplitter(Qt.Orientation.Horizontal)
+        outer.addWidget(self.cand)
         split = QSplitter(Qt.Orientation.Vertical)
         self.browser = dict_browser()
         split.addWidget(self.browser)
@@ -778,15 +924,67 @@ class RootTab(QWidget):
         ol.addWidget(QLabel("Klik dua kali untuk membuka ayat (kata yang dicari disorot)."))
         split.addWidget(occ)
         split.setSizes([500, 300])
-        lay.addWidget(split)
+        outer.addWidget(split)
+        outer.setStretchFactor(1, 1)
+        outer.setSizes([320, 680])
+        lay.addWidget(outer)
         self.ed.returnPressed.connect(self.search)
         btn.clicked.connect(self.search)
         self.table.cellDoubleClicked.connect(self._open)
         self._rows = []
+        self._cands = []
 
     def search(self, text=None):
         text = text if isinstance(text, str) else self.ed.text()
         self.ed.setText(text)
+        if text.strip() and not HAS_AR.search(text):
+            self._latin_search(text)
+            return
+        self.cand.hide()
+        self._show_root(text)
+
+    def _latin_search(self, text):
+        """Latin word: list candidate roots; the user picks one."""
+        db = self.main.db
+        self._cands = [r for r, _ in db.latin_roots(text, limit=10)]
+        self.cand_label.setText(f'Kemungkinan akar kata untuk "{text.strip()}":')
+        t = self.cand_table
+        t.blockSignals(True)
+        t.clearSelection()
+        t.setRowCount(len(self._cands))
+        ar_font = QFont(AR_FAMILY, 16)
+        for r, root in enumerate(self._cands):
+            it = QTableWidgetItem(root)
+            it.setFont(ar_font)
+            it.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            t.setItem(r, 0, it)
+            it = QTableWidgetItem(db.root_gloss.get(root, ""))
+            it.setToolTip(db.root_gloss.get(root, ""))
+            t.setItem(r, 1, it)
+            it = QTableWidgetItem(str(db.root_freq.get(root, 0)))
+            it.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            t.setItem(r, 2, it)
+        t.resizeColumnToContents(0)
+        t.resizeColumnToContents(2)
+        t.resizeRowsToContents()
+        t.blockSignals(False)
+        self.cand.show()
+        self.header.hide()
+        if self._cands:
+            msg = "Pilih akar kata di daftar sebelah kiri."
+        else:
+            msg = f'Tidak ada akar kata yang cocok untuk "{esc(text)}".'
+        self.browser.set_content(lambda: f'<p class="txt"><i>{msg}</i></p>')
+        self.table.setRowCount(0)
+        self.count.setText("")
+
+    def _pick_candidate(self):
+        rows = self.cand_table.selectionModel().selectedRows()
+        if rows:
+            self._show_root(self._cands[rows[0].row()])
+
+    def _show_root(self, text):
+        self.header.show()
         root = self.main.db.resolve_root(text)
         if not root:
             self.header.setText(text)
@@ -937,6 +1135,8 @@ class MainWindow(QMainWindow):
             "contoh: <code>2:255</code> &nbsp; <code>3:1-5,7</code> &nbsp; <code>yasin:1-12;2:1-5</code><br/>"
             "Nama surat boleh tidak persis (mis. <code>baqoroh</code>).<br/><br/>"
             "Klik kata (mode per kata) untuk melihat kata dasarnya.<br/>"
+            "Di Kata Dasar boleh mengetik kata Latin (mis. <code>ramadhan</code>, <code>sholat</code>); "
+            "pilih akar kata dari daftar kemungkinan.<br/>"
             "Alt+1…5 untuk berpindah tab."))
 
 

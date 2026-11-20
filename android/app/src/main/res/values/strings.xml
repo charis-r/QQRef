@@ -45,6 +45,8 @@
     <string name="explore">Explore</string>
     <string name="sura_aya_wordPos">2:31:2</string>
     <string name="found_label">Ditemukan: %1$d</string>
+    <string name="latin_candidates_label">Kemungkinan akar kata untuk \"%1$s\" (ketuk untuk membuka):</string>
+    <string name="latin_no_match">Tidak ada akar kata yang cocok untuk \"%1$s\".</string>
     <string name="root_letters_akar_kata">Root Letters (Akar Kata)</string>
     <string name="basmallah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</string>
     <string name="basmallah_translate">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</string>

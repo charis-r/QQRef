@@ -92,6 +92,16 @@ class Quran private constructor() {
          */
         fun resolveRoot(text: String): String? = rootIndex.resolve(text)
 
+        // Built on first Latin search (root frequencies over the whole `word` table).
+        private val latinRoots by lazy { LatinRoots.fromDb(db) }
+
+        /**
+         * Candidate roots for a word in Indonesian Latin spelling ("ramadhan", "sholat"),
+         * best first. Same ranking as qqref.py `latin_roots`. Call off the UI thread.
+         */
+        fun latinRootCandidates(text: String, limit: Int = 10): List<LatinRoots.Candidate> =
+            latinRoots.candidates(text, limit)
+
         /** Dictionary entries (table `dict`, from KamusAlQuran.txt) for a root like "ا د م". */
         fun getDictEntries(rootLetters: String): List<DictEntry> {
             return db.rawQuery(

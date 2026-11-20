@@ -10,20 +10,18 @@
 
     <EditText
         android:id="@+id/etRootLetersQ"
-        android:layout_width="130dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
         android:drawableEnd="@android:drawable/ic_menu_close_clear_cancel"
         android:drawablePadding="8dp"
-        android:ems="13"
         android:hint="@string/root_letters_dummy"
         android:inputType="textPersonName"
         android:minHeight="48dp"
         android:singleLine="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnRootLettersQ"
+        app:layout_constraintStart_toEndOf="@+id/txtRootLettersHeader"
         app:layout_constraintTop_toBottomOf="@id/tvRootLettersTitle"
         tools:ignore="Autofill,SpeakableTextPresentCheck" />
 
@@ -43,12 +41,14 @@
         android:id="@+id/txtRootLettersHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:minWidth="90dp"
+        android:gravity="center"
         android:text="@string/ar_text_dummy"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.14"
+        app:layout_constraintBottom_toBottomOf="@+id/etRootLetersQ"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/etRootLetersQ" />
 
@@ -56,8 +56,10 @@
         android:id="@+id/btnRootLettersQ"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
         android:text="@string/btnGo_label"
-        app:layout_constraintStart_toEndOf="@+id/etRootLetersQ"
+        app:layout_constraintBottom_toBottomOf="@id/etRootLetersQ"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/etRootLetersQ"
 
         />
@@ -102,5 +104,37 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtRootLettersCount" />
+
+    <!-- Latin word (e.g. "ramadhan"): candidate roots to pick from. Replaces the detail
+         and occurrence views while shown (see RootLettersActivity.showCandidates). -->
+    <LinearLayout
+        android:id="@+id/llRootCandidates"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etRootLetersQ">
+
+        <TextView
+            android:id="@+id/tvRootCandidatesLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
+        <ListView
+            android:id="@+id/lvRootCandidates"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:divider="#3f51b5"
+            android:dividerHeight="1dp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
