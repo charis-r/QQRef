@@ -102,7 +102,7 @@ rowid  headword          stored root   suggested         reason
  1551  هَا               ه ا ا         -                 particle, not a root
 
 
-3. ROOTS LEFT NULL (31). No candidate matched quranRoots
+3. ROOTS LEFT NULL (33; 2 added with pages 851-900 on 2026-11-20). No candidate matched quranRoots
 -------------------------------------------------------
 Many look like OCR/typing errors in the source headword. My guess at the
 intended word is in brackets where I'm fairly sure; "?" means unsure.
@@ -129,6 +129,8 @@ rowid  headword        id_trans                                   likely intende
   385  خَبَّةٌ          menipu / berkhianat                        خَتَّار ? -> خ ت ر ?
   397  خَرَطَ           belalai / hidung                           خُرْطُوم -> خ ر ط م ?
   531  رَخَا            lembut atau lunak                          رُخَاء -> ر خ و ?
+  550  رَعُنَ            lemah, lesu, kelakuan kurang akal          رَاعِنَا (2:104, 4:46): word table has ر ع ي ? (added 2026-11-20)
+  554  رَفَّ             bergetar/mengepak                          رَفْرَف (55:76): word table has ر ف ر ف ? (added 2026-11-20)
   565  زَعَقَ           berteriak / menjerit                       ?
   616  سَرَكَ           menyekutukan / bagian                      شَرِكَ -> ش ر ك
   628  سَقِبَ           dekat / kerabat                            مَقْرَبَة ? -> ق ر ب ?

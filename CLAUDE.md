@@ -35,13 +35,13 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 - `word` (77431): word by word. `wordar` = Madinah spelling, `wordar_kemenag` = Kemenag spelling
   cut from `ayah.ayahar`. The apps show `COALESCE(wordar_kemenag, wordar)`. Also has `rootletters`
 - `quranRoots` (1796): root letters with general meaning (EN/ID)
-- `dict` (1563): `headword, root, id_trans, body`, built from KamusAlQuran.txt
+- `dict` (1608): `headword, root, id_trans, body`, built from KamusAlQuran.txt
 - `bookmark`: created by the desktop apps on first run
 
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4`, `.bak5` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
@@ -60,7 +60,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
    - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-19_
+_Last updated: 2026-11-20_
 - `dict` table built. Root fixes in `notes.txt` sections 2–3 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
@@ -87,5 +87,16 @@ _Last updated: 2026-11-19_
   `أَرِيْكٌ`). `سَبْطٌ`/`سَبْعٌ` swap fixed. Debug APK rebuilt and installed on the tablet. `غَضَّ` still has an empty body.
 - `dict` rebuilt again 2026-11-20 (backup `.bak4`): new entry `شَرَى` (split from `شَرَك`), `-----` added in `شَطَا`.
   1563 entries. Debug APK (with the new launcher icons) installed on the tablet; checked OK by the owner.
+- 2026-11-20: `qqref.py` Kata Dasar accepts Latin words in Indonesian spelling (`ramadhan`, `sholat`):
+  fuzzy match to roots (`latin_slots` / `latin_cost`, `QuranDB.latin_roots`), candidate list to pick from.
+  Owner tested it: good. Kata Dasar header shrunk (14pt, fixed height, hidden while candidates show).
+- 2026-11-20: Latin root search ported to `android/`: `quran/LatinRoots.kt` (same tables and weights as
+  qqref.py; **change both together**). Ranking checked identical to Python for 49 test words.
+  In Kata Dasar, input with no Arabic letters shows a candidate list (root, meaning, count) in place of
+  the detail view; tap opens the root, Back returns to the list. Installed on the tablet, smoke-tested.
+- `dict` rebuilt 2026-11-20 (backup `.bak5`) after the owner added pages 851-900 to KamusAlQuran.txt:
+  1608 entries (+45, `رَضِيَ` … `رَيْعٌ`; `رَضَعَ` no longer cut off at page 850). New roots left NULL:
+  `رَعُنَ`, `رَفَّ` (notes.txt section 3). Debug APK rebuilt and installed on the tablet; `ر م ض` checked.
+- Search box in `android/` Kata Dasar now fills the row between the root label and Go.
 
 ### Next steps / ideas
