@@ -8,7 +8,7 @@ Summary
 - Root found directly:          1316
 - Root from the word table:       70  (checked against the headword's letters)
 - Root from letter variants:     146  (best guess, review list in Appendix A)
-- Root left NULL:                 31  (section 3)
+- Root left NULL:                 31  (section 3; 25 as of 2026-11-21)
 - "--- Page N ---" lines removed: 2540 (none left in body)
 
 "rowid" below means dict.rowid. It follows the order of entries in the text file.
@@ -102,46 +102,49 @@ rowid  headword          stored root   suggested         reason
  1551  هَا               ه ا ا         -                 particle, not a root
 
 
-3. ROOTS LEFT NULL (33; 2 added with pages 851-900 on 2026-11-20). No candidate matched quranRoots
--------------------------------------------------------
-Many look like OCR/typing errors in the source headword. My guess at the
-intended word is in brackets where I'm fairly sure; "?" means unsure.
+3. ROOTS LEFT NULL (25 of 33). Headwords checked, roots NOT yet synced
+----------------------------------------------------------------------
+2026-11-21: the owner checked and corrected all headwords of this list in
+KamusAlQuran.txt, and dict was rebuilt (backup quran.db.bak6). The headwords
+below are now correct. Their roots have NOT been synced yet: dict.root is
+still NULL, so these entries do not show up under any root in the apps.
 
-rowid  headword        id_trans                                   likely intended
------  --------------  -----------------------------------------  ---------------------
-   22  أَدْنَ           lebih rendah / lebih dekat                 أَدْنَى -> د ن و
-   48  أَلُكَ           mengutus / menyampaikan pesan              ا ل ك ? (not in quranRoots)
-  106  بره             menjelaskan alasan                         بُرْهَان -> ب ر ه ن ?
-  123  بَضْرٌ           sedikit                                    بِضْع -> ب ض ع ?
-  159  بُثُرٌ           sumur                                      بِئْر -> ب ا ر
-  161  يَيْضٌ           telur / putih                              بَيْض -> ب ي ض
-  174  تَخِذَ           mengambil / menjadikan                     ا خ ذ
-  175  ثُرَاتٌ          warisan / harta peninggalan                تُرَاث -> و ر ث
-  176  تَفَّقَ          menutupi / menempelkan                     ?
-  179  تَرْقُوهُ         tulang selangka / tenggorokan              تَرْقُوَة -> ر ق ي ?
-  192  الثَّاءَاتُ       Macam-macam ta`                            letter entry, no root
-  197  فَعَ             mengalir                                   ?
-  220  جَتَّ            mencabut                                   جُثَّ -> ج ث ث
-  276  جَالَ            berkeliling / berputar                     ج و ل ? (not in quranRoots)
-  317  حَصَّ            tampak jelas / memangkas                   حَصْحَصَ -> ح ص ح ص ?
-  353  حَنَدَ           memanggang                                 حَنَذَ -> ح ن ذ
-  367  حَاشَى           Mahasuci / menjauhkan diri                 ح ش ي ?
-  385  خَبَّةٌ          menipu / berkhianat                        خَتَّار ? -> خ ت ر ?
-  397  خَرَطَ           belalai / hidung                           خُرْطُوم -> خ ر ط م ?
-  531  رَخَا            lembut atau lunak                          رُخَاء -> ر خ و ?
-  550  رَعُنَ            lemah, lesu, kelakuan kurang akal          رَاعِنَا (2:104, 4:46): word table has ر ع ي ? (added 2026-11-20)
-  554  رَفَّ             bergetar/mengepak                          رَفْرَف (55:76): word table has ر ف ر ف ? (added 2026-11-20)
-  565  زَعَقَ           berteriak / menjerit                       ?
-  616  سَرَكَ           menyekutukan / bagian                      شَرِكَ -> ش ر ك
-  628  سَقِبَ           dekat / kerabat                            مَقْرَبَة ? -> ق ر ب ?
-  763  صَطَرَ           menguasai / menulis                        سَطَرَ -> س ط ر
-  775  صَلَّ            berbunyi nyaring / tanah liat kering       صَلْصَال -> ص ل ص ل
-  830  طَلَسَ           menghapus                                  طَمَسَ -> ط م س
-  973  غَرَضَ           Tujuan/Target                              ? (not a Qur'anic root in db)
- 1082  قَبَصَ           menggenggam / mengambil segenggam          قَبَضَ -> ق ب ض
- 1127  قَطَنَ           Menetap/Labu                               يَقْطِين -> ق ط ن ?
- 1502  وَلَقَ           Cepat/Berdusta                             ?
- 1563  يَاءٌ            Huruf Ya                                   letter entry, no root
+The root column is only a suggestion (the root the word table uses for the
+matching verses, or an earlier guess). Not checked by the owner. "?" = no
+suggestion, or the earlier guess was based on a headword the owner rejected.
+
+rowid  headword        id_trans                                   root suggestion (unchecked)
+-----  --------------  -----------------------------------------  ---------------------------
+   22  أُدُنٌ          lebih rendah / lebih dekat                 ?
+   47  أَلَكَ          mengutus / menyampaikan pesan              ا ل ك ? (not in quranRoots)
+  105  بَرِهَ          menjelaskan alasan                         ب ر ه ن ?
+  122  بَضَرَ          sedikit                                    ?
+  173  تَخِذَ          mengambil / menjadikan                     ا خ ذ ?
+  174  تُرَاثٌ         warisan / harta peninggalan                و ر ث ?
+  178  تَرْقُوةٌ       tulang selangka / tenggorokan              ر ق ي ?
+  191  التَّاءَاتُ     Macam-macam ta`                            letter entry, no root
+  275  جَالَ           berkeliling / berputar                     ج و ل ? (not in quranRoots)
+  316  حَصَّ           tampak jelas / memangkas                   ح ص ح ص ?
+  366  حَاشَى          Mahasuci / menjauhkan diri                 ح ش ي ?
+  396  خَرَطَ          belalai / hidung                           خ ر ط م ?
+  530  رَخَا           lembut atau lunak                          ر خ و ?
+  550  رَعُنَ          lemah, lesu, kelakuan kurang akal          ر ع ي ? (رَاعِنَا 2:104, 4:46 in word table)
+  554  رَفَّ           bergetar/mengepak                          ر ف ر ف ? (رَفْرَف 55:76 in word table)
+  609  زَعَقَ          berteriak / menjerit                       ?
+  660  سَرَكَ          menyekutukan / bagian                      ش ر ك ?
+  808  صَطَرَ          menguasai / menulis                        س ط ر ?
+  820  صَلَّلَ         berbunyi nyaring / tanah liat kering       ص ل ص ل ?
+  875  طَسَّ           menghapus                                  ?
+ 1018  غَرَضَ          Tujuan/Target                              ? (not a Qur'anic root in db)
+ 1127  قَبَصَ          menggenggam / mengambil segenggam          ق ب ض ?
+ 1172  قَطَنَ          Menetap/Labu                               ق ط ن ?
+ 1547  وَلَقَ          berjalan cepat                             ?
+ 1608  يَاءٌ           Huruf Ya                                   letter entry, no root
+
+Resolved by the corrected headword (8, root found automatically by build_dict.py,
+no further action):
+  بِئرٌ -> ب ا ر, بَيْضٌ -> ب ي ض, تَفَّثَ -> ت ف ث, ثَجَّ -> ث ج ج,
+  جَثَّ -> ج ث ث, حَنَذَ -> ح ن ذ, خَبْءٌ -> خ ب ا, سَغِبَ -> س غ ب
 
 
 4. HOW ROOTS WERE MATCHED (method and its limits)

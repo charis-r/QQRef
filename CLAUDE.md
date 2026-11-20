@@ -41,7 +41,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4`, `.bak5` (before later `dict` rebuilds).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4`, `.bak5`, `.bak6` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
@@ -60,9 +60,10 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
    - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-20_
-- `dict` table built. Root fixes in `notes.txt` sections 2–3 are **confirmed correct but not yet
-  applied** (the owner chose to keep this as rough data prep for now). 7 suggested roots are
+_Last updated: 2026-11-21_
+- `dict` table built. Root fixes in `notes.txt` section 2 are **confirmed correct but not yet
+  applied** (the owner chose to keep this as rough data prep for now). Section 3: headwords
+  corrected by the owner (2026-11-21), roots **not yet synced** (25 still NULL). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
 - `word.wordar_kemenag` added. Exceptions are in `notes.txt` section K.
 - Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist and are committed.
@@ -98,5 +99,11 @@ _Last updated: 2026-11-20_
   1608 entries (+45, `رَضِيَ` … `رَيْعٌ`; `رَضَعَ` no longer cut off at page 850). New roots left NULL:
   `رَعُنَ`, `رَفَّ` (notes.txt section 3). Debug APK rebuilt and installed on the tablet; `ر م ض` checked.
 - Search box in `android/` Kata Dasar now fills the row between the root label and Go.
+- `dict` rebuilt 2026-11-21 (backup `.bak6`): owner corrected the section 3 headwords in
+  KamusAlQuran.txt. 8 now get a root automatically; 25 still have root NULL (roots not synced yet,
+  notes.txt section 3 lists them with unchecked root suggestions). Debug APK rebuilt with the new
+  `quran.db` but **not installed** (tablet not connected): run `installDebug` when it is.
+  QQRefWin builds on Linux with `dotnet build -p:EnableWindowsTargeting=true`; it and the Python
+  ports read `quran.db` directly, so they need no rebuild for data changes.
 
 ### Next steps / ideas
