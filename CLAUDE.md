@@ -3,6 +3,9 @@
 A personal Qur'an reference app, in use for years. The original is an Android app; desktop ports
 are being built on top of one shared SQLite database (`quran.db`).
 
+**Maintained apps: `qqref.py` (PyQt6, also used on Windows) and `android/` only.** Port new
+features and fixes to these two; `qqref_tk.py` and `QQRefWin/` are frozen.
+
 **The most important feature is the verse query syntax** (e.g. `2:255;3:1-5`, fuzzy surah names).
 No other Qur'an app has it. Protect it in every change. Root words and the dictionary are secondary.
 
@@ -20,11 +23,11 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `src/main/` | Original Android app (Kotlin, package `com.michrohm.qqref`), reads JSON assets. Query parsing: `quran/Quran.kt` (`loadAyahsList`, `processSurat`) |
 | `android/` | New Android app: Gradle project, same code but reads `quran.db` (`quran/QuranDb.kt`). Build bundles `../quran.db` (task `copyQuranDb`) |
 | `qqref.py` | Desktop port, PyQt6. Reads everything from `quran.db` |
-| `qqref_tk.py` | Desktop port, Tkinter (same features, no PyQt needed) |
-| `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8, Microsoft.Data.Sqlite) |
+| `qqref_tk.py` | Desktop port, Tkinter. **Frozen** (not maintained since 2026-11-21) |
+| `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8). **Frozen** (not maintained since 2026-11-21) |
 | `quran.db` | Shared database (see below) |
 | `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
-| `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview) |
+| `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
 | `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
 | `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
 | `src/main/res/font/lpmq.ttf` | Arabic font (LPMQ Isep Misbah), also used by the desktop ports |
@@ -35,19 +38,21 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 - `word` (77431): word by word. `wordar` = Madinah spelling, `wordar_kemenag` = Kemenag spelling
   cut from `ayah.ayahar`. The apps show `COALESCE(wordar_kemenag, wordar)`. Also has `rootletters`
 - `quranRoots` (1796): root letters with general meaning (EN/ID)
-- `dict` (1608): `headword, root, id_trans, body`, built from KamusAlQuran.txt
+- `dict` (1604): `headword, root, id_trans, body`, built from KamusAlQuran.txt
 - `bookmark`: created by the desktop apps on first run
 
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4`, `.bak5`, `.bak6` (before later `dict` rebuilds).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak7` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
 - **`KamusAlQuran.txt` is the source of truth for `dict`. Never edit `dict` in `quran.db` directly**:
   `build_dict.py` drops and rebuilds the whole table, so direct edits are lost (a direct edit once
   also cut entry `أَتَى` short).
+- Roots the owner fixes by hand go in `tools/dict_root_overrides.txt` (`headword = root`, root in
+  db spelling with hamza as ا). `build_dict.py` applies them before automatic matching.
 
 ## Editing the dictionary (workflow)
 1. The owner fixes text in `KamusAlQuran.txt` while using the app (git keeps track of the edits).
@@ -63,7 +68,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 _Last updated: 2026-11-21_
 - `dict` table built. Root fixes in `notes.txt` section 2 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). Section 3: headwords
-  corrected by the owner (2026-11-21), roots **not yet synced** (25 still NULL). 7 suggested roots are
+  corrected by the owner (2026-11-21), roots **not yet synced** (21 still NULL). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
 - `word.wordar_kemenag` added. Exceptions are in `notes.txt` section K.
 - Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist and are committed.
@@ -105,5 +110,10 @@ _Last updated: 2026-11-21_
   `quran.db` but **not installed** (tablet not connected): run `installDebug` when it is.
   QQRefWin builds on Linux with `dotnet build -p:EnableWindowsTargeting=true`; it and the Python
   ports read `quran.db` directly, so they need no rebuild for data changes.
+- `dict` rebuilt again 2026-11-21 (backup `.bak7`): owner resolved notes.txt 1.2, 1.3, 1.6
+  (duplicates, empty غَضَّ, multi-form headings) and set 4 roots (now in
+  `tools/dict_root_overrides.txt`). 1604 entries, no empty bodies. notes.txt dict part rewritten:
+  resolved items removed, rowids updated, new section 0 lists Arabic text for the owner to check
+  (e.g. أَنَّ now a headword twice, verse 2:124 in عَهِدَ retyped with errors). Apps not rebuilt.
 
 ### Next steps / ideas
