@@ -1,0 +1,12 @@
+# Fixed roots for dict entries, applied by build_dict.py BEFORE automatic root matching.
+# One entry per line:  headword = root
+# - headword exactly as in KamusAlQuran.txt (order of harakat does not matter)
+# - root in quran.db spelling: letters separated by spaces, every hamza form written as ا
+#   (e.g. أ ذ ن is written ا ذ ن)
+# build_dict.py warns about any line whose headword is not found.
+
+# 2026-11-21, set by the owner (notes.txt section 3)
+أُدُنٌ = ا ذ ن
+بَرَهَ = ب ر ه
+بَضَرَ = ب ض ر
+رَفَّ = ر ف ف

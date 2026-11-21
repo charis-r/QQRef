@@ -1,4 +1,4 @@
-import re, sqlite3, sys, collections
+import os, re, sqlite3, sys, collections, unicodedata
 
 TXT, DB = sys.argv[1], sys.argv[2]
 DRY = len(sys.argv) > 3 and sys.argv[3] == '--dry'
@@ -116,13 +116,34 @@ def find_root(head):
             if r in ROOTS: return r, 'variant'
     return None, 'none'
 
+# Fixed roots (tools/dict_root_overrides.txt): "headword = root", checked by the owner.
+# Compared in NFC so the order of harakat (e.g. shadda + fatha) does not matter.
+nfc = lambda t: unicodedata.normalize('NFC', t.strip())
+OVERRIDES = {}
+ov_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dict_root_overrides.txt')
+if os.path.exists(ov_path):
+    for line in open(ov_path, encoding='utf-8'):
+        line = line.split('#', 1)[0].strip()
+        if '=' in line:
+            hw, root = line.split('=', 1)
+            OVERRIDES[nfc(hw)] = ' '.join(root.split()).translate(HAMZA)
+used = collections.Counter()
+
 stats = collections.Counter()
 for e in entries:
-    e['root'], how = find_root(e['headword'])
+    ov = OVERRIDES.get(nfc(e['headword']))
+    if ov:
+        e['root'], how = ov, 'override'
+        used[nfc(e['headword'])] += 1
+    else:
+        e['root'], how = find_root(e['headword'])
     e['how'] = how
     stats[how] += 1
 
 print('entries:', len(entries), dict(stats))
+for hw in OVERRIDES:
+    if not used[hw]:
+        print('WARNING: override headword not found:', hw)
 print('empty bodies:', sum(1 for e in entries if not e['body']))
 print('unresolved:', [e['headword'] for e in entries if not e['root']])
 for e in entries[:3] + entries[-2:]:

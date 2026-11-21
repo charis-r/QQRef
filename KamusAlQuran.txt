@@ -1250,8 +1250,8 @@ Sedangkan firman Allah:
 {اَمَّنْ هُوَ قَانِتٌ اٰنَاۤءَ الَّيْلِ}
 “(Apakah kamu orang musyrik yang lebih beruntung) ataukah orang yang beribadah pada waktu malam.” (QS. Az-Zumar [39]:9),
 Kata أَمَّنْ berasal dari kata أَمْ مَنْ. Ada juga yang membacanya dengan أَمَّن. Akan tetapi keduanya tidak termasuk bab ini.
-أَنَّ dan إِنَّ (aku):
-Kedua lafazh ini dapat beramal menashabkan isim dan mérafa'kan khabarnya. Perbedaan antara keduanya adalah, bahwa kalimat yang berada setelah lafazh إِنَّ merupakan kalimat sempurna yang berdiri sendiri (tidak berkaitan dengan sebelumnya). Sedangkan kalimat yang berada setelah أَنَّ adalah kalimat yang dihukumi seperti kata tunggal, yang memiliki kedudukan sebagai lafazh yang dibaca rafa', nashab atau jar.
+أَنَّ (aku):
+dan dan إِنَّ Kedua lafazh ini dapat beramal menashabkan isim dan mérafa'kan khabarnya. Perbedaan antara keduanya adalah, bahwa kalimat yang berada setelah lafazh إِنَّ merupakan kalimat sempurna yang berdiri sendiri (tidak berkaitan dengan sebelumnya). Sedangkan kalimat yang berada setelah أَنَّ adalah kalimat yang dihukumi seperti kata tunggal, yang memiliki kedudukan sebagai lafazh yang dibaca rafa', nashab atau jar.
 --- Page 92 ---
 Seperti ucapan أَعْجَبَنِي أَنَّكَ تَخْرُجَ (saya merasa heran bahwa sesungguhnya kamu keluar), عَلِمْتُ أَنَّكَ تَخْرُجَ (saya tahu bahwa sesungguhnya kamu keluar) dan تَعَجَّبْتُ مِنْ أَنَّكَ تَخْرُجَ (saya merasa heran bahwa sesungguhnya kamu keluar). Kemudian apabila kedua lafazh tersebut dimasuki oleh مَا، maka gugurlah amalnya. Dan ia berfungsi menetapkan hukum terhadap hal yang disebutkan serta memalingkannya dari hal lain.
 Seperti pada firman-Nya
@@ -1462,8 +1462,6 @@ Maknanya adalah tidak memberatkannya. Yang diambil dari kata آدَ - يَئُو
 dikatakan أُدْتُ مِثْلَ قُلْتُ (saya merasa berat seperti yang telah saya katakan). Makna hakiki dari آدَهُ adalah melenturkan sesuatu karena terlihat berat ketika berjalan di jalurnya sendiri.
 أيك (hutan lebat / penduduk Aikah):
 Juga الأيك adalah sebuah pohon yang bentuknya melingkar. أَصْحَابُ الْأَيْكَةِ )penduduk Aikah), ada yang mengatakan bahwa meraka adalah orang-orang yang dinisbatkan pada semak belukar yang menjadi tempat mereka tinggal. Dan ada yang mengatakan bahwa itu adalah nama sebuah daerah.
-آلٌ (keluarga / pengikut / fatamorgana):
-Lafazh ini merupakan perubahan bentuk dari lafazh الْأَهْلُ (keluarga). Dan ditasghirkan (diperkecil cakupannya) menjadi أُهَيْلٌ. Lafazh ini hanya boleh diidhafahkan (disandarkan) pada nama-nama orang saja, bukan pada lafazh nakiroh (bersifat umum), bukan pula pada tempat dan waktu. Maka kita hanya boleh mengatakan آلُ فُلَانٍ (keluarga fulan). Dan tidak boleh mengatakan آلُ رَجُلٍ (keluarga orang laki-laki), آلُ زَمَانِ كَذَا (keluarga waktu begini), آلُ مَوْضِعِ كَذَا (keluarga tempat itu), dan آلُ الْخَيَّاطِ (keluarga penjahit). Akan tetapi ia boleh disandarkan kepada hal yang paling utama dan paling mulia, seperti آلُ اللَّهِ (keluarga Allah) dan آلُ السُّلْطَانِ (keluarga raja). Sedangkan lafazh أَهْلُ، ia bisa disandarkan pada semuanya, sehingga kita boleh mengatakan أَهْلُ اللَّهِ (keluarga Allah), أَهْلُ زَمَنٍ (penduduk masa itu), dan أَهْلُ بَلَدٍ (penduduk negeri itu).
 آلٌ (keluarga / pengikut / fatamorgana):
 Lafazh ini merupakan perubahan bentuk dari lafazh الْأَهْلُ (keluarga). Dan ditasghirkan (diperkecil cakupannya) menjadi أُهَيْلٌ. Lafazh ini hanya boleh diidhafahkan (disandarkan) pada nama-nama orang saja, bukan pada lafazh nakiroh (bersifat umum), bukan pula pada tempat dan waktu. Maka kita hanya boleh mengatakan آلُ فُلَانٍ (keluarga fulan). Dan tidak boleh mengatakan آلُ رَجُلٍ (keluarga orang laki-laki), آلُ زَمَانِ كَذَا (keluarga waktu begini), آلُ مَوْضِعِ كَذَا (keluarga tempat itu), dan آلُ الْخَيَّاطِ (keluarga penjahit). Akan tetapi ia boleh disandarkan kepada hal yang paling utama dan paling mulia, seperti آلُ اللَّهِ (keluarga Allah) dan آلُ السُّلْطَانِ (keluarga raja). Sedangkan lafazh أَهْلُ، ia bisa disandarkan pada semuanya, sehingga kita boleh mengatakan أَهْلُ اللَّهِ (keluarga Allah), أَهْلُ زَمَنٍ (penduduk masa itu), dan أَهْلُ بَلَدٍ (penduduk negeri itu).
 Ada yang berpendapat bahwa lafazh آلَ asalnya adalah nama seseorang, yang ditasghirkan menjadi أُوَيْلٌ. Kemudian lafazh tersebut mengalami perluasan makna dan digunakan untuk orang yang memiliki hubungan khusus dengannya, baik berupa kekerabatan dekat ataupun pertemanan.
@@ -2197,8 +2195,8 @@ Asal arti kata الْإِبْرَامُ adalah إِبْرَامُ الْحَبْ
 <على كلّ حالٍ مِنْ سَحيلٍ وَمُبْرَمِ>
 Dalam setiap hal, ada yang lemah dan ada yang kuat (mengikat)
 Kata الْبَرِيمُ dan الْمُبْرَمُ artinya yang menyimpul dengan ikatan. Dikatakan dalam sebuah kalimat أَبْرَمْتُهُ فَبَرِمَ artinya aku telah mengikatnya (menyimpul) maka terikatlah. Oleh karena itu seorang yang bakhil yang tidak masuk pada meja perjudian disebut juga dengan برم artinya yang terikat, terkadang disebut juga dengan istilah مَغْلُولُ الْيْدِ yaitu yang terbelenggu tangannya.
-الْمُبْرِمُ artinya yang menguliti dan mengeraskan sebuah perkara, hal ini diumpamakan dari kata إبرام الحبل yaitu menyimpulkan sebuah tali, begitu juga dengan kata الْبَرْمُ Oleh karena itu orang yang makan buah kurma dua biji-dua biji disebut dengan برم karena kecekatan dan kekerasannya dalam mengkonsumsi buah tersebut antara satu sama lainnya. Dalam menyimpul terkadang menggunakan dua warna tali yang berbeda, maka setiap yang mempunyai dua warna disebut juga dengan البريم seperti pasukan tentara yang terdiri dari dua warna hitam dan putih, atau seperti kambing yang memiliki warna campuran dan yang lainnya. Kata الْبُرْمَةُ asal arti katanya adalah الْقِدْرُ الْمُبْرَمَةُ yaitu keputusan yang sudah ditentukan, jamak dari kata tersebut adalah برام seperti kata حُضْرَةٌ jamaknya adalah حِضَارٌ . lalu kata tadi dijadikan بِنَاءُ الْمَفْعُولِ )kata) objek ( seperti kata ضحكة dan kata هُزَأَةٌ
-بَرِهَ (menjelaskan alasan):
+الْمُبْرِمُ artinya yang menguliti dan mengeraskan sebuah perkara, hal ini diumpamakan dari kata إبرام الحبل yaitu menyimpulkan sebuah tali, begitu juga dengan kata الْبَرْمُ Oleh karena itu orang yang makan buah kurma dua biji-dua biji disebut dengan برم karena kecekatan dan kekerasannya dalam mengkonsumsi buah tersebut antara satu sama lainnya. Dalam menyimpul terkadang menggunakan dua warna tali yang berbeda, maka setiap yang mempunyai dua warna disebut juga dengan البريم seperti pasukan tentara yang terdiri dari dua warna hitam dan putih, atau seperti kambing yang memiliki warna campuran dan yang lainnya. Kata الْبُرْمَةُ asal arti katanya adalah الْقِدْرُ الْمُبْرَمَةُ yaitu keputusan yang sudah ditentukan, jamak dari kata tersebut adalah برام seperti kata حُضْرَةٌ jamaknya adalah حِضَارٌ . lalu kata tadi dijadikan بِنَاءُ الْمَفْعُولِ (kata) objek ( seperti kata ضحكة dan kata هُزَأَةٌ
+بَرَهَ (menjelaskan alasan):
 Atau الْبُرْهَانُ artinya adalah menjelaskan alasan, ia mengikuti صِغَةٌ )asal kata( فُعْلَانُ. Sama seperti kata الرَّجْحَانُ atau kata الثُّنْيَانُ sebagian berkata:
 “(kata بُرْهَانٌ adalah masdar (infinitif) dari asal kata بَرِهَ يَبْرَهُ yang berarti memutih. Dikatakan dalam kalimat رَجُلٌ أَبْرَهُ artinya seorang lelaki putih. Atau seperti kalimat إمْرَأَةُ بَرْهَاءُ artinya perempuan putih, atau kalimat قَوْمٌ بُرْهٌ artinya kaum yang putih. Atau seperti kalimat
 --- Page 165 ---
@@ -2681,7 +2679,7 @@ Dan firman Allah سُبْحَانَهُ وَتَعَالَى yang berbunyi:
 {وَاِنَّ مِنْكُمْ لَمَنْ لَّيُبَطِّئَنَّ}
 “Dan sesungguhnya di antara kamu ada orang yang sangat berlambat-lambat (ke medan perang).” (QS. An-Nisā` [4]:72).
 Maksudnya mengakhirkan atau mengajak orang lain untuk berlambat-lambat. Dikatakan juga bahwa maksudnya adalah selalu memperlambat dirinya. Dan maksud ini semua adalah bahwa di antara kalian ada orang yang selalu mengakhirkan dirinya sendiri dan mengajak orang lain untuk terlambat.
-بَضَرَ (sedikit):
+بَضَرَ (tonjolan kecil):
 Sebagian ada yang membaca firman Allah dengan bacaan وَاللهُ أَخْرَجَكُمْ مِنْ بُطُورِ أُمَّهَاتِكُمْ; Dan Allah mengeluarkan kalian dari bagian dalam vagina ibumu. "Dan kata بَظَرَ jamak dari kata الْبَطَارَةُ yang berarti daging yang menggantung (puting) pada susu kambing. Atau sesuatu yang menonjol dari bibir atas, lalu diibaratkan pada sesuatu sebagaimana ia juga diibaratkan dengan bagian.
 --- Page 200 ---
 بَعْثَ (membangkitkan / mengutus):
@@ -2741,8 +2739,8 @@ Firman Allah ta'ala:
 {وَاِذَا الْقُبُوْرُ بُعْثِرَتْ}
 “Dan ketika alam kubur dibangkitkan.” (QS. Al-Infithār [82]:4).
 Maksudnya dibalikkan tanah dan isinya. Dan siapa saja yang memandang bahwa kata تَهَلَّلَ (yaitu kalimat tahlil yang berbunyi) merupakan bentuk kata khumasi—kata yang terdiri dari lima huruf—juga siapa yang melihat bahwa kata بَسْمَلَ (yaitu kalimat (yaitu kalimat)) merupakan bentuk kata ruba'ie—kata yang terdiri dari empat huruf—,maka sesungguhnya kata بُعْثِرَ merupakan kalimat yang tersusun dari dua kata yaitu kata بُعِثَ dan kata أُثِيرَ ,dan huruf-hurufnya pun tidak jauh, juga karena kalimat الْبَعْثَرَةُ mengandung unsur makna بُعِثَ dan makna أُثِيرَ .
-بَعْدَ (setelah / sesudah / jauh):
-atau الْبَعْدَ artinya jauh, ia adalah kebalikan dari kata الْقُرْبُ (dekat). Dan kedua kata tersebut tidak mempunyai batasan, namun disesuaikan dengan tempatnya. Kata بَعْدَ banyak digunakan untuk sesuatu yang dirasa, dan sedikit sekali digunakan untuk hal-hal yang ada dalam bentuk pikiran.
+بَعُدَ (setelah / sesudah / jauh):
+atau الْبُعْدُ artinya jauh, ia adalah kebalikan dari kata الْقُرْبُ (dekat). Dan kedua kata tersebut tidak mempunyai batasan, namun disesuaikan dengan tempatnya. Kata بَعْدَ banyak digunakan untuk sesuatu yang dirasa, dan sedikit sekali digunakan untuk hal-hal yang ada dalam bentuk pikiran.
 Seperti firman Allah yang berbunyi:
 {ضَلُّوْا ضَلٰلًا ۢ بَعِيْدًا}
 “Mereka tersesat sangat jauh.” (QS. An-Nisā` [4]:167).
@@ -4737,7 +4735,7 @@ Allah تَعَالَى berfirman:
 Yakni sumur yang tidak dalam. Dinamakan demikian, bisa karena ia digali (dibuat) di جُبُوبُ، yakni tanah yang keras. Dan bisa juga karena ia diputus dari sumbernya (asalnya), yang di dalam bahasa arab dikatakan sebagai arti جُبّ seperti halnya ucapan (memotong pohon kurma). Dan dikatakan arti زَمَنَ الْجِيَابِ (waktu paceklik) seperti halnya penggunaan pada ucapan (zaman kekerasan). بَعِينَ أَجْبُ، artinya adalah unta yang punuknya terputus, begitu juga dengan ucapan ثَاقَةُ جَبَاءُ. Karena kedua kata tersebut (جَبَاءُ dan أَجْبُ) sama dengan kata قَطَعَاءُ dan قَطَعَاءُ yang artinya adalah orang yang tangannya terputus. Sedangkan arti dari kata artinya adalah orang yang diartikan sebagai salah satu model baju, termasuk dalam bab ini. Disamakan juga dengan hal tersebut, yaitu punuk unta yang tertancap tombak. artinya yang menaikkan air susu unta. artinya adalah kecantikan perempuan itu mengalahkan perempuan-perempuan yang lain. Kalimat tersebut merupakan artinya الْإِشْتِعَارَةُ (kata pinjaman) dari kata جُبّ yang artinya adalah memutus.
 --- Page 347 ---
 Seperti halnya ucapan فَطَمَنَهُ فِي الْمَنَاظَرَةِ وَالْمَنَازَعَةِ، yang artinya adalah saya mengalahkannya dalam perdebatan dan perselisihan, karena arti asli dari kata فَطَعَ adalah memutus. Adapun kata الْمُجِبَةُ yang artinya adalah perut buncit yang penuh lemak, tidak termasuk dalam bab ini. Akan tetapi ia dinamakan dengan demikian karena bunyi yang terdengar darinya.
-جِبَّ (berhala / sihir / tukang sihir):
+جِبْتٌ (segala sesuatu yang tidak memiliki kebaikan):
 Allah تَعَالَى berfirman:
 {يُؤْمِنُوْنَ بِالْجِبْتِ وَالطَّاغُوْتِ}
 “Mereka percaya kepada jibt dan thaghut.” (QS. An-Nisā' [4]:51)
@@ -4745,7 +4743,7 @@ Kata الْجِبْسُ dan الْجِبْتُ artinya adalah basuhan yang tidak
 <عَمَرُو بْنُ يَرْبُوعِ شِرَارُ النَّاسِ>
 Amr bin Yarbu' adalah orang yang paling jelek
 Yakni manusia yang paling rugi. Kata الْمُجِبَّ juga digunakan terhadap sesuatu yang disembah selain Allah. Kemudian penyihir dan dukun juga dikatakan sebagai جِبَّ.
-جِبَّ (berhala / sihir / tukang sihir):
+جَبَرَ (Memperbaiki dan memulihkan dengan memaksa):
 Makna asli dari kata جَبَّ adalah memperbaiki/memulihkan sesuatu dengan memaksanya. Dikatakan جَبَّ (saya memperbaikinya) - فَاجَبَّ - وَاجَبَّ (maka ia menjadi baik kembali). Dan ada juga yang mengatakannya dengan جَبَّ (saya memperbaikinya) - فَجِبَّ (maka ia menjadi baik kembali).
 Sebagaimana ucapan seorang penyair:
 <قَدْ جَبَّ الدِّينِ الْأَلَهَ فَجَبَّ>
@@ -5905,7 +5903,7 @@ Hujan yang deras dikatakan sebagai جَوْدٌ. Kuda yang banyak dikatakan seba
 {اَعْطٰى كُلَّ شَيْءٍ خَلْقَهٗ ثُمَّ هَدٰى}
 “ yang telah memberikan kepada tiap-tiap sesuatu bentuk kejadiannya, kemudian memberinya petunjuk.” (QS. Thāhā [20]:50)
 --- Page 429 ---
-جَارَ (tetangga / melindungi / menyimpang):
+جَأَرَ (tetangga / melindungi / menyimpang):
 Allah تَعَالَى berfirman:
 {فَاِلَيْهِ تَجْـَٔرُوْنَ}
 “Maka hanya kepada-Nya-lah kamu meminta pertolongan.” (QS. An-Nahl [16]:53)
@@ -11776,12 +11774,12 @@ Maksudnya adalah bahwa kamu bukanlah penyebab sampainya rezeki dan kamu juga tid
 --- Page 840 ---
 {وَيَعْبُدُوْنَ مِنْ دُوْنِ اللّٰهِ مَا لَا يَمْلِكُ لَهُمْ رِزْقًا مِّنَ السَّمٰوٰتِ وَالْاَرْضِ شَيْـًٔا وَّلَا يَسْتَطِيْعُوْنَ}
 “Dan mereka menyembah selain Allah sesuatu yang tidak dapat memberikan rezeki kepada mereka sedikitpun dari langit dan bumi dan tidak berkuasa (sedikit juapun). (QS. An-Nahl [16]:73).
-Maksudnya adalah bahwa mereka bukanlah penyebab datangnya rezeki dalam kondisi bagaimana pun. Dikatakan dalam sebuah kalimat ارْتَزَقَ الْجُنْدُ artinya para tentara itu mengambil rezekinya masing-masing, dan kata الرَّزْقَةُ artinya rezeki yang diberi sekaligus.
-أَصْحَابُ رَسَّ (para penggali):
-Dikatakan الرَّسِّ bahwa maknanya adalah lembah.
+Maksudnya adalah bahwa mereka bukanlah penyebab datangnya rezeki dalam kondisi bagaimana pun. Dikatakan dalam sebuah kalimat ارْتَزَقَ الْجُنْدُ artinya para tentara itu mengambil rezekinya masing-masing, dan kata الرَّزْقَةُ artinya rezeki yang diberi sekaligus. 
+رَسَّ (para penggali):
+ungkapan الصَّحَابُ رَسَّ yaitu para penggali.  Dikatakan bahwa maknanya adalah lembah.
 Seorang penyair berkata:
 <وَهُنَّ لِوَادِي الرَّسِّ كَالْيَدِ لِلْفَمِ>
-Mereka dengan lembah dan para penggalinya itu ibarat tangan dengan mulut
+"Mereka dengan lembah dan para penggalinya itu ibarat tangan dengan mulut"
 Asal makna الرس adalah bekas yang ada pada sesuatu. Dikatakan dalam sebuah kalimat سَمِعْتُ رَسًا مِنْ خَبَرٍ artinya aku mendengar sisa (desas-desus) kabar. Dan kalimat رَسَّ الْحَدِيثُ فِي نَفْسِي artinya ucapan itu membekas dalam jiwaku. وَجَدَ رَسًا مِنْ حُمَّى artinya ada sisa-sisa demam. Adapun kalimat رَسَّ الْمَيِّتَ artinya mayit itu dikubur, lalu kata tersebut maknanya menjadi bekas atau pengaruh.
 رَسَخَ (tetap, teguh, kokoh, atau menghujam dengan kuat):
 Ketetapan atau kokoh kalimat رُسُوخُ الشَّيْءِ artinya ketetapan sesuatu. Kalimat رَسَخَ الْغَدِيرُ artinya saluran air itu mengering, tidak ada airnya. Kalimat رَسَخَ فِي الْأَرْضِ artinya (air itu mengering di bawah tanah. Adapun kata الراسخُ فِي الْعِلْمِ artinya orang yang ilmunya dalam dan tidak tergoyahkan oleh syubhatdan الرَّاسِخُونَ فِي الْعِلْمِ yaitu orang-orang yang
@@ -22526,10 +22524,9 @@ Muttafaq 'Alaih:Diriwayatkan oleh al-Bukhari nomor dan Muslim nomor )1858) dari 
 --- Page 1589 ---
 Kalimat عَنِيَ بِحَاجَاتِهِ artinya ia tertawan oleh kebutuhannya, maka orang itu disebut عَنِيٌّ artinya yang tertawan, ada juga yang menyebutnya bahwa orang tersebut dinamakan عَانٍ yaitu yang menawan kebutuhannya.
 Ada juga yang membaca ayat berikut
-“Setiap orang dari mereka pada hari menyibukkannya. (QS. Abasa [80]:37)
 {مَالَ الْيَتِيْمِ اِلَّا بِالَّتِيْ هِيَ}
-itu mempunyai urusan yang
-Kata الْعَنِيَّةُ artinya adalah sesuatu yang digunakan oleh unta untuk melapisi borok. Dan disebutkan dalam sebuah ungkapan عَنِيَّةٌ تَشْفِي الْجَرَبَ artinya aniyyah dapat menyembuhkan borok Kata الْمَعْنَى artinya adalah menampakkan apa yang terkandung dalam sebuah kata, pemaknaan ini diambil dari ungkapan yang berbunyi عَنَتِ الْأَرْضُ بِالنَّبَاتِ artinya tanah itu menumbuhkan tanaman dengan baik. Kalimat عَنَتِ الْقِرْبَةُ artinya geriba (kantung air) itu menampakkan airnya. Dari kata tersebut juga lahirlah kalimat عِنْوَانُ الْكِتَاب yang berarti judul buku, dan itu adalah menampakkan apa yang ada dalam buku, pemaknaan ini bagi yang menganggap bahwa kata عِنْوَانٌ berasal dari akar kata عَنِيَ . Kata الْمَعْنَى hampir berdekatan dengan kata التَّفْسِيرُ meskipun di antara keduanya terdapat perbedaan.
+“Setiap orang dari mereka pada hari menyibukkannya. (QS. Abasa [80]:37)
+Kata العنيَّةُ artinya adalah sesuatu yang digunakan oleh unta untuk melapisi borok. Dan disebutkan dalam sebuah ungkapan عَنِيَّةٌ تَشْفِي الْجَرَبَ artinya 'aniyyah dapat menyembuhkan borok. Kata التعني artinya adalah menampakkan apa yang terkandung dalam sebuah kata, pemaknaan ini diambil dari ungkapan yang berbunyi عَنَتِ الْأَرْضُ بِالتَّبَاتِ artinya tanah itu menumbuhkan tanaman dengan baik. Kalimat عَنَتِ الْقِرْبَةُ artinya geriba (kantung air) itu menampakkan airnya. Dari kata tersebut juga lahirlah kalimat عِنْوَانُ الْكِتَاب yang berarti judul buku, dan itu adalah menampakkan apa yang ada dalam buku, pemaknaan ini bagi yang menganggap bahwa kata عِنْوَانٌ berasal dari akar kata عني. Kata الْمَعْنَى hampir berdekatan dengan kata التفْسِيرُ meskipun diantara keduanya terdapat perbedaan.
 عَهِدَ (Janji/Menjaga):
 Kata الْعَهْدُ artinya adalah menjaga sesuatu dan mengurusnya dalam berbagai kondisi. Oleh karena itu, janji disebut dengan عَهْدٌ karena ia merupakan sesuatu yang harus dijaga dan diperhatikan.
 Allah berfirman:
@@ -22539,14 +22536,13 @@ Allah berfirman:
 Maksud ayat tersebut adalah jagalah pemenuhan janji.
 Allah berfirman: {لَا يَنَالُ عَهْدِى الظّٰلِمِيْنَ}
 Janji Ku ini tidak mengenai orang yang zhalim.”
-{وَاِذِ ابْتَلٰٓى اِبْرٰهٖمَ رَبُّهٗ بِكَلِمٰتٍ فَاَتَمَّهُنَّ ۗ قَالَ اِنِّيْ جَاعِلُكَ لِلنَّاسِ اِمَامًا ۗ قَالَ وَمِنْ ذُرِّيَّتِيْ ۗ قَالَ لَا يَنَالُ عَهْدِى الظّٰلِمِيْنَ}
-"Dan (ingatlah), ketika Ibrahim diuji Rabbnya dengan beberapa kalimat, lalu dia melaksanakannya dengan sempurna. Dia (Allah) berfirman, “Sesungguhnya Aku menjadikan engkau sebagai pemimpin bagi seluruh manusia." Dia (Ibrahim) berkata, “Dan (juga) dari anak cucuku?” Allah berfirman, “(Benar, tetapi) janji-Ku tidak berlaku bagi orang-orang zhalim." (QS. Al-Baqarah [2]:124)
+{وَإِذِ ابْتَلَى إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ فَأَتَتَهُنَّ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا الَ وَمِن ذُرِّيَّي قَالَ لَا يَنَالُ عَهْدِى الظَّالِمِينَ}
+"Dan (ingatlah), ketika Ibrahim diuji Rabbnya dengan beberapa kalimat, lalu dia melaksanakannya dengan sempurna. Dia (Allah) berfirman, "Sesungguhnya Aku menjadikan engkau sebagai pemimpin bagi seluruh manusia." Dia (Ibrahim) berkata, "Dan (juga) dari anak cucuku?" Allah berfirman, "(Benar, tetapi) janji-Ku tidak berlaku bagi orang-orang zhalim." (QS. Al-Baqarah [2]: 124)
 Maksudnya adalah janji Ku ini tidak berlaku bagi orang-orang yang zhalim.
 Allah berfirman:
 {وَمَنْ اَوْفٰى بِعَهْدِهٖ مِنَ اللّٰهِ}
 “Dan siapakah yang lebih menetapi janjinya (selain) daripada Allah?” (QS. At-Taubah [9]:111)
-Kalimat عَهِدَ فُلَانٌ إِلَى فُلَانٍ artinya si fulan memberikan janji kepada
-si fulan dan menasehatinya supaya menjaga janji tersebut.
+Kalimat عَهِدَ فُلَانٌ إِلَى فُلَانٍ artinya si fulan memberikan janji kepada si fulan dan menasehatinya supaya menjaga janji tersebut.
 Allah berfirman:
 {وَلَقَدْ عَهِدْنَآ اِلٰٓى اٰدَمَ}
 “Dan sesungguhnya telah Kami perintahkan kepada Adam dahulu.” (QS. Thāhā [20]:115)
@@ -23193,7 +23189,6 @@ kerongkongan.
 Allah berfirman:
 {وَّطَعَامًا ذَا غُصَّةٍ}
 “Dan makanan yang menyumbat kerongkongan." (QS. Al-Muzzammil [73]:13)
-غَضَّ (Menundukkan/Kurang):
 --- Page 1639 ---
 غَضَّ (menundukkan (pandangan) / merendahkan (suara)):
 Kata الْغَضُّ artinya adalah mengurangi pandangan dan suara. Adapun air segar yang ada dalam sebuah bejana dinamakan غَضٌّ dan أَغَضُّ. Allah berfirman:
@@ -29687,20 +29682,17 @@ Dan firman-Nya yang berbunyi:
 {يَوْمَ التَّلَاقِ}
 "Hari pertemuan.” (QS. Ghafir [40]:15)
 --- Page 2101 ---
-لَقِيَ (Bertemu):
-يَوْمَ التَّلَاقِ
-Maksudnya adalah hari kiamat. Dinamakannya hari kiamat dengan hari pertemuan, karena pada hari itu ia akan dipertemukan dengan semua orang dari generasi pertama sampai generasi terakhir, dan juga dipertemukannya antara penduduk langit (Malaikat) dan penduduk bumi, di mana masing-masing akan bertemu untuk memperlihatkan amal perbuatan yang telah dilakukannya. Disebutkan dalam sebuah kalimat لَقِيَ فُلانٌ خَيْرًا وَشَرًّا artinya si fulan dipertemukan dengan amal perbuatan baik dan buruk.
+ungkapan يَوْمَ التَّلَاقِ Maksudnya adalah hari kiamat. Dinamakannya hari kiamat dengan hari pertemuan, karena pada hari itu ia akan dipertemukan dengan semua orang dari generasi pertama sampai generasi terakhir, dan juga dipertemukannya antara penduduk langit (Malaikat) dan penduduk bumi, di mana masing-masing akan bertemu untuk memperlihatkan amal perbuatan yang telah dilakukannya. Disebutkan dalam sebuah kalimat لَقِيَ فُلانٌ خَيْرًا وَشَرًّا artinya si fulan dipertemukan dengan amal perbuatan baik dan buruk.
 Seorang penyair berkata:
 <فَمَنْ يَلْقَ خَيْرًا يَحْمَدِ النَّاسُ أَمْرَهُ>
 Barangsiapa yang didapati berbuat kebaikan, maka orang-orang pun akan memujinya
 Penyair lainnya berkata:
 <تَلْقَى السَّمَاحَةَ مِنْهُ وَالنَّدَى خُلُقًا>
-Kemurahan itu akan didapati darinya dan seruan akan akhlak yang luhur
-Disebutkan dalam sebuah kalimat لَقِيتُهُ بِكَذَا artinya aku
-menyambutnya.
+"Kemurahan itu akan didapati darinya dan seruan akan akhlak yang luhur"
+Disebutkan dalam sebuah kalimat لَقِيتُهُ بِكَذَا artinya aku menyambutnya.
 Allah s.w.t berfirman:
-وَيُلَقَّوْنَ فِيهَا تَحِيَّةً وَسَلَامًا
-“Dan mereka disambut dengan penghormatan dan ucapan selamat
+{وَيُلَقَّوْنَ فِيهَا تَحِيَّةً وَسَلَامًا}
+“Dan mereka disambut dengan penghormatan dan ucapan selamat 
 di dalamnya. (QS. Al-Furqan [25]:75)
 {وَلَقّٰىهُمْ نَضْرَةً وَّسُرُوْرًا}
 “Dan memberikan kepada mereka kejernihan (wajah) dan kegembiraan hati." (QS. Al-Insan [76]:11)
@@ -31611,7 +31603,6 @@ Kalimat تَنَبَّأَ فُلَانٌ artinya si fulan mengaku menjadi Nabi.
 --- Page 2243 ---
 Dan antara نَبَّأَ dan kata تَنَبَّأَ sama seperti persamaan antara kata زَيَّنَ dan kata تَزَيَّنَ begitu juga dengan kata حَلَّى dan kata تَحَلَّى atau seperti kata جَمَّلَ dan kata تَجَمَّلَ. Akan tetapi karena dalam kebiasaannya kata tersebut digunakan oleh orang-orang yang mengaku Nabi padahal itu bohong, maka kata tersebut dijauhkan penggunaannya oleh Nabi yang sesungguhnya, dan kata ini hanya digunakan oleh orang-orang yang mengaku Nabi (padahal ia bukan Nabi).
 Contohnya seperti kalimat تَنَبَّأَ مُسَيْلِمَةُ artinya Musailamah itu mengaku-ngaku jadi Nabi. Sedangkan bentuk tashghir dari kata النَّبِيءُ adalah seperti dalam kalimat مُسَيْلِمَةُ نُبَيِّءُ سُوءٍ artinya Musailamah itu Nabi (kecil) yang bohong. Digunakannya kata tersebut sebagai peringatan bahwa apa yang diucapkan oleh Musailamah bukanlah berasal dari Allah s.w.t. Penggunaan kalimat tersebut sama seperti pada kalimat yang diucapkan oleh seseorang yang mendengar ucapan Musailamah وَاللَّهِ مَا خَرَجَ هَذَا الْكَلَامُ مِنْ إِلٍّ أَيِ اللَّهِ artinya, demi Allah tidaklah ucapan ini keluar (bersumber) dari Allah. Kata النَّبْأَةُ artinya adalah suara yang samar.
-نَبِيٌّ / نَبَا (Nabi/Tinggi):
 --- Page 2244 ---
 Kata النَّبِيُّ (tanpa menggunakan huruf hamzah) artinya Nabi. Namun menurut ulama nahwu bahwa pada kata asalnya terdapat huruf hamzah (ء) kemudian hamzah itu dibuang. Mereka berdalih dengan ucapan mereka مُسَيْلِمَةُ نُبَيِّءُ سُوءٍ artinya Musailamah seorang Nabi kecil yang buruk. Sebagian ulama berkata: “Kata النَّبِيُّ berasal dari kata النَّبْوَةُ yang berarti الرِّفْعَةُ yaitu keluhuran atau ketinggian (kedudukan) dan Nabi dinamakan dengan النَّبِيُّ dikarenakan kedudukan Nabi itu sangatlah tinggi dibandingkan manusia-manusia biasa lainnya. Hal ini sebagaimana dibuktikan dalam firman-Nya yang berbunyi:
 {وَّرَفَعْنٰهُ مَكَانًا عَلِيًّا}
