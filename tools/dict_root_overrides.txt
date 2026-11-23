@@ -6,7 +6,6 @@
 # build_dict.py warns about any line whose headword is not found.
 
 # 2026-11-21, set by the owner (notes.txt section 3)
-أُدُنٌ = ا ذ ن
 بَرَهَ = ب ر ه
 بَضَرَ = ب ض ر
 رَفَّ = ر ف ف

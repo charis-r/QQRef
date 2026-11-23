@@ -44,7 +44,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak7` (before later `dict` rebuilds).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak8` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
@@ -65,7 +65,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
    - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-21_
+_Last updated: 2026-11-23_
 - `dict` table built. Root fixes in `notes.txt` section 2 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). Section 3: headwords
   corrected by the owner (2026-11-21), roots **not yet synced** (21 still NULL). 7 suggested roots are
@@ -115,5 +115,11 @@ _Last updated: 2026-11-21_
   `tools/dict_root_overrides.txt`). 1604 entries, no empty bodies. notes.txt dict part rewritten:
   resolved items removed, rowids updated, new section 0 lists Arabic text for the owner to check
   (e.g. أَنَّ now a headword twice, verse 2:124 in عَهِدَ retyped with errors). Apps not rebuilt.
+- `dict` rebuilt 2026-11-23 (backup `.bak8`) after a large correction round by the owner: 237 bodies
+  corrected, `أُدُنٌ`→`أُذُنٌ` (override line removed, root now found directly), `جَمْلُ الْجَمَالَ`→`جَمُلَ`,
+  new entry `جَمَحَ` (its text used to sit at the end of `جَلُو`). 1605 entries, 21 roots NULL.
+  notes.txt rowids renumbered (+1 after rowid 250). Still open in section 0: `أَنَّ` twice / "dan dan".
+  Debug APK rebuilt and installed on the tablet; the db copy from the compressed asset worked there
+  (same size as the PC copy). `qqref.py`: Arabic font raised to 18pt (`AR_PT`, `AR_WORD_PT`).
 
 ### Next steps / ideas

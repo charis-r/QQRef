@@ -28,8 +28,8 @@ from PyQt6.QtWidgets import (
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR_FAMILY = "LPMQ Isep Misbah"
 FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "src/main/res/font/lpmq.ttf")]
-AR_PT = 16          # verse text
-AR_WORD_PT = 16     # word-by-word
+AR_PT = 18          # verse text
+AR_WORD_PT = 18     # word-by-word
 AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
 LATIN_PT = 13       # translations and dictionary text
 WTR_PT = 11         # word meaning under each word (per kata)
