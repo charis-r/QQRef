@@ -70,6 +70,7 @@ class RootLettersActivity : AppCompatActivity() {
             showRoot(cand.root)
             backToCandidates.isEnabled = true
         }
+        DictHtml.handleWordLinks(wvRootLettersGeneralMeaning, this)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(
                 wvRootLettersGeneralMeaning.getSettings(),

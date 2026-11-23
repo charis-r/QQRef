@@ -30,6 +30,11 @@ Spotted while comparing the 2026-11-21 edits. Fix in KamusAlQuran.txt, then rebu
   "sesungguhnya / bahwa"). Should line 1253 be إِنَّ?
   Owner, 2026-11-23: these are two roots; not sure yet how to fix it. Left as is
   for now (do not change it, and do not raise it again unless the owner does).
+- بَوَاءُ, line 3809: hadith typed with errors:
+  ((مَن كَذَبَ عَلَيْ مَتَعَمَدًا قَلَيْتَبُوا مَقْعَدَهُ مِنَ النَّارِ))
+  well-known wording (also used on line 30267):
+  ((مَنْ كَذَبَ عَلَيَّ مُتَعَمِّدًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ))
+  (found 2026-11-23: the misspelled فَلْيَتَبَوَّأْ is not coloured as a root word)
 
 Resolved by the owner in the 2026-11-23 correction round (237 bodies corrected):
 - عَهِدَ: verse 2:124 retyped correctly. رَسَّ: the "الصَّحَابُ رَسَّ" text fixed.

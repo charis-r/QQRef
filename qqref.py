@@ -44,9 +44,9 @@ HAS_AR = re.compile(rf"[{AR_CHARS}]")
 # Text is always black (light mode) or white (dark mode); kinds differ only by background.
 THEMES = {
     False: dict(text="#000000", quran=("#3c8d5a", "#e3f2e7"), hadith=("#c8952e", "#faefd6"),
-                poem=("#8a6cbf", "#ece5f6"), mark="#ffe08a"),
+                poem=("#8a6cbf", "#ece5f6"), mark="#ffe08a", rootlink="#c00000"),
     True: dict(text="#ffffff", quran=("#4caf75", "#1d3527"), hadith=("#d6a54a", "#3a2f1a"),
-               poem=("#a58ad6", "#2c2540"), mark="#7a5c00"),
+               poem=("#a58ad6", "#2c2540"), mark="#7a5c00", rootlink="#ff6b6b"),
 }
 
 
@@ -93,6 +93,11 @@ def arabic_key(text):
         elif "ء" <= ch <= "ي":
             out.append(ch)
     return "".join(out)
+
+
+def quote_key(text):
+    """Looser than arabic_key, for matching dict quotes to verse words: shadda ignored, ة = ه."""
+    return "".join(ch for ch in _MARKS.sub("", text).translate(_HAMZA).replace("ة", "ه") if "ء" <= ch <= "ي")
 
 
 # Prefix "Al-", "An-", ... or "Ali '" (Ali 'Imran), and anything that is not a-z.
@@ -333,6 +338,35 @@ class QuranDB:
         scored.sort()
         return [(r, c) for c, r in scored[:limit]]
 
+    def ayah_words(self, s, a):
+        """Words of one ayah for linking dict quotes: [(id, {spelling keys}, root)], cached."""
+        cache = self.__dict__.setdefault("_ayah_words", {})
+        if (s, a) not in cache:
+            cache[(s, a)] = [(wid, {quote_key(w1), quote_key(w2 or w1)}, root) for wid, w1, w2, root in
+                             self.con.execute(f"SELECT id, wordar, {self.war}, rootletters FROM word "
+                                              "WHERE surahid=? AND ayahnumber=? ORDER BY position", (s, a))]
+        return cache[(s, a)]
+
+    def root_forms(self, root):
+        """quote_key spellings of all Qur'an words with this root (both spellings), cached."""
+        cache = self.__dict__.setdefault("_root_forms", {})
+        if root not in cache:
+            cache[root] = {quote_key(w) for r in self.con.execute(
+                f"SELECT wordar, {self.war} FROM word WHERE rootletters=?", (root,)) for w in r if w}
+        return cache[root]
+
+    def spelling_roots(self):
+        """quote_key spelling -> set of roots, over all Qur'an words (both spellings). Built once."""
+        if not hasattr(self, "_spelling_roots"):
+            d = {}
+            for w1, w2, r in self.con.execute(
+                    f"SELECT wordar, {self.war}, rootletters FROM word WHERE rootletters IS NOT NULL"):
+                for w in {w1, w2}:
+                    if w:
+                        d.setdefault(quote_key(w), set()).add(r)
+            self._spelling_roots = d
+        return self._spelling_roots
+
     def dict_entries(self, root):
         return self.con.execute("SELECT headword, id_trans, body FROM dict WHERE root=? ORDER BY rowid",
                                 (root,)).fetchall()
@@ -386,13 +420,122 @@ def _text_html(line):
     return _FN_REF.sub(r"<sup>\1</sup>", t)
 
 
-def _box(kind, ar_lines, tr_lines):
+_VERSE_REF = re.compile(r"\[(\d+)\]\s*:\s*(\d+)(?:\s*-\s*(\d+))?")
+
+
+def link_quote(db, root, ar, tr_text):
+    """Escaped Arabic quote with words of `root` turned into red links w:<wordid>.
+    The verse comes from the reference(s) [s]:a or [s]:a-b in the translation; quote words are
+    matched in order to that verse's words. Words that do not match stay plain text."""
+    cand = []
+    for m in _VERSE_REF.finditer(tr_text or ""):
+        s, a = int(m.group(1)), int(m.group(2))
+        for x in range(a, min(int(m.group(3) or a), a + 20) + 1):
+            cand += db.ayah_words(s, x)
+    if not cand or not root:
+        return esc(ar)
+    color, out, nxt = theme()["rootlink"], [], 0
+    for piece in re.split(r"(\s+)", ar):
+        k = quote_key(piece)
+        hit = None
+        if k:
+            for i in list(range(nxt, len(cand))) + list(range(nxt)):
+                if k in cand[i][1]:
+                    hit = i
+                    break
+        if hit is None:
+            out.append(esc(piece))
+            continue
+        nxt = hit + 1
+        wid, _, wroot = cand[hit]
+        if wroot == root:
+            out.append(f'<a href="w:{wid}" style="color:{color}; text-decoration:none">{esc(piece)}</a>')
+        else:
+            out.append(esc(piece))
+    return "".join(out)
+
+
+# Root words in hadith and poems (no word table there, so recognised by their letters).
+# Letters that patterns and affixes add to a root (سألتمونيها); ف ب ك only as a prefix.
+_AUG = set("سالتمونيه")
+_AUG_PRE = _AUG | set("فبك")
+_AUG_END = _AUG | set("ك")          # suffixes ـك ـكم ـكما ـكن
+_SUFFIXES = ("هما", "كما", "هم", "هن", "كم", "كن", "نا", "ها", "وا", "ون", "ين", "ان", "ات", "ه", "ك", "ي", "ا", "ت")
+_WEAK = set("اوي")
+# Prefixes: optional و/ف, then optional ال, لل, بال, كال, ب, ل, ك or س (e.g. فَلْيَتَبَوَّأْ = ف + ل + يتبوا)
+_PREFIXES = tuple(c + p for c in ("", "و", "ف") for p in ("", "ال", "لل", "بال", "كال", "ب", "ل", "ك", "س"))
+
+
+def _root_letters_fit(key, letters):
+    """Root letters appear in order in key and every other letter is an added letter. Weak root
+    letters (ا و ي) may swap with each other or drop out (not the first); a doubled root
+    letter may be written once (shadda is not in the key)."""
+    n = len(letters)
+
+    def go(i, j):
+        if j == n:
+            return all(c in _AUG_END for c in key[i:])
+        r = letters[j]
+        added = _AUG_PRE if j == 0 else _AUG
+        if j == 1 and letters[0] in "صضطظ" and r != "ط":
+            added = added | {"ط"}           # افتعل: ت -> ط after ص ض ط ظ (اصطفى)
+        elif j == 1 and letters[0] in "زدذ" and r != "د":
+            added = added | {"د"}           # افتعل: ت -> د after ز د ذ (ازدجر)
+        for k in range(i, len(key)):
+            c = key[k]
+            if c == r or (r in _WEAK and c in _WEAK):
+                if go(k + 1, j + 1) or (j + 1 < n and letters[j + 1] == r and go(k + 1, j + 2)):
+                    return True
+            if c not in added:
+                break
+        # weak letter dropped: not the first, except و (وعد -> تعد, وهب -> هب)
+        return r in _WEAK and (j > 0 or r == "و") and go(i, j + 1)
+    return go(0, 0)
+
+
+def root_word_test(db, root):
+    """Predicate on quote_key(word): is the word from `root`? Best effort, for hadith and poems.
+    1. The spelling (minus a prefix, or then minus a suffix) occurs in the Qur'an: its known root(s) decide.
+       This keeps out بين, من, كان, يزال, كادوا ... for roots made of the same letters.
+    2. Unknown spelling: the letter rule (_root_letters_fit), if the root has at least one
+       letter outside سألتمونيها; roots made only of such letters (ك ا ن, ا ي ن) are too
+       easy to "find" in any word, so they get no letter rule.
+    Prefix stripping: a bare ب/ل/ك/س is not trusted to make a word "known" (لحنا is not حنا)."""
+    letters = root.split()
+    strong = any(c not in _AUG for c in letters)
+    forms, known = db.root_forms(root), db.spelling_roots()
+
+    def test(k):
+        if len(k) < 2:
+            return False
+        stems = [(p, k[len(p):]) for p in _PREFIXES if k.startswith(p) and len(k) - len(p) >= 2]
+        if any(s in forms for _, s in stems):
+            return True
+        if any(s in known for p, s in stems if p not in ("ب", "ل", "ك", "س")):
+            return False
+        if any(s[:-len(x)] in forms for _, s in stems for x in _SUFFIXES
+               if s.endswith(x) and len(s) - len(x) >= 3):
+            return True                                  # كاهنا = كاهن + ا
+        return strong and _root_letters_fit(k, letters)
+    return test
+
+
+def mark_root_words(ar, test):
+    """Escaped Arabic line with the words that pass `test` coloured (not links)."""
+    color = theme()["rootlink"]
+    return "".join(f'<span style="color:{color}">{esc(p)}</span>' if test(quote_key(p)) else esc(p)
+                   for p in re.split(r"(\s+)", ar))
+
+
+def _box(kind, ar_lines, tr_lines, linker=None):
     bar, bg = theme()[kind]
     label = {"quran": "Al-Qur'an", "hadith": "Hadits", "poem": "Syair"}[kind]
     align = "center" if kind == "poem" else "right"
     inner = f'<p class="boxlabel">{label}</p>'
+    tr_text = " ".join(tr_lines)
     for a in ar_lines:
-        inner += f'<p dir="rtl" align="{align}" class="ar{kind}">{esc(a)}</p>'
+        ar = linker(kind, a, tr_text) if linker else esc(a)
+        inner += f'<p dir="rtl" align="{align}" class="ar{kind}">{ar}</p>'
     for t in tr_lines:
         cls = "trpoem" if kind == "poem" else "trbox"
         inner += f'<p class="{cls}" align="{"center" if kind == "poem" else "left"}">{_text_html(t)}</p>'
@@ -401,14 +544,14 @@ def _box(kind, ar_lines, tr_lines):
             f'<td bgcolor="{bg}" style="padding:6px 10px">{inner}</td></tr></table>')
 
 
-def body_to_html(body):
+def body_to_html(body, linker=None):
     lines = [l.strip() for l in (body or "").split("\n")]
     out, box, i = [], None, 0
 
     def flush():
         nonlocal box
         if box:
-            out.append(_box(*box))
+            out.append(_box(*box, linker))
             box = None
 
     while i < len(lines):
@@ -454,17 +597,20 @@ def body_to_html(body):
     return "\n".join(out)
 
 
-def entries_html(entries, root=None):
+def entries_html(entries, root=None, db=None):
     if not entries:
         msg = f"Belum ada entri kamus untuk akar <b>{esc(root)}</b>." if root else "Belum ada entri kamus."
         return f'<p class="txt"><i>{msg}</i></p>'
-    parts = []
+    parts, linker = [], None
+    if db and root:
+        test = root_word_test(db, root)
+        linker = lambda kind, ar, tr: link_quote(db, root, ar, tr) if kind == "quran" else mark_root_words(ar, test)
     for n, (hw, trans, body) in enumerate(entries):
         if n:
             parts.append("<hr/>")
         parts.append(f'<p dir="rtl" align="right"><span class="headword">{esc(hw)}</span></p>'
                      f'<p class="idtrans">{esc(trans)}</p>')
-        parts.append(body_to_html(body))
+        parts.append(body_to_html(body, linker))
     return "\n".join(parts)
 
 
@@ -642,6 +788,13 @@ class DictBrowser(QTextBrowser):
         super().__init__()
         self.setOpenLinks(False)
         self._build = None
+        self.on_word = None                 # callback(word_id) for the red root-word links
+        self.anchorClicked.connect(self._on_link)
+
+    def _on_link(self, url: QUrl):
+        link = url.toString()
+        if link.startswith("w:") and self.on_word:
+            self.on_word(int(link[2:]))
 
     def set_content(self, build):
         self._build = build
@@ -908,6 +1061,7 @@ class RootTab(QWidget):
         outer.addWidget(self.cand)
         split = QSplitter(Qt.Orientation.Vertical)
         self.browser = dict_browser()
+        self.browser.on_word = main.open_word
         split.addWidget(self.browser)
         occ = QWidget()
         ol = QVBoxLayout(occ)
@@ -994,7 +1148,7 @@ class RootTab(QWidget):
             return
         self.header.setText(root)
         entries = self.main.db.dict_entries(root)
-        self.browser.set_content(lambda: entries_html(entries, root))
+        self.browser.set_content(lambda: entries_html(entries, root, self.main.db))
         self._rows = self.main.db.occurrences(root)
         self.count.setText(f"Ditemukan: {len(self._rows)}")
         self.table.setRowCount(len(self._rows))
@@ -1030,10 +1184,11 @@ class RootDialog(QDialog):
         head.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         lay.addWidget(head)
         b = dict_browser()
+        b.on_word = lambda wid: (self.accept(), main.open_word(wid))
         if root:
             entries = main.db.dict_entries(root)
             glosses = " · ".join(esc(t) for _, t, _ in entries)
-            b.set_content(lambda: (f'<p class="idtrans">{glosses}</p><hr/>' if glosses else "") + entries_html(entries, root))
+            b.set_content(lambda: (f'<p class="idtrans">{glosses}</p><hr/>' if glosses else "") + entries_html(entries, root, main.db))
         else:
             b.set_content(lambda: '<p class="txt"><i>Kata ini tidak memiliki akar kata.</i></p>')
         lay.addWidget(b)
@@ -1093,6 +1248,12 @@ class MainWindow(QMainWindow):
             self.t_surah.chk.blockSignals(False)
         self.tabs.setCurrentWidget(self.t_surah)
         self.t_surah.show_surah(s, a, highlight)
+
+    def open_word(self, wid):
+        """Open the ayah of a word in per-kata mode with that word marked."""
+        w = self.db.word(wid)
+        if w:
+            self.open_surah(w["surah"], w["ayah"], by_word=True, highlight=wid)
 
     def open_root(self, root):
         self.tabs.setCurrentWidget(self.t_root)

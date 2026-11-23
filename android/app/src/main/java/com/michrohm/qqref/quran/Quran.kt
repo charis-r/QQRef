@@ -127,7 +127,52 @@ class Quran private constructor() {
                 val old = getOldMeaning(root)
                 if (old != null) return DictHtml.oldMeaningPage(root, old)
             }
-            return DictHtml.page(entries, root, withGlosses)
+            return DictHtml.page(entries, root, withGlosses, ::getAyahWords,
+                RootWords.test(root, lexicon.second[root] ?: emptySet(), lexicon.first))
+        }
+
+        /**
+         * For RootWords: first = quoteKey spelling -> roots, over all Qur'an words (both spellings);
+         * second = root -> spellings of its Qur'an words. Built once, on first use.
+         */
+        private val lexicon: Pair<Map<String, Set<String>>, Map<String, Set<String>>> by lazy {
+            val byKey = HashMap<String, MutableSet<String>>()
+            val byRoot = HashMap<String, MutableSet<String>>()
+            db.rawQuery(
+                "SELECT wordar, COALESCE(wordar_kemenag, wordar), rootletters FROM word " +
+                    "WHERE rootletters IS NOT NULL", null
+            ).use { c ->
+                while (c.moveToNext()) {
+                    val root = c.getString(2)
+                    for (w in setOf(c.getString(0), c.getString(1))) {
+                        if (w.isNullOrEmpty()) continue
+                        val k = DictHtml.quoteKey(w)
+                        byKey.getOrPut(k) { HashSet() }.add(root)
+                        byRoot.getOrPut(root) { HashSet() }.add(k)
+                    }
+                }
+            }
+            byKey to byRoot
+        }
+
+        private val ayahWordsCache = HashMap<Long, List<AyahWord>>()
+
+        /** Words of one ayah with spelling keys and root, for linking dict quotes. Cached. */
+        @Synchronized
+        fun getAyahWords(s: Int, a: Int): List<AyahWord> = ayahWordsCache.getOrPut(s * 1000L + a) {
+            db.rawQuery(
+                "SELECT id, wordar, COALESCE(wordar_kemenag, wordar), rootletters FROM word " +
+                    "WHERE surahid = ? AND ayahnumber = ? ORDER BY position",
+                arrayOf(s.toString(), a.toString())
+            ).use { c ->
+                val list = ArrayList<AyahWord>(c.count)
+                while (c.moveToNext()) {
+                    val w1 = c.getString(1) ?: ""
+                    list.add(AyahWord(c.getInt(0), setOf(DictHtml.quoteKey(w1),
+                        DictHtml.quoteKey(c.getString(2) ?: w1)), c.getString(3)))
+                }
+                list
+            }
         }
 
         /** quranRoots.generalmeaningindo (contains HTML), or null when missing/blank. */

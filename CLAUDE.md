@@ -121,5 +121,16 @@ _Last updated: 2026-11-23_
   notes.txt rowids renumbered (+1 after rowid 250). Still open in section 0: `أَنَّ` twice / "dan dan".
   Debug APK rebuilt and installed on the tablet; the db copy from the compressed asset worked there
   (same size as the PC copy). `qqref.py`: Arabic font raised to 18pt (`AR_PT`, `AR_WORD_PT`).
+- 2026-11-23: red root-word links in dict Qur'an quotes, in `qqref.py` (`link_quote`, `quote_key`,
+  `QuranDB.ayah_words`, `MainWindow.open_word`) and `android/` (`DictHtml.linkQuote` / `quoteKey` /
+  `handleWordLinks`, `Quran.getAyahWords`; **change both together**). Quote words are matched in order
+  to the ayah from the `[s]:a` ref; a word is red when `word.rootletters == dict.root` (strict).
+  7570 links in total; click opens the ayah per kata with the word marked. Tested on the tablet.
+- 2026-11-23: both apps also colour root words red (no link) in hadith and poem quotes. Best effort:
+  `qqref.py` `root_word_test` / `_root_letters_fit`, `android/` `quran/RootWords.kt` (**change both
+  together**; checked identical on 44145 quote words). A spelling known from the Qur'an (minus prefix
+  / suffix) is decided by its Qur'an root; otherwise a letter rule (root letters in order, other
+  letters from سألتمونيها, weak-letter and افتعل handling) if the root has a letter outside سألتمونيها.
+  Marks 633 words in 533 of 734 hadith/poem lines. Installed on the tablet.
 
 ### Next steps / ideas

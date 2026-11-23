@@ -249,7 +249,8 @@ class AyatListAdapter(
         }
         tvRootLetters.text = rootLetters
         builder.setView(dialogLayout)
-        builder.show()
+        val dlg = builder.show()
+        DictHtml.handleWordLinks(wvGeneralMeaning, context) { dlg.dismiss() }
 
         coroutineScope.launch {
             val html = withContext(Dispatchers.IO) { Quran.getRootDictHtml(rootLetters, withGlosses = true) }
