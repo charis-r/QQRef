@@ -4,7 +4,8 @@ A personal Qur'an reference app, in use for years. The original is an Android ap
 are being built on top of one shared SQLite database (`quran.db`).
 
 **Maintained apps: `qqref.py` (PyQt6, also used on Windows) and `android/` only.** Port new
-features and fixes to these two; `qqref_tk.py` and `QQRefWin/` are frozen.
+features and fixes to these two; `QQRefWin/` is frozen (the Tkinter port
+`qqref_tk.py` was removed on 2026-11-24).
 
 **The most important feature is the verse query syntax** (e.g. `2:255;3:1-5`, fuzzy surah names).
 No other Qur'an app has it. Protect it in every change. Root words and the dictionary are secondary.
@@ -23,7 +24,6 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `src/main/` | Original Android app (Kotlin, package `com.michrohm.qqref`), reads JSON assets. Query parsing: `quran/Quran.kt` (`loadAyahsList`, `processSurat`) |
 | `android/` | New Android app: Gradle project, same code but reads `quran.db` (`quran/QuranDb.kt`). Build bundles `../quran.db` (task `copyQuranDb`) |
 | `qqref.py` | Desktop port, PyQt6. Reads everything from `quran.db` |
-| `qqref_tk.py` | Desktop port, Tkinter. **Frozen** (not maintained since 2026-11-21) |
 | `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8). **Frozen** (not maintained since 2026-11-21) |
 | `quran.db` | Shared database (see below) |
 | `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
