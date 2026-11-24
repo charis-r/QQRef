@@ -33,8 +33,9 @@ Search box (only with roots): the same search as the Kata Dasar tab in qqref.py.
 Arabic letters is a root or a dictionary word (qqref.QuranDB.resolve_root: harakat and hamza
 forms ignored); the page jumps to the entries of that root, with ▲/▼ to step through them.
 Latin input (ramadhan, sholat) gives a list of candidate roots (qqref.QuranDB.latin_roots,
-ported to JavaScript below; the letter tables are copied in from qqref.py when the page is
-built). **Change qqref.py latin_slots / latin_variants / latin_cost and SEARCH_JS together.**
+in qqref_web/core.js, the JavaScript port shared with qqref2html.py; the letter tables are
+copied in from qqref.py when the page is built). **Change qqref.py and core.js together**
+(tools/web_parity.py checks them).
 """
 import json
 
@@ -505,115 +506,15 @@ SEARCH_HTML = """
 </div>
 """.strip()
 
-# Port of qqref.py: arabic_key, QuranDB.resolve_root, latin_slots, latin_variants, latin_cost,
-# QuranDB.latin_roots. **Change together with qqref.py.** The tables come from D.lat (qqref.py).
+# Root search of the Kata Dasar tab. The logic (arabic_key, resolve_root, Latin search) is
+# qqref_web/core.js, the JavaScript port of qqref.py shared with qqref2html.py; it is inlined
+# into the page by build_html.
+CORE_JS = Path(__file__).resolve().parent / "qqref_web" / "core.js"
 SEARCH_JS = r"""
 (function () {
   "use strict";
   const D = JSON.parse(document.getElementById("qq-data").textContent);
-  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
-
-  // ---- arabic_key
-  const MARKS = /[ً-ِْ-ٰٟۖ-ۭـ]/g;
-  const HAMZA = {"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ء": "ا", "ؤ": "ا", "ئ": "ا",
-                 "ى": "ي", "ی": "ي", "ک": "ك"};
-  const HAS_AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
-  function arabicKey(text) {
-    const out = [];
-    for (const c0 of text.replace(MARKS, "")) {
-      const ch = own(HAMZA, c0) || c0;
-      if (ch === "ّ") { if (out.length) out.push(out[out.length - 1]); }
-      else if (ch >= "ء" && ch <= "ي") out.push(ch);
-    }
-    return out.join("");
-  }
-  function resolveRoot(text) {
-    const k = arabicKey(text);
-    return own(D.byKey, k) || own(D.byHead, k) || null;
-  }
-
-  // ---- Latin (Indonesian spelling) -> root
-  const L = D.lat, VOW = new Set(L.vowels), AFFIX = new Set(L.affix), WEAK = new Set(L.weak);
-  function latinSlots(w) {
-    const out = [];
-    let i = 0;
-    if (VOW.has(w.slice(0, 1))) out.push(["اع", "c"]);
-    while (i < w.length) {
-      if (VOW.has(w[i])) {
-        let j = i;
-        while (j < w.length && VOW.has(w[j])) j++;
-        if (i > 0 && j - i >= 2) out.push([own(L.hiatus, w.slice(i, i + 2)) || "عا", "opt"]);
-        i = j;
-        continue;
-      }
-      const tok = own(L.dig, w.slice(i, i + 2)) ? w.slice(i, i + 2) : w[i];
-      let opts = own(L.dig, tok) || own(L.single, tok);
-      i += tok.length;
-      if (!opts) continue;
-      let kind = "c";
-      if (w.slice(i, i + tok.length) === tok) { i += tok.length; kind = "dbl"; }
-      else if (i >= w.length && (tok === "h" || tok === "t") && w.slice(Math.max(i - 2, 0), i - 1) === "a") kind = "fin";
-      if (!out.length && tok === "t") opts += "و";
-      out.push([opts, kind]);
-    }
-    return out;
-  }
-  function latinVariants(text) {
-    const clean = s => s.replace(/[^a-z'`]/g, "");
-    const t = text.toLowerCase().trim();
-    const out = [clean(t)];
-    if (/^[ae][a-z]{1,2}[-\s]/.test(t)) out.push(clean(t.slice(t.search(/[-\s]/) + 1)));
-    else if (/^[ae]l[a-z']{3,}/.test(t)) out.push(clean(t.slice(2)));
-    return out.filter(w => w);
-  }
-  function latinCost(slots, letters) {
-    const n = slots.length, m = letters.length, inf = 1e9;
-    const Dm = [];
-    for (let i = 0; i <= n; i++) Dm.push(new Array(m + 1).fill(inf));
-    Dm[0][0] = 0.0;
-    for (let i = 0; i <= n; i++) {
-      for (let j = 0; j <= m; j++) {
-        const d = Dm[i][j];
-        if (d >= inf) continue;
-        if (i < n) {
-          const [opts, kind] = slots[i];
-          const skip = kind === "opt" ? 0.0 : kind === "fin" ? 0.2
-                     : [...opts].some(c => AFFIX.has(c)) ? 0.6 : 1.8;
-          Dm[i + 1][j] = Math.min(Dm[i + 1][j], d + skip);
-        }
-        if (j < m) {
-          const c = letters[j];
-          const miss = j && letters[j - 1] === c ? 0.3 : WEAK.has(c) ? 0.4 : 3.0;
-          Dm[i][j + 1] = Math.min(Dm[i][j + 1], d + miss);
-        }
-        if (i < n && j < m) {
-          const [opts, kind] = slots[i];
-          const c = letters[j];
-          let sub;
-          if (c === opts[0]) sub = kind === "fin" && c === "ح" ? 0.3 : 0.0;
-          else sub = opts.includes(c) ? 0.15 : 2.5;
-          Dm[i + 1][j + 1] = Math.min(Dm[i + 1][j + 1], d + sub);
-          if (kind === "dbl" && j + 1 < m && letters[j + 1] === c && opts.includes(c))
-            Dm[i + 1][j + 2] = Math.min(Dm[i + 1][j + 2], d + sub);
-        }
-      }
-    }
-    return Dm[n][m];
-  }
-  const ROOTS = D.roots.map(([r, f, g]) => ({root: r, freq: f, gloss: g, letters: r.split(/\s+/).filter(x => x)}));
-  function latinRoots(text, limit) {
-    const variants = latinVariants(text).map(latinSlots).filter(s => s.length);
-    if (!variants.length) return [];
-    const scored = ROOTS.map(R => {
-      let c = Math.min(...variants.map(s => latinCost(s, R.letters)));
-      c -= 0.15 * Math.log10(1 + R.freq);
-      if (R.letters.length < 3) c += 0.3;
-      return [c, R];
-    });
-    scored.sort((a, b) => a[0] - b[0] || (a[1].root < b[1].root ? -1 : a[1].root > b[1].root ? 1 : 0));
-    return scored.slice(0, limit || 10).map(x => x[1]);
-  }
-  window.qqSearch = {arabicKey, resolveRoot, latinRoots};      // for testing in the console
+  const {resolveRoot, latinRoots, HAS_AR} = makeQQCore(D);
 
   // ---- UI
   const $ = id => document.getElementById(id);
@@ -711,6 +612,7 @@ def build_html(paras, title, search_data=None):
         css += "\n" + SEARCH_CSS
         top = SEARCH_HTML + "\n"
         tail = (f'<script type="application/json" id="qq-data">{data}</script>\n'
+                f"<script>\n{CORE_JS.read_text(encoding='utf-8')}\n</script>\n"
                 f"<script>\n{SEARCH_JS}\n</script>\n")
     return (
         "<!DOCTYPE html>\n"

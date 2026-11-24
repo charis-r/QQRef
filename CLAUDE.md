@@ -28,7 +28,10 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `quran.db` | Shared database (see below) |
 | `KamusAlQuranAll_Optimized.pdf` | The printed Kamus Al-Qur'an (32 MB): original source of `KamusAlQuran.txt` |
 | `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
-| `txt2html.py` | KamusAlQuran.txt -> KamusAlQuran.html: root words red in quotes, search box = Kata Dasar search (JS port of qqref.py; **change together**). Needs PyQt6 + quran.db (`--no-roots` without) |
+| `txt2html.py` | KamusAlQuran.txt -> KamusAlQuran.html: root words red in quotes, search box = Kata Dasar search (uses `qqref_web/core.js`). Needs PyQt6 + quran.db (`--no-roots` without) |
+| `qqref2html.py` | Builds `qqref.html`: all of qqref.py as one offline web page (~4 MB, data + font inside) for sharing with people who won't install anything. Needs PyQt6. Rerun after quran.db changes |
+| `qqref_web/` | The web page: `core.js` (logic of qqref.py ported: verse query, roots, Latin search, dict rendering; **change together with qqref.py**), `app.js` (screens), `app.css`, `app.html` |
+| `tools/web_parity.py` | Checks `core.js` against qqref.py with node (query, surah names, roots, Latin, all dict bodies and root links) |
 | `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
 | `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
 | `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
@@ -143,5 +146,10 @@ _Last updated: 2026-11-24_
   the owner's uncommitted text edits (48 entries). 1606 entries, 21 roots NULL. notes.txt rowids +1 after
   824; section 0 lists other entries that may cover two roots (unchecked). KamusAlQuran.html regenerated,
   debug APK installed on the tablet.
+- 2026-11-24: `qqref2html.py` + `qqref_web/`: qqref.py as a single offline web page `qqref.html`
+  (all 5 tabs, word dialog, bookmarks in localStorage with export/import). `tools/web_parity.py`: core.js
+  equals Python on all checks. Known qqref.py bug not copied: `2:1,1` per kata gives words only to the
+  last copy (QuranDB.ayahs by_id). txt2html.py now uses core.js (one JS copy). Tested in headless Firefox
+  (desktop and 390 px phone width), not yet on a real phone.
 
 ### Next steps / ideas

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Qur'an Ref</title>
+<style>
+@font-face { font-family: "LPMQ Isep Misbah"; src: url(data:font/ttf;base64,/*FONT*/) format("truetype"); }
+/*CSS*/
+</style>
+</head>
+<body>
+<header>
+  <nav id="tabs">
+    <button data-tab="list" title="Alt+1">Daftar Surat</button>
+    <button data-tab="surah" title="Alt+2">Surat</button>
+    <button data-tab="query" title="Alt+3">Pilih Ayat</button>
+    <button data-tab="bm" title="Alt+4">Bookmarks</button>
+    <button data-tab="root" title="Alt+5">Kata Dasar</button>
+    <button id="about-btn" class="about">Tentang</button>
+  </nav>
+</header>
+
+<main>
+  <section id="p-list" class="panel">
+    <div class="bar">
+      <label>Nomor: <input id="l-no" class="num" inputmode="numeric" placeholder="No. surat"></label>
+      <label class="grow">Nama: <input id="l-name" placeholder="Nama surat (boleh tidak persis)"></label>
+      <button id="l-go">Buka</button>
+    </div>
+    <div class="scroll"><table id="l-table" class="grid">
+      <thead><tr><th>No</th><th>Nama</th><th>Arti</th><th>Ayat</th><th>Juz</th></tr></thead><tbody></tbody>
+    </table></div>
+    <div class="hint">Klik untuk memilih, klik dua kali (atau tombol Buka) untuk membuka.</div>
+  </section>
+
+  <section id="p-surah" class="panel">
+    <div class="bar">
+      <label class="grow">Surat: <select id="s-sel"></select></label>
+      <label>Ayat: <input id="s-ayah" class="num" type="number" min="1" value="1"></label>
+      <button id="s-go">Ke ayat</button>
+      <label class="chk"><input type="checkbox" id="s-word"> Per kata</label>
+    </div>
+    <div class="scroll verses" id="s-view"></div>
+  </section>
+
+  <section id="p-query" class="panel">
+    <div class="bar">
+      <label class="grow">Ayat: <input id="q-in" placeholder="contoh: 2:255;3:1-5,7;yasin:1-12"></label>
+      <button id="q-go">Tampilkan</button>
+      <label class="chk"><input type="checkbox" id="q-word"> Per kata</label>
+    </div>
+    <div class="scroll verses" id="q-view"></div>
+    <div class="hint">Klik label ayat untuk membuka suratnya. &#x29C9; salin ayat, &#x1F516; tambah bookmark.</div>
+  </section>
+
+  <section id="p-bm" class="panel">
+    <div class="scroll" id="bm-list"></div>
+    <div class="bar">
+      <span class="hint grow">Bookmark disimpan di browser ini. Ekspor untuk memindahkannya.</span>
+      <button id="bm-export">Ekspor</button>
+      <button id="bm-import">Impor</button>
+      <button id="bm-clear">Hapus semua</button>
+      <input type="file" id="bm-file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="p-root" class="panel">
+    <div class="bar">
+      <label class="grow">Kata dasar: <input id="r-in" class="arinput" dir="auto" value="ا د م"
+        placeholder="akar kata (mis. ر ح م), kata kamus (mis. أَبَى), atau kata Latin (mis. ramadhan)"></label>
+      <button id="r-go">Cari</button>
+    </div>
+    <div id="r-cand"></div>
+    <div id="r-head" class="roothead"></div>
+    <div class="rootcols">
+      <div class="scroll dict" id="r-dict"></div>
+      <div class="occ">
+        <div id="r-count" class="count"></div>
+        <div class="scroll"><table id="r-occ" class="grid">
+          <thead><tr><th>Lokasi</th><th>Kata</th><th>Arti</th></tr></thead><tbody></tbody>
+        </table></div>
+        <div class="hint">Klik untuk membuka ayat (kata yang dicari disorot).</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true">
+    <div class="dlg-title"></div>
+    <div class="dlg-head"></div>
+    <div class="dlg-body scroll dict"></div>
+    <div class="dlg-btns"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="loading">Memuat data&hellip;</div>
+
+<script type="application/octet-stream" id="qq-data">/*DATA*/</script>
+<script>
+/*CORE*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

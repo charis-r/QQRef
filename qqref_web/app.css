@@ -1,0 +1,175 @@
+/* Quick Qur'an Ref web page. Colours from qqref.py THEMES (light / dark). */
+:root {
+  --text: #000000; --bg: #ffffff; --bg2: #f3f3f1; --line: #d8d8d4; --muted: #6b6b66;
+  --accent: #2f6f4a; --sel: #dcebe1;
+  --quran-bar: #3c8d5a; --quran-bg: #e3f2e7;
+  --hadith-bar: #c8952e; --hadith-bg: #faefd6;
+  --poem-bar: #8a6cbf; --poem-bg: #ece5f6;
+  --mark: #ffe08a; --rootlink: #c00000;
+  --ar: "LPMQ Isep Misbah", "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ffffff; --bg: #1b1c1e; --bg2: #26272a; --line: #3a3b3f; --muted: #a3a29c;
+    --accent: #7fd0a0; --sel: #2b4034;
+    --quran-bar: #4caf75; --quran-bg: #1d3527;
+    --hadith-bar: #d6a54a; --hadith-bg: #3a2f1a;
+    --poem-bar: #a58ad6; --poem-bg: #2c2540;
+    --mark: #7a5c00; --rootlink: #ff6b6b;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; height: 100dvh;
+  background: var(--bg); color: var(--text); font: 15px/1.45 var(--ui);
+}
+button, input, select { font: inherit; color: var(--text); }
+button {
+  padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--bg2); cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+input, select {
+  padding: .3rem .45rem; border: 1px solid var(--line); border-radius: 5px; background: var(--bg);
+  min-width: 0;
+}
+input.num { width: 5.5em; }
+input.arinput { font-family: var(--ar); font-size: 16pt; padding: .1rem .45rem; }
+a { color: inherit; text-decoration: none; }
+
+/* tabs */
+header { background: var(--bg2); border-bottom: 1px solid var(--line); }
+#tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 6px 0; }
+#tabs button {
+  border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+  background: transparent; padding: .4rem .8rem;
+}
+#tabs button.active { background: var(--bg); border-color: var(--line); font-weight: 600; margin-bottom: -1px; }
+#tabs button.about { margin-left: auto; color: var(--muted); }
+
+/* panels */
+main { flex: 1; min-height: 0; display: flex; }
+.panel { display: none; flex: 1; min-width: 0; flex-direction: column; padding: 6px 8px; gap: 6px; }
+.panel.active { display: flex; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bar label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.bar label.grow, .grow { flex: 1; min-width: 12rem; }
+.bar label.grow input, .bar label.grow select { flex: 1; width: 100%; }
+.bar label.chk { gap: 4px; }
+.scroll { flex: 1; min-height: 0; overflow: auto; }
+.hint { color: var(--muted); font-size: .88em; }
+.count { font-weight: 600; margin-bottom: 4px; }
+
+/* tables */
+table.grid { width: 100%; border-collapse: collapse; }
+table.grid th {
+  position: sticky; top: 0; background: var(--bg2); text-align: left; font-weight: 600;
+  padding: .3rem .5rem; border-bottom: 1px solid var(--line);
+}
+table.grid td { padding: .25rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.grid tbody tr { cursor: pointer; }
+table.grid tbody tr:hover { background: var(--bg2); }
+table.grid tbody tr.sel { background: var(--sel); }
+td.ar { font-family: var(--ar); font-size: 16pt; text-align: right; white-space: nowrap; direction: rtl; }
+td.n { text-align: right; color: var(--muted); }
+#l-table td.name span.ar { font-family: var(--ar); font-size: 13pt; margin-left: .6em; }
+
+/* verses (VerseView) */
+.verses { padding: 0 6px; position: relative; }
+.ayah { padding-top: 2px; }
+.alabel { display: flex; align-items: center; gap: .5rem; margin: 8px 0 0; }
+.alabel a.lbl { font-weight: 700; font-size: 11pt; }
+.verses.links .alabel a.lbl { color: var(--accent); cursor: pointer; }
+.alabel .act { padding: 0 .35rem; font-size: .85em; line-height: 1.4; }
+p.var { font-family: var(--ar); font-size: 18pt; line-height: 1.9; margin: 4px 0; text-align: right; }
+p.vtr { font-size: 13pt; margin: 2px 0 14px; }
+.words { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 4px 0; }
+.word {
+  display: flex; flex-direction: column; align-items: center; padding: 3px 6px; border-radius: 5px;
+  cursor: pointer; max-width: 200px; text-align: center;
+}
+.word:hover { background: var(--bg2); }
+.word.mark, .word.mark:hover { background: var(--mark); }
+.word.nolink { cursor: default; }
+.word .war { font-family: var(--ar); font-size: 18pt; line-height: 1.8; }
+.word .wtr { font-size: 11pt; direction: ltr; line-height: 1.25; }
+
+/* bookmarks */
+.bm { border-bottom: 1px solid var(--line); padding: 6px 4px 10px; }
+.bm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bm-head a { font-weight: 700; cursor: pointer; flex: 1; min-width: 10rem; }
+.bm-head button { padding: 0 .5rem; font-size: .9em; }
+.bm .var { font-size: 18pt; }
+
+/* Kata Dasar */
+#r-cand { max-height: 38vh; overflow: auto; }
+#r-cand:empty { display: none; }
+#r-cand summary { cursor: pointer; padding: 2px 0; }
+#r-cand summary .ar { font-family: var(--ar); font-size: 15pt; color: var(--accent); }
+.roothead { font-family: var(--ar); font-size: 14pt; padding-left: 4px; min-height: 1.6em; }
+.roothead:empty { display: none; }
+.rootcols { flex: 1; min-height: 0; display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+.rootcols > * { min-height: 0; }
+.occ { display: flex; flex-direction: column; min-height: 0; }
+@media (max-width: 820px) {
+  .rootcols { display: block; overflow: auto; }
+  .rootcols .scroll { overflow: visible; }
+  .occ { margin-top: 12px; border-top: 2px solid var(--line); padding-top: 6px; }
+}
+
+/* dictionary (dict_css) */
+.dict { padding: 0 4px; }
+.dict p.txt { font-size: 13pt; margin: 3px 0; line-height: 140%; }
+.dict p.fn { font-size: 11pt; margin: 1px 0; }
+.dict p.boxlabel { font-size: 10pt; font-weight: bold; margin: 0; }
+.dict p.arquran, .dict p.arhadith, .dict p.arpoem { font-family: var(--ar); font-size: 16pt; margin: 2px 0; line-height: 1.8; text-align: right; }
+.dict p.arpoem { text-align: center; }
+.dict p.trbox { font-size: 13pt; margin: 2px 0; }
+.dict p.trpoem { font-size: 13pt; font-style: italic; margin: 2px 0; text-align: center; }
+.dict span.ref { font-size: 11pt; font-weight: bold; }
+.dict span.arin, .dict span.qin, .dict span.hin { font-family: var(--ar); font-size: 13pt; }
+.dict span.qin { background: var(--quran-bg); }
+.dict span.hin { background: var(--hadith-bg); }
+.dict p.hwline { text-align: right; margin: 6px 0 0; }
+.dict span.headword { font-family: var(--ar); font-size: 22pt; }
+.dict p.idtrans { font-weight: bold; font-size: 15pt; margin-top: 0; }
+.dict .box { margin: 4px 0; padding: 6px 10px; border-left: 4px solid; }
+.dict .box.quran { border-color: var(--quran-bar); background: var(--quran-bg); }
+.dict .box.hadith { border-color: var(--hadith-bar); background: var(--hadith-bg); }
+.dict .box.poem { border-color: var(--poem-bar); background: var(--poem-bg); }
+.dict a.rl { color: var(--rootlink); cursor: pointer; }
+.dict a.rl:hover { text-decoration: underline; }
+.dict span.rw { color: var(--rootlink); }
+.dict hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
+
+/* dialog */
+#modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); display: flex; align-items: center;
+         justify-content: center; z-index: 20; padding: 12px; }
+#modal[hidden] { display: none; }
+.dlg { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; width: min(680px, 100%);
+       max-height: 92dvh; display: flex; flex-direction: column; padding: 12px 14px; gap: 8px;
+       box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
+.dlg-title { font-weight: 700; }
+.dlg-title:empty, .dlg-head:empty { display: none; }
+.dlg-head .ar { font-family: var(--ar); }
+.dlg-body { min-height: 0; }
+.dlg-body:empty { display: none; }
+.dlg-body.msg { font-size: 1em; }
+.dlg-body.msg code { background: var(--bg2); padding: 0 .25em; border-radius: 3px; }
+.dlg-btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.dlg-btns input { flex: 1; }
+
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--text);
+         color: var(--bg); padding: .45rem .9rem; border-radius: 6px; opacity: 0; transition: opacity .25s;
+         pointer-events: none; z-index: 30; }
+#toast.show { opacity: .92; }
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+           background: var(--bg); font-size: 1.2em; z-index: 40; }
+#loading[hidden] { display: none; }
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  #tabs button { padding: .35rem .5rem; }
+  .bar label.grow, .grow { min-width: 9rem; }
+}
