@@ -26,6 +26,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `qqref.py` | Desktop port, PyQt6. Reads everything from `quran.db` |
 | `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8). **Frozen** (not maintained since 2026-11-21) |
 | `quran.db` | Shared database (see below) |
+| `KamusAlQuranAll_Optimized.pdf` | The printed Kamus Al-Qur'an (32 MB): original source of `KamusAlQuran.txt` |
 | `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
 | `txt2html.py` | KamusAlQuran.txt -> KamusAlQuran.html: root words red in quotes, search box = Kata Dasar search (JS port of qqref.py; **change together**). Needs PyQt6 + quran.db (`--no-roots` without) |
 | `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
