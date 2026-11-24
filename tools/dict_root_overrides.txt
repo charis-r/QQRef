@@ -9,3 +9,8 @@
 بَرَهَ = ب ر ه
 بَضَرَ = ب ض ر
 رَفَّ = ر ف ف
+
+# 2026-11-24, set by the owner: صَلَا split into fire (ص ل ي, the Qur'an word table's root for
+# يَصْلَوْنَهَا etc.) and prayer (new headword صَلَّى, ص ل و). notes.txt section 0.
+صَلَا = ص ل ي
+صَلَّى = ص ل و

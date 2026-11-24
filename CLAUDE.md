@@ -27,6 +27,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8). **Frozen** (not maintained since 2026-11-21) |
 | `quran.db` | Shared database (see below) |
 | `KamusAlQuran.txt` | Source text for the `dict` table (Indonesian Qur'an dictionary) |
+| `txt2html.py` | KamusAlQuran.txt -> KamusAlQuran.html: root words red in quotes, search box = Kata Dasar search (JS port of qqref.py; **change together**). Needs PyQt6 + quran.db (`--no-roots` without) |
 | `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
 | `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
 | `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
@@ -44,7 +45,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak8` (before later `dict` rebuilds).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak9` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
@@ -65,7 +66,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
    - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-23_
+_Last updated: 2026-11-24_
 - `dict` table built. Root fixes in `notes.txt` section 2 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). Section 3: headwords
   corrected by the owner (2026-11-21), roots **not yet synced** (21 still NULL). 7 suggested roots are
@@ -132,5 +133,14 @@ _Last updated: 2026-11-23_
   / suffix) is decided by its Qur'an root; otherwise a letter rule (root letters in order, other
   letters from سألتمونيها, weak-letter and افتعل handling) if the root has a letter outside سألتمونيها.
   Marks 633 words in 533 of 734 hadith/poem lines. Installed on the tablet.
+
+- 2026-11-24: `txt2html.py` marks root words in all quotes (verses strict as `link_quote`, others
+  `root_word_test`, imported from qqref.py) and adds a sticky search bar with the Kata Dasar search
+  (Arabic root/word + Latin candidates). JS checked identical to Python (85 Latin words, 6404 Arabic inputs).
+- `dict` rebuilt 2026-11-24 (backup `.bak9`): `صَلَا` split into `صَلَا` (fire, root ص ل ي, matching the
+  word table) and new `صَلَّى` (prayer, ص ل و, rowid 825); both in `dict_root_overrides.txt`. Also took in
+  the owner's uncommitted text edits (48 entries). 1606 entries, 21 roots NULL. notes.txt rowids +1 after
+  824; section 0 lists other entries that may cover two roots (unchecked). KamusAlQuran.html regenerated,
+  debug APK installed on the tablet.
 
 ### Next steps / ideas

@@ -44,6 +44,19 @@ Resolved by the owner in the 2026-11-23 correction round (237 bodies corrected):
   جَمَحَ (lari kencang tak terkendali), root ج م ح (dict rowid 251). Before, the
   جَمَحَ text was stuck onto the end of جَلُو. All rowids after 250 moved up by 1.
 
+Owner, 2026-11-24: صَلَا split in two (dict rebuild, backup quran.db.bak9).
+- The entry covered two roots. The word table gives the fire words (يَصْلَوْنَهَا,
+  نُصْلِيْهِ, صِلِيًّا ...) root ص ل ي and the prayer words root ص ل و, so with the
+  single root ص ل و the fire verses got no red root words.
+- صَلَا (memanggang / membakar), rowid 824: the fire part, root ص ل ي.
+- صَلَّى (shalat / berdoa), rowid 825, NEW: the prayer part, from "Kata الصَّلَاةُ
+  banyak ahli bahasa ..." on, root ص ل و.
+- Both roots fixed in tools/dict_root_overrides.txt. Word table NOT changed.
+  All rowids after 824 moved up by 1 (this file renumbered).
+- Similar entries that may cover two roots (found by comparing dict roots with
+  verse word roots, not checked): ب ل ي/ب ل و, ع ص و/ع ص ي, غ ل و/غ ل ي,
+  ج ز ا/ج ز ي, ب ن و/ب ن ا, ع ر ي/ع ر و.
+
 
 1. PARSING NOTES (KamusAlQuran.txt)
 -----------------------------------
@@ -91,18 +104,18 @@ rowid  headword          stored root   suggested         reason
   484  دَاوُودُ          د و د        -                foreign proper name, no Arabic root
   596  رَوَى             ر ا ي        ر و ي            [not in quranRoots]
   765  شَمَأَزَّ         ش م ز        ش م ا ز          [not in quranRoots]
-  860  ضَيْرٍ            ض و ر ر      ض ي ر            [not in quranRoots]
-  932  عَدًا             ع د و        ع د د ?          id_trans says "Bilangan/Hitung"
-  938  عَرْجَنَ          ع ر ج        ع ر ج ن ?        [not in quranRoots]
- 1167  قَنْطَرَ          ق ط ر        ق ن ط ر          [not in quranRoots]
- 1257  كَافٌ             ك ي ف        -                the particle/letter Kaf, not a root
- 1314  اللَّامُ          ل و م        -                the letter Lam, not a root
- 1376  مَاءٌ             م ا ي        م و ه ?          water; check which form quranRoots uses
- 1497  وَادِي            ا د ي        و د ي            leading و was dropped
- 1511  وَسَى             ا س ي        و س ي / م و س    leading و was dropped
- 1550  وَيْ              ا و ي        -                interjection, not a root
- 1580  هُنَا             ه ن ي        -                demonstrative particle
- 1593  هَا               ه ا ا        -                particle, not a root
+  861  ضَيْرٍ            ض و ر ر      ض ي ر            [not in quranRoots]
+  933  عَدًا             ع د و        ع د د ?          id_trans says "Bilangan/Hitung"
+  939  عَرْجَنَ          ع ر ج        ع ر ج ن ?        [not in quranRoots]
+ 1168  قَنْطَرَ          ق ط ر        ق ن ط ر          [not in quranRoots]
+ 1258  كَافٌ             ك ي ف        -                the particle/letter Kaf, not a root
+ 1315  اللَّامُ          ل و م        -                the letter Lam, not a root
+ 1377  مَاءٌ             م ا ي        م و ه ?          water; check which form quranRoots uses
+ 1498  وَادِي            ا د ي        و د ي            leading و was dropped
+ 1512  وَسَى             ا س ي        و س ي / م و س    leading و was dropped
+ 1551  وَيْ              ا و ي        -                interjection, not a root
+ 1581  هُنَا             ه ن ي        -                demonstrative particle
+ 1594  هَا               ه ا ا        -                particle, not a root
 
 3. ROOTS LEFT NULL (21). Headwords checked, roots NOT yet synced
 ----------------------------------------------------------------
@@ -132,12 +145,12 @@ rowid  headword        id_trans                                   root suggestio
   660  سَرَكَ          menyekutukan / bagian                      ش ر ك ?
   808  صَطَرَ          menguasai / menulis                        س ط ر ?
   820  صَلَّلَ         berbunyi nyaring / tanah liat kering       ص ل ص ل ?
-  875  طَسَّ           menghapus                                  ?
- 1018  غَرَضَ          Tujuan/Target                              ? (not a Qur'anic root in db)
- 1126  قَبَصَ          menggenggam / mengambil segenggam          ق ب ض ?
- 1171  قَطَنَ          Menetap/Labu                               ق ط ن ?
- 1544  وَلَقَ          berjalan cepat                             ?
- 1605  يَاءٌ           Huruf Ya                                   letter entry, no root
+  876  طَسَّ           menghapus                                  ?
+ 1019  غَرَضَ          Tujuan/Target                              ? (not a Qur'anic root in db)
+ 1127  قَبَصَ          menggenggam / mengambil segenggam          ق ب ض ?
+ 1172  قَطَنَ          Menetap/Labu                               ق ط ن ?
+ 1545  وَلَقَ          berjalan cepat                             ?
+ 1606  يَاءٌ           Huruf Ya                                   letter entry, no root
 
 4. HOW ROOTS WERE MATCHED (method and its limits)
 --------------------------------------------------
@@ -167,7 +180,7 @@ rowid  headword        id_trans                                   root suggestio
 
 APPENDIX: full lists of roots that were not exact matches (build of 2026-11-21)
 =================================================================================
-A. Roots guessed by letter variants (145): check these
+A. Roots guessed by letter variants (144): check these
 ------------------------------------------------------
 rowid  headword        root        id_trans
     3  أَبٌ            ا ب ب       Padang rumput
@@ -258,63 +271,62 @@ rowid  headword        root        id_trans
   773  شَهَا           ش ه و       menginginkan / syahwat / kesenangan
   807  صِرَاطٌ         ص ر ط       jalan
   813  صَغَا           ص غ ي       condong / cenderung
-  824  صَلَا           ص ل و       shalat / berdoa / memanggang
-  834  صَاح            ص ي ح       berteriak / suara keras / teriakan
-  838  صَاعٌ           ص و ع       takaran / piala
-  839  صَوَّعَ         ص و ع       takaran / piala
-  840  صوّف            ص و ف       bulu domba / wol
-  843  صَيَاصِي        ص ي ص       benteng-benteng
-  848  ضر              ض ر ر       bahaya / mudarat / memaksa
-  857  ضَنْ            ض ن ن       kikir / bakhil
-  859  ضَاهِي          ض ه ي       menyerupai / meniru
-  921  عَتَا           ع ت و       Menyimpang/Tua
-  923  عَثَى           ع ث و       Kerusakan
-  929  عد              ع د د       Bilangan/Hitung
-  932  عَدًا           ع د و       Bilangan/Hitung
-  938  عَرْجَنَ        ع ر ج       tandan kurma yang melengkung
-  949  عَزَا           ع ز ي       bergolong-golong / menisbatkan
-  955  عَشَا           ع ش ي       Sore/Gelap mata
-  960  عَصَا           ع ص و       tongkat / durhaka
-  967  عَطَا           ع ط و       memberi / pemberian
-  993  عَنَا           ع ن ي       Tunduk/Tertawan
-  996  عَابَ           ع ي ب       Aib/Cela
- 1022  غَرَا           غ ر و       Melekatkan
- 1024  غَزَا           غ ز و       Perang/Keluar
- 1039  غَلَا           غ ل و       melampaui batas / mahal
- 1065  فَجَا           ف ج و       celah / tempat yang luas
- 1093  فَضَا           ف ض ي       bergaul / sampai / ruang terbuka
- 1116  فَوَّضَ         ف و ض       menyerahkan urusan
- 1117  فَاضَ           ف و ض       Mengalir/Melimpah
- 1122  فَاءَ           ف ي ا       kembali / harta rampasan (fai')
- 1140  القِرَابُ       ق ر ب       Mendekati/Sarung Pedang
- 1161  قَصَى           ق ص و       jauh / ujung
- 1167  قَنْطَرَ        ق ط ر       harta yang banyak / qinthar
- 1175  قَفَا           ق ف و       mengikuti
- 1195  قَيَّضَ         ق ي ض       Menetapkan/Menguasai
- 1196  قَيْعَ          ق و ع       Tanah datar
- 1221  كَسَا           ك س و       Pakaian
- 1257  كَافٌ           ك ي ف       Seperti
- 1281  لَغَا           ل غ و       Ucapan Sia-sia/Suara Burung
- 1300  لَهَا           ل ه و       Hiburan
- 1303  لَاذَ           ل و ذ       Berlindung/Menyelinap
- 1305  لَامَ           ل و م       Mencela
- 1314  اللَّامُ        ل و م       Huruf Lam/Milik/Perintah
- 1348  مَطَا           م ط و       berjalan dengan angkuh
- 1357  مَكَا           م ك و       bersiul
- 1399  نَدَا           ن د ي       Memanggil/Menyeru
- 1421  نَصَا           ن ص و       ubun-ubun / rambut depan
- 1475  نَاءَ           ن و ا       Bangkit dengan Berat/Menjauh
- 1497  وَادِي          ا د ي       Lembah/Jalan
- 1511  وَسَى           ا س ي       Mencukur/Silet
- 1550  وَيْ            ا و ي       Aduhai/Keheranan
- 1553  هَبَا           ه ب و       debu
- 1565  هُزُوٌ          ه ز ا       ejekan
- 1571  هِلَال          ه ل ل       hilal
- 1580  هُنَا           ه ن ي       di sini
- 1582  هَنَأَ          ه ن ي       Lezat/Sedap
- 1588  هَاجَ           ه ي ج       mengering
- 1590  هَانَ           ه و ن       hina
- 1593  هَا             ه ا ا       peringatan/perhatian
+  835  صَاح            ص ي ح       berteriak / suara keras / teriakan
+  839  صَاعٌ           ص و ع       takaran / piala
+  840  صَوَّعَ         ص و ع       takaran / piala
+  841  صوّف            ص و ف       bulu domba / wol
+  844  صَيَاصِي        ص ي ص       benteng-benteng
+  849  ضر              ض ر ر       bahaya / mudarat / memaksa
+  858  ضَنْ            ض ن ن       kikir / bakhil
+  860  ضَاهِي          ض ه ي       menyerupai / meniru
+  922  عَتَا           ع ت و       Menyimpang/Tua
+  924  عَثَى           ع ث و       Kerusakan
+  930  عد              ع د د       Bilangan/Hitung
+  933  عَدًا           ع د و       Bilangan/Hitung
+  939  عَرْجَنَ        ع ر ج       tandan kurma yang melengkung
+  950  عَزَا           ع ز ي       bergolong-golong / menisbatkan
+  956  عَشَا           ع ش ي       Sore/Gelap mata
+  961  عَصَا           ع ص و       tongkat / durhaka
+  968  عَطَا           ع ط و       memberi / pemberian
+  994  عَنَا           ع ن ي       Tunduk/Tertawan
+  997  عَابَ           ع ي ب       Aib/Cela
+ 1023  غَرَا           غ ر و       Melekatkan
+ 1025  غَزَا           غ ز و       Perang/Keluar
+ 1040  غَلَا           غ ل و       melampaui batas / mahal
+ 1066  فَجَا           ف ج و       celah / tempat yang luas
+ 1094  فَضَا           ف ض ي       bergaul / sampai / ruang terbuka
+ 1117  فَوَّضَ         ف و ض       menyerahkan urusan
+ 1118  فَاضَ           ف و ض       Mengalir/Melimpah
+ 1123  فَاءَ           ف ي ا       kembali / harta rampasan (fai')
+ 1141  القِرَابُ       ق ر ب       Mendekati/Sarung Pedang
+ 1162  قَصَى           ق ص و       jauh / ujung
+ 1168  قَنْطَرَ        ق ط ر       harta yang banyak / qinthar
+ 1176  قَفَا           ق ف و       mengikuti
+ 1196  قَيَّضَ         ق ي ض       Menetapkan/Menguasai
+ 1197  قَيْعَ          ق و ع       Tanah datar
+ 1222  كَسَا           ك س و       Pakaian
+ 1258  كَافٌ           ك ي ف       Seperti
+ 1282  لَغَا           ل غ و       Ucapan Sia-sia/Suara Burung
+ 1301  لَهَا           ل ه و       Hiburan
+ 1304  لَاذَ           ل و ذ       Berlindung/Menyelinap
+ 1306  لَامَ           ل و م       Mencela
+ 1315  اللَّامُ        ل و م       Huruf Lam/Milik/Perintah
+ 1349  مَطَا           م ط و       berjalan dengan angkuh
+ 1358  مَكَا           م ك و       bersiul
+ 1400  نَدَا           ن د ي       Memanggil/Menyeru
+ 1422  نَصَا           ن ص و       ubun-ubun / rambut depan
+ 1476  نَاءَ           ن و ا       Bangkit dengan Berat/Menjauh
+ 1498  وَادِي          ا د ي       Lembah/Jalan
+ 1512  وَسَى           ا س ي       Mencukur/Silet
+ 1551  وَيْ            ا و ي       Aduhai/Keheranan
+ 1554  هَبَا           ه ب و       debu
+ 1566  هُزُوٌ          ه ز ا       ejekan
+ 1572  هِلَال          ه ل ل       hilal
+ 1581  هُنَا           ه ن ي       di sini
+ 1583  هَنَأَ          ه ن ي       Lezat/Sedap
+ 1589  هَاجَ           ه ي ج       mengering
+ 1591  هَانَ           ه و ن       hina
+ 1594  هَا             ه ا ا       peringatan/perhatian
 
 B. Roots taken from the word table (66)
 ---------------------------------------
@@ -369,22 +381,22 @@ rowid  headword        root        id_trans
   779  شَيْطَنَ        ش ط ن       setan / durhaka
   786  شَيَةٌ          و ش ي       belang / cacat
   801  الصَّدُقَةُ     ص د ق       mas kawin / mahar
-  846  ضَحَى           ض ح و       waktu duha / terik matahari
-  860  ضَيْرٍ          ض و ر ر     bahaya / mudarat
-  861  ضِيزَى          ض ي ز       tidak adil / berat sebelah
-  878  طَغَى           ط غ و       melampaui batas / durhaka
-  971  عَفَا           ع ف و       memaafkan / menghapuskan / bertambah banyak
-  981  عَلَا           ع ل و       Tinggi/Sombong
- 1015  غَدَا           غ د و       pergi di pagi hari / waktu pagi
- 1192  قَابَ           ق و ب       jarak / ukuran
- 1236  كَلَّا          ك ل ل       Tidak sekali-kali
- 1375  مِائَةٌ         م ا ي       Seratus
- 1376  مَاءٌ           م ا ي       Air
- 1574  هَلُمَّ         ه ل م       kemarilah
- 1584  هَارَ           ه و ر       Runtuh
- 1587  هَيْهَاتَ       ه ي ه ا     Jauh sekali
- 1596  يَدٌ            ي د ي       tangan
- 1600  اليَمُّ         ي م م       lautan
+  847  ضَحَى           ض ح و       waktu duha / terik matahari
+  861  ضَيْرٍ          ض و ر ر     bahaya / mudarat
+  862  ضِيزَى          ض ي ز       tidak adil / berat sebelah
+  879  طَغَى           ط غ و       melampaui batas / durhaka
+  972  عَفَا           ع ف و       memaafkan / menghapuskan / bertambah banyak
+  982  عَلَا           ع ل و       Tinggi/Sombong
+ 1016  غَدَا           غ د و       pergi di pagi hari / waktu pagi
+ 1193  قَابَ           ق و ب       jarak / ukuran
+ 1237  كَلَّا          ك ل ل       Tidak sekali-kali
+ 1376  مِائَةٌ         م ا ي       Seratus
+ 1377  مَاءٌ           م ا ي       Air
+ 1575  هَلُمَّ         ه ل م       kemarilah
+ 1585  هَارَ           ه و ر       Runtuh
+ 1588  هَيْهَاتَ       ه ي ه ا     Jauh sekali
+ 1597  يَدٌ            ي د ي       tangan
+ 1601  اليَمُّ         ي م م       lautan
 
 
 
