@@ -33,7 +33,9 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `tools/web_parity.py` | Checks `core.js` against qqref.py with node (query, surah names, roots, Latin, all dict bodies and root links) |
 | `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
 | `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
-| `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
+| `TOC-All.csv` | The book's table of contents (headword, printed page), 1623 rows, from the owner. `TOC-All-corrected.csv`: same rows with the page from the txt `--- Page N ---` markers (txt page = PDF page) |
+| `tools/toc_pages.py` | Matches TOC-All.csv with the KamusAlQuran.txt headings (reads only): corrected TOC + report of entries without a readable heading. Rerun after txt edits (line numbers shift) |
+| `notes.txt` | Data-prep exception lists and suggested fixes (sections 0–5, A, B, K, M, T) |
 | `android/app/src/main/res/font/lpmq.ttf` | Arabic font (LPMQ Isep Misbah), also used by `qqref.py` and `qqref2html.py` |
 
 ## Database (`quran.db`)
@@ -48,7 +50,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 ## Rules
 - **Back up `quran.db` before any change that writes to it** (`quran.db.bakN`, the next free number).
   Backups are git-ignored. Existing ones: `.bak` (original), `.bak2` (before `wordar_kemenag`),
-  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak9` (before later `dict` rebuilds).
+  `.bak3` (before the 2026-11-19 `dict` rebuild), `.bak4` … `.bak10` (before later `dict` rebuilds).
 - Do data changes through a script in `tools/` with a dry-run mode, so they can be rerun.
 - Record exceptions and judgment calls in `notes.txt`, not just in chat.
 - `quran.db` is tracked in git. Commit only when asked.
@@ -69,7 +71,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
    - rebuild the Android APK so it bundles the new `quran.db`.
 
 ## Status (update at the end of each session)
-_Last updated: 2026-11-24_
+_Last updated: 2026-11-25_
 - `dict` table built. Root fixes in `notes.txt` section 2 are **confirmed correct but not yet
   applied** (the owner chose to keep this as rough data prep for now). Section 3: headwords
   corrected by the owner (2026-11-21), roots **not yet synced** (21 still NULL). 7 suggested roots are
@@ -163,5 +165,28 @@ _Last updated: 2026-11-24_
   idle; a new `openAyah` clears it). Fixed off-by-one: jumps into Al-Fatihah / At-Taubah (no
   basmalah row) landed one ayah late. `src/` removal fallout fixed: font path in `qqref.py` /
   `qqref2html.py` and icon in `qqref.desktop` now point into `android/`. Tested on the tablet.
+- 2026-11-25: **dict rebuild pending.** Owner made `جَزَاءٌ` a headword in KamusAlQuran.txt (was
+  glued onto `جُزْءٌ`); trial build OK (1607 entries). Details and rebuild steps: notes.txt section 0.
+- 2026-11-25: TOC check (`tools/toc_pages.py`, notes.txt section T): 1590 of 1623 TOC headwords
+  match a txt heading; **30 entries are in the txt without a heading build_dict.py can read**
+  (`<word :>`, `word ():`, heading at a line end, or no heading at all), so their text is glued
+  onto the entry before (like جَزَاءٌ was). 3 not found. Owner to fix headings in KamusAlQuran.txt.
+- 2026-11-25 (later): owner and Claude fixed those headings in KamusAlQuran.txt; now all 1623 TOC
+  rows match a readable heading. TOC is a fresh OCR (headword spelling and pages unreliable);
+  spelling disputes are settled by the roots of the verses an entry quotes. Trial build 1640
+  entries, **not rebuilt yet** (with جَزَاءٌ).
+- 2026-11-25 (evening): owner typed the start of طَوْقٌ (txt page 1401) and fixed 9 of the 10
+  heading spellings of notes.txt T.2 b. Trial build still 1640 entries, 24 roots NULL. Still open
+  (notes.txt T.2).
+- `dict` rebuilt 2026-11-25 late (backup `.bak10`): جَزَاءٌ, all the TOC heading fixes, the
+  owner's later round (سَرَطَ, دَيْنٌ, شَكَرَ, بَظَرَ, new دَرَّ split off دَخَنَ, meanings, bodies) and
+  6 new overrides (سَالَ, سَبَخَ, شَعَفَ, رَعُنَ, بَظَرَ, تَتْرَى). 1641 entries, 20 roots NULL.
+  notes.txt rowids renumbered (sections 0-3, A, B). KamusAlQuran.html and qqref.html regenerated
+  (`web_parity.py` OK); debug APK installed on the tablet, but the tablet dropped off USB before
+  the db copy on it could be checked. Run the PyQt6 tools with `/usr/bin/python3`: the
+  `python3` on PATH is `venv-linux`, which has no PyQt6.
+  Still open (notes.txt T.2): سَرَطَ meaning and root; الْبَاءُ root (ب و ا, wrong); OCR errors in
+  the طَوْقٌ text (verse 3:180); small Arabic points (سَاغَ, ثُوْرٌ, تَبَرَ, نعائی); weak-letter
+  roots (T.2 d); "Kata Artinya" in سَلَحَ (T.2 e).
 
 ### Next steps / ideas

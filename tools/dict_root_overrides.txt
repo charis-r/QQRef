@@ -7,10 +7,18 @@
 
 # 2026-11-21, set by the owner (notes.txt section 3)
 بَرَهَ = ب ر ه
-بَضَرَ = ب ض ر
+بَظَرَ = ب ظ ر
 رَفَّ = ر ف ف
 
 # 2026-11-24, set by the owner: صَلَا split into fire (ص ل ي, the Qur'an word table's root for
 # يَصْلَوْنَهَا etc.) and prayer (new headword صَلَّى, ص ل و). notes.txt section 0.
 صَلَا = ص ل ي
 صَلَّى = ص ل و
+
+# 2026-11-25, set by the owner (notes.txt T.2 c). بَضَرَ above renamed to بَظَرَ (TOC spelling).
+سَالَ = س ي ل
+سَبَخَ = س ب ح
+شَعَفَ = ش غ ف
+رَعُنَ = ر ع ن
+# تَتْرَى: the word table files تَتْرَا (23:44) under و ت ر; the entry says the alif was a wau.
+تَتْرَى = و ت ر
