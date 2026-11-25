@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR_FAMILY = "LPMQ Isep Misbah"
-FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "src/main/res/font/lpmq.ttf")]
+FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "android/app/src/main/res/font/lpmq.ttf")]
 AR_PT = 20          # verse text
 AR_WORD_PT = 20     # word-by-word
 AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)

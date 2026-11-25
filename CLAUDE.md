@@ -21,8 +21,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 ## Layout
 | Path | What it is |
 |---|---|
-| `src/main/` | Original Android app (Kotlin, package `com.michrohm.qqref`), reads JSON assets. Query parsing: `quran/Quran.kt` (`loadAyahsList`, `processSurat`) |
-| `android/` | New Android app: Gradle project, same code but reads `quran.db` (`quran/QuranDb.kt`). Build bundles `../quran.db` (task `copyQuranDb`) |
+| `android/` | The Android app (Kotlin, package `com.michrohm.qqref`), Gradle project, reads `quran.db` (`quran/QuranDb.kt`). Build bundles `../quran.db` (task `copyQuranDb`). Query parsing: `quran/Quran.kt` (`loadAyahsList`, `processSurat`) |
 | `qqref.py` | Desktop port, PyQt6. Reads everything from `quran.db` |
 | `QQRefWin/` | Windows desktop port, C# WinForms (.NET 8). **Frozen** (not maintained since 2026-11-21) |
 | `quran.db` | Shared database (see below) |
@@ -35,7 +34,7 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
 | `tools/build_dict.py` | Builds `dict` from KamusAlQuran.txt (`--dry` to preview); fixed roots from `tools/dict_root_overrides.txt` |
 | `tools/build_kemenag.py` | Adds `word.wordar_kemenag` (`--write` to apply) |
 | `notes.txt` | Data-prep exception lists and suggested fixes (sections 1–5, A, B, K) |
-| `src/main/res/font/lpmq.ttf` | Arabic font (LPMQ Isep Misbah), also used by the desktop ports |
+| `android/app/src/main/res/font/lpmq.ttf` | Arabic font (LPMQ Isep Misbah), also used by `qqref.py` and `qqref2html.py` |
 
 ## Database (`quran.db`)
 - `suratinfo` (114): surah names, translation, ayah count, juz
@@ -76,7 +75,7 @@ _Last updated: 2026-11-24_
   corrected by the owner (2026-11-21), roots **not yet synced** (21 still NULL). 7 suggested roots are
   missing from `quranRoots`. Still open: add them there, or only to `dict`?
 - `word.wordar_kemenag` added. Exceptions are in `notes.txt` section K.
-- Desktop ports `qqref.py`, `qqref_tk.py` and `QQRefWin/` exist and are committed.
+- Desktop ports `qqref.py` and `QQRefWin/` (frozen) exist and are committed (`qqref_tk.py` removed 2026-11-24).
 - `android/` created: Android app on `quran.db` (notes.txt section M). Committed. Tested on the
   emulator, not yet on a real device. Open: juz fix for An-Nisa' (M.1), `'null'` translations (M.2).
 - `android/` root detail (word dialog + Kata Dasar) now reads `dict` via `quran/DictHtml.kt`
@@ -151,5 +150,17 @@ _Last updated: 2026-11-24_
   equals Python on all checks. Known qqref.py bug not copied: `2:1,1` per kata gives words only to the
   last copy (QuranDB.ayahs by_id). txt2html.py now uses core.js (one JS copy). Tested in headless Firefox
   (desktop and 390 px phone width), not yet on a real phone.
+- 2026-11-25: `android/` tab communication moved to a shared `quran/QuranViewModel.kt`
+  (`openAyah`, `target`, `tabRequests`): fragments set their own list click listeners, SuratFragment
+  observes `target`; `jumpToSurat`, the `android:switcher` lookup for Surat and the adapter's
+  mailbox fields are gone. Deep link `s:a` without word id no longer crashes. Tested on the tablet
+  (all tab jumps, deep link, activity recreate). Still to do: bookmarks refresh (`jumpToBookmark`
+  still finds BookmarkFragment by tag), then ViewPager2. Tapping a bookmark only expands it
+  (accordion eats the click), as before.
+- 2026-11-25: Surat tab keeps its scroll position (row + pixel offset + per kata) when the pager
+  rebuilds it or Android recreates the activity (`QuranViewModel.suratScroll`, saved on scroll
+  idle; a new `openAyah` clears it). Fixed off-by-one: jumps into Al-Fatihah / At-Taubah (no
+  basmalah row) landed one ayah late. `src/` removal fallout fixed: font path in `qqref.py` /
+  `qqref2html.py` and icon in `qqref.desktop` now point into `android/`. Tested on the tablet.
 
 ### Next steps / ideas

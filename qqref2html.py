@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "qqref_web"
-FONT = HERE / "src/main/res/font/lpmq.ttf"
+FONT = HERE / "android/app/src/main/res/font/lpmq.ttf"
 
 
 def build_data(db_path):
