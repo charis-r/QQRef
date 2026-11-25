@@ -28,8 +28,8 @@ from PyQt6.QtWidgets import (
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR_FAMILY = "LPMQ Isep Misbah"
 FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "src/main/res/font/lpmq.ttf")]
-AR_PT = 18          # verse text
-AR_WORD_PT = 18     # word-by-word
+AR_PT = 20          # verse text
+AR_WORD_PT = 20     # word-by-word
 AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
 LATIN_PT = 13       # translations and dictionary text
 WTR_PT = 11         # word meaning under each word (per kata)
@@ -636,7 +636,7 @@ p.idtrans {{ font-weight:bold; font-size:{LATIN_PT + 2}pt; margin-top:0px; }}
 def verse_css():
     t = theme()
     return f"""
-p, td, span, a {{ color:{t['text']}; }}
+p, td, span , a {{ color:{t['text']}; }}
 a {{ text-decoration:none; }}
 a.label {{ font-weight:bold; font-size:{SMALL_PT}pt; }}
 p.ar {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT}pt; margin-top:4px; margin-bottom:4px; }}
@@ -644,6 +644,21 @@ p.tr {{ font-size:{LATIN_PT}pt; margin-top:2px; margin-bottom:14px; }}
 span.war {{ font-family:'{AR_FAMILY}'; font-size:{AR_WORD_PT}pt; }}
 span.wtr {{ font-size:{WTR_PT}pt; }}
 """
+
+def body_css():
+    t = theme()
+    return f"""
+   QTextBrowser {{ background-color: rgba(00, 60, 0, 40);}}
+    """
+
+def table_css():
+    t = theme()
+    return f"""
+   QTableWidget {{
+                    background-color: rgba(0, 50, 0, 40);
+                    alternate-background-color: rgba(0, 60, 0, 40);
+                }}
+    """
 
 
 # ---------------------------------------------------------------- verse view
@@ -654,6 +669,7 @@ class VerseView(QTextBrowser):
         super().__init__()
         self.main = main
         self.show_labels = show_labels
+        self.setStyleSheet(body_css())
         self.setOpenLinks(False)
         self.anchorClicked.connect(self._on_link)
         self.ayah_list, self.by_word, self.highlight = [], False, None
@@ -827,6 +843,8 @@ class SurahListTab(QWidget):
             top.addWidget(w)
         lay.addLayout(top)
         self.table = QTableWidget(len(main.db.surahs), 5)
+        self.table.setAlternatingRowColors(True)
+        self.table.setStyleSheet(table_css())
         self.table.setHorizontalHeaderLabels(["No", "Nama", "Arti", "Ayat", "Juz"])
         self.table.verticalHeader().hide()
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
