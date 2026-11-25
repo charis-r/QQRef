@@ -9,6 +9,8 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.michrohm.qqref.quran.QuranViewModel
 import com.michrohm.qqref.custom.onDrawableEndClick
 import com.michrohm.qqref.databinding.FragmentDaftarSuratBinding
 import com.michrohm.qqref.quran.Quran
@@ -31,6 +33,7 @@ class DaftarSuratFragment : Fragment() {
     private lateinit var etNoSurat: EditText
     private lateinit var etNamaSurat: EditText
     private var lastEditedIsNama = false
+    private val vm: QuranViewModel by activityViewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +57,7 @@ class DaftarSuratFragment : Fragment() {
         val suratList = binding.simpleListView
         suratList.adapter = custAdapter
         //suratList.choiceMode = ListView.CHOICE_MODE_SINGLE
-        suratList.onItemClickListener = context
+        suratList.setOnItemClickListener { _, _, position, _ -> vm.openAyah(position + 1, 1) }
 
         etNoSurat = binding.etNoSurat
         etNamaSurat = binding.etNamaSurat

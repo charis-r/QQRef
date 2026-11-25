@@ -6,6 +6,8 @@ import android.view.*
 import android.widget.AdapterView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.michrohm.qqref.quran.QuranViewModel
 import com.michrohm.qqref.*
 import com.michrohm.qqref.databinding.*
 import com.michrohm.qqref.quran.Bookmark
@@ -21,6 +23,7 @@ class BookmarkFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+    private val vm: QuranViewModel by activityViewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +44,9 @@ class BookmarkFragment : Fragment() {
 
         displayBookmarks(context)
 
-        binding.bookmarkListView.onItemClickListener = context
+        binding.bookmarkListView.setOnItemClickListener { parent, _, position, _ ->
+            (parent.adapter.getItem(position) as? Bookmark)?.let { vm.openAyah(it.ayat.suraID, it.ayat.ayaNumber) }
+        }
         binding.btnBookmarksMenu.setOnClickListener {
             val builder = AlertDialog.Builder(context)
             builder.setMessage("Anda yakin hapus semua bookmarks?")

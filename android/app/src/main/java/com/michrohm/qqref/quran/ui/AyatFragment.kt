@@ -11,6 +11,9 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.quran.QuranViewModel
 import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
@@ -23,6 +26,7 @@ import kotlinx.coroutines.launch
 class AyatFragment : Fragment() {
 
     private var query: String = ""
+    private val vm: QuranViewModel by activityViewModels()
     private lateinit var etPencarian: EditText
 
     private var _binding: FragmentAyatBinding? = null
@@ -52,7 +56,9 @@ class AyatFragment : Fragment() {
             Toast.makeText(context, "Error: " + ex.message, Toast.LENGTH_LONG).show()
         }
 
-        binding.ayahsListView2.onItemClickListener = context
+        binding.ayahsListView2.setOnItemClickListener { parent, _, position, _ ->
+            (parent.adapter.getItem(position) as? Ayat)?.let { vm.openAyah(it.suraID, it.ayaNumber) }
+        }
         binding.btnGo.setOnClickListener {
             displayAyats(etPencarian.text.toString())
         }

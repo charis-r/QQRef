@@ -7,8 +7,10 @@ import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AbsListView
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
@@ -16,6 +18,8 @@ import com.michrohm.qqref.databinding.FragmentSuratBinding.inflate
 import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
+import com.michrohm.qqref.quran.QuranViewModel
+import com.michrohm.qqref.quran.SuratScroll
 import com.michrohm.qqref.quran.Word
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,22 +28,14 @@ import kotlinx.coroutines.withContext
 
 class SuratFragment : Fragment() {
     private var _binding: FragmentSuratBinding? = null
-    private var noSurat: Int = 0
-    private var noAyat: Int = 0
-    private var noKata: Int = 0
-    private  var isByWord: Boolean = false
+    private var noSurat: Int = 1
+    private var noKata: Int = -1
+    private val vm: QuranViewModel by activityViewModels()
+    private var quietSwitch = false     // true while code (not the user) sets swPerkata1
 
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        noSurat = arguments?.getInt(NO_SURAT) ?: 1
-        noAyat = arguments?.getInt(NO_AYAT) ?: 1
-        noKata = arguments?.getInt(NO_KATA) ?: -1
-        isByWord = arguments?.getBoolean(IS_BYWORD) == true
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -49,28 +45,60 @@ class SuratFragment : Fragment() {
 
         registerForContextMenu(binding.ayahsListView)
         binding.ayahsListView.setOnCreateContextMenuListener(this)
+        // The switch state lives in vm.suratScroll; without this Android would also restore it
+        // after a view rebuild, firing the listener below on a list that is still loading.
+        binding.swPerkata1.isSaveEnabled = false
         binding.swPerkata1.setOnCheckedChangeListener { _, _ ->
+            if (quietSwitch) return@setOnCheckedChangeListener
             val lv = binding.ayahsListView
-            try {
-                val topItem = lv.adapter.getItem(lv.firstVisiblePosition) as Ayat
-                val noAyat = topItem.ayaNumber
-                displaySurat(noSurat, noAyat, noKata)
-            } catch (ex: Exception) {
-                Log.d("msg", ex.message!!.toString())
+            if (lv.adapter == null) return@setOnCheckedChangeListener
+            // Same ayah on top (row numbers do not depend on per kata), new row heights.
+            displaySurat(noSurat, lv.firstVisiblePosition, 0, lv.checkedItemPosition)
+        }
+
+        binding.ayahsListView.setOnScrollListener(object : AbsListView.OnScrollListener {
+            override fun onScrollStateChanged(view: AbsListView, state: Int) {
+                if (state == AbsListView.OnScrollListener.SCROLL_STATE_IDLE) saveScroll()
+            }
+            override fun onScroll(v: AbsListView, first: Int, count: Int, total: Int) {}
+        })
+
+        // Show whatever ayah was last asked for (by a tab list or a deep link). Collected for
+        // as long as this view exists; when the pager rebuilds the view, it starts again with the
+        // latest target. Deliberately not repeatOnLifecycle: that would redraw (and lose the
+        // scroll position) every time the app comes back to the foreground.
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.target.collect { t ->
+                // A saved scroll for this surah means: view rebuilt, go back where the user was.
+                // (A new jump has cleared it in vm.openAyah.)
+                val sc = vm.suratScroll?.takeIf { it.sura == t.sura }
+                quietSwitch = true
+                binding.swPerkata1.isChecked = sc?.byWord ?: t.byWord ?: binding.swPerkata1.isChecked
+                quietSwitch = false
+                noKata = t.word
+                val target = rowOf(t.sura, t.ayah)
+                displaySurat(t.sura, sc?.row ?: target, sc?.offset ?: 0, target)
             }
         }
 
-        binding.swPerkata1.isChecked = isByWord
-
-        val root = binding.root
-        displaySurat(noSurat, noAyat, noKata)
-        //Toast.makeText(this.context, "noKata $noKata", Toast.LENGTH_LONG).show()
-
-        return root
+        return binding.root
     }
 
-    private fun displaySurat(no: Int, noAyat: Int, noKata: Int = -1) {
-        // ... (Existing code)
+    /** List row of an ayah: row 0 is the basmalah, except in Al-Fatihah and At-Taubah. */
+    private fun rowOf(sura: Int, ayah: Int) =
+        (if (sura == 1 || sura == 9) ayah - 1 else ayah).coerceAtLeast(0)
+
+    /** Remember the scroll position (and per kata) so a rebuilt view can come back to it. */
+    private fun saveScroll() {
+        val b = _binding ?: return
+        val lv = b.ayahsListView
+        if (lv.adapter == null) return
+        val top = lv.getChildAt(0)?.let { it.top - lv.paddingTop } ?: 0
+        vm.suratScroll = SuratScroll(noSurat, lv.firstVisiblePosition, top, b.swPerkata1.isChecked)
+    }
+
+    /** Load surah [no] and scroll so list row [row] sits [offset] px below the top. */
+    private fun displaySurat(no: Int, row: Int, offset: Int, checkedRow: Int) {
         noSurat = no
         val isbw: Boolean = _binding!!.swPerkata1.isChecked
         val context = context as QuranActivity
@@ -117,8 +145,10 @@ class SuratFragment : Fragment() {
 
                 val ayahAdapter = AyatListAdapter(context, aList, isbw, noKata, coroutineScope=viewLifecycleOwner.lifecycleScope)
                 ayahList.adapter = ayahAdapter
-                ayahList.setSelection(noAyat)
-                ayahList.setItemChecked(noAyat, true)
+                ayahList.setSelectionFromTop(row, offset)
+                if (checkedRow >= 0) ayahList.setItemChecked(checkedRow, true)
+                // Layout has not run yet, so save what was asked for rather than reading the list.
+                vm.suratScroll = SuratScroll(no, row, offset, isbw)
 
                 // Hide loading indicator if needed
             }
@@ -147,32 +177,13 @@ class SuratFragment : Fragment() {
 
     companion object {
 
-        private const val NO_SURAT = "NO_SURAT"
-        private const val NO_AYAT = "NO_AYAT"
-        private const val NO_KATA = "NO_KATA"
-        private const val IS_BYWORD = "IS_BYWORD"
-
         @JvmStatic
-        fun newInstance(noSurat: Int, noAyat: Int, noKata: Int, isByWord: Boolean): SuratFragment {
-            return SuratFragment().apply {
-                arguments = Bundle().apply {
-                    putInt(NO_SURAT, noSurat)
-                    putInt(NO_AYAT, noAyat)
-                    putInt(NO_KATA, noKata)
-                    putBoolean(IS_BYWORD, isByWord)
-                }
-            }
-        }
+        fun newInstance() = SuratFragment()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    fun gotoSurat(noSurat: Int, noAyat: Int) {
-        //Toast.makeText(context, "Pilih surat $position", Toast.LENGTH_LONG).show()
-        displaySurat(noSurat, noAyat)
     }
 
 }
