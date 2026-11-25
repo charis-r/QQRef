@@ -4,6 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 
@@ -56,8 +58,19 @@ class QuranViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     fun openAyah(sura: Int, ayah: Int) = openAyah(AyahTarget(sura, ayah))
 
+    /** Bumped when a bookmark is added or edited; BookmarkFragment redraws on every change. */
+    private val bookmarks = MutableStateFlow(0)
+    val bookmarksVersion: StateFlow<Int> = bookmarks
+
+    /** A bookmark was added or edited (Quran.bookmarksList already updated): show the list. */
+    fun bookmarksChanged() {
+        bookmarks.value++
+        tabs.trySend(TAB_BOOKMARKS)
+    }
+
     companion object {
         const val TAB_SURAT = 1
+        const val TAB_BOOKMARKS = 3
         private const val KEY_TARGET = "target"
         private const val KEY_SCROLL = "suratScroll"
     }

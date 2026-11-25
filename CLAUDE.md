@@ -154,9 +154,10 @@ _Last updated: 2026-11-24_
   (`openAyah`, `target`, `tabRequests`): fragments set their own list click listeners, SuratFragment
   observes `target`; `jumpToSurat`, the `android:switcher` lookup for Surat and the adapter's
   mailbox fields are gone. Deep link `s:a` without word id no longer crashes. Tested on the tablet
-  (all tab jumps, deep link, activity recreate). Still to do: bookmarks refresh (`jumpToBookmark`
-  still finds BookmarkFragment by tag), then ViewPager2. Tapping a bookmark only expands it
-  (accordion eats the click), as before.
+  (all tab jumps, deep link, activity recreate). Bookmarks refresh too (`vm.bookmarksChanged()` /
+  `bookmarksVersion`): no fragment lookup by tag is left. Possible next: ViewPager2. Tapping a
+  bookmark only expands it, and its context menu (Edit/Hapus) opens only from the expanded part:
+  **intended, keep it** (the owner reads the ayah before deleting).
 - 2026-11-25: Surat tab keeps its scroll position (row + pixel offset + per kata) when the pager
   rebuilds it or Android recreates the activity (`QuranViewModel.suratScroll`, saved on scroll
   idle; a new `openAyah` clears it). Fixed off-by-one: jumps into Al-Fatihah / At-Taubah (no

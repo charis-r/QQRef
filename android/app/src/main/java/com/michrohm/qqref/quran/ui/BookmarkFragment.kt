@@ -7,6 +7,8 @@ import android.widget.AdapterView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.michrohm.qqref.quran.QuranViewModel
 import com.michrohm.qqref.*
 import com.michrohm.qqref.databinding.*
@@ -42,7 +44,11 @@ class BookmarkFragment : Fragment() {
         val context = context as QuranActivity
         Quran.loadNamaSurats()
 
-        displayBookmarks(context)
+        // Draw the list now and again whenever a bookmark is added or edited (the dialogs are
+        // in QuranActivity; they call vm.bookmarksChanged()).
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.bookmarksVersion.collect { displayBookmarks(context) }
+        }
 
         binding.bookmarkListView.setOnItemClickListener { parent, _, position, _ ->
             (parent.adapter.getItem(position) as? Bookmark)?.let { vm.openAyah(it.ayat.suraID, it.ayat.ayaNumber) }
@@ -78,7 +84,7 @@ class BookmarkFragment : Fragment() {
         }
     }
 
-    fun displayBookmarks(context: QuranActivity) {
+    private fun displayBookmarks(context: QuranActivity) {
         //clearBookmarks(context)
         if (Quran.isBookmarksBlank()) {
             Quran.loadBookmarks(context)

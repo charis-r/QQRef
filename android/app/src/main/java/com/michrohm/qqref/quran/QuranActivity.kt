@@ -20,7 +20,6 @@ import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.ActivityQuranBinding
-import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -78,24 +77,6 @@ class QuranActivity : AppCompatActivity() {
         }
     }
 
-    private fun jumpToBookmark() = try {
-        binding.viewPager.currentItem = 3
-
-        //get the fragment
-        val tag = "android:switcher:" + R.id.view_pager + ":" + 3
-        val f2 = supportFragmentManager.findFragmentByTag(tag) as BookmarkFragment
-
-        //update view
-        f2.displayBookmarks(this)
-    } catch (e: Exception) {
-        Toast.makeText(
-            this,
-            e.message,
-            Toast.LENGTH_LONG
-        ).show()
-    }
-
-
     @SuppressLint("SetTextI18n")
     private fun showBookmarkDlg(ayat: Ayat) {
         val builder = AlertDialog.Builder(this)
@@ -113,7 +94,7 @@ class QuranActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
-            jumpToBookmark()
+            vm.bookmarksChanged()
         }
         builder.show()
     }
@@ -136,7 +117,7 @@ class QuranActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
-            jumpToBookmark()
+            vm.bookmarksChanged()
         }
         builder.show()
     }
