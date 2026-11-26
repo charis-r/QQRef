@@ -188,5 +188,9 @@ _Last updated: 2026-11-25_
   Still open (notes.txt T.2): سَرَطَ meaning and root; الْبَاءُ root (ب و ا, wrong); OCR errors in
   the طَوْقٌ text (verse 3:180); small Arabic points (سَاغَ, ثُوْرٌ, تَبَرَ, نعائی); weak-letter
   roots (T.2 d); "Kata Artinya" in سَلَحَ (T.2 e).
+- 2026-11-27: KamusAlQuran.txt had been saved from MS Word as UTF-16 and cut off at txt page
+  1495. Repaired: surviving part (owner's correction round, 79 entries) + rest of commit 0458a28,
+  back in UTF-8 (notes.txt T.5). Not rebuilt or committed yet. **After any edit outside VS Code,
+  check that the txt is still UTF-8 and ends with the يَاءٌ entry** before building `dict`.
 
 ### Next steps / ideas

@@ -622,15 +622,17 @@ T.1 Done 2026-11-25 (rebuilt 2026-11-25)
     شَغَافُ الْقَلْبِ / شَعَفُ الْجَبَلِ -> شَعَفَةُ الْقَلْبِ / شَعَفَةُ الْجَبَلِ; leading spaces at عَدَسَ.
 
 T.2 Owner's fixes, 2026-11-25 evening (rebuilt 2026-11-25 late: 1641 entries, 20 NULL)
+  2026-11-27: KamusAlQuran.txt had been saved as UTF-16 and cut off at txt page 1495; repaired
+     the same day, see T.5.
   a) DONE: txt page 1401 now has the start of طَوْقٌ typed from the PDF (the duplicate
      شَرَعَ/شَرَقَ block is gone). Trial build: طَوْقٌ root ط و ق, 2970 chars, one شَرَقَ left.
      The new text still has OCR errors (owner to check against the PDF):
-       {سَيْطَزَقُونَ مَا يَخِلُوا بِهِ} -> {سَيُطَوَّقُوْنَ مَا بَخِلُوْا بِهٖ} (3:180; as typed,
-         the red root-word links cannot match this verse)
-       "Haria yang mereka bakinlkan isu akan dikalungkan kelak diichernya" (translation garbled)
-       الطائة -> الطَّاقَةُ ; الطرق -> الطَّوْقُ ; طَوَّقُتُهُ -> طَوَّقْتُهُ ; "aka" -> "aku"
-       scorang, bertandak, mclilit, pemaknaar. ini discrupakan, berbuny, pikuikan, tulak,
-       memikulraya
+       DONE 2026-11-26: verse 3:180 {سَيُطَوَّقُونَ مَا بَخِلُوْا بِهِ} (red link on سَيُطَوَّقُونَ
+         now works, checked with link_quote), طَوَّقْتُهُ, "Harta".
+       DONE by 2026-11-27: translation of 3:180 ("Harta yang mereka bakhilkan itu akan
+         dikalungkan kelak dilehernya"), "aku", mclilit, pemaknaan ini diserupakan, berbunyi,
+         pikulkan, tidak.
+       Still: الطائة -> الطَّاقَةُ ; الطرق -> الطَّوْقُ (same line); scorang, bertandak, memikulraya.
   b) DONE 9 of 10 headings (trial build root in brackets):
        يَنَ->بَيْنَ (ب ي ن)   قَبِرَ->تَبَرَ (ت ب ر)   التَّبِّهُ->التِّيْهُ (ت ي ه)
        ثَنُوْ->ثَمُدَ (ث م د)  ثُمَّهُ->ثُوْرٌ (ث و ر)  سَهْم->سَهَرَ (س ه ر)  سَاعَ->سَاغَ (س و غ)
@@ -648,11 +650,22 @@ T.2 Owner's fixes, 2026-11-25 evening (rebuilt 2026-11-25 late: 1641 entries, 20
      STILL OPEN:
        سَرَطَ: meaning "(menyekutukan / bagian)" still the old wrong one; root NULL
          (word table: ص ر ط for الصِّرَاطَ; or س ر ط?).
+         Owner, 2026-11-26: meaning now "menelan dengan mudah"; root is س ر ط (in the Qur'an,
+         Mushaf Utsmani standard, written with ص through the Quraisy dialect, which turned sin
+         into shad). Meaning DONE. Override "سَرَطَ = س ر ط" NOT written yet. Note: the word table has no
+         س ر ط (الصِّرَاطَ is ص ر ط, 45 words), so this entry gets no red root words.
        بَظَرَ: DONE, owner: بَظَرَ is correct; override now "بَظَرَ = ب ظ ر".
-       سَاغَ: "فِيْ الْخَلْقِ" -> فِي الْحَلْقِ (throat)?
-       ثُوْرٌ: "ثُوْرًا - ثوْرَانًا" -> ثَوْرًا - ثَوَرَانًا? (masdar takes fatha)
-       تَبَرَ: "تَبَرَهُ dan تَتَّبَرَهُ" -> تَبَرَهُ dan تَبَّرَهُ ?
-       "Allah نعائی" at lines 6357, 6361 -> تَعَالَى
+       سَاغَ: DONE 2026-11-26 (فِي الْحَلْقِ).
+       ثُوْرٌ: DONE. أَثَرْتُهُ, ثُوْرَانًا, وَنَحْوُهُمَا fixed; ثُوْرًا - ثُوْرَانًا with dhammah is
+         what the PDF has (owner checked), so it stays.
+       تَبَرَ: تَبَرَهُ dan تَتَّبَرَهُ checked by the owner: correct as is.
+         Still open: "Kata التَّبْرُ" became "Kata التَّبْرَ" in the 2026-11-26 edit (line 3954);
+         after "Kata" the nominative التَّبْرُ was right. Not changed back yet.
+       سَلَحَ: DONE السِّلَاحُ (kasra) and line "Kata أَسْلِحَةٌ artinya pada ayat di atas" (14744).
+         Still: line 14740 "Jamak dari kata السِّلَاحُ adalah أَسْلِحَتٌ" -> أَسْلِحَةٌ (ta marbuta).
+       "Allah نعائی" (old lines 6357, 6361): DONE. Same OCR kind still at line 4407
+         "Allah نعالى" and line 5080 "Allah تعانى" -> تَعَالَى.
+       No "Kata Artinya" placeholder is left in the txt (T.2 e done).
      Here the TOC is the one wrong, txt fine: حَضَبَ/حَصَبَ, كَتَبَ/كَثَبَ, لَعِبَ/لَغَبَ,
      لَهَتَ/لَهَثَ, نَشَرَ/نَشَزَ, نَفَتَ/نَفَثَ, مسة/مَسَخَ. دَرَّ: resolved (own entry now).
   c) Roots to fix by override (tools/dict_root_overrides.txt), owner to confirm:
@@ -671,7 +684,7 @@ T.2 Owner's fixes, 2026-11-25 evening (rebuilt 2026-11-25 late: 1641 entries, 20
        وَادِي ا د ي->و د ي. (Same kind as كَانَ in section 0.)
   e) "Kata Artinya ..." : the Arabic word was replaced by the word "Artinya" in 6 lines
      (4709, 14816, 14817, 14820, 14822, 14826; mostly in سَلَبَ / سَلَحَ). Fill in from the PDF.
-     2026-11-25 late: 4709 (ثُوْرٌ) and the سَلَبَ lines done; still open: 14823, 14827 (سَلَحَ).
+     2026-11-25 late: 4709 (ثُوْرٌ) and the سَلَبَ lines done. 2026-11-27: سَلَحَ done too; none left.
   f) TOC-All.csv itself: rows 401, 628, 1223, 1255 have page and headword swapped
      (RTL editing; the script copes); rows 1224, 1225, 1257 and others use Persian
      letters گ ک ی for ك ى.
@@ -729,3 +742,36 @@ T.4 txt headings that are not in the TOC (owner to check against the book)
   القِرَابُ          line 26076  p.1837
   قَنْطَرَ           line 26605  p.1875
   كَيْ               line 29240  p.2064
+
+T.5 2026-11-27 correction round by the owner (NOT REBUILT; trial build 1641 entries, 20 NULL)
+  - KamusAlQuran.txt was saved at 2026-11-27 05:54 as UTF-16 LE and ends mid-sentence in
+    عَرَفَ (txt page 1495). Everything after that (about 15300 lines, عَرَفَ ... يَاءٌ) is missing
+    from the file; the last commit (0458a28) still has it. Repaired copy = the surviving part +
+    the rest of the commit from the cut point (the cut line continues word for word at commit
+    line 21275), as UTF-8. Edits made after page 1495 since the commit, if any, are lost.
+    Cause: the owner edited the file in MS Word on Windows (easier for Arabic). Word's
+    plain-text save defaults to "Unicode" (= UTF-16), and the text was cut short as well.
+    In Word use Save As -> Plain Text -> Encoding "Unicode (UTF-8)", and afterwards check
+    that the file still ends with the last entry (يَاءٌ / "...taufik Allah.").
+    REPAIRED 2026-11-27: the repaired copy was written back to KamusAlQuran.txt (36451 lines,
+    UTF-8, LF, no BOM); its trial build is identical to the one checked above.
+  - Changes in the surviving part, against the commit (79 entries, no root changes):
+    85 blank lines removed (ر entries and others, lines ~9258-19182); many "kata artinya"
+    gaps filled with the Arabic word (بَطْنٌ, بَقَرٌ, بِيَع, بَالَ, بَيْنَ, بَغَى, جُبّ, سَعَرَ, ضَنْ ...);
+    dots and harakat fixed (جُبّ: زَمَنُ الْجِبَابِ, بَعِيرٌ أَجَبُّ, نَاقَةٌ جَبَّاءُ ...); the طَرَدَ verse
+    فَتَطْرُدَهُمْ got its {} and moved below the page marker; headings renamed:
+    الرَّدْفُ -> رَدِفَ, ضيف -> ضَيْفٌ, طَلَّ -> طَلَلٌ (roots unchanged).
+  - Check: red root-word marks in the changed entries 855 -> 863 (طَرَدَ, طَلَعَ, طَوْقٌ gained,
+    none lost).
+  - New slip seen: جُبّ "جَبُّالنَّخْلِ" (space missing: جَبُّ النَّخْلِ?), "الْجِبَابِِ" (double kasra),
+    بَاعَ "يَبٌوْعُ" (tanwin on ب: يَبُوْعُ?).
+  - Arabic word missing before "artinya": 80 at the last commit, 50 filled by the owner
+    (all kept), 30 left (line: entry). Fill in from the PDF:
+      1764: بَثَّ,  1803: بَحَثُ,  2063: بَرَحَ,  2142: بَرَكَ
+      2215: بَرَأَ,  2261: بَزَغَ,  2474: بشر,  2485: بشر
+      2559: بَصَرَ,  2626: بَطَلَ,  2895: بَغَى,  3539: بَارَ
+      13586: سَبَغَ,  14727: سَلَّ,  15508: سَاغَ,  18591: ضَرَبَ
+      18645: ضَرِعَ,  18961: ضَيَعَ,  19102: طَرَدَ,  19149: طَرَق
+      19161: طَرَق,  19166: طَرِيَ,  19228: طَعِمَ,  19330: طَلَلٌ
+      19332: طَفِئَ,  19348: طَلَبَ,  19359: طَلَعَ,  19421: طَلَقَ
+      19502: طَهَرَ,  19692: طَيَرَ
