@@ -126,15 +126,18 @@ if os.path.exists(ov_path):
         line = line.split('#', 1)[0].strip()
         if '=' in line:
             hw, root = line.split('=', 1)
-            OVERRIDES[nfc(hw)] = ' '.join(root.split()).translate(HAMZA)
+            root = ' '.join(root.split()).translate(HAMZA)
+            # "headword = -": no root on purpose (letters, particles); stored as NULL
+            OVERRIDES[nfc(hw)] = None if root == '-' else root
 used = collections.Counter()
 
 stats = collections.Counter()
 for e in entries:
-    ov = OVERRIDES.get(nfc(e['headword']))
-    if ov:
-        e['root'], how = ov, 'override'
-        used[nfc(e['headword'])] += 1
+    hwk = nfc(e['headword'])
+    if hwk in OVERRIDES:
+        ov = OVERRIDES[hwk]
+        e['root'], how = ov, 'override' if ov else 'no root (override)'
+        used[hwk] += 1
     else:
         e['root'], how = find_root(e['headword'])
     e['how'] = how
@@ -145,7 +148,7 @@ for hw in OVERRIDES:
     if not used[hw]:
         print('WARNING: override headword not found:', hw)
 print('empty bodies:', sum(1 for e in entries if not e['body']))
-print('unresolved:', [e['headword'] for e in entries if not e['root']])
+print('unresolved:', [e['headword'] for e in entries if not e['root'] and e['how'] == 'none'])
 for e in entries[:3] + entries[-2:]:
     print(e['headword'], '|', e['root'], '|', e['id_trans'], '|', e['body'][:80].replace('\n', ' '))
 if DRY:

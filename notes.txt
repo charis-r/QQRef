@@ -3,7 +3,8 @@ NOTES: building the "dict" table in quran.db from KamusAlQuran.txt
 Created 2026-11-16, cleaned up 2026-11-21 (resolved items removed).
 Built by: python3 tools/build_dict.py KamusAlQuran.txt quran.db
 Fixed roots set by the owner: tools/dict_root_overrides.txt (applied first).
-Backups: quran.db.bak (original) ... quran.db.bak8 (before the 2026-11-23 rebuild).
+Backups: quran.db.bak (original) ... quran.db.bak10 (before the 2026-11-25 rebuild).
+Cleaned up again 2026-11-27: done items removed (git history keeps them).
 
 Summary (build of 2026-11-23)
 -----------------------------
@@ -16,7 +17,7 @@ Summary (build of 2026-11-23)
 - "--- Page N ---" lines removed: 2588 (none left in body)
 
 "rowid" below means dict.rowid. It follows the order of entries in the text file,
-so it shifts when entries are added or removed. Numbers are as of 2026-11-23.
+so it shifts when entries are added or removed. Numbers are as of 2026-11-25.
 Query one with:  SELECT * FROM dict WHERE rowid = N;
 
 
@@ -25,54 +26,24 @@ Query one with:  SELECT * FROM dict WHERE rowid = N;
 Spotted while comparing the 2026-11-21 edits. Fix in KamusAlQuran.txt, then rebuild.
 "line" = line in KamusAlQuran.txt.
 
-- أَنَّ (aku), line 1253: the body starts "dan dan إِنَّ ..." ("dan" twice).
-  Also أَنَّ is now a headword twice (line 1253 "aku" and line 1265
-  "sesungguhnya / bahwa"). Should line 1253 be إِنَّ?
+- أَنَّ (aku), line 1262: the body starts "dan dan إِنَّ ..." ("dan" twice).
+  Also أَنَّ is now a headword twice (line 1262 "aku" and line 1274
+  "sesungguhnya / bahwa"). Should line 1262 be إِنَّ?
   Owner, 2026-11-23: these are two roots; not sure yet how to fix it. Left as is
   for now (do not change it, and do not raise it again unless the owner does).
-- بَوَاءُ, line 3809: hadith typed with errors:
+- بَوَاءُ (line 3822), line 3836: hadith typed with errors:
   ((مَن كَذَبَ عَلَيْ مَتَعَمَدًا قَلَيْتَبُوا مَقْعَدَهُ مِنَ النَّارِ))
-  well-known wording (also used on line 30267):
+  well-known wording (also used further down, in another entry):
   ((مَنْ كَذَبَ عَلَيَّ مُتَعَمِّدًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ))
   (found 2026-11-23: the misspelled فَلْيَتَبَوَّأْ is not coloured as a root word)
 
-Resolved by the owner in the 2026-11-23 correction round (237 bodies corrected):
-- عَهِدَ: verse 2:124 retyped correctly. رَسَّ: the "الصَّحَابُ رَسَّ" text fixed.
-- أُدُنٌ -> أُذُنٌ (telinga): the root ا ذ ن was right, the headword is now fixed.
-  Its line in dict_root_overrides.txt was removed; the root is now found directly.
-- جَمْلُ الْجَمَالَ -> جَمُلَ, and the text that followed it became a new entry
-  جَمَحَ (lari kencang tak terkendali), root ج م ح (dict rowid 255). Before, the
-  جَمَحَ text was stuck onto the end of جَلُو. All rowids after 250 moved up by 1.
-
-Owner, 2026-11-24: صَلَا split in two (dict rebuild, backup quran.db.bak9).
-- The entry covered two roots. The word table gives the fire words (يَصْلَوْنَهَا,
-  نُصْلِيْهِ, صِلِيًّا ...) root ص ل ي and the prayer words root ص ل و, so with the
-  single root ص ل و the fire verses got no red root words.
-- صَلَا (memanggang / membakar), rowid 846: the fire part, root ص ل ي.
-- صَلَّى (shalat / berdoa), rowid 847, NEW: the prayer part, from "Kata الصَّلَاةُ
-  banyak ahli bahasa ..." on, root ص ل و.
-- Both roots fixed in tools/dict_root_overrides.txt. Word table NOT changed.
-  All rowids after 824 moved up by 1 (this file renumbered).
+Why صَلَا / صَلَّى are two entries (owner, 2026-11-24): the word table gives the fire
+words root ص ل ي and the prayer words root ص ل و; both roots are fixed in
+tools/dict_root_overrides.txt. Word table NOT changed.
 - Similar entries that may cover two roots (found by comparing dict roots with
   verse word roots, not checked): ب ل ي/ب ل و, ع ص و/ع ص ي, غ ل و/غ ل ي,
-  ج ز ا/ج ز ي (done 2026-11-25, see below), ب ن و/ب ن ا, ع ر ي/ع ر و.
-
-Owner, 2026-11-25: جَزَاءٌ made a headword. REBUILT 2026-11-25 (backup quran.db.bak10).
-- In the source book جَزَاءٌ is a headword. KamusAlQuran.txt line 5229 had it as plain
-  text ("جَزَاءٌ artinya adalah cukup dan tidak membutuhkan."), so build_dict glued
-  the whole reward part onto جُزْءٌ (root ج ز ا, the 3 words جُزْءٌ/جُزْءًا), and the
-  118 Qur'an words with root ج ز ي (جَزَاءٌ, يَجْزِي, تُجْزَوْنَ, الْجِزْيَةَ ...) had no
-  dict entry. The line is now the heading "جَزَاءٌ (cukup dan tidak membutuhkan):".
-- Trial build on a scratch copy: 1607 entries (+1). Only two entries differ:
-  #238 (now rowid 240) جُزْءٌ keeps root ج ز ا, body 3931 -> 1195 chars (only "bagian").
-  #239 (now rowid 241) جَزَاءٌ NEW, root ج ز ي found automatically (no override needed), 2683 chars.
-  Roots left NULL unchanged (21).
-- Done at the 2026-11-25 rebuild: backup quran.db.bak10, KamusAlQuran.html and
-  qqref.html regenerated, APK installed on the tablet.
-- UPDATE 2026-11-25: the rebuild now also takes in the TOC heading fixes (section T.1):
-  rebuilt 2026-11-25 with 1641 entries (+35); the rowids in this file were renumbered
-  then. txt line numbers in sections 0-1 have shifted and are NOT updated.
-- Related, found the same day (NOT checked, for the owner): كَانَ (rowid 1285) has root
+  ب ن و/ب ن ا, ع ر ي/ع ر و.
+- Found 2026-11-25 (NOT checked, for the owner): كَانَ (rowid 1285) has root
   ك ا ن, which in the word table is كَأَنَّ (32 words); the verb كَانَ is ك و ن
   (1390 words) and gets no dict entry. Other dict roots that may have ا where the
   word table has و/ي (or the other way): زَادَ ز و د / ز ي د, سَارَ س و ر / س ي ر,
@@ -100,7 +71,8 @@ Owner, 2026-11-25: جَزَاءٌ made a headword. REBUILT 2026-11-25 (backup qu
     26340  "القصاص (Qishash) artinya adalah ..."              (inside body text)
 
 1.4 Body text kept as is
-    Footnote lines (e.g. "1 Rūbul Ma'ani karangan Al-Alusi. (22/31)") and
+    Footnote lines (e.g. "1 Rubul Ma'ani karangan Al-Alusi. (22/31)"; since
+    2026-11-27 most have a "-----" line above them, also kept as text) and
     footnote reference numbers stuck to sentences ("...umat ini.”1") are
     still in body. Only the page markers were removed.
 
@@ -115,12 +87,10 @@ rowid  headword          stored root   suggested         reason
 -----  ----------------  -----------   ---------------   ----------------------------------------
    45  لْإلُّ            ل ي ل        ا ل ل            headword typo (should be الإلّ)
    69  آلٌ               ا ل ي        ا و ل            word table chose the "fatamorgana" sense
-  162  بَيْنَ            ب ي ن        ب ي ن            DONE 2026-11-25 (was يَنَ)
-  164  الْبَاءُ          ب و ا        -                letter Ba', not a root (was النباء; still wrong)
+  164  الْبَاءُ          ب و ا        -                letter Ba', not a root: override "= -" (2026-11-27), NULL at next rebuild
   166  تَأْبُوتُ         ا ب و        ت ب ت            [not in quranRoots]
-  205  ثَمُدَ            ث م د        ث م د            DONE 2026-11-25 (was ثَنُوْ)
   218  جَبَة             ج ب ب        ج ب ه            ة should be ه (jabhah = dahi)
-  222  جَثَا             ج ث ي        ج ث و            headword DONE 2026-11-25 (was جَنَّا); root now ج ث ي
+  222  جَثَا             ج ث ي        ج ث و            check: root now ج ث ي
   366  حَوِيرٌ           ح ي ر        ح و ر            "percakapan" = ح و ر
   481  دم                د و م        د م و / د م ي    [not in quranRoots]
   492  دَاوُودُ          د و د        -                foreign proper name, no Arabic root
@@ -142,7 +112,7 @@ rowid  headword          stored root   suggested         reason
 3. ROOTS LEFT NULL (20, after the 2026-11-25 rebuild). Roots NOT yet synced
 ----------------------------------------------------------------
 2026-11-21: the owner checked and corrected all headwords of this list in
-KamusAlQuran.txt (سَرَكَ -> سَرَطَ on 2026-11-25). The roots of these 20 are NOT synced yet: dict.root is NULL,
+KamusAlQuran.txt. The roots of these 20 are NOT synced yet: dict.root is NULL,
 so they do not show up under any root in the apps. To sync one, add
 "headword = root" to tools/dict_root_overrides.txt and rebuild.
 
@@ -163,7 +133,7 @@ rowid  headword        id_trans                                   root suggestio
   401  خَرَطَ          belalai / hidung                           خ ر ط م ?
   539  رَخَا           lembut atau lunak                          ر خ و ?
   618  زَعَقَ          berteriak / menjerit                       ?
-  674  سَرَطَ          menyekutukan / bagian (wrong)              ص ر ط ? (word table: الصِّرَاطَ) or س ر ط
+  674  سَرَطَ          menelan dengan mudah                       س ر ط: override written 2026-11-27 (T.2)
   829  صَطَرَ          menguasai / menulis                        س ط ر ?
   842  صَلَّلَ         berbunyi nyaring / tanah liat kering       ص ل ص ل ?
   898  طَسَّ           menghapus                                  ?
@@ -603,91 +573,39 @@ State after the 2026-11-25 fixes: all 1623 TOC rows match a readable txt heading
 The txt has no page markers for 1175, 1188, 1334, 1891; pages 758, 1938, 2231 hold
 only one text line.
 
-T.1 Done 2026-11-25 (rebuilt 2026-11-25)
-  Owner: headings for جَوْزٌ, رَحَلَ, زَوَرَ, سَجَرَ, سَلَقَ, شَعَفَ, شَغَفَ, ظَلَّلَ, عَدَسَ, عَمَهَ,
-    عِيْرٌ, غَطَا, غَلَفَ, فَخَرَ, قَمَلَ, لَاتَ, مَرَأَ, وَذَرَ, وَسِعَ, تِيْنٌ, خَطَو, نَبِيُّ, جَزَاءٌ;
-    renamed كَمَلَ->كَمُلَ, كَمَه->كَمَهَ, مَكَّ->مَكَّكَ, مَلَلَ->مَلَلٌ.
-  Claude, on the owner's go-ahead:
-  - 8 headings with wrong dots, confirmed by the quoted verses' roots:
-    ثُرَابُ->تُرَابٌ, تَرَقَّهِ->تَرَفَ (meaning was "tulang selangka", now "hidup mewah /
-    kenikmatan"), نَحْنَ->ثَخُنَ, نَوْبٌ->ثَوْبٌ, نُوى->ثَوَى, حَمَّي->جَبَى (meaning was
-    "melindungi / panas", now "mengumpulkan / memilih"), جَنَّا->جَثَا, جَسَأَ->خَسَأَ.
-  - Headings added / repaired (meaning in brackets chosen by Claude from the entry
-    text, owner may reword): مُتَ->ثُمَّ (kemudian), جَمَّ (banyak), شَرَقَ (terbit / timur)
-    at line 16330, and <x :> -> x (meaning): for سَبَخَ, سَبَغَ, سَرَدَ, سَفَعَ, سَلَحَ, سَالَ, صَعَدَ.
-  - Text, checked against the PDF: the سَلَفَ verse had "سَلَقَ" pasted inside it
-    (لِّلْاٰسَلَقَخِرِيْنَ, restored); سَلَقَ: السَّلْكُ->السَّلْقُ, التَّسَئُقُ عَلَى الْخَائِطِ ->
-    التَّسَلُّقُ عَلَى الْحَائِطِ, "(memanjat(" -> "(memanjat)"; شَعَفَ: the book quotes the
-    reading {شَعَفَهَا} after "Dibaca" (the txt had {قَدْ شَغَفَهَا حُبًّا}), and
-    شَغَافُ الْقَلْبِ / شَعَفُ الْجَبَلِ -> شَعَفَةُ الْقَلْبِ / شَعَفَةُ الْجَبَلِ; leading spaces at عَدَسَ.
+T.1 Headings fixed 2026-11-25 (rebuilt). Still open from it: the meanings in brackets
+    for ثُمَّ (kemudian), جَمَّ (banyak), شَرَقَ (terbit / timur), سَبَخَ, سَبَغَ, سَرَدَ, سَفَعَ,
+    سَلَحَ, سَالَ, صَعَدَ were chosen by Claude from the entry text: the owner may reword them.
 
-T.2 Owner's fixes, 2026-11-25 evening (rebuilt 2026-11-25 late: 1641 entries, 20 NULL)
-  2026-11-27: KamusAlQuran.txt had been saved as UTF-16 and cut off at txt page 1495; repaired
-     the same day, see T.5.
-  a) DONE: txt page 1401 now has the start of طَوْقٌ typed from the PDF (the duplicate
-     شَرَعَ/شَرَقَ block is gone). Trial build: طَوْقٌ root ط و ق, 2970 chars, one شَرَقَ left.
-     The new text still has OCR errors (owner to check against the PDF):
-       DONE 2026-11-26: verse 3:180 {سَيُطَوَّقُونَ مَا بَخِلُوْا بِهِ} (red link on سَيُطَوَّقُونَ
-         now works, checked with link_quote), طَوَّقْتُهُ, "Harta".
-       DONE by 2026-11-27: translation of 3:180 ("Harta yang mereka bakhilkan itu akan
-         dikalungkan kelak dilehernya"), "aku", mclilit, pemaknaan ini diserupakan, berbunyi,
-         pikulkan, tidak.
-       Still: الطائة -> الطَّاقَةُ ; الطرق -> الطَّوْقُ (same line); scorang, bertandak, memikulraya.
-  b) DONE 9 of 10 headings (trial build root in brackets):
-       يَنَ->بَيْنَ (ب ي ن)   قَبِرَ->تَبَرَ (ت ب ر)   التَّبِّهُ->التِّيْهُ (ت ي ه)
-       ثَنُوْ->ثَمُدَ (ث م د)  ثُمَّهُ->ثُوْرٌ (ث و ر)  سَهْم->سَهَرَ (س ه ر)  سَاعَ->سَاغَ (س و غ)
-       النباء->الْبَاءُ: root now ب و ا (= بَوَّأَ, 17 Qur'an words): wrong for "huruf ba'".
-         Should it be NULL (like يَاءٌ, التَّاءَاتُ)? Overrides cannot set NULL yet.
-       تَثْرِى->تَتْرَى: root now NULL. The word table files تَتْرَا (23:44) under و ت ر, and the
-         entry itself says the alif was a wau. DONE: override تَتْرَى = و ت ر
-     Owner, 2026-11-25 late (rebuilt with these; rowids below are before the rebuild):
-       DONE: سَرَكَ->سَرَطَ; meanings تَتْرَى (silih berganti), التِّيْهُ (kebingungan, tersesat),
-         ثُوْرٌ (menghamburkan); bodies of ثُوْرٌ (يَثُوْرُ, أَثرْتُهُ, Kata أَثَارَ), سَاغَ (أَسَاغَهُ كَذَا),
-         ثَمُدَ (الثَّمَدُ), التِّيْهُ ("lafazh Maha" fixed); "تعالی" -> تَعَالَى (خَوْفٌ, قَطّ, ثُوْرٌ);
-         headings دین->دَيْنٌ, شکر->شَكَرَ, بَضَرَ->بَظَرَ (TOC spelling); new entry دَرَّ (mengalir
-         deras, root د ر ر, line 10026): its text used to be glued onto the end of دَخَنَ.
-         T.2 e: the 3 سَلَبَ lines filled in (السَّلِيْبُ, السَّلَبُ, السُّلُبُ, الْأَسَالِيبُ ...).
-     STILL OPEN:
-       سَرَطَ: meaning "(menyekutukan / bagian)" still the old wrong one; root NULL
-         (word table: ص ر ط for الصِّرَاطَ; or س ر ط?).
-         Owner, 2026-11-26: meaning now "menelan dengan mudah"; root is س ر ط (in the Qur'an,
-         Mushaf Utsmani standard, written with ص through the Quraisy dialect, which turned sin
-         into shad). Meaning DONE. Override "سَرَطَ = س ر ط" NOT written yet. Note: the word table has no
-         س ر ط (الصِّرَاطَ is ص ر ط, 45 words), so this entry gets no red root words.
-       بَظَرَ: DONE, owner: بَظَرَ is correct; override now "بَظَرَ = ب ظ ر".
-       سَاغَ: DONE 2026-11-26 (فِي الْحَلْقِ).
-       ثُوْرٌ: DONE. أَثَرْتُهُ, ثُوْرَانًا, وَنَحْوُهُمَا fixed; ثُوْرًا - ثُوْرَانًا with dhammah is
-         what the PDF has (owner checked), so it stays.
-       تَبَرَ: تَبَرَهُ dan تَتَّبَرَهُ checked by the owner: correct as is.
-         Still open: "Kata التَّبْرُ" became "Kata التَّبْرَ" in the 2026-11-26 edit (line 3954);
-         after "Kata" the nominative التَّبْرُ was right. Not changed back yet.
-       سَلَحَ: DONE السِّلَاحُ (kasra) and line "Kata أَسْلِحَةٌ artinya pada ayat di atas" (14744).
-         Still: line 14740 "Jamak dari kata السِّلَاحُ adalah أَسْلِحَتٌ" -> أَسْلِحَةٌ (ta marbuta).
-       "Allah نعائی" (old lines 6357, 6361): DONE. Same OCR kind still at line 4407
-         "Allah نعالى" and line 5080 "Allah تعانى" -> تَعَالَى.
-       No "Kata Artinya" placeholder is left in the txt (T.2 e done).
-     Here the TOC is the one wrong, txt fine: حَضَبَ/حَصَبَ, كَتَبَ/كَثَبَ, لَعِبَ/لَغَبَ,
-     لَهَتَ/لَهَثَ, نَشَرَ/نَشَزَ, نَفَتَ/نَفَثَ, مسة/مَسَخَ. دَرَّ: resolved (own entry now).
-  c) Roots to fix by override (tools/dict_root_overrides.txt), owner to confirm:
-       سَالَ (mengalir) gets س ا ل (= سَأَلَ, ask); the word table has فَسَالَتْ (13:17) as س ي ل.---> verdict: root for سَالَ is س ي ل
-       سَبَخَ and شَعَفَ: root NULL; both are variant readings (سَبْخًا 73:7, شَعَفَهَا 12:30)
-       of Qur'an words with roots س ب ح / ش غ ف. Leave NULL, or point to those roots ---> verdict: yes point to those roots.
-       رَعُنَ: root NULL; its verses use رَاعِنَا, which the word table files under ر ع ي.---> verdict: the root should be ر ع ن
-       Verdicts given 2026-11-25; written to tools/dict_root_overrides.txt and rebuilt:
-         سَالَ = س ي ل,  سَبَخَ = س ب ح,  شَعَفَ = ش غ ف,  رَعُنَ = ر ع ن
-         (ر ع ن is not in the word table, so رَاعِنَا in its verses will not turn red.)
-  d) Weak-letter spellings: dict root differs from the word table's root, so the red
+T.2 Still open from the owner's 2026-11-25/26 fixes ("line" = KamusAlQuran.txt, 2026-11-27)
+  a) طَوْقٌ: OCR errors fixed by the owner 2026-11-27, except "salah scorang" (line 19980)
+       -> seorang, still in the txt.
+  b) الْبَاءُ: DONE 2026-11-27: override "الْبَاءُ = -" (new "-" = no root, stored as NULL);
+       trial build OK. Other letter/particle entries in section 2 (كَافٌ, اللَّامُ, وَيْ, هُنَا, هَا)
+       could get "= -" the same way if the owner wants.
+     سَرَطَ: owner, 2026-11-26: root is س ر ط (in the Qur'an, Mushaf Utsmani standard,
+       written with ص through the Quraisy dialect, which turned sin into shad). Override
+       "سَرَطَ = س ر ط" written 2026-11-27 (trial build OK). The word table has no س ر ط, so
+       this entry gets no red root words.
+       ص ر ط kept as is (owner, 2026-11-27): the 45 الصِّرَاطَ words (ص ر ط) already lead to
+       the entry صِرَاطٌ (rowid 823, root ص ر ط), whose text refers back to سَرَطَ ("sebagaimana
+       telah dijelaskan sebelumnya"). Word table NOT changed.
+       Text still to fix in سَرَطَ (line 14264 on): السِّرَاكُ -> السِّرَاطُ, سَرِكْتُ -> سَرِطْتُ
+       (OCR from the old heading سَرَكَ).
+     TOC-All.csv corrected 2026-11-27 (TOC was wrong, txt fine; backup TOC-All.csv.bak):
+       حَضَبَ->حَصَبَ, كَتَبَ->كَثَبَ, لَعِبَ->لَغَبَ (row 1293), لَهَتَ->لَهَثَ, مسة->مَسَخَ,
+       نَشَرَ->نَشَزَ (row 1430), نَفَتَ->نَفَثَ. toc_pages.py: 1042 exact, 10 by position.
+  c) Weak-letter spellings: dict root differs from the word table's root, so the red
      root-word links in these entries never fire (verse check, majority of quoted verses):
        أَنَا ا ن ا->ا ن ي, أَنَى ا ن ي->ا ن و, بَدَا ب د ا->ب د و, بَلِيَ ب ل ي->ب ل و,
        حَوِيرٌ ح ي ر->ح و ر, دم د و م->د م ي, رَدَاأَ ر د ا->ر د ي, سوا س و ا->س و ي,
        فَاءَ ف ي ا->ف ا و (6 of 11 only), كِلَا ك ل ا->ك ل ي, مَلَا م ل ا->م ل و,
-       وَادِي ا د ي->و د ي. (Same kind as كَانَ in section 0.)
-  e) "Kata Artinya ..." : the Arabic word was replaced by the word "Artinya" in 6 lines
-     (4709, 14816, 14817, 14820, 14822, 14826; mostly in سَلَبَ / سَلَحَ). Fill in from the PDF.
-     2026-11-25 late: 4709 (ثُوْرٌ) and the سَلَبَ lines done. 2026-11-27: سَلَحَ done too; none left.
-  f) TOC-All.csv itself: rows 401, 628, 1223, 1255 have page and headword swapped
+       وَادِي ا د ي->و د ي. (Same kind as كَانَ in section 0.) 
+  d) TOC-All.csv itself: rows 401, 628, 1223, 1255 have page and headword swapped
      (RTL editing; the script copes); rows 1224, 1225, 1257 and others use Persian
-     letters گ ک ی for ك ى.
+     letters گ ک ی for ك ى. fix that
+  Settled, keep as is: تَبَرَ (all Arabic incl. "Kata التَّبْرَ" checked against the PDF by the
+     owner, 2026-11-27); ثُوْرًا - ثُوْرَانًا with dhammah (PDF).
 
 T.3 Matched by position only: txt headword differs from the TOC (page is fine).
     Most are a different form of the same word; the real problems are listed in T.2.
@@ -722,56 +640,51 @@ T.3 Matched by position only: txt headword differs from the TOC (page is fine).
   #1430  نَشَرَ             -> نَشَزَ             line 32341  p.2295  (by position)
   #1451  نَفَتَ             -> نَفَثَ             line 32843  p.2331  (by position)
 
-T.4 txt headings that are not in the TOC (owner to check against the book)
-    Includes headings split off by the owner (صَلَّى, and أَنَّ twice, see section 0)
-    and ذَامَ, which stands among the غ entries.
-  أَنَّ              line 1268   p.92
-  جَنَّاتٌ           line 5599   p.408
-  الْجَوَابُ         line 5864   p.425
-  حَوِيرٌ            line 8005   p.574
-  الْحَائِرُ         line 8048   p.577
-  حَائِطٌ            line 8090   p.580
-  دَبَّ              line 9850   p.703
-  صَبَرَ             line 17293  p.1213
-  صَبَغَ             line 17340  p.1217
-  صَبَا              line 17354  p.1218
-  الصَّدُقَةُ        line 17664  p.1239
-  صَلَّى             line 18101  p.1270
-  ذَامَ              line 23875  p.1683
-  قَدْ               line 25642  p.1806
-  القِرَابُ          line 26076  p.1837
-  قَنْطَرَ           line 26605  p.1875
-  كَيْ               line 29240  p.2064
+T.4 txt headings that are not in the TOC: owner checked them against the PDF, 2026-11-27
+  - Headwords in the PDF but missing from the TOC (keep): حَائِطٌ, دَبَّ, صَبَرَ, صَبَغَ, صَبَا,
+    ذَامَ (now spelled ذَأَمَ, line 23893, among the غ entries). The book has ذَأَمَ twice
+    (also line 11185, same verse 7:18), so dict gets two ذَأَمَ entries.
+  - Not headwords in the PDF: جَنَّاتٌ, الْجَوَابُ, حَوِيرٌ, الْحَائِرُ, الصَّدُقَةُ, قَدْ, القِرَابُ,
+    قَنْطَرَ, كَيْ: the owner removed these headings (their text joins the entry before).
+    Root rows in sections 2/3 for حَوِيرٌ and قَنْطَرَ fall away at the next rebuild.
+  - أَنَّ (sesungguhnya / bahwa), line 1274 -> أَنْ (owner). أَنَّ (aku), line 1262, stays.
+  - صَلَّى: also removed as "not a headword in the PDF". BUT this split was made on purpose
+    on 2026-11-24 (section 0): without it the prayer text sits under صَلَا with root ص ل ي,
+    and the prayer words (root ص ل و, e.g. الصَّلَاةَ) get no dict entry and no red marks.
+    Trial build warns "override headword not found: صَلَّى". OWNER STILL THINKING (2026-11-27): put the
+    heading back (app over book), or accept it.
 
-T.5 2026-11-27 correction round by the owner (NOT REBUILT; trial build 1641 entries, 20 NULL)
-  - KamusAlQuran.txt was saved at 2026-11-27 05:54 as UTF-16 LE and ends mid-sentence in
-    عَرَفَ (txt page 1495). Everything after that (about 15300 lines, عَرَفَ ... يَاءٌ) is missing
-    from the file; the last commit (0458a28) still has it. Repaired copy = the surviving part +
-    the rest of the commit from the cut point (the cut line continues word for word at commit
-    line 21275), as UTF-8. Edits made after page 1495 since the commit, if any, are lost.
-    Cause: the owner edited the file in MS Word on Windows (easier for Arabic). Word's
-    plain-text save defaults to "Unicode" (= UTF-16), and the text was cut short as well.
-    In Word use Save As -> Plain Text -> Encoding "Unicode (UTF-8)", and afterwards check
-    that the file still ends with the last entry (يَاءٌ / "...taufik Allah.").
-    REPAIRED 2026-11-27: the repaired copy was written back to KamusAlQuran.txt (36451 lines,
-    UTF-8, LF, no BOM); its trial build is identical to the one checked above.
-  - Changes in the surviving part, against the commit (79 entries, no root changes):
-    85 blank lines removed (ر entries and others, lines ~9258-19182); many "kata artinya"
-    gaps filled with the Arabic word (بَطْنٌ, بَقَرٌ, بِيَع, بَالَ, بَيْنَ, بَغَى, جُبّ, سَعَرَ, ضَنْ ...);
-    dots and harakat fixed (جُبّ: زَمَنُ الْجِبَابِ, بَعِيرٌ أَجَبُّ, نَاقَةٌ جَبَّاءُ ...); the طَرَدَ verse
-    فَتَطْرُدَهُمْ got its {} and moved below the page marker; headings renamed:
-    الرَّدْفُ -> رَدِفَ, ضيف -> ضَيْفٌ, طَلَّ -> طَلَلٌ (roots unchanged).
-  - Check: red root-word marks in the changed entries 855 -> 863 (طَرَدَ, طَلَعَ, طَوْقٌ gained,
-    none lost).
-  - New slip seen: جُبّ "جَبُّالنَّخْلِ" (space missing: جَبُّ النَّخْلِ?), "الْجِبَابِِ" (double kasra),
-    بَاعَ "يَبٌوْعُ" (tanwin on ب: يَبُوْعُ?).
-  - Arabic word missing before "artinya": 80 at the last commit, 50 filled by the owner
-    (all kept), 30 left (line: entry). Fill in from the PDF:
-      1764: بَثَّ,  1803: بَحَثُ,  2063: بَرَحَ,  2142: بَرَكَ
-      2215: بَرَأَ,  2261: بَزَغَ,  2474: بشر,  2485: بشر
-      2559: بَصَرَ,  2626: بَطَلَ,  2895: بَغَى,  3539: بَارَ
-      13586: سَبَغَ,  14727: سَلَّ,  15508: سَاغَ,  18591: ضَرَبَ
-      18645: ضَرِعَ,  18961: ضَيَعَ,  19102: طَرَدَ,  19149: طَرَق
-      19161: طَرَق,  19166: طَرِيَ,  19228: طَعِمَ,  19330: طَلَلٌ
-      19332: طَفِئَ,  19348: طَلَبَ,  19359: طَلَعَ,  19421: طَلَقَ
-      19502: طَهَرَ,  19692: طَيَرَ
+T.5 2026-11-27: txt repaired and owner's correction rounds (NOT REBUILT since 2026-11-25)
+  - KamusAlQuran.txt had been saved from MS Word as UTF-16 and cut off at txt page 1495;
+    repaired (commit 0fe9daa). In Word use Save As -> Plain Text -> Encoding "Unicode
+    (UTF-8)", and afterwards check that the file still ends with the last entry
+    (يَاءٌ / "...taufik Allah.").
+  - Owner's rounds since (uncommitted): "-----" above footnotes, many dropped Arabic words
+    filled in, ط entries (طَرِيَ ... طَلَبَ) largely retyped. "-red" after a translation
+    = the translator's (redaksi) note: keep.
+    Trial build 2026-11-27 (scratch copy): 1626 entries (was 1641), 19 roots NULL.
+  - BROKEN HEADINGS (build_dict.py cannot read them, so the text joins the entry before):
+      طَسَّ (menghapus): heading and its line "Dua huruf tersebut ..." are gone (after طَرِيَ,
+        before page 1355). Deleted on purpose? No. it was a mistake. restored!
+      line 19264: "طَعِمَ (makan / merasakan / makanan)" has no ":" at the end.
+      line 19326: "...(makanan).طَعَنَ (mencela / menusuk):" heading glued to the end of a
+        body line; needs its own line. Fixed.
+      line 19421: "طَلَلٌ (hujan gerimis / embun):   Kata الطَّلُّ ..." body text on the
+        heading line; the text after ":" needs its own line.
+      طَفِئَ (padam / memadamkan): heading line gone, before line 19427 "Kalimat طَفِئَتِ النَّارُ".
+    tools/toc_pages.py reports all five as "TOC headwords NOT found in txt". Good catch! fixed
+  - New slips:
+      line 13661: "إِسْبَاغُ الْوُضُوءِ artinya  artinya" ("artinya" twice).
+      line 1772: "kalimat بَثَّ الرِّيحُ التُّرَابَ" (was بَثَّتِ, feminine, with الرِّيحُ). Check PDF. Checked, corrected. 
+  - Slip still open: line 3669 بَاعَ "يَبٌوْعُ" (tanwin on ب: يَبُوْعُ?): still in the txt. Corrected!
+  - Arabic word still missing (wider scan 2026-11-27: "kalimat artinya", "kata yang artinya",
+    "berbunyi artinya", "disebut dengan ." ...; line: entry). Fill in from the PDF:
+      2073 بَرَحَ    2276 بَسَّ (2x)  2486 بشر   2489 بشر   2497 بشر (2x)  2572 بَصَرَ (2x)
+      2639 بَطَلَ ("Kalimat artinya بَطَلٌ الرجل artinya": word order garbled)
+      2910 بَغَى    3378 بَهِجَ   3561 بَارَ    3841 بَوَاءُ   3866 الْبَاءُ   4411 ثَرَبَ
+      4917 جَبَى    4947 جَثَمَ (2x)  5645 جَنَّ   6640 حَرَفَ   7391 حَفَظَ   8142 حَاصَ
+      8144 حَيْضٌ   8621 خَدَع   11324 أَرْبَعَةً   11397 رَجَزَ   11538 رَجَلَ   14574 سَفَنَ
+      14725 سَكَنَ (2x)  14784 سَلَّ  14807 سَلَّ  16590 شَعَفَ   18758 ضَعْفَ?  18836 ضَعْفَ
+      18881 ضَلَّ?  19859 طَوَعَ ("Kata . الْقُدْرَةُ")  22996 غَدَا   28710 كَفَلَ
+      28804 كَلَبَ  28982 كَلَأَ (2x: "disebut dengan ." and "Dan kata berarti")  31821 نَحَرَ
+    ("?" = may be fine as is.) Line numbers shift once the headings above are fixed.

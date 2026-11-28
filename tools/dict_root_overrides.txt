@@ -3,6 +3,7 @@
 # - headword exactly as in KamusAlQuran.txt (order of harakat does not matter)
 # - root in quran.db spelling: letters separated by spaces, every hamza form written as ا
 #   (e.g. أ ذ ن is written ا ذ ن)
+# - root "-" = no root on purpose (letters, particles): dict.root is stored as NULL
 # build_dict.py warns about any line whose headword is not found.
 
 # 2026-11-21, set by the owner (notes.txt section 3)
@@ -22,3 +23,11 @@
 رَعُنَ = ر ع ن
 # تَتْرَى: the word table files تَتْرَا (23:44) under و ت ر; the entry says the alif was a wau.
 تَتْرَى = و ت ر
+
+# 2026-11-27, set by the owner (notes.txt T.2 b): the letter Ba' has no root
+# (automatic matching gave ب و ا, the root of بَوَّأَ).
+الْبَاءُ = -
+
+# 2026-11-27, set by the owner (notes.txt T.2 b): root س ر ط; in the Mushaf Utsmani the word is
+# written with ص (Quraisy dialect). The word table has no س ر ط, so no red root words here.
+سَرَطَ = س ر ط

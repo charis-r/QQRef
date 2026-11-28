@@ -58,7 +58,8 @@ No other Qur'an app has it. Protect it in every change. Root words and the dicti
   `build_dict.py` drops and rebuilds the whole table, so direct edits are lost (a direct edit once
   also cut entry `أَتَى` short).
 - Roots the owner fixes by hand go in `tools/dict_root_overrides.txt` (`headword = root`, root in
-  db spelling with hamza as ا). `build_dict.py` applies them before automatic matching.
+  db spelling with hamza as ا; `headword = -` = no root on purpose, stored as NULL).
+  `build_dict.py` applies them before automatic matching.
 
 ## Editing the dictionary (workflow)
 1. The owner fixes text in `KamusAlQuran.txt` while using the app (git keeps track of the edits).
@@ -190,7 +191,9 @@ _Last updated: 2026-11-25_
   roots (T.2 d); "Kata Artinya" in سَلَحَ (T.2 e).
 - 2026-11-27: KamusAlQuran.txt had been saved from MS Word as UTF-16 and cut off at txt page
   1495. Repaired: surviving part (owner's correction round, 79 entries) + rest of commit 0458a28,
-  back in UTF-8 (notes.txt T.5). Not rebuilt or committed yet. **After any edit outside VS Code,
+  back in UTF-8 (notes.txt T.5), committed (0fe9daa). A later owner round (139 `-----` footnote
+  separators, small fixes) is uncommitted; `dict` not rebuilt since 2026-11-25. notes.txt cleaned
+  of done items 2026-11-27 (txt line numbers refreshed). **After any edit outside VS Code,
   check that the txt is still UTF-8 and ends with the يَاءٌ entry** before building `dict`.
 
 ### Next steps / ideas
