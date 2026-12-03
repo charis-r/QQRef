@@ -121,6 +121,7 @@ def find_root(head):
 nfc = lambda t: unicodedata.normalize('NFC', t.strip())
 OVERRIDES = {}
 ov_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dict_root_overrides.txt')
+print(ov_path)
 if os.path.exists(ov_path):
     for line in open(ov_path, encoding='utf-8'):
         line = line.split('#', 1)[0].strip()
