@@ -66,6 +66,9 @@ def build_data(db_path):
         },
         "rootList": root_list,
         "dict": [list(r) for r in con.execute("SELECT headword, root, id_trans, body FROM dict ORDER BY rowid")],
+        "old": dict(con.execute("SELECT rootletters, generalmeaningindo FROM quranRoots "
+                                "WHERE generalmeaningindo IS NOT NULL AND generalmeaningindo <> '' "
+                                "AND generalmeaningindo <> 'null'").fetchall()),
         "byKey": db.root_by_key,
         "byHead": db.root_by_headword,
         "roots": [[r, db.root_freq.get(r, 0), db.root_gloss.get(r, "")] for r in db._root_letters],

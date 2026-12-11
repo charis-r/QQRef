@@ -122,6 +122,7 @@ p.vtr { font-size: 13pt; margin: 2px 0 14px; }
 /* dictionary (dict_css) */
 .dict { padding: 0 4px; }
 .dict p.txt { font-size: 13pt; margin: 3px 0; line-height: 140%; }
+.dict p.src { font-size: 11pt; font-style: italic; opacity: 0.7; }
 .dict p.fn { font-size: 11pt; margin: 1px 0; }
 .dict p.boxlabel { font-size: 10pt; font-weight: bold; margin: 0; }
 .dict p.arquran, .dict p.arhadith, .dict p.arpoem { font-family: var(--ar); font-size: 16pt; margin: 2px 0; line-height: 1.8; text-align: right; }

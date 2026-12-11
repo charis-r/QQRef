@@ -409,8 +409,7 @@
     let body;
     if (root) {
       const entries = C.dictEntries(root);
-      const glosses = entries.map(e => esc(e[1])).join(" · ");
-      body = (glosses ? `<p class="idtrans">${glosses}</p><hr/>` : "") + C.entriesHtml(entries, root);
+      body = C.entriesHtml(entries, root, true);
     } else body = `<p class="txt"><i>Kata ini tidak memiliki akar kata.</i></p>`;
     const buttons = [];
     if (root) buttons.push(["Buka di Kata Dasar", () => openRoot(root)]);

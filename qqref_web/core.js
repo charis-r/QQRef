@@ -320,6 +320,9 @@ function makeQQCore(D) {
   function dictEntries(root) {
     return D.dict.filter(e => e[1] === root).map(e => [e[0], e[2], e[3]]);
   }
+  function oldMeaning(root) {
+    return (D.old && D.old[root]) || null;
+  }
   /** Qur'an words with this root: [{id, surah, ayah, pos, ar, tr}] in Qur'an order. */
   function occurrences(root) {
     return rootWordIdx(root).map(i => word(i + 1));
@@ -495,21 +498,33 @@ function makeQQCore(D) {
       return markRootWords(ar, test);
     };
   }
-  function entriesHtml(entries, root) {
+  function entriesHtml(entries, root, withGlosses = false) {
     if (!entries.length) {
+      if (root) {
+        const old = oldMeaning(root);
+        if (old) {
+          const src = !withGlosses ? `<p class="src">Belum ada entri kamus untuk akar <b>${esc(root)}</b>. Arti umum (data lama):</p>` : "";
+          return `${src}<div class="txt">${old}</div>`;
+        }
+      }
       const msg = root ? `Belum ada entri kamus untuk akar <b>${esc(root)}</b>.` : "Belum ada entri kamus.";
       return `<p class="txt"><i>${msg}</i></p>`;
     }
+    const parts = [];
+    if (withGlosses && entries.length > 1) {
+      const glosses = entries.map(e => esc(e[1])).filter(Boolean).join(" · ");
+      if (glosses) parts.push(`<p class="idtrans">${glosses}</p><hr/>`);
+    }
     const linker = root ? rootLinker(root) : null;
-    return entries.map(([hw, trans, body], n) =>
+    return parts.concat(entries.map(([hw, trans, body], n) =>
       (n ? "<hr/>" : "") +
       `<p dir="rtl" class="hwline"><span class="headword">${esc(hw)}</span></p>` +
-      `<p class="idtrans">${esc(trans)}</p>` + bodyToHtml(body, linker)).join("\n");
+      `<p class="idtrans">${esc(trans)}</p>` + bodyToHtml(body, linker))).join("\n");
   }
 
   return Object.assign(core, {
     surahs, surah, mostSimilarSurah, similarity, ayahs, runQuery, word, ayahWords, rootForms,
-    spellingRoots, dictEntries, occurrences, linkQuote, rootWordTest, rootLettersFit, markRootWords,
+    spellingRoots, dictEntries, oldMeaning, occurrences, linkQuote, rootWordTest, rootLettersFit, markRootWords,
     textHtml, parseBody, bodyToHtml, rootLinker, entriesHtml, toInt,
   });
 }
