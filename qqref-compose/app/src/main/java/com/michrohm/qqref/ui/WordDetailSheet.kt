@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.WebView
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.DictHtml
 import com.michrohm.qqref.Quran
 import com.michrohm.qqref.Word
@@ -52,12 +55,13 @@ fun WordDetailSheet(
     var htmlContent by remember { mutableStateOf("") }
 
     val root = word.rootLetters?.trim().orEmpty()
+    val isDark = isSystemInDarkTheme()
 
-    LaunchedEffect(root) {
+    LaunchedEffect(root, isDark) {
         if (root.isNotEmpty()) {
             withContext(Dispatchers.IO) {
                 val q = Quran.getInstance(context)
-                val html = q.getRootDictHtml(root, withGlosses = true)
+                val html = q.getRootDictHtml(root, withGlosses = true, isDark = isDark)
                 withContext(Dispatchers.Main) {
                     htmlContent = html
                 }
@@ -128,44 +132,67 @@ fun WordDetailSheet(
             Spacer(modifier = Modifier.height(12.dp))
 
             if (root.isNotEmpty() && htmlContent.isNotEmpty()) {
-                AndroidView(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(360.dp),
-                    factory = { ctx ->
-                        WebView(ctx).apply {
-                            layoutParams = ViewGroup.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT
-                            )
-                            isVerticalScrollBarEnabled = true
+                val isDark = isSystemInDarkTheme()
 
-                            // Prevent parent ModalBottomSheet from stealing vertical scroll touch events
-                            setOnTouchListener { view, event ->
-                                when (event.action) {
-                                    MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
-                                        view.parent?.requestDisallowInterceptTouchEvent(true)
-                                    }
-                                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                                        view.parent?.requestDisallowInterceptTouchEvent(false)
-                                    }
+                androidx.compose.material3.Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                    colors = androidx.compose.material3.CardDefaults.cardColors(
+                        containerColor = if (isDark) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White
+                    )
+                ) {
+                    AndroidView(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(360.dp),
+                        factory = { ctx ->
+                            WebView(ctx).apply {
+                                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                                layoutParams = ViewGroup.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT,
+                                    ViewGroup.LayoutParams.MATCH_PARENT
+                                )
+                                isVerticalScrollBarEnabled = true
+                                if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+                                    WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, isDark)
+                                } else if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+                                    @Suppress("DEPRECATION")
+                                    WebSettingsCompat.setForceDark(settings, if (isDark) WebSettingsCompat.FORCE_DARK_ON else WebSettingsCompat.FORCE_DARK_OFF)
                                 }
-                                false
-                            }
 
-                            DictHtml.handleWordLinks(this)
+                                // Prevent parent ModalBottomSheet from stealing vertical scroll touch events
+                                setOnTouchListener { view, event ->
+                                    when (event.action) {
+                                        MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                                            view.parent?.requestDisallowInterceptTouchEvent(true)
+                                        }
+                                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                                            view.parent?.requestDisallowInterceptTouchEvent(false)
+                                        }
+                                    }
+                                    false
+                                }
+
+                                DictHtml.handleWordLinks(this)
+                            }
+                        },
+                        update = { webView ->
+                            if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+                                WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, isDark)
+                            } else if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+                                @Suppress("DEPRECATION")
+                                WebSettingsCompat.setForceDark(webView.settings, if (isDark) WebSettingsCompat.FORCE_DARK_ON else WebSettingsCompat.FORCE_DARK_OFF)
+                            }
+                            webView.loadDataWithBaseURL(
+                                DictHtml.BASE_URL,
+                                htmlContent,
+                                "text/html",
+                                "UTF-8",
+                                null
+                            )
                         }
-                    },
-                    update = { webView ->
-                        webView.loadDataWithBaseURL(
-                            DictHtml.BASE_URL,
-                            htmlContent,
-                            "text/html",
-                            "UTF-8",
-                            null
-                        )
-                    }
-                )
+                    )
+                }
             } else if (root.isEmpty()) {
                 Text(
                     text = "Kata ini tidak memiliki entri akar kata.",

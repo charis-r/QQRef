@@ -188,7 +188,7 @@ object DictHtml {
     }
 
     fun page(entries: List<DictEntry>, root: String?, withGlosses: Boolean = false,
-             words: ((Int, Int) -> List<AyahWord>)? = null, rootTest: ((String) -> Boolean)? = null): String {
+             words: ((Int, Int) -> List<AyahWord>)? = null, rootTest: ((String) -> Boolean)? = null, isDark: Boolean = false): String {
         val linker: Linker? = if (root.isNullOrBlank()) null else Linker { kind, ar, tr ->
             when {
                 kind == "quran" && words != null -> linkQuote(ar, tr, root, words)
@@ -214,61 +214,80 @@ object DictHtml {
                 sb.append(bodyToHtml(e.body, linker))
             }
         }
-        return wrap(sb.toString())
+        return wrap(sb.toString(), isDark)
     }
 
-    fun oldMeaningPage(root: String, oldHtml: String, withGlosses: Boolean = false): String {
+    fun oldMeaningPage(root: String, oldHtml: String, withGlosses: Boolean = false, isDark: Boolean = false): String {
         val sb = StringBuilder()
         if (!withGlosses) {
             sb.append("<p class=\"src\">Belum ada entri kamus untuk akar <b>${esc(root)}</b>. ")
                 .append("Arti umum (data lama):</p>")
         }
         sb.append("<div class=\"txt\">$oldHtml</div>")
-        return wrap(sb.toString())
+        return wrap(sb.toString(), isDark)
     }
 
-    fun notFoundPage(text: String): String =
-        wrap("<p class=\"txt\"><i>Akar kata \"${esc(text)}\" tidak ditemukan.</i></p>")
+    fun notFoundPage(text: String, isDark: Boolean = false): String =
+        wrap("<p class=\"txt\"><i>Akar kata \"${esc(text)}\" tidak ditemukan.</i></p>", isDark)
 
-    private fun wrap(body: String): String {
+    private fun wrap(body: String, isDark: Boolean): String {
+        val css = if (isDark) CSS_DARK else CSS_LIGHT
         return "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
-            "<meta name=\"color-scheme\" content=\"light dark\">" +
-            "<style>$CSS</style></head><body>$body</body></html>"
+            "<style>$css</style></head><body>$body</body></html>"
     }
 
     const val BASE_URL = "file:///android_res/"
 
-    private val CSS = """
+    private val CSS_LIGHT = """
         @font-face { font-family: 'LPMQ'; src: url('font/lpmq.ttf'); }
-        :root { --text:#000; --bg:#fff; --qbar:#3c8d5a; --qbg:#e3f2e7; --hbar:#c8952e; --hbg:#faefd6;
-                --pbar:#8a6cbf; --pbg:#ece5f6; --rlink:#c00000; }
-        @media (prefers-color-scheme: dark) {
-          :root { --text:#fff; --bg:#121212; --qbar:#4caf75; --qbg:#1d3527; --hbar:#d6a54a; --hbg:#3a2f1a;
-                  --pbar:#a58ad6; --pbg:#2c2540; --rlink:#ff6b6b; }
-        }
-        body { color:var(--text); background:var(--bg); font-family:sans-serif; font-size:15px;
-               margin:4px; line-height:1.4; }
-        hr { border:0; border-top:1px solid #8884; }
-        p { margin:3px 0; }
-        p.fn { font-size:13px; }
-        p.src { font-size:13px; font-style:italic; opacity:0.7; }
-        p.headword { font-family:'LPMQ', serif; font-size:30px; text-align:right; margin:0; }
-        p.idtrans { font-weight:bold; font-size:17px; margin-top:0; }
-        div.box { margin:6px 0; padding:6px 10px; border-left:4px solid; }
-        div.quran { border-color:var(--qbar); background:var(--qbg); }
-        div.hadith { border-color:var(--hbar); background:var(--hbg); }
-        div.poem { border-color:var(--pbar); background:var(--pbg); text-align:center; }
-        p.boxlabel { font-size:12px; font-weight:bold; margin:0; }
-        p.arquran, p.arhadith, p.arpoem { font-family:'LPMQ', serif; font-size:22px; text-align:right;
-               line-height:1.9; }
-        div.poem p.arpoem { text-align:center; }
-        p.trpoem { font-style:italic; }
-        span.ref { font-size:13px; font-weight:bold; }
-        span.arin, span.qin, span.hin { font-family:'LPMQ', serif; font-size:19px; }
-        span.qin { background:var(--qbg); }
-        a.rw { color:var(--rlink); text-decoration:none; }
-        span.rm { color:var(--rlink); }
-        span.hin { background:var(--hbg); }
+        body { color: #193022 !important; background: #ffffff !important; font-family: sans-serif; font-size: 15px; margin: 8px; line-height: 1.5; }
+        hr { border: 0; border-top: 1px solid rgba(0, 0, 0, 0.15); }
+        p, div, span, body { color: #193022 !important; }
+        p { margin: 4px 0; }
+        p.fn { font-size: 13px; opacity: 0.9; }
+        p.src { font-size: 13px; font-style: italic; opacity: 0.8; }
+        p.headword { font-family: 'LPMQ', serif; font-size: 30px; text-align: right; margin: 0; color: #3c8d5a !important; }
+        p.idtrans { font-weight: bold; font-size: 17px; margin-top: 0; color: #193022 !important; }
+        div.box { margin: 8px 0; padding: 8px 10px; border-left: 4px solid; border-radius: 0 8px 8px 0; }
+        div.quran { border-color: #3c8d5a; background: #e3f2e7; }
+        div.hadith { border-color: #c8952e; background: #faefd6; }
+        div.poem { border-color: #8a6cbf; background: #ece5f6; text-align: center; }
+        p.boxlabel { font-size: 12px; font-weight: bold; margin: 0 0 4px 0; opacity: 0.9; color: #193022 !important; }
+        p.arquran, p.arhadith, p.arpoem { font-family: 'LPMQ', serif; font-size: 22px; text-align: right; line-height: 1.9; color: #193022 !important; }
+        div.poem p.arpoem { text-align: center; }
+        p.trpoem { font-style: italic; color: #193022 !important; }
+        span.ref { font-size: 13px; font-weight: bold; color: #193022 !important; }
+        span.arin, span.qin, span.hin { font-family: 'LPMQ', serif; font-size: 19px; }
+        span.qin { background: #e3f2e7; padding: 0 3px; border-radius: 4px; }
+        span.hin { background: #faefd6; padding: 0 3px; border-radius: 4px; }
+        a.rw { color: #c00000 !important; text-decoration: none; font-weight: bold; }
+        span.rm { color: #c00000 !important; font-weight: bold; }
+    """.trimIndent()
+
+    private val CSS_DARK = """
+        @font-face { font-family: 'LPMQ'; src: url('font/lpmq.ttf'); }
+        body { color: #ffffff !important; background: #000000 !important; font-family: sans-serif; font-size: 15px; margin: 8px; line-height: 1.5; }
+        hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+        p, div, span, body { color: #ffffff !important; }
+        p { margin: 4px 0; }
+        p.fn { font-size: 13px; opacity: 0.9; }
+        p.src { font-size: 13px; font-style: italic; opacity: 0.8; }
+        p.headword { font-family: 'LPMQ', serif; font-size: 30px; text-align: right; margin: 0; color: #4caf75 !important; }
+        p.idtrans { font-weight: bold; font-size: 17px; margin-top: 0; color: #ffffff !important; }
+        div.box { margin: 8px 0; padding: 8px 10px; border-left: 4px solid; border-radius: 0 8px 8px 0; }
+        div.quran { border-color: #4caf75; background: #1d3527; }
+        div.hadith { border-color: #d6a54a; background: #3a2f1a; }
+        div.poem { border-color: #a58ad6; background: #2c2540; text-align: center; }
+        p.boxlabel { font-size: 12px; font-weight: bold; margin: 0 0 4px 0; opacity: 0.9; color: #ffffff !important; }
+        p.arquran, p.arhadith, p.arpoem { font-family: 'LPMQ', serif; font-size: 22px; text-align: right; line-height: 1.9; color: #ffffff !important; }
+        div.poem p.arpoem { text-align: center; }
+        p.trpoem { font-style: italic; color: #ffffff !important; }
+        span.ref { font-size: 13px; font-weight: bold; color: #ffffff !important; }
+        span.arin, span.qin, span.hin { font-family: 'LPMQ', serif; font-size: 19px; }
+        span.qin { background: #1d3527; padding: 0 3px; border-radius: 4px; }
+        span.hin { background: #3a2f1a; padding: 0 3px; border-radius: 4px; }
+        a.rw { color: #ff6b6b !important; text-decoration: none; font-weight: bold; }
+        span.rm { color: #ff6b6b !important; font-weight: bold; }
     """.trimIndent()
 }

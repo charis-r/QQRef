@@ -3,6 +3,7 @@ package com.michrohm.qqref.ui
 import android.view.ViewGroup
 import android.webkit.WebView
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
@@ -31,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.DictHtml
 import com.michrohm.qqref.ui.theme.LpmqFontFamily
 
@@ -45,6 +49,13 @@ fun RootScreen(
     val htmlContent by viewModel.htmlContent.collectAsState()
     val occurrences by viewModel.occurrences.collectAsState()
     val isCandidatesVisible by viewModel.isCandidatesVisible.collectAsState()
+    val isDark = isSystemInDarkTheme()
+
+    androidx.compose.runtime.LaunchedEffect(currentRoot, isDark) {
+        currentRoot?.let { root ->
+            viewModel.loadRoot(root, isDark = isDark)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -81,7 +92,7 @@ fun RootScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { viewModel.loadRoot(cand.root) }
+                            .clickable { viewModel.loadRoot(cand.root, isDark = isDark) }
                     ) {
                         Row(
                             modifier = Modifier
@@ -124,25 +135,44 @@ fun RootScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
+            val isDark = isSystemInDarkTheme()
+
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(280.dp)
+                    .height(280.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isDark) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White
+                )
             ) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { ctx ->
                         WebView(ctx).apply {
+                            setBackgroundColor(android.graphics.Color.TRANSPARENT)
                             layoutParams = ViewGroup.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT,
                                 ViewGroup.LayoutParams.MATCH_PARENT
                             )
+                            if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+                                WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, isDark)
+                            } else if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+                                @Suppress("DEPRECATION")
+                                WebSettingsCompat.setForceDark(settings, if (isDark) WebSettingsCompat.FORCE_DARK_ON else WebSettingsCompat.FORCE_DARK_OFF)
+                            }
                             DictHtml.handleWordLinks(this) { s, a, wid ->
                                 onNavigateToAyah(s, a, wid)
                             }
                         }
                     },
                     update = { webView ->
+                        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+                            WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, isDark)
+                        } else if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+                            @Suppress("DEPRECATION")
+                            WebSettingsCompat.setForceDark(webView.settings, if (isDark) WebSettingsCompat.FORCE_DARK_ON else WebSettingsCompat.FORCE_DARK_OFF)
+                        }
                         if (htmlContent.isNotEmpty()) {
                             webView.loadDataWithBaseURL(
                                 DictHtml.BASE_URL,

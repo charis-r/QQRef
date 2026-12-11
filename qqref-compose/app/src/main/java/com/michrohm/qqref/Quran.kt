@@ -116,15 +116,15 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
         }
     }
 
-    fun getRootDictHtml(rootLetters: String, withGlosses: Boolean = false): String {
+    fun getRootDictHtml(rootLetters: String, withGlosses: Boolean = false, isDark: Boolean = false): String {
         val root = rootLetters.trim()
         val entries = getDictEntries(root)
         if (entries.isEmpty()) {
             val old = getOldMeaning(root)
-            if (old != null) return DictHtml.oldMeaningPage(root, old, withGlosses)
+            if (old != null) return DictHtml.oldMeaningPage(root, old, withGlosses, isDark)
         }
         return DictHtml.page(entries, root, withGlosses, ::getAyahWords,
-            RootWords.test(root, lexicon.second[root] ?: emptySet(), lexicon.first))
+            RootWords.test(root, lexicon.second[root] ?: emptySet(), lexicon.first), isDark)
     }
 
     private val lexicon: Pair<Map<String, Set<String>>, Map<String, Set<String>>> by lazy {

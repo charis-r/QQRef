@@ -8,6 +8,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
@@ -15,7 +16,14 @@ private val DarkColorScheme = darkColorScheme(
     secondary = GoldPrimary,
     tertiary = PurplePrimary,
     background = GreenDark,
-    surface = GreenDark
+    surface = GreenDark,
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onBackground = Color(0xFFE3F2E7),
+    onSurface = Color(0xFFE3F2E7),
+    surfaceContainerHigh = Color(0xFF274734),
+    surfaceVariant = Color(0xFF2C503B),
+    onSurfaceVariant = Color(0xFFC3DFCC)
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -23,13 +31,20 @@ private val LightColorScheme = lightColorScheme(
     secondary = GoldPrimary,
     tertiary = PurplePrimary,
     background = GreenLight,
-    surface = GreenLight
+    surface = GreenLight,
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onBackground = Color(0xFF193022),
+    onSurface = Color(0xFF193022),
+    surfaceContainerHigh = Color(0xFFD4EAD9),
+    surfaceVariant = Color(0xFFD9EFE0),
+    onSurfaceVariant = Color(0xFF335740)
 )
 
 @Composable
 fun QQRefTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false, // Set to false to ensure custom Green palette on Android 12+ (Material You override disabled)
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

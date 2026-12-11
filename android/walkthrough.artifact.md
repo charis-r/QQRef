@@ -37,7 +37,7 @@ Out of 1,797 distinct root letters in the Qur'an, **1,570** roots are defined in
 
 ---
 
-## 2. Dataset Proofreading & Database Rebuild (`KamusAlQuran.txt` Pages 1–100)
+## 2. Dataset Proofreading (`KamusAlQuran.txt` Pages 1–100)
 
 Pages 1 to 100 of `KamusAlQuran.txt` (lines 1–1384) were systematically proofread and audited for structural syntax, Indonesian spelling, punctuation, and Arabic verse quote accuracy.
 
@@ -65,7 +65,7 @@ Pages 1 to 100 of `KamusAlQuran.txt` (lines 1–1384) were systematically proofr
 
 ---
 
-## 3. Dataset Proofreading & Database Rebuild (`KamusAlQuran.txt` Pages 101–200)
+## 3. Dataset Proofreading (`KamusAlQuran.txt` Pages 101–200)
 
 Pages 101 to 200 of `KamusAlQuran.txt` (lines 1384–2716) were proofread and audited for bracket balance, punctuation, nested parens, and verse reference accuracy.
 
@@ -76,14 +76,51 @@ Pages 101 to 200 of `KamusAlQuran.txt` (lines 1384–2716) were proofread and au
 | **P160 (L2151)** | Nested parens `(unta)` causing Hadith markup conflict `((unta))` | Changed nested parens to `[unta]` |
 | **P180 (L2441)** | Extra period in exclamation quote `!"."` | Corrected to `!"` |
 | **P186 (L2527)** | Wrong verse number `(QS. Ash-Shāffāt [37]:179)` for quote `{وَّاَبْصِرْهُمْ...}` | Corrected to `(QS. Ash-Shāffāt [37]:175)` |
-| **P188 (L2561)** | Wrong verse number `(QS. Ash-Shāffāt [37]:179)` for quote `{وَّaَبْصِرْهُمْ...}` | Corrected to `(QS. Ash-Shāffāt [37]:175)` |
+| **P188 (L2561)** | Wrong verse number `(QS. Ash-Shāffāt [37]:179)` for quote `{وَّاَبْصِرْهُمْ...}` | Corrected to `(QS. Ash-Shāffāt [37]:175)` |
 | **P190 (L2586)** | Nested parens `(bilangan...)` causing Hadith markup conflict `((bilangan...))` | Changed nested parens to `[bilangan...]` |
 | **P192 (L2625)** | Wrong verse number `(QS. Luqmān [31]:20)` for quote `{ذٰلِكَ بِاَنَّ...}` | Corrected to `(QS. Luqmān [31]:30)` |
 - **Commit**: `03b6a68` (*"Proofread and correct formatting issues in KamusAlQuran.txt (pages 101 to 200)"*)
 
 ---
 
-## 4. Jetpack Compose Android Project (`qqref-compose`)
+## 4. Dataset Proofreading (`KamusAlQuran.txt` Pages 201–300)
+
+Pages 201 to 300 of `KamusAlQuran.txt` (lines 2717–4126) were proofread and audited for bracket balance, punctuation, duplicate words, nested parens, and verse reference accuracy.
+
+### Formatting & Reference Fixes
+| Page / Line | Issue Identified | Fix Applied |
+| :--- | :--- | :--- |
+| **P203 (L2757)** | Duplicate parenthetical text `(yaitu kalimat (yaitu kalimat))` | Corrected to `(yaitu kalimat basmalah)` |
+| **P227 (L3077)** | Incorrect Surah number `(QS. Al-Infithār [84]:6-9)` | Corrected to `(QS. Al-Infithār [82]:6-9)` |
+| **P232 (L3137)** | Trailing double dot `..` | Fixed to single period `.` |
+| **P273 (L3723)** | Duplicated Arabic quote phrase `{لَهٗ مَا بَيْنَ اَيْدِيْنَا وَمَا بَيْنَ اَيْدِيْنَا وَمَا خَلْفَنَا}` | Corrected to `{لَهٗ مَا بَيْنَ اَيْدِيْنَا وَمَا خَلْفَنَا وَمَا بَيْنَ ذٰلِكَ}` |
+| **P290 (L3960)** | Comma in reference tag `(QS, Asy-Syu’arā’ [26]:60)` | Corrected to `(QS. Asy-Syu’arā’ [26]:60)` |
+| **P291 (L3972)** | Missing space after comma `,dan` | Fixed to `, dan` |
+
+---
+
+## 5. Dataset Proofreading (`KamusAlQuran.txt` Pages 301–400)
+
+Pages 301 to 400 of `KamusAlQuran.txt` (lines 4127–5535) were proofread and audited for bracket balance, punctuation, OCR typos in Arabic text, nested parens, and unclosed braces.
+
+### Formatting & Arabic Text Fixes
+| Page / Line | Issue Identified | Fix Applied |
+| :--- | :--- | :--- |
+| **P319 (L4390)** | Corrupted Hadith quote with unclosed double parens `((َ الْحَجَّ...)` | Corrected to `((الْحَجُّ الْعَجُّ وَالثَّجُّ))` |
+| **P326 (L4487)** | OCR typos in Arabic quote: `{فَمَن يَعْمَلَ مِثْقَالَ ذَرْهُ خَيْرًا يَرهُ...}` | Corrected to `{فَمَنْ يَّعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَّرَهٗ ۚ وَمَنْ يَّعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَّرَهٗ}` |
+| **P326 (L4490)** | OCR typos in Arabic quote: `{فَأَمَا مَن ثَقَلَتْ مَوْزِينَهُ...}` | Corrected to `{فَاَمَّا مَنْ ثَقُلَتْ مَوَازِينُهٗ ۙ فَهُوَ فِيْ عِيْشَةٍ رَّاضِيَةٍ}` |
+| **P326 (L4494)** | OCR typos in Arabic quote: `{وَأَمَا مَن حَفَّتْ مَوْزِينَهُ، }` | Corrected to `{وَاَمَّا مَنْ خَفَّتْ مَوَازِيْنُهٗ}` |
+| **P328 (L4528)** | OCR typos in Arabic quote: `{إِنَّ رَبِّكَ يَعَلَّمُ أَنَكَ...}` | Corrected to `{اِنَّ رَبَّكَ يَعْلَمُ اَنَّكَ تَقُوْمُ اَدْنٰى مِنْ ثُلُثَيِ الَّيْلِ وَنِصْفَهٗ}` |
+| **P334 (L4613)** | OCR typos in Arabic quote: `{فَلَهَنَ الثُّمْنُ مِمَّا تَرَكُمْ}` | Corrected to `{فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ}` |
+| **P340 (L4681)** | Double colon `::` | Fixed to single colon `:` |
+| **P358 (L4919)** | Nested parens `(berupa mukjizat(cd))` causing Hadith markup conflict | Changed nested parens to `[berupa mukjizat]` and `[berupa karamah]` |
+| **P368 (L5064)** | Mismatched Arabic verse excerpt `{وَمِنْكُمْ مَّنْ يُّرَدُّ اِلٰٓى اَرْذَلِ}` for QS. 22:3 | Corrected to `{وَمِنَ النَّاسِ مَنْ يُّجَادِلُ فِى اللّٰهِ}` |
+| **P377 (L5195)** | Legacy unformatted verse reference `(An-Nahl(16):22)` | Fixed reference format to `(QS. An-Nahl [16]:22)` |
+| **P387 (L5349)** | Extra trailing brace on page marker line `--- Page 388 ---}` | Fixed page marker line to `--- Page 388 ---` |
+
+---
+
+## 6. Jetpack Compose Android Project (`qqref-compose`)
 
 A new Android application project built with **Jetpack Compose** and **Material 3** was created in `../qqref-compose` (`com.michrohm.qqref`).
 
@@ -117,7 +154,7 @@ A new Android application project built with **Jetpack Compose** and **Material 
 
 ---
 
-## 5. Git Commit Summary
+## 7. Git Commit Summary
 
 ```
 03b6a68 Proofread and correct formatting issues in KamusAlQuran.txt (pages 101 to 200)

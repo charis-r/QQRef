@@ -58,19 +58,19 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun loadRoot(text: String) {
+    fun loadRoot(text: String, isDark: Boolean = false) {
         viewModelScope.launch(Dispatchers.IO) {
             val root = quran.resolveRoot(text)
             if (root == null) {
                 withContext(Dispatchers.Main) {
                     _currentRoot.value = null
-                    _htmlContent.value = DictHtml.notFoundPage(text)
+                    _htmlContent.value = DictHtml.notFoundPage(text, isDark = isDark)
                     _occurrences.value = emptyList()
                     _isCandidatesVisible.value = false
                 }
                 return@launch
             }
-            val html = quran.getRootDictHtml(root)
+            val html = quran.getRootDictHtml(root, isDark = isDark)
             val occs = quran.getRootOccurrences(root)
 
             withContext(Dispatchers.Main) {
