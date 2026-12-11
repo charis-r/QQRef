@@ -125,7 +125,7 @@ class Quran private constructor() {
             val entries = getDictEntries(root)
             if (entries.isEmpty()) {
                 val old = getOldMeaning(root)
-                if (old != null) return DictHtml.oldMeaningPage(root, old)
+                if (old != null) return DictHtml.oldMeaningPage(root, old, withGlosses)
             }
             return DictHtml.page(entries, root, withGlosses, ::getAyahWords,
                 RootWords.test(root, lexicon.second[root] ?: emptySet(), lexicon.first))

@@ -264,11 +264,15 @@ object DictHtml {
      * Fallback page: no `dict` entry, so show the old quranRoots general meaning.
      * [oldHtml] is inserted as HTML on purpose: the old app loaded it the same way.
      */
-    fun oldMeaningPage(root: String, oldHtml: String): String =
-        wrap(
-            "<p class=\"src\">Belum ada entri kamus untuk akar <b>${esc(root)}</b>. " +
-                "Arti umum (data lama):</p><div class=\"txt\">$oldHtml</div>"
-        )
+    fun oldMeaningPage(root: String, oldHtml: String, withGlosses: Boolean = false): String {
+        val sb = StringBuilder()
+        if (!withGlosses) {
+            sb.append("<p class=\"src\">Belum ada entri kamus untuk akar <b>${esc(root)}</b>. ")
+                .append("Arti umum (data lama):</p>")
+        }
+        sb.append("<div class=\"txt\">$oldHtml</div>")
+        return wrap(sb.toString())
+    }
 
     /** Page shown when the typed text matches no root and no dictionary headword. */
     fun notFoundPage(text: String): String =
