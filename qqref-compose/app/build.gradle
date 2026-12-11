@@ -1,0 +1,80 @@
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace 'com.michrohm.qqref'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.michrohm.qqref.compose"
+        minSdk 24
+        targetSdk 35
+        versionCode 200
+        versionName "2.0-compose"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        compose true
+    }
+}
+
+abstract class CopyQuranDb extends DefaultTask {
+    @InputFile
+    abstract RegularFileProperty getDbFile()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void copy() {
+        File out = outputDir.get().asFile
+        out.deleteDir()
+        out.mkdirs()
+        File target = new File(out, "quran.db")
+        Files.copy(dbFile.get().asFile.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+def copyQuranDb = tasks.register('copyQuranDb', CopyQuranDb) {
+    dbFile.set(rootProject.layout.projectDirectory.file('../quran.db'))
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    variant.sources.assets.addGeneratedSourceDirectory(copyQuranDb, CopyQuranDb::getOutputDir)
+}
+
+dependencies {
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.lifecycle.runtime.ktx
+    implementation libs.androidx.lifecycle.viewmodel.compose
+    implementation libs.androidx.activity.compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.ui.tooling.preview
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.material.icons.extended
+    implementation libs.androidx.navigation.compose
+    implementation libs.androidx.webkit
+    implementation libs.kotlinx.coroutines.android
+}
