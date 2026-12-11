@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -59,6 +63,13 @@ fun BookmarkDialog(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Deskripsi / Catatan") },
                     placeholder = { Text("Masukkan catatan bookmark...") },
+                    trailingIcon = {
+                        if (description.isNotEmpty()) {
+                            IconButton(onClick = { description = "" }) {
+                                Icon(Icons.Default.Clear, contentDescription = "Clear")
+                            }
+                        }
+                    },
                     singleLine = false,
                     maxLines = 4,
                     shape = RoundedCornerShape(12.dp)

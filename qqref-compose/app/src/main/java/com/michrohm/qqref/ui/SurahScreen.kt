@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -27,7 +29,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -37,6 +41,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,7 +122,7 @@ fun SurahScreen(
 
     val listState = rememberLazyListState()
 
-    LaunchedEffect(selectedTabIndex, targetAyahNumber, selectedSurah?.id) {
+    LaunchedEffect(selectedTabIndex, targetAyahNumber, selectedSurah?.id, ayahs) {
         if (selectedTabIndex == 1 && ayahs.isNotEmpty()) {
             val targetIdx = ayahs.indexOfFirst { it.ayaNumber == targetAyahNumber }
             if (targetIdx >= 0) {
@@ -156,6 +161,13 @@ fun SurahScreen(
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = { Text("Cari Surat (Nama / Nomor / Juz)...") },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(onClick = { searchQuery = "" }) {
+                                    Icon(Icons.Default.Clear, contentDescription = "Clear")
+                                }
+                            }
+                        },
                         singleLine = true
                     )
 
@@ -347,9 +359,15 @@ fun SurahScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = { Text("contoh: 2:255; 3:1-5; yasin:1-12") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                         trailingIcon = {
-                            IconButton(onClick = { viewModel.executePilihAyatQuery(pilihAyatInput) }) {
-                                Icon(Icons.Default.Search, contentDescription = "Cari")
+                            if (pilihAyatInput.isNotEmpty()) {
+                                IconButton(onClick = {
+                                    pilihAyatInput = ""
+                                    viewModel.executePilihAyatQuery("")
+                                }) {
+                                    Icon(Icons.Default.Clear, contentDescription = "Clear")
+                                }
                             }
                         },
                         singleLine = true
@@ -406,6 +424,9 @@ fun SurahScreen(
                                 },
                                 onCopyClick = {
                                     copyAyahToClipboard(context, sName, ayah)
+                                },
+                                onHeaderClick = {
+                                    viewModel.openAyahTarget(ayah.surahId, ayah.ayaNumber, isPerKata = isPerKata)
                                 }
                             )
                         }
@@ -460,10 +481,17 @@ fun AyahCard(
     isBookmarked: Boolean,
     onWordClick: (Word) -> Unit,
     onBookmarkClick: () -> Unit,
-    onCopyClick: () -> Unit
+    onCopyClick: () -> Unit,
+    onHeaderClick: (() -> Unit)? = null
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (onHeaderClick != null) {
+                    Modifier.clickable { onHeaderClick() }
+                } else Modifier
+            ),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -472,20 +500,30 @@ fun AyahCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .background(
-                            MaterialTheme.colorScheme.secondaryContainer,
-                            RoundedCornerShape(12.dp)
-                        )
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
-                    Text(
-                        text = "$surahName ${ayah.surahId}:${ayah.ayaNumber}",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "$surahName ${ayah.surahId}:${ayah.ayaNumber}",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                        if (onHeaderClick != null) {
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                contentDescription = "Buka di Surat",
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {

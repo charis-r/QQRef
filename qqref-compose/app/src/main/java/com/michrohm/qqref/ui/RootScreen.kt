@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,10 +52,8 @@ fun RootScreen(
     val isCandidatesVisible by viewModel.isCandidatesVisible.collectAsState()
     val isDark = isSystemInDarkTheme()
 
-    androidx.compose.runtime.LaunchedEffect(currentRoot, isDark) {
-        currentRoot?.let { root ->
-            viewModel.loadRoot(root, isDark = isDark)
-        }
+    androidx.compose.runtime.LaunchedEffect(isDark) {
+        viewModel.updateDarkTheme(isDark)
     }
 
     Column(
@@ -64,12 +63,15 @@ fun RootScreen(
     ) {
         OutlinedTextField(
             value = query,
-            onValueChange = { viewModel.search(it) },
+            onValueChange = { viewModel.search(it, isDark = isDark) },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("Akar kata (mis. ر ح م), kata kamus, atau Latin (ramadhan)...") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
-                IconButton(onClick = { viewModel.search(query) }) {
-                    Icon(Icons.Default.Search, contentDescription = "Cari")
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { viewModel.search("", isDark = isDark) }) {
+                        Icon(Icons.Default.Clear, contentDescription = "Clear")
+                    }
                 }
             },
             singleLine = true

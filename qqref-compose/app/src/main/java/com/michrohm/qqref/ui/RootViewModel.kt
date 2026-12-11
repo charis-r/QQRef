@@ -40,7 +40,7 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
         search("ر ح م")
     }
 
-    fun search(text: String) {
+    fun search(text: String, isDark: Boolean = false) {
         val q = text.trim()
         _query.value = q
         if (q.isEmpty()) return
@@ -53,23 +53,15 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
                     _isCandidatesVisible.value = true
                 }
             } else {
-                loadRoot(q)
+                loadRoot(q, isDark = isDark)
             }
         }
     }
 
     fun loadRoot(text: String, isDark: Boolean = false) {
         viewModelScope.launch(Dispatchers.IO) {
-            val root = quran.resolveRoot(text)
-            if (root == null) {
-                withContext(Dispatchers.Main) {
-                    _currentRoot.value = null
-                    _htmlContent.value = DictHtml.notFoundPage(text, isDark = isDark)
-                    _occurrences.value = emptyList()
-                    _isCandidatesVisible.value = false
-                }
-                return@launch
-            }
+            val resolved = quran.resolveRoot(text)
+            val root = resolved ?: text.trim()
             val html = quran.getRootDictHtml(root, isDark = isDark)
             val occs = quran.getRootOccurrences(root)
 
@@ -78,6 +70,16 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
                 _htmlContent.value = html
                 _occurrences.value = occs
                 _isCandidatesVisible.value = false
+            }
+        }
+    }
+
+    fun updateDarkTheme(isDark: Boolean) {
+        val root = _currentRoot.value ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            val html = quran.getRootDictHtml(root, isDark = isDark)
+            withContext(Dispatchers.Main) {
+                _htmlContent.value = html
             }
         }
     }
