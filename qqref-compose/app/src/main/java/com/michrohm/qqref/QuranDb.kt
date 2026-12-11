@@ -89,7 +89,7 @@ class UserDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "u
         val v = ContentValues().apply {
             put("surahid", s); put("ayahnumber", a); put("description", desc)
         }
-        return writableDatabase.insertWithOnConflict("bookmark", null, v, SQLiteDatabase.CONFLICT_IGNORE) != -1L
+        return writableDatabase.insertWithOnConflict("bookmark", null, v, SQLiteDatabase.CONFLICT_REPLACE) != -1L
     }
 
     fun update(s: Int, a: Int, desc: String): Boolean {

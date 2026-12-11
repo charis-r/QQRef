@@ -59,6 +59,14 @@ import com.michrohm.qqref.Word
 import com.michrohm.qqref.ui.theme.GoldPrimary
 import com.michrohm.qqref.ui.theme.LpmqFontFamily
 
+data class BookmarkTargetInfo(
+    val surahId: Int,
+    val ayahNumber: Int,
+    val surahName: String,
+    val initialDescription: String,
+    val isEditing: Boolean
+)
+
 fun copyAyahToClipboard(context: Context, surahName: String, ayah: Ayah) {
     val arText = if (ayah.ayaAr.isNotBlank()) ayah.ayaAr else ayah.words.joinToString(" ") { it.wordAr ?: "" }
 
@@ -93,6 +101,7 @@ fun SurahScreen(
 
     var searchQuery by remember { mutableStateOf("") }
     var pilihAyatInput by remember { mutableStateOf(pilihAyatQuery) }
+    var bookmarkTarget by remember { mutableStateOf<BookmarkTargetInfo?>(null) }
 
     val filteredSurahs = remember(surahs, searchQuery) {
         if (searchQuery.isBlank()) surahs
@@ -281,7 +290,8 @@ fun SurahScreen(
                             }
 
                             items(ayahs, key = { it.ayaNumber }) { ayah ->
-                                val isBookmarked = bookmarks.any { it.surahId == surah.id && it.ayahNumber == ayah.ayaNumber }
+                                val existingBm = bookmarks.find { it.surahId == surah.id && it.ayahNumber == ayah.ayaNumber }
+                                val isBookmarked = existingBm != null
 
                                 AyahCard(
                                     ayah = ayah,
@@ -291,11 +301,13 @@ fun SurahScreen(
                                     isBookmarked = isBookmarked,
                                     onWordClick = { viewModel.showWordDetail(it) },
                                     onBookmarkClick = {
-                                        if (isBookmarked) {
-                                            viewModel.deleteBookmark(surah.id, ayah.ayaNumber)
-                                        } else {
-                                            viewModel.addBookmark(surah.id, ayah.ayaNumber, "${surah.name}:${ayah.ayaNumber}")
-                                        }
+                                        bookmarkTarget = BookmarkTargetInfo(
+                                            surahId = surah.id,
+                                            ayahNumber = ayah.ayaNumber,
+                                            surahName = surah.name,
+                                            initialDescription = existingBm?.description ?: "last read",
+                                            isEditing = isBookmarked
+                                        )
                                     },
                                     onCopyClick = {
                                         copyAyahToClipboard(context, surah.name, ayah)
@@ -372,7 +384,8 @@ fun SurahScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         items(pilihAyatResults, key = { "${it.surahId}:${it.ayaNumber}" }) { ayah ->
-                            val isBookmarked = bookmarks.any { it.surahId == ayah.surahId && it.ayahNumber == ayah.ayaNumber }
+                            val existingBm = bookmarks.find { it.surahId == ayah.surahId && it.ayahNumber == ayah.ayaNumber }
+                            val isBookmarked = existingBm != null
                             val sName = surahs.find { it.id == ayah.surahId }?.name ?: "Surat ${ayah.surahId}"
 
                             AyahCard(
@@ -383,11 +396,13 @@ fun SurahScreen(
                                 isBookmarked = isBookmarked,
                                 onWordClick = { viewModel.showWordDetail(it) },
                                 onBookmarkClick = {
-                                    if (isBookmarked) {
-                                        viewModel.deleteBookmark(ayah.surahId, ayah.ayaNumber)
-                                    } else {
-                                        viewModel.addBookmark(ayah.surahId, ayah.ayaNumber, "$sName:${ayah.ayaNumber}")
-                                    }
+                                    bookmarkTarget = BookmarkTargetInfo(
+                                        surahId = ayah.surahId,
+                                        ayahNumber = ayah.ayaNumber,
+                                        surahName = sName,
+                                        initialDescription = existingBm?.description ?: "last read",
+                                        isEditing = isBookmarked
+                                    )
                                 },
                                 onCopyClick = {
                                     copyAyahToClipboard(context, sName, ayah)
@@ -408,6 +423,29 @@ fun SurahScreen(
                 viewModel.showWordDetail(null)
                 onGoToRoot(root)
             }
+        )
+    }
+
+    bookmarkTarget?.let { target ->
+        BookmarkDialog(
+            surahName = target.surahName,
+            surahId = target.surahId,
+            ayahNumber = target.ayahNumber,
+            initialDescription = target.initialDescription,
+            isEditing = target.isEditing,
+            onSave = { desc ->
+                if (target.isEditing) {
+                    viewModel.updateBookmark(target.surahId, target.ayahNumber, desc)
+                } else {
+                    viewModel.addBookmark(target.surahId, target.ayahNumber, desc)
+                }
+                bookmarkTarget = null
+            },
+            onDelete = {
+                viewModel.deleteBookmark(target.surahId, target.ayahNumber)
+                bookmarkTarget = null
+            },
+            onDismiss = { bookmarkTarget = null }
         )
     }
 }

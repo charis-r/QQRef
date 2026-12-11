@@ -61,11 +61,12 @@ graph TD
 
 ---
 
-### 5. Bookmark Management
-- **Files:** [BookmarkScreen.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/BookmarkScreen.kt), [QuranDb.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/QuranDb.kt)
+### 5. Bookmark Management & Descriptions
+- **Files:** [BookmarkScreen.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/BookmarkScreen.kt), [BookmarkDialog.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/BookmarkDialog.kt), [QuranDb.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/QuranDb.kt)
 - **Features:**
-  - Managed locally via `UserDb` (SQLite database stored on device).
-  - Allows user to view, edit descriptions/notes for bookmarked verses, or navigate straight to the verse.
+  - **Add Description Dialog**: Interactive popup when bookmarking an Ayah from the Quran screen (`SurahScreen.kt`) allowing users to add custom notes/descriptions.
+  - **Edit & Delete Existing Bookmarks**: Edit bookmark descriptions at any time from both `SurahScreen` and `BookmarkScreen`.
+  - **Local Persistence**: Stored on device via `UserDb` SQLite database with `description` column.
 
 ---
 
