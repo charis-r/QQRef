@@ -218,7 +218,8 @@ class QuranDB:
         self.surahs = [dict(id=r[0], name=r[1], ar=(r[2] or "").strip(), arti=r[3], count=r[4], juz=r[5])
                        for r in self.con.execute(
                 "SELECT id, suratname, surattext, suratterjemahan, countayat, juz FROM suratinfo ORDER BY id")]
-        roots = [r[0] for r in self.con.execute("SELECT DISTINCT rootletters FROM word WHERE rootletters <> ''")]
+        roots = [r[0] for r in self.con.execute("SELECT rootletters FROM quranRoots")]
+        roots += [r[0] for r in self.con.execute("SELECT DISTINCT rootletters FROM word WHERE rootletters <> ''")]
         roots += [r[0] for r in self.con.execute("SELECT DISTINCT root FROM dict WHERE root IS NOT NULL")]
         self.root_by_key = {arabic_key(r): r for r in roots}
         self.root_by_headword = {}
@@ -370,6 +371,11 @@ class QuranDB:
     def dict_entries(self, root):
         return self.con.execute("SELECT headword, id_trans, body FROM dict WHERE root=? ORDER BY rowid",
                                 (root,)).fetchall()
+
+    def old_meaning(self, root):
+        r = self.con.execute("SELECT generalmeaningindo FROM quranRoots WHERE rootletters=? LIMIT 1",
+                             (root,)).fetchone()
+        return r[0] if r and r[0] and r[0] != "null" else None
 
     def occurrences(self, root):
         return self.con.execute(f"SELECT id, surahid, ayahnumber, position, {self.war}, translateindo FROM word "
@@ -597,14 +603,24 @@ def body_to_html(body, linker=None):
     return "\n".join(out)
 
 
-def entries_html(entries, root=None, db=None):
+def entries_html(entries, root=None, db=None, with_glosses=False):
     if not entries:
+        if db and root:
+            old = db.old_meaning(root)
+            if old:
+                src = (f'<p class="src">Belum ada entri kamus untuk akar <b>{esc(root)}</b>. '
+                       f'Arti umum (data lama):</p>') if not with_glosses else ""
+                return f'{src}<div class="txt">{old}</div>'
         msg = f"Belum ada entri kamus untuk akar <b>{esc(root)}</b>." if root else "Belum ada entri kamus."
         return f'<p class="txt"><i>{msg}</i></p>'
     parts, linker = [], None
     if db and root:
         test = root_word_test(db, root)
         linker = lambda kind, ar, tr: link_quote(db, root, ar, tr) if kind == "quran" else mark_root_words(ar, test)
+    if with_glosses and len(entries) > 1:
+        glosses = " · ".join(esc(trans) for _, trans, _ in entries if trans)
+        if glosses:
+            parts.append(f'<p class="idtrans">{glosses}</p><hr/>')
     for n, (hw, trans, body) in enumerate(entries):
         if n:
             parts.append("<hr/>")
@@ -619,6 +635,7 @@ def dict_css():
     return f"""
 p, td, span, a, sup {{ color:{t['text']}; }}
 p.txt {{ font-size:{LATIN_PT}pt; margin-top:3px; margin-bottom:3px; line-height:140%; }}
+p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; }}
 p.fn {{ font-size:{SMALL_PT}pt; margin-top:1px; margin-bottom:1px; }}
 p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-weight:bold; margin:0px; }}
 p.arquran, p.arhadith, p.arpoem {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT - 2}pt; margin-top:2px; margin-bottom:2px; }}
@@ -1205,8 +1222,7 @@ class RootDialog(QDialog):
         b.on_word = lambda wid: (self.accept(), main.open_word(wid))
         if root:
             entries = main.db.dict_entries(root)
-            glosses = " · ".join(esc(t) for _, t, _ in entries)
-            b.set_content(lambda: (f'<p class="idtrans">{glosses}</p><hr/>' if glosses else "") + entries_html(entries, root, main.db))
+            b.set_content(lambda: entries_html(entries, root, main.db, with_glosses=True))
         else:
             b.set_content(lambda: '<p class="txt"><i>Kata ini tidak memiliki akar kata.</i></p>')
         lay.addWidget(b)
