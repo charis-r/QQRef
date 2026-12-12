@@ -112,7 +112,27 @@ class QuranActivity : AppCompatActivity() {
     private fun parseReference(text: String): ParsedRef? {
         val clean = text.trim()
 
-        // 1. Matches dual format: "Al-Baqarah [2]: 255", "Al-Baqarah (2) : 255", "QS. Al-Baqarah [2] 255"
+        // 1. Matches explicit word references: "Surat Al-Baqarah Ayat 30", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2", "Surat Al-Baqarah [2] Ayat 30"
+        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\-\s]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*\d{1,3}\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/-]?\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
+        val wordMatch = wordPattern.find(clean)
+        if (wordMatch != null) {
+            var surahCand = wordMatch.groupValues[1].trim()
+            surahCand = surahCand.replace(Regex("""(?i)^(?:QS\.?|Surah?|Surat)\s+"""), "").trim()
+            val a = wordMatch.groupValues[2].toIntOrNull() ?: return null
+            val w = wordMatch.groupValues[3].toIntOrNull() ?: -1
+
+            val surahId = if (surahCand.all { it.isDigit() }) {
+                surahCand.toIntOrNull()
+            } else {
+                Quran.getMostSimilar(surahCand)?.id
+            }
+
+            if (surahId != null && surahId in 1..114) {
+                return ParsedRef(surahId, a, w)
+            }
+        }
+
+        // 2. Matches dual format: "Al-Baqarah [2]: 255", "Al-Baqarah (2) : 255", "QS. Al-Baqarah [2] 255"
         val dualPattern1 = Regex("""(?i)\b([a-zA-Z'\-\s]{2,30})\s*[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB]\s*[:/]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val dualMatch1 = dualPattern1.find(clean)
         if (dualMatch1 != null) {
@@ -124,7 +144,7 @@ class QuranActivity : AppCompatActivity() {
             }
         }
 
-        // 2. Matches dual format reversed: "[2] Al-Baqarah : 255", "(2) Al-Baqarah: 255"
+        // 3. Matches dual format reversed: "[2] Al-Baqarah : 255", "(2) Al-Baqarah: 255"
         val dualPattern2 = Regex("""(?i)[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB]\s*([a-zA-Z'\-\s]{2,30})\s*[:/]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val dualMatch2 = dualPattern2.find(clean)
         if (dualMatch2 != null) {
@@ -136,7 +156,7 @@ class QuranActivity : AppCompatActivity() {
             }
         }
 
-        // 3. Matches numeric surah ID: "4:56", "(4:56)", "[ 4 : 56 ]", "{ 4 : 56 : 2 }", "4/56"
+        // 4. Matches numeric surah ID: "4:56", "(4:56)", "[ 4 : 56 ]", "{ 4 : 56 : 2 }", "4/56"
         val numPattern = Regex("""(?i)\b(\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val numMatch = numPattern.find(clean)
         if (numMatch != null) {
@@ -146,7 +166,7 @@ class QuranActivity : AppCompatActivity() {
             if (s in 1..114) return ParsedRef(s, a, w)
         }
 
-        // 4. Matches surah name: "An-Nisa:56", "Al-Baqarah 2:255", "( Ali Imran : 56 )", "[ Al-Baqarah : 255 ]", "QS. Nisa : 56"
+        // 5. Matches surah name: "An-Nisa:56", "Al-Baqarah 2:255", "( Ali Imran : 56 )", "[ Al-Baqarah : 255 ]", "QS. Nisa : 56"
         val namePattern = Regex("""(?i)\b([a-zA-Z'\-\s]{2,30})\s*[:/]?\s*(?:(\d{1,3})\s*[:/]\s*)?(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val nameMatch = namePattern.find(clean)
         if (nameMatch != null) {

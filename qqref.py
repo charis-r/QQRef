@@ -1373,8 +1373,11 @@ def main():
     win = MainWindow(qdb)
 
     if initial_query:
-        ref_pattern = re.compile(r'(?i)\b([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,3}))?\b')
-        m = ref_pattern.search(initial_query)
+        word_pattern = re.compile(
+            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/-]?\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
+        )
+        ref_pattern = re.compile(r'(?i)\b([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b')
+        m = word_pattern.search(initial_query) or ref_pattern.search(initial_query)
         if m:
             surah_str, ayah_str, word_str = m.group(1).strip(), m.group(2), m.group(3)
             surah_str = re.sub(r'(?i)^(?:QS\.?|Surah?|Surat)\s+', '', surah_str).strip()
