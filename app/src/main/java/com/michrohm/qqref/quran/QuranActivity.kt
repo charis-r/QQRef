@@ -111,12 +111,12 @@ class QuranActivity : AppCompatActivity() {
     }
 
     private fun parseReference(text: String): ParsedRef? {
-        val clean = text.trim()
+        val clean = text.replace("''", "'").replace("’", "'").replace("‘", "'").replace("`", "'").trim()
         val reservedKeywords = setOf("ayat", "ayah", "ay", "surat", "surah", "qs")
 
         // 1. Matches explicit word references with various separators like "·", "•", "-", "|", ":", "/":
         // "Al-Baqarah · Ayat 30", "Surat Al-Baqarah Ayat 30", "QS. Al-An'am Ayat 165", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2"
-        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\u2019\u2018\u02BE\u02BF`\s-]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\b(?:Ayat|Ayah|Ay)\b\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
+        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\u2019\u2018\u02BE\u02BF`\s-]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/·•|\s~–—-]*\b(?:Ayat|Ayah|Ay)\b\s*[,.:/·•|\s~–—-]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val wordMatch = wordPattern.find(clean)
         if (wordMatch != null) {
             var surahCand = wordMatch.groupValues[1].trim()
