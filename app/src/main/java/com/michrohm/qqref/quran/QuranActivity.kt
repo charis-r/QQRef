@@ -111,21 +111,24 @@ class QuranActivity : AppCompatActivity() {
 
     private fun parseReference(text: String): ParsedRef? {
         val clean = text.trim()
+        val reservedKeywords = setOf("ayat", "ayah", "ay", "surat", "surah", "qs")
 
-        // 1. Matches explicit word references: "Surat Al-Baqarah Ayat 30", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2", "Surat Al-Baqarah [2] Ayat 30"
-        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\-\s]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*\d{1,3}\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/-]?\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
+        // 1. Matches explicit word references with various separators like "·", "•", "-", "|", ":", "/":
+        // "Al-Baqarah · Ayat 30", "Surat Al-Baqarah Ayat 30", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2", "Surat Al-Baqarah [2] Ayat 30"
+        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\-\s]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val wordMatch = wordPattern.find(clean)
         if (wordMatch != null) {
             var surahCand = wordMatch.groupValues[1].trim()
             surahCand = surahCand.replace(Regex("""(?i)^(?:QS\.?|Surah?|Surat)\s+"""), "").trim()
-            val a = wordMatch.groupValues[2].toIntOrNull() ?: return null
-            val w = wordMatch.groupValues[3].toIntOrNull() ?: -1
+            val bracketNum = wordMatch.groupValues[2].toIntOrNull()
+            val a = wordMatch.groupValues[3].toIntOrNull() ?: return null
+            val w = wordMatch.groupValues[4].toIntOrNull() ?: -1
 
-            val surahId = if (surahCand.all { it.isDigit() }) {
+            val surahId = bracketNum ?: if (surahCand.all { it.isDigit() }) {
                 surahCand.toIntOrNull()
-            } else {
+            } else if (surahCand.lowercase() !in reservedKeywords) {
                 Quran.getMostSimilar(surahCand)?.id
-            }
+            } else null
 
             if (surahId != null && surahId in 1..114) {
                 return ParsedRef(surahId, a, w)
@@ -173,6 +176,8 @@ class QuranActivity : AppCompatActivity() {
             var surahCand = nameMatch.groupValues[1].trim()
             // Strip prefix keywords like "QS.", "QS", "Surah", "Surat"
             surahCand = surahCand.replace(Regex("""(?i)^(?:QS\.?|Surah?|Surat)\s+"""), "").trim()
+
+            if (surahCand.lowercase() in reservedKeywords) return null
 
             val surahInfo = Quran.getMostSimilar(surahCand)
             val optionalEmbeddedSurahNum = nameMatch.groupValues[2].toIntOrNull()

@@ -1373,20 +1373,22 @@ def main():
     win = MainWindow(qdb)
 
     if initial_query:
+        reserved_keywords = {"ayat", "ayah", "ay", "surat", "surah", "qs"}
         word_pattern = re.compile(
-            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/-]?\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
+            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
         )
         ref_pattern = re.compile(r'(?i)\b([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b')
         m = word_pattern.search(initial_query) or ref_pattern.search(initial_query)
         if m:
             surah_str, ayah_str, word_str = m.group(1).strip(), m.group(2), m.group(3)
             surah_str = re.sub(r'(?i)^(?:QS\.?|Surah?|Surat)\s+', '', surah_str).strip()
-            surah_id = int(surah_str) if surah_str.isdigit() else (qdb.most_similar_surah(surah_str) or {}).get('id')
-            if surah_id and 1 <= surah_id <= 114:
-                ayah_num = int(ayah_str)
-                word_id = int(word_str) if word_str else None
-                by_word = True if word_id else None
-                win.open_surah(surah_id, ayah_num, by_word=by_word, highlight=word_id)
+            if surah_str.lower() not in reserved_keywords:
+                surah_id = int(surah_str) if surah_str.isdigit() else (qdb.most_similar_surah(surah_str) or {}).get('id')
+                if surah_id and 1 <= surah_id <= 114:
+                    ayah_num = int(ayah_str)
+                    word_id = int(word_str) if word_str else None
+                    by_word = True if word_id else None
+                    win.open_surah(surah_id, ayah_num, by_word=by_word, highlight=word_id)
         else:
             win.tabs.setCurrentWidget(win.t_query)
             win.t_query.ed.setText(initial_query)
