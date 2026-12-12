@@ -70,16 +70,14 @@ class SuratFragment : Fragment() {
         // scroll position) every time the app comes back to the foreground.
         viewLifecycleOwner.lifecycleScope.launch {
             vm.target.collect { t ->
-                // A saved scroll for this surah means: view rebuilt, go back where the user was.
-                // (A new jump has cleared it in vm.openAyah.)
                 val sc = vm.suratScroll?.takeIf { it.sura == t.sura }
                 quietSwitch = true
-                binding.swPerkata1.isChecked = sc?.byWord ?: t.byWord ?: binding.swPerkata1.isChecked
+                binding.swPerkata1.isChecked = t.byWord ?: sc?.byWord ?: binding.swPerkata1.isChecked
                 quietSwitch = false
                 noKata = t.word
                 val target = rowOf(t.sura, t.ayah)
-                isNavigatingToTarget = (sc == null)
-                displaySurat(t.sura, sc?.row ?: target, sc?.offset ?: 0, target)
+                isNavigatingToTarget = true
+                displaySurat(t.sura, target, 0, target)
             }
         }
 
