@@ -32,6 +32,7 @@ class SuratFragment : Fragment() {
     private var noKata: Int = -1
     private val vm: QuranViewModel by activityViewModels()
     private var quietSwitch = false     // true while code (not the user) sets swPerkata1
+    private var isNavigatingToTarget = false
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -77,6 +78,7 @@ class SuratFragment : Fragment() {
                 quietSwitch = false
                 noKata = t.word
                 val target = rowOf(t.sura, t.ayah)
+                isNavigatingToTarget = (sc == null)
                 displaySurat(t.sura, sc?.row ?: target, sc?.offset ?: 0, target)
             }
         }
@@ -92,7 +94,7 @@ class SuratFragment : Fragment() {
     private fun saveScroll() {
         val b = _binding ?: return
         val lv = b.ayahsListView
-        if (lv.adapter == null) return
+        if (lv.adapter == null || isNavigatingToTarget) return
         val top = lv.getChildAt(0)?.let { it.top - lv.paddingTop } ?: 0
         vm.suratScroll = SuratScroll(noSurat, lv.firstVisiblePosition, top, b.swPerkata1.isChecked)
     }
@@ -148,6 +150,8 @@ class SuratFragment : Fragment() {
                 ayahList.post {
                     ayahList.setSelectionFromTop(row, offset)
                     if (checkedRow >= 0) ayahList.setItemChecked(checkedRow, true)
+                    vm.suratScroll = SuratScroll(no, row, offset, isbw)
+                    isNavigatingToTarget = false
                 }
                 // Layout has not run yet, so save what was asked for rather than reading the list.
                 vm.suratScroll = SuratScroll(no, row, offset, isbw)
