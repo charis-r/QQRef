@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Qur'an Ref",
+  "version": "1.0",
+  "description": "Open selected Qur'an references in QQRef from right-click context menu",
+  "permissions": [
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Quick Qur'an Ref"
+  }
+}

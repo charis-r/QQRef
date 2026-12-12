@@ -15,6 +15,7 @@ import os
 import re
 import sqlite3
 import sys
+import urllib.parse
 
 from PyQt6.QtCore import QEvent, QPoint, Qt, QTimer, QUrl
 from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontMetrics, QGuiApplication, QKeySequence, QPalette
@@ -1340,7 +1341,7 @@ def parse_cli_args(args, db_default):
     query = None
     for arg in args[1:]:
         if arg.startswith("qqref://"):
-            query = arg.replace("qqref://", "").strip("/")
+            query = urllib.parse.unquote(arg.replace("qqref://", "").strip("/"))
         elif os.path.exists(arg) and arg.endswith(".db"):
             db_path = arg
         else:
