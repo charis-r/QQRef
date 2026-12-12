@@ -1,20 +1,139 @@
 package com.michrohm.qqref
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import com.michrohm.qqref.ui.MainScreen
+import com.michrohm.qqref.ui.QuranViewModel
 import com.michrohm.qqref.ui.theme.QQRefTheme
 
+private data class ParsedRef(val surahId: Int, val ayahNum: Int, val wordNum: Int)
+
 class MainActivity : ComponentActivity() {
+
+    private val quranViewModel: QuranViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        if (savedInstanceState == null) {
+            handleIncomingIntent(intent)
+        }
+
         setContent {
             QQRefTheme {
-                MainScreen()
+                MainScreen(quranViewModel = quranViewModel)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncomingIntent(intent)
+    }
+
+    private fun handleIncomingIntent(intent: Intent?) {
+        if (intent == null) return
+
+        val isFromShare = Intent.ACTION_SEND == intent.action || Intent.ACTION_PROCESS_TEXT == intent.action
+
+        var rawText: String? = null
+        if (Intent.ACTION_SEND == intent.action && intent.type?.startsWith("text/") == true) {
+            rawText = intent.getStringExtra(Intent.EXTRA_TEXT)
+        } else if (Intent.ACTION_PROCESS_TEXT == intent.action && intent.type?.startsWith("text/") == true) {
+            rawText = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
+        } else if (intent.hasExtra("qry")) {
+            rawText = intent.getStringExtra("qry")
+        }
+
+        if (rawText.isNullOrBlank()) return
+
+        val ref = parseReference(rawText, this)
+
+        if (ref == null) {
+            if (isFromShare) {
+                Toast.makeText(
+                    this,
+                    "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)",
+                    Toast.LENGTH_SHORT
+                ).show()
+                if (isTaskRoot) finish()
+            }
+            return
+        }
+
+        val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry")
+        quranViewModel.openAyahTarget(
+            surahId = ref.surahId,
+            ayahNumber = ref.ayahNum,
+            wordId = ref.wordNum,
+            isPerKata = isByWord
+        )
+    }
+
+    private fun parseReference(text: String, context: Context): ParsedRef? {
+        val clean = text.trim()
+        val quran = Quran.getInstance(context)
+
+        // 1. Matches dual format: "Al-Baqarah [2]: 255", "Al-Baqarah (2) : 255", "QS. Al-Baqarah [2] 255"
+        val dualPattern1 = Regex("""(?i)\b([a-zA-Z'\-\s]{2,30})\s*[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB]\s*[:/]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,3}))?\b""")
+        val dualMatch1 = dualPattern1.find(clean)
+        if (dualMatch1 != null) {
+            val numFromBrackets = dualMatch1.groupValues[2].toIntOrNull()
+            val a = dualMatch1.groupValues[3].toIntOrNull() ?: return null
+            val w = dualMatch1.groupValues[4].toIntOrNull() ?: -1
+            if (numFromBrackets != null && numFromBrackets in 1..114) {
+                return ParsedRef(numFromBrackets, a, w)
+            }
+        }
+
+        // 2. Matches dual format reversed: "[2] Al-Baqarah : 255", "(2) Al-Baqarah: 255"
+        val dualPattern2 = Regex("""(?i)[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB]\s*([a-zA-Z'\-\s]{2,30})\s*[:/]?\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,3}))?\b""")
+        val dualMatch2 = dualPattern2.find(clean)
+        if (dualMatch2 != null) {
+            val numFromBrackets = dualMatch2.groupValues[1].toIntOrNull()
+            val a = dualMatch2.groupValues[3].toIntOrNull() ?: return null
+            val w = dualMatch2.groupValues[4].toIntOrNull() ?: -1
+            if (numFromBrackets != null && numFromBrackets in 1..114) {
+                return ParsedRef(numFromBrackets, a, w)
+            }
+        }
+
+        // 3. Matches numeric surah ID: "4:56", "(4:56)", "[ 4 : 56 ]", "{ 4 : 56 : 2 }", "4/56"
+        val numPattern = Regex("""(?i)\b(\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,3}))?\b""")
+        val numMatch = numPattern.find(clean)
+        if (numMatch != null) {
+            val s = numMatch.groupValues[1].toIntOrNull() ?: return null
+            val a = numMatch.groupValues[2].toIntOrNull() ?: return null
+            val w = numMatch.groupValues[3].toIntOrNull() ?: -1
+            if (s in 1..114) return ParsedRef(s, a, w)
+        }
+
+        // 4. Matches surah name: "An-Nisa:56", "Al-Baqarah 2:255", "( Ali Imran : 56 )", "QS. Nisa : 56"
+        val namePattern = Regex("""(?i)\b([a-zA-Z'\-\s]{2,30})\s*[:/]?\s*(?:(\d{1,3})\s*[:/]\s*)?(\d{1,3})(?:\s*[:/]\s*(\d{1,3}))?\b""")
+        val nameMatch = namePattern.find(clean)
+        if (nameMatch != null) {
+            var surahCand = nameMatch.groupValues[1].trim()
+            surahCand = surahCand.replace(Regex("""(?i)^(?:QS\.?|Surah?|Surat)\s+"""), "").trim()
+
+            val surahInfo = quran.getMostSimilarSurah(surahCand)
+            val optionalEmbeddedSurahNum = nameMatch.groupValues[2].toIntOrNull()
+            val a = nameMatch.groupValues[3].toIntOrNull() ?: return null
+            val w = nameMatch.groupValues[4].toIntOrNull() ?: -1
+
+            val finalSurahId = optionalEmbeddedSurahNum ?: surahInfo?.id
+            if (finalSurahId != null && finalSurahId in 1..114) {
+                return ParsedRef(finalSurahId, a, w)
+            }
+        }
+
+        return null
     }
 }

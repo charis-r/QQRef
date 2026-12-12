@@ -55,6 +55,9 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
+    private val _navigateToSurahEvent = MutableStateFlow(false)
+    val navigateToSurahEvent: StateFlow<Boolean> = _navigateToSurahEvent.asStateFlow()
+
     init {
         loadSurahs()
         loadBookmarks()
@@ -91,7 +94,12 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
         _isPerKata.value = isPerKata
         _targetWordId.value = wordId
         _selectedSurahTab.value = 1 // Switch directly to Tab 1 (Surat View)
+        _navigateToSurahEvent.value = true
         selectSurah(surahId, ayahNumber)
+    }
+
+    fun onSurahNavigated() {
+        _navigateToSurahEvent.value = false
     }
 
     fun executePilihAyatQuery(queryText: String) {
