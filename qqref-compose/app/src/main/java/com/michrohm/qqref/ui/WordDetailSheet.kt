@@ -21,7 +21,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,22 +51,16 @@ fun WordDetailSheet(
 ) {
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var htmlContent by remember { mutableStateOf("") }
 
     val root = word.rootLetters?.trim().orEmpty()
     val isDark = isSystemInDarkTheme()
 
-    LaunchedEffect(root, isDark) {
+    val initialHtml = remember(word, isDark) {
         if (root.isNotEmpty()) {
-            withContext(Dispatchers.IO) {
-                val q = Quran.getInstance(context)
-                val html = q.getRootDictHtml(root, withGlosses = true, isDark = isDark)
-                withContext(Dispatchers.Main) {
-                    htmlContent = html
-                }
-            }
-        }
+            Quran.getInstance(context).getRootDictHtml(root, withGlosses = true, isDark = isDark)
+        } else ""
     }
+    var htmlContent by remember(word, isDark) { mutableStateOf(initialHtml) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

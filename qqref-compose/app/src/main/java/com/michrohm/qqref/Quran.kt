@@ -94,6 +94,13 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
         return if (maxSim >= 0.6) best else null
     }
 
+    fun prewarm() {
+        surahsList
+        rootIndex
+        latinRoots
+        lexicon
+    }
+
     private val rootIndex by lazy { RootIndex(db) }
 
     fun resolveRoot(text: String): String? = rootIndex.resolve(text)

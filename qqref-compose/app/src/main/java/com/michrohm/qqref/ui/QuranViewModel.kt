@@ -59,6 +59,9 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     val navigateToSurahEvent: StateFlow<Boolean> = _navigateToSurahEvent.asStateFlow()
 
     init {
+        viewModelScope.launch(Dispatchers.IO) {
+            quran.prewarm()
+        }
         loadSurahs()
         loadBookmarks()
         executePilihAyatQuery("2:255")
