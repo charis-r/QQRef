@@ -184,6 +184,8 @@ class AyatListAdapter(
         return convertView
     }
 
+    private var activeRedTv: TextView? = null
+
     @SuppressLint("ClickableViewAccessibility")
     private fun render1(id: Int, w: Word, cl: ConstraintLayout?, isbw2: Boolean): View {
         Intrinsics.checkNotNullParameter(w, "w")
@@ -191,10 +193,13 @@ class AyatListAdapter(
         val wordv: View = LayoutInflater.from(this.context).inflate(R.layout.word, cl, false)
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
+        val defaultTextColor = tvAr.currentTextColor
+
         wordv.id = id
         tvAr.text = w.wordAr
-        if(w.id == nokata){
+        if (w.id == nokata || (nokata in 1..50 && w.wordPosition == nokata)) {
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
+            activeRedTv = tvAr
         }
         tvAr.textSize = 24.0f
         tvIna.text = ""
@@ -208,6 +213,11 @@ class AyatListAdapter(
         Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
+            if (activeRedTv != null && activeRedTv != tvAr) {
+                activeRedTv?.setTextColor(defaultTextColor)
+            }
+            tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
+            activeRedTv = tvAr
             showRootDlg(w.rootLetters.toString())
             true
         }

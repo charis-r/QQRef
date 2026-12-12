@@ -99,11 +99,14 @@ class AyatFragment : Fragment() {
         val context = context as QuranActivity
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                val sp = q.split(":")
+                val nokata = if (sp.size >= 3) sp[2].toIntOrNull() ?: -1 else -1
                 val aList = Quran.loadAyahsList(q.replace(" ", ""), isbw)
                 val ayahAdapter = AyatListAdapter(
                     requireContext(),
                     aList,
                     isbw,
+                    nokata = nokata,
                     coroutineScope = viewLifecycleOwner.lifecycleScope
                 )
                 binding.ayahsListView2.adapter = ayahAdapter
