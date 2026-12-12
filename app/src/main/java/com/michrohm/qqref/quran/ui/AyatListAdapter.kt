@@ -4,26 +4,33 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
-import android.text.method.ScrollingMovementMethod
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebView
 import android.widget.BaseAdapter
 import android.widget.TextView
 import androidx.constraintlayout.helper.widget.Flow
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.core.text.HtmlCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.michrohm.qqref.R
 import com.michrohm.qqref.quran.Ayat
+import com.michrohm.qqref.quran.DictHtml
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.Quran.Companion.getNamaSurat
 import com.michrohm.qqref.quran.Quran.Companion.lattoarnum
 import com.michrohm.qqref.quran.Word
 import com.michrohm.qqref.rootletters.RootLettersActivity
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.jvm.internal.Intrinsics
 
 
 class AyatListAdapter(
@@ -48,7 +55,7 @@ class AyatListAdapter(
     }
 
     @SuppressLint("SetTextI18n")
-    override fun getView(i: Int, cv: View?, viewGroup: ViewGroup?): View {
+    override fun getView(i: Int, cv: View?, viewGroup:ViewGroup?): View {
 
         var convertView: View? = cv
         if (this.isbw) {
@@ -68,29 +75,41 @@ class AyatListAdapter(
     @SuppressLint("SetTextI18n")
     private fun displayList(convertView: View, i: Int): View {
         val item = getItem(i)
-
+        Intrinsics.checkNotNull(
+            item,
+            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
+        )
         val ayah = item as Ayat
-
+        Intrinsics.checkNotNull(convertView)
         val findViewById = convertView.findViewById<View>(R.id.tvLabelAyat)
-
+        Intrinsics.checkNotNullExpressionValue(
+            findViewById,
+            "convertView!!.findViewById(R.id.tvLabelAyat)"
+        )
         val tvLabelAyat = findViewById as TextView
         val findViewById2 = convertView.findViewById<View>(R.id.tvArabic)
-
+        Intrinsics.checkNotNullExpressionValue(
+            findViewById2,
+            "convertView.findViewById(R.id.tvArabic)"
+        )
         val tvArabic = findViewById2 as TextView
         val findViewById3 = convertView.findViewById<View>(R.id.tvTranslation)
-
+        Intrinsics.checkNotNullExpressionValue(
+            findViewById3,
+            "convertView.findViewById(R.id.tvTranslation)"
+        )
         val tvTranslation = findViewById3 as TextView
-        if (ayah.surahid == 0) {
+        if (ayah.suraID == 0) {
             tvLabelAyat.text = ""
         } else {
-            tvLabelAyat.text = "${getNamaSurat(ayah.surahid)}(${ayah.surahid}):${ayah.ayahnumber}"
+            tvLabelAyat.text = "${getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
         }
         var arnum = ""
-        if (ayah.ayahnumber > 0) {
-            arnum = '('.toString() + lattoarnum(ayah.ayahnumber) + ')'
+        if (ayah.ayaNumber > 0) {
+            arnum = '('.toString() + lattoarnum(ayah.ayaNumber) + ')'
         }
-        tvArabic.text = "${ayah.ayahar}$arnum"
-        tvTranslation.text = ayah.translateindo
+        tvArabic.text = "${ayah.ayaText}$arnum"
+        tvTranslation.text = ayah.translationAyaText
         return convertView
     }
 
@@ -98,15 +117,32 @@ class AyatListAdapter(
     private fun displayBywords(convertView: View, i: Int): View {
         var wordv: View
         val item = getItem(i)
-
+        Intrinsics.checkNotNull(
+            item,
+            "null cannot be cast to non-null type com.michrohm.qqref.quran.Ayat"
+        )
         val ayah = item as Ayat
-
+        Intrinsics.checkNotNull(convertView)
         val cl = convertView.findViewById<View>(R.id.mainflow) as ConstraintLayout
         val lf = convertView.findViewById<View>(R.id.fl) as Flow
+        val tvLabelAyat = convertView.findViewById<View>(R.id.tvLabelAyat) as TextView
+        val tvTranslation = convertView.findViewById<View>(R.id.tvTranslation) as TextView
+
+        val viewsToRemove = ArrayList<View>()
+        for (idx in 0 until cl.childCount) {
+            val child = cl.getChildAt(idx)
+            if (child != tvLabelAyat && child != lf && child != tvTranslation) {
+                viewsToRemove.add(child)
+            }
+        }
+        for (v in viewsToRemove) {
+            cl.removeView(v)
+        }
+
         val newIds = ArrayList<Int>()
         var arnum = ""
-        if (ayah.ayahnumber > 0) {
-            arnum = '('.toString() + lattoarnum(ayah.ayahnumber) + ')'
+        if (ayah.ayaNumber > 0) {
+            arnum = '('.toString() + lattoarnum(ayah.ayaNumber) + ')'
         }
         var i2 = 0
         for (w in ayah.words) {
@@ -117,19 +153,20 @@ class AyatListAdapter(
                 wordv = render1(
                     id,
                     Word(
-                        id = w.id,
-                        surahid = w.surahid,
-                        ayahid = w.ayahid,
-                        position = w.position,
-                        rootlettersid = w.rootlettersid,
-                        wordar = w.wordar + arnum,
-                        rootletters = w.rootletters,
-                        translateindo = w.translateindo
+                        w.id,
+                        w.suraID,
+                        w.verseNumber,
+                        w.wordPosition,
+                        wordAr = w.wordAr + arnum,
+                        w.rootLetters,
+                        w.translateIndo
                     ),
                     cl,
                     this.isbw
                 )
             } else {
+                Intrinsics.checkNotNullExpressionValue(w, "w")
+                Intrinsics.checkNotNullExpressionValue(cl, "cl")
                 wordv = render1(id, w, cl, this.isbw)
             }
             cl.addView(wordv)
@@ -138,30 +175,25 @@ class AyatListAdapter(
         lf.visibility = View.INVISIBLE
         lf.referencedIds = newIds.toIntArray()
         lf.visibility = View.VISIBLE
-        val findViewById = convertView.findViewById<View>(R.id.tvLabelAyat)
-
-        val tvLabelAyat = findViewById as TextView
-        val findViewById2 = convertView.findViewById<View>(R.id.tvTranslation)
-
-        val tvTranslation = findViewById2 as TextView
-        if (ayah.surahid == 0) {
+        if (ayah.suraID == 0) {
             tvLabelAyat.text = ""
         } else {
-            tvLabelAyat.text = "${getNamaSurat(ayah.surahid)}(${ayah.surahid}):${ayah.ayahnumber}"
+            tvLabelAyat.text = "${getNamaSurat(ayah.suraID)}(${ayah.suraID}):${ayah.ayaNumber}"
         }
-        tvTranslation.text = ayah.translateindo
+        tvTranslation.text = ayah.translationAyaText
         return convertView
     }
 
     @SuppressLint("ClickableViewAccessibility")
     private fun render1(id: Int, w: Word, cl: ConstraintLayout?, isbw2: Boolean): View {
-
+        Intrinsics.checkNotNullParameter(w, "w")
+        Intrinsics.checkNotNullParameter(cl, "cl")
         val wordv: View = LayoutInflater.from(this.context).inflate(R.layout.word, cl, false)
         val tvAr = wordv.findViewById<View>(R.id.word_ar) as TextView
         val tvIna = wordv.findViewById<View>(R.id.word_ina) as TextView
         wordv.id = id
-        tvAr.text = w.wordar
-        if (w.id == nokata) {
+        tvAr.text = w.wordAr
+        if(w.id == nokata){
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
         }
         tvAr.textSize = 24.0f
@@ -169,13 +201,14 @@ class AyatListAdapter(
         tvIna.textSize = 0.0f
         tvAr.setPadding(5, 3, 0, 3)
         if (isbw2) {
-            tvIna.text = w.translateindo
+            tvIna.text = w.translateIndo
             tvIna.textSize = 14.0f
         }
         tvIna.setPadding(5, 3, 0, 3)
+        Intrinsics.checkNotNullExpressionValue(wordv, "wordv")
 
         wordv.setOnLongClickListener {
-            showRootDlg(w.rootletters.toString())
+            showRootDlg(w.rootLetters.toString())
             true
         }
 
@@ -186,7 +219,6 @@ class AyatListAdapter(
                     v.setBackgroundColor(ContextCompat.getColor(context, R.color.highlight_color))
                     v.animate().scaleX(1.1f).scaleY(1.1f).setDuration(100).start()
                 }
-
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.isPressed = false
                     v.setBackgroundColor(ContextCompat.getColor(context, R.color.normal_color))
@@ -202,8 +234,17 @@ class AyatListAdapter(
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
-        val wvGeneralMeaning = dialogLayout.findViewById<TextView>(R.id.wvGeneralMeaning)
-        wvGeneralMeaning.setMovementMethod(ScrollingMovementMethod());
+        val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
+
+        wvGeneralMeaning.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        // Half the screen height. Done in code because a dialog's content has no fixed-size
+        // parent, so a percentage in the XML layout would have nothing to measure against.
+        wvGeneralMeaning.layoutParams.height = context.resources.displayMetrics.heightPixels / 2
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                WebSettingsCompat.setAlgorithmicDarkeningAllowed(wvGeneralMeaning.getSettings(), true)
+            }
+        }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
         btnRootGo.setOnClickListener {
             val intent = Intent(this.context, RootLettersActivity::class.java)
@@ -211,15 +252,14 @@ class AyatListAdapter(
             this.context.startActivity(intent)
         }
         tvRootLetters.text = rootLetters
-        builder.setView(dialogLayout)
-        builder.show()
 
-        coroutineScope.launch {
-            val generalmeaning = Quran.getGeneralMeaning(rootLetters)
-            val html = """<html><head></head><body style="text-align:justify;font-family:sans-serif;
-                |font-size:0.9em;">${generalmeaning}</body></html>""".trimMargin()
-            wvGeneralMeaning.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY))
-        }
+        // Pre-render HTML and load into WebView before showing the dialog to avoid a blank frame
+        val html = Quran.getRootDictHtml(rootLetters, withGlosses = true)
+        wvGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html, "text/html", "UTF-8", null)
+
+        builder.setView(dialogLayout)
+        val dlg = builder.show()
+        DictHtml.handleWordLinks(wvGeneralMeaning, context) { dlg.dismiss() }
     }
 
 }

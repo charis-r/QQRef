@@ -1,6 +1,5 @@
 buildscript {
     ext.kotlin_version = '1.9.0'
-    ext.room_version = "2.6.1"
     repositories {
         mavenCentral()
         maven { url "https://jitpack.io" }
@@ -15,7 +14,6 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'org.jetbrains.kotlin.kapt'
 
 }
 
@@ -83,16 +81,13 @@ dependencies {
     implementation 'androidx.navigation:navigation-ui-ktx:2.8.4'
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'androidx.activity:activity-ktx:1.9.3'
+    implementation 'androidx.fragment:fragment-ktx:1.8.5'
+    implementation 'androidx.webkit:webkit:1.12.1'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
-
-    implementation "androidx.room:room-runtime:$room_version"
-    annotationProcessor "androidx.room:room-compiler:$room_version"
-    kapt "androidx.room:room-compiler:$room_version"
-    implementation "androidx.room:room-ktx:$room_version"
 }
 
 java {

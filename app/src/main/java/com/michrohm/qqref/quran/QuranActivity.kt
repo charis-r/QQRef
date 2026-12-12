@@ -8,31 +8,42 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
 import android.widget.AdapterView
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.ActivityQuranBinding
-import com.michrohm.qqref.quran.ui.BookmarkFragment
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
-import com.michrohm.qqref.quran.ui.SuratFragment
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
+class QuranActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityQuranBinding
+    private val vm: QuranViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityQuranBinding.inflate(layoutInflater)
 
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler())
+
         setContentView(binding.root)
+
+        val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
+        val viewPager: ViewPager = binding.viewPager
+        viewPager.adapter = sectionsPagerAdapter
+        val tabs: TabLayout = binding.tabs
+        tabs.setupWithViewPager(viewPager)
+
         binding.imageView5.setOnClickListener {
             try {
                 this.showAboutDlg()
@@ -44,85 +55,24 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
                 ).show()
             }
         }
-
-        val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
-        val viewPager: ViewPager = binding.viewPager
-        viewPager.adapter = sectionsPagerAdapter
-        val tabs: TabLayout = binding.tabs
-        tabs.setupWithViewPager(viewPager)
-        val qry: String?
-        if (intent != null && intent.hasExtra("qry")) {
-            qry = intent.getStringExtra("qry")
-            if (!qry.isNullOrBlank()) {
-                val ad = binding.viewPager.adapter as SectionsPagerAdapter
-                val sp = qry.split(":")
-                if (sp.size >= 2) {
-                    ad.noSurat = sp[0].toInt()
-                    ad.noAyat = sp[1].toInt()
-                    ad.noKata = sp[2].toInt()
-                    ad.isByWord = true
-                    ad.selected = 1
-                    binding.viewPager.currentItem = 1
-                }
-            }
+        CoroutineScope(Dispatchers.IO).launch {
+            Quran.loadRootWords()
         }
-    }
 
-    private fun jumpToBookmark() = try {
-        val ad = binding.viewPager.adapter as SectionsPagerAdapter
-        ad.selected = 4
-        binding.viewPager.currentItem = 3
-
-        //get the fragment
-        val tag = "android:switcher:" + R.id.view_pager + ":" + 3
-        val f2 = supportFragmentManager.findFragmentByTag(tag) as BookmarkFragment
-
-        //update view
-        f2.displayBookmarks(this)
-    } catch (e: Exception) {
-        Toast.makeText(
-            this,
-            e.message,
-            Toast.LENGTH_LONG
-        ).show()
-    }
-
-
-    fun jumpToSurat(noSurat: Int, noAyat: Int) = try {
-        val ad = binding.viewPager.adapter as SectionsPagerAdapter
-        ad.selected = 1
-        binding.viewPager.currentItem = 1
-
-        //get the fragment
-        val tag = "android:switcher:${R.id.view_pager}:1"
-        var f2 = supportFragmentManager.findFragmentByTag(tag)
-        if (f2 != null) {
-            f2 = f2 as SuratFragment
-            //update view
-            f2.gotoSurat(noSurat, noAyat)
-        } else {
-
+        // Fragments ask for a tab through the ViewModel; only the activity owns the pager.
+        lifecycleScope.launch {
+            vm.tabRequests.collect { binding.viewPager.currentItem = it }
         }
-    } catch (e: Exception) {
-        Toast.makeText(
-            this,
-            "kokom " + e.message,
-            Toast.LENGTH_LONG
-        ).show()
-    }
 
-    override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-        when (val item = parent?.adapter?.getItem(position)) {
-            is SuratInfo -> {
-                jumpToSurat(position + 1, 1)
-            }
-
-            is Ayat -> {
-                jumpToSurat(item.surahid, item.ayahnumber)
-            }
-
-            is Bookmark -> {
-                jumpToSurat(item.ayat.surahid, item.ayat.ayahnumber)
+        // Deep link "sura:ayah[:wordId]" from Kata Dasar or a dict quote: open per kata.
+        // Only on a fresh start: after a restore the ViewModel already has the target.
+        if (savedInstanceState == null) {
+            val sp = intent?.getStringExtra("qry").orEmpty().split(":")
+            val sura = sp.getOrNull(0)?.toIntOrNull()
+            val ayah = sp.getOrNull(1)?.toIntOrNull()
+            if (sura != null && ayah != null) {
+                val word = sp.getOrNull(2)?.toIntOrNull() ?: -1
+                vm.openAyah(AyahTarget(sura, ayah, word, byWord = true))
             }
         }
     }
@@ -134,17 +84,17 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
         val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
-        ayatText.text = "${ayat.surahid}:${ayat.ayahnumber}"
+        ayatText.text = "${ayat.suraID}:${ayat.ayaNumber}"
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(), ayat)
-            if (Quran.addBookmark(bookmark)) {
+            if (Quran.addBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark ditambahkan ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
-            jumpToBookmark()
+            vm.bookmarksChanged()
         }
         builder.show()
     }
@@ -156,18 +106,18 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
         val dialogLayout = inflater.inflate(R.layout.dialog_bookmark, null)
         val ayatText = dialogLayout.findViewById<TextView>(R.id.tvAyatBookmark)
         val descText = dialogLayout.findViewById<TextView>(R.id.etBookmarkDesc)
-        ayatText.text = "${bm.ayat.surahid}:${bm.ayat.ayahnumber}"
+        ayatText.text = "${bm.ayat.suraID}:${bm.ayat.ayaNumber}"
         descText.text = bm.description
 
         builder.setView(dialogLayout)
         builder.setPositiveButton("OK") { _, _ ->
             val bookmark = Bookmark(descText.text.toString(), bm.ayat)
-            if (Quran.editBookmark(bookmark)) {
+            if (Quran.editBookmark(this, bookmark)) {
                 Toast.makeText(this, "Bookmark updated ", Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(this, "Bookmark sudah ada", Toast.LENGTH_LONG).show()
             }
-            jumpToBookmark()
+            vm.bookmarksChanged()
         }
         builder.show()
     }
@@ -194,12 +144,12 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
 
     private fun copyAyatToClipboard(ayat: Ayat) {
         var arnum = ""
-        if (ayat.ayahnumber > 0)
-            arnum = "(${Quran.lattoarnum(ayat.ayahnumber)})"
+        if (ayat.ayaNumber > 0)
+            arnum = "(${Quran.lattoarnum(ayat.ayaNumber)})"
 
-        val txt = "${ayat.ayahar}${arnum}\r\n" +
-                "${ayat.translateindo}\r\n" +
-                "(${Quran.getNamaSurat(ayat.surahid)} ${ayat.surahid}:${ayat.ayahnumber})"
+        val txt = "${ayat.ayaText}${arnum}\r\n" +
+                "${ayat.translationAyaText}\r\n" +
+                "(${Quran.getNamaSurat(ayat.suraID)} ${ayat.suraID}:${ayat.ayaNumber})"
         val clipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         val clipData = ClipData.newPlainText("text", txt)
         clipboardManager.setPrimaryClip(clipData)
@@ -227,4 +177,3 @@ class QuranActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
     }
 
 }
-

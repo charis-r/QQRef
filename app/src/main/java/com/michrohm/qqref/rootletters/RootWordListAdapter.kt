@@ -11,9 +11,9 @@ import com.michrohm.qqref.quran.Word
 
 class RootWordListAdapter : BaseAdapter {
     private val rootLettersActivity: RootLettersActivity
-    private var occs: List<Word>
+    private var occs = mutableListOf<Word>()
 
-    constructor(rootLettersActivity: RootLettersActivity, occs: List<Word>) : super() {
+    constructor(rootLettersActivity: RootLettersActivity, occs: MutableList<Word>) : super() {
         this.rootLettersActivity = rootLettersActivity
         this.occs = occs
     }
@@ -51,12 +51,12 @@ class RootWordListAdapter : BaseAdapter {
         val tvIna = convertView.findViewById<View>(R.id.word_ina) as TextView
 
         tvSurahAyahPos.text =
-            "${occurence.surahid}:${occurence.ayahnumber}:${occurence.position}"
+            "${occurence.suraID}:${occurence.verseNumber}:${occurence.wordPosition}"
 
         convertView.id = occurence.id
 
-        tvAr.text = occurence.wordar
-        tvIna.text = occurence.translateindo
+        tvAr.text = occurence.wordAr
+        tvIna.text = occurence.translateIndo
         return convertView
     }
 }

@@ -47,18 +47,18 @@ class BookmarkListAdapter(
         }
 
 
-        val tvLabelAyat = if (bm.ayat.surahid == 0) {
+        val tvLabelAyat = if (bm.ayat.suraID == 0) {
             ""
         } else {
-            "${Quran.getNamaSurat(bm.ayat.surahid)}(${bm.ayat.surahid}):${bm.ayat.ayahnumber}"
+            "${Quran.getNamaSurat(bm.ayat.suraID)}(${bm.ayat.suraID}):${bm.ayat.ayaNumber}"
         }
         val title = "${bm.description} \u2192 $tvLabelAyat"
         convertView.findViewById<TextView>(R.id.title).text = title
         var arnum = ""
-        if(bm.ayat.ayahnumber > 0)
-            arnum = "(${Quran.lattoarnum(bm.ayat.ayahnumber)})"
-        convertView.findViewById<TextView>(R.id.tvArabic).text = "${bm.ayat.ayahar}${arnum}"
-        convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translateindo
+        if(bm.ayat.ayaNumber > 0)
+            arnum = "(${Quran.lattoarnum(bm.ayat.ayaNumber)})"
+        convertView.findViewById<TextView>(R.id.tvArabic).text = "${bm.ayat.ayaText}${arnum}"
+        convertView.findViewById<TextView>(R.id.tvTranslation).text = bm.ayat.translationAyaText
 
         if (i % 2 == 0) {
             convertView.setBackgroundColor(Color.argb(128, 0, 64, 0))

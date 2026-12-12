@@ -8,8 +8,8 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.michrohm.qqref.R
-import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.SuratInfo
+import com.michrohm.qqref.quran.Quran
 
 class SurahListAdapter(
     private val context: Context
@@ -28,11 +28,10 @@ class SurahListAdapter(
     }
 
     @SuppressLint("SetTextI18n")
-    override fun getView(i: Int, cv: View?, viewGroup: ViewGroup?): View {
+    override fun getView(i: Int, cv: View?, viewGroup:ViewGroup?): View {
         var convertView: View? = cv
         if (convertView == null) {
-            convertView =
-                LayoutInflater.from(context).inflate(R.layout.surahs_listview, viewGroup, false)
+            convertView = LayoutInflater.from(context).inflate(R.layout.surahs_listview, viewGroup, false)
         }
 
         val suratInfo = getItem(i)
@@ -42,8 +41,8 @@ class SurahListAdapter(
         val tvSuratInfo: TextView = convertView.findViewById(R.id.tvSuratInfo)
 
         tvNoSurat.text = suratInfo.id.toString()
-        tvNamaSurat.text = "${suratInfo.suratname}\n${suratInfo.suratterjemahan}"
-        tvSuratInfo.text = "${suratInfo.countayat} ayat\nJuz:${suratInfo.juz}"
+        tvNamaSurat.text = "${suratInfo.suratName}\n${suratInfo.suratTerjemahan}"
+        tvSuratInfo.text = "${suratInfo.countAyat} ayat\nJuz:${suratInfo.juz}"
 
         return convertView
     }

@@ -1,134 +1,78 @@
 package com.michrohm.qqref.quran
 
-import androidx.room.ColumnInfo
-import androidx.room.Entity
-import androidx.room.PrimaryKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
-
-@Serializable
-data class Ayats(val data: List<Ayat>)
+// Data classes filled from quran.db (see Quran.kt).
+// Ayat, Word and Bookmark(s) keep their @Serializable/@SerialName annotations only so the
+// old app's files/bookmarks.json can be imported once (Quran.importOldBookmarks).
 
 @Serializable
-@Entity(tableName = "ayah")
 data class Ayat(
-    @SerialName("id")
-    @ColumnInfo(name = "id")
-    @PrimaryKey(autoGenerate = true)
-    val id: Int,
+    @SerialName("aya_id")
+    val ayaID: Int,
 
-    @SerialName("surahid")
-    @ColumnInfo(name = "surahid")
-    val surahid: Int,
+    @SerialName("aya_number")
+    val ayaNumber: Int,
 
-    @SerialName("ayanumber")
-    @ColumnInfo(name = "ayanumber")
-    val ayahnumber: Int,
+    @SerialName("aya_text")
+    var ayaText: String,
 
-    @SerialName("ayahar")
-    @ColumnInfo(name = "ayahar")
-    var ayahar: String,
+    @SerialName("sura_id")
+    val suraID: Int,
 
-    @SerialName("juzid")
-    val juzid: Int,
+    @SerialName("juz_id")
+    val juzID: Int,
 
-    @SerialName("translateindo")
-    @ColumnInfo(name = "translateindo")
-    var translateindo: String,
+    @SerialName("page_number")
+    val pageNumber: Int,
+
+    @SerialName("translation_aya_text")
+    var translationAyaText: String,
 
     @SerialName("words")
     var words: ArrayList<Word> = arrayListOf<Word>()
 )
 
 @Serializable
-@Entity(tableName = "word")
 data class Word(
 
-    @SerialName("id")
-    @PrimaryKey(autoGenerate = true)
+    @SerialName("_id")
     val id: Int = 0,
 
-    @SerialName("surahid")
-    @ColumnInfo(name = "surahid")
-    val surahid: Int = 0,
+    @SerialName("surah_id")
+    val suraID: Int = 0,
 
-    @SerialName("ayahid")
-    @ColumnInfo(name = "ayahid")
-    val ayahid: Int = 0,
+    @SerialName("verse_id")
+    val verseNumber: Int = 0,
 
-    @SerialName("position")
-    @ColumnInfo(name = "position")
-    val position: Int = 0,
+    @SerialName("words_id")
+    val wordPosition: Int = 0,
 
-    @SerialName("rootlettersid")
-    @ColumnInfo(name = "rootlettersid")
-    val rootlettersid: Int? = 0,
+    @SerialName("words_ar")
+    val wordAr: String? = null,
 
-    @SerialName("wordar")
-    @ColumnInfo(name = "wordar")
-    val wordar: String? = null,
+    @SerialName("words_root")
+    val rootLetters: String? = null,
 
-    @SerialName("translateindo")
-    @ColumnInfo(name = "translateindo")
-    val translateindo: String? = null,
-
-    @SerialName("rootletters")
-    @ColumnInfo(name = "rootletters")
-    val rootletters: String? = null,
-
-    @SerialName("ayahnumber")
-    @ColumnInfo(name = "ayahnumber")
-    val ayahnumber: Int = 0,
+    @SerialName("translate_indo")
+    val translateIndo: String? = null,
 )
 
-@Serializable
 data class RootWord(
-    @SerialName("id")
     var id: Int = 0,
-
-    @SerialName("rootletters")
-    var rootletters: String? = null,
-
-    @SerialName("generalmeaningen")
-    var generalmeaningen: String? = null,
-
-    @SerialName("generalmeaningid")
-    var generalmeaningid: String? = null,
-
-    @kotlinx.serialization.Transient
-    var occurences: List<Word>? = null,
+    var rootLetters: String? = null,
+    var generalMeaningEn: String? = null,
+    var generalMeaningId: String? = null,
 )
 
-@Serializable
-data class SuratInfos(
-    val msg: String,
-    val data: List<SuratInfo>
-)
-
-@Serializable
-@Entity(tableName = "suratinfo")
 data class SuratInfo(
-
-    @SerialName("id")
-    @PrimaryKey(autoGenerate = true) val id: Int,
-
-    @SerialName("suratname")
-    @ColumnInfo(name = "suratname") val suratname: String,
-
-    @SerialName("surattext")
-    @ColumnInfo(name = "surattext") val surattext: String,
-
-    @SerialName("suratterjemahan")
-    @ColumnInfo(name = "suratterjemahan") val suratterjemahan: String,
-
-    @SerialName("countayat")
-    @ColumnInfo(name = "countayat") val countayat: Int,
-
-    @SerialName("Juz")
-    @ColumnInfo(name = "juz") val juz: String
+    val id: Int,
+    val suratName: String,
+    val suratText: String,
+    val suratTerjemahan: String,
+    val countAyat: Int,
+    val juz: String
 )
 
 @Serializable
@@ -143,11 +87,4 @@ data class Bookmark(
 @Serializable
 data class Bookmarks(
     val data: ArrayList<Bookmark>
-) {
-
-    companion object {
-        fun fromJson(json: String) = Json.decodeFromString<Bookmarks>(json)
-        fun toJson(bookmarks: Bookmarks) = Json.encodeToString(bookmarks)
-    }
-}
-
+)
