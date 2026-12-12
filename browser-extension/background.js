@@ -14,7 +14,15 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: (url) => {
-        window.location.href = url;
+        const iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.src = url;
+        document.body.appendChild(iframe);
+        setTimeout(() => {
+          try {
+            iframe.remove();
+          } catch (e) {}
+        }, 2000);
       },
       args: [uri]
     });
