@@ -24,6 +24,7 @@
             android:icon="@mipmap/qqref2"
             android:background="@color/qqref2_background"
             android:configChanges="orientation|screenSize|keyboardHidden"
+            android:launchMode="singleTask"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
             <intent-filter>
@@ -36,6 +37,8 @@
             android:label="@string/app_name"
             android:icon="@mipmap/qqref2"
             android:configChanges="orientation|screenSize|keyboardHidden"
+            android:launchMode="singleTask"
+            android:documentLaunchMode="never"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
             <intent-filter android:label="@string/app_name">
