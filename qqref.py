@@ -1349,7 +1349,12 @@ def parse_cli_args(args, db_default):
 
 
 def main():
-    default_db = os.path.join(HERE, "quran.db")
+    db_candidates = [
+        os.path.join(HERE, "quran.db"),
+        os.path.join(HERE, "app/src/main/assets/quran.db"),
+        os.path.join(HERE, "../quran.db")
+    ]
+    default_db = next((d for d in db_candidates if os.path.exists(d)), db_candidates[0])
     db_path, initial_query = parse_cli_args(sys.argv, default_db)
     if not os.path.exists(db_path):
         sys.exit(f"Database tidak ditemukan: {db_path}")
