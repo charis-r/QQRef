@@ -25,6 +25,7 @@
             android:background="@color/qqref2_background"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:launchMode="singleTask"
+            android:taskAffinity="com.michrohm.qqref"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
             <intent-filter>
@@ -38,6 +39,7 @@
             android:icon="@mipmap/qqref2"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:launchMode="singleTask"
+            android:taskAffinity="com.michrohm.qqref"
             android:documentLaunchMode="never"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
