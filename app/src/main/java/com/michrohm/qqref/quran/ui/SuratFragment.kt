@@ -145,8 +145,10 @@ class SuratFragment : Fragment() {
 
                 val ayahAdapter = AyatListAdapter(context, aList, isbw, noKata, coroutineScope=viewLifecycleOwner.lifecycleScope)
                 ayahList.adapter = ayahAdapter
-                ayahList.setSelectionFromTop(row, offset)
-                if (checkedRow >= 0) ayahList.setItemChecked(checkedRow, true)
+                ayahList.post {
+                    ayahList.setSelectionFromTop(row, offset)
+                    if (checkedRow >= 0) ayahList.setItemChecked(checkedRow, true)
+                }
                 // Layout has not run yet, so save what was asked for rather than reading the list.
                 vm.suratScroll = SuratScroll(no, row, offset, isbw)
 
