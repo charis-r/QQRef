@@ -1375,7 +1375,7 @@ def main():
     if initial_query:
         reserved_keywords = {"ayat", "ayah", "ay", "surat", "surah", "qs"}
         word_pattern = re.compile(
-            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
+            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\b(?:Ayat|Ayah|Ay)\b\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
         )
         ref_pattern = re.compile(r'(?i)\b([a-zA-Z\'\-\s]{2,30}|\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b')
         m = word_pattern.search(initial_query) or ref_pattern.search(initial_query)

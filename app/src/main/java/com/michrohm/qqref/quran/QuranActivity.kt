@@ -114,8 +114,8 @@ class QuranActivity : AppCompatActivity() {
         val reservedKeywords = setOf("ayat", "ayah", "ay", "surat", "surah", "qs")
 
         // 1. Matches explicit word references with various separators like "·", "•", "-", "|", ":", "/":
-        // "Al-Baqarah · Ayat 30", "Surat Al-Baqarah Ayat 30", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2", "Surat Al-Baqarah [2] Ayat 30"
-        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\-\s]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\s*(?:Ayat?|Ayah?|Ay)\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
+        // "Al-Baqarah · Ayat 30", "Surat Al-Baqarah Ayat 30", "QS. Al-An'am Ayat 165", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2"
+        val wordPattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\-\s]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\b(?:Ayat|Ayah|Ay)\b\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
         val wordMatch = wordPattern.find(clean)
         if (wordMatch != null) {
             var surahCand = wordMatch.groupValues[1].trim()
