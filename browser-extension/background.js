@@ -9,7 +9,14 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === "openInQQRef" && info.selectionText && tab && tab.id) {
     const text = info.selectionText.trim();
-    const url = `qqref://${encodeURIComponent(text)}`;
-    chrome.tabs.update(tab.id, { url: url });
+    const uri = "qqref://" + encodeURIComponent(text);
+
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: (url) => {
+        window.location.href = url;
+      },
+      args: [uri]
+    });
   }
 });
