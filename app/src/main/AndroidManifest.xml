@@ -33,9 +33,23 @@
         </activity>
         <activity
             android:name=".quran.QuranActivity"
+            android:label="@string/app_name"
+            android:icon="@mipmap/qqref2"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
-            android:theme="@style/Theme.qqref.NoActionBar" />
+            android:theme="@style/Theme.qqref.NoActionBar">
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".asmaulhusna.AsmaActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
