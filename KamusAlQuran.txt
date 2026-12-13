@@ -176,7 +176,7 @@ Dan di antaranya adalah ucapan سَمِيتَكَ الْإِيلِ (unta itu gem
 {اَوْ اَثٰرَةٍ مِّنْ عِلْمٍ}
 "Atau peninggalan dari pengetahuan (orang-orang dahulu)." (QS. Al-Ahqaf [46]:4)
 Ada yang membacanya dengan lafal أَكْثَرَة، yaitu pengetahuan yang diriwayatkan atau ditulis, sehingga ia meninggalkan bekas. artinya adalah kemuliaan seseorang yang diceritakan.
-Kata juga digunakan untuk arti keutamaan, sehingga الْإِيقَارُ artinya adalah mengutamakan orang lain. Diantaranya adalah ucapan آكَرَتْهُ (saya mendahulukannya atas diri saya sendiri), dan firman Allah تَعَالَى:
+Kata الْأَثَرُ  juga digunakan untuk arti keutamaan, sehingga الْإِيقَارُ artinya adalah mengutamakan orang lain. Diantaranya adalah ucapan آكَرَتْهُ (saya mendahulukannya atas diri saya sendiri), dan firman Allah تَعَالَى:
 {وَيُؤْثِرُوْنَ عَلٰٓى اَنْفُسِهِمْ}
 "Dan mereka mengutamakan (Muhajirin), atas dirinya sendiri." (QS. Al-Hasyr [59]:9)
 Dia berfirman
@@ -266,7 +266,7 @@ Seperti dalam firman Allah تَعَالَى:
 Dan
 {وَلَاَجْرُ الْاٰخِرَةِ خَيْرٌ لِّلَّذِيْنَ اٰمَنُوْا}
 "Dan sungguh, pahala akhirat itu lebih baik bagi orang-orang yang beriman." (QS. Yūsuf [12]:57)
-Kata biasanya digunakan untuk imbalan yang bersifat duniawi. Dan bentuk jamak dari kata الأَجْرُ adalah اُجْوْرُ.
+Kata الْأُجْرَةُ biasanya digunakan untuk imbalan yang bersifat duniawi. Dan bentuk jamak dari kata الأَجْرُ adalah اُجْوْرُ.
 Seperti dalam firman-Nya:
 {وَاٰتُوْهُنَّ اُجُوْرَهُنَّ}
 "Dan berilah mereka maskawin yang pantas." (QS. An-Nisā' [4]:25)
@@ -449,7 +449,7 @@ Kata الدَّارُ terkadang disifati oleh kata الْآخِرَةُ dan terk
 {وَلَاَجْرُ الْاٰخِرَةِ اَكْبَرُۘ لَوْ كَانُوْا يَعْلَمُوْنَ}
 "Dan pahala di akhirat pasti lebih besar, sekiranya mereka mengetahui." (QS. An-Nahl [16]:41)
 Sedangkan perkiraan dari idhafahnya adalah ذَارُ الْحَيَاةِ الْآخِرَةِ (rumah kehidupan akhirat).
-Lafazh أَخْرُ adalah bentuk modifikasi dari kata أَخْرُ yang mengandung alif lam. Pemodifikasian seperti ini tidak ada duanya dalam ucapan orang arab. Karena kalimat كَذَا أَفْعَلَ (kata kerja yang menunjukkan lebih), adakalanya dengan disertai oleh penyebutan kata مِنْ، baik secara terlihat maupun perkiraan. Sehingga kata af ala di sana tidak dapat dirubah ke bentuk tatsniyyah (dua individu), jamak maupun muannats (berjenis perempuan). Dan adakalanya dengan membuang kata مِنْ، sehingga ia dapat dimasuki alif lam dan dapat dirubah ke bentuk tatsniyyah atau jamak. Sedangkan lafazh أَخْرُ memiliki keistimewaan di atas saudara-saudaranya, karena ia diperbolehkan untuk tidak disertai مِنْ tanpa harus dimasuki alif lam.
+Lafazh أَخْرُ adalah bentuk modifikasi dari kata أَخْرُ yang mengandung alif lam. Pemodifikasian seperti ini tidak ada duanya dalam ucapan orang arab. Karena kalimat كَذَا أَفْعَلَ (kata kerja yang menunjukkan lebih), adakalanya dengan disertai oleh penyebutan kata مِنْ، baik secara terlihat maupun perkiraan. Sehingga kata af 'ala di sana tidak dapat dirubah ke bentuk tatsniyyah (dua individu), jamak maupun muannats (berjenis perempuan). Dan adakalanya dengan membuang kata مِنْ، sehingga ia dapat dimasuki alif lam dan dapat dirubah ke bentuk tatsniyyah atau jamak. Sedangkan lafazh أَخْرُ memiliki keistimewaan di atas saudara-saudaranya, karena ia diperbolehkan untuk tidak disertai مِنْ tanpa harus dimasuki alif lam.
 Kata تَأْخِيرٌ (diakhirkan/ditangguhkan) merupakan lawan dari kata تَقْدِيمُ (dimajukan/ disegerakan).
 Allah تَعَالَى berfirman:
 {بِمَا قَدَّمَ وَاَخَّرَ}
@@ -1844,7 +1844,7 @@ Allah سُبْحَانَهُ وَتَعَالَى juga berfirman:
 {وَلَا تَبْخَسُوا النَّاسَ اَشْيَاۤءَهُمْ}
 "Dan janganlah kamu kurangkan takarannya pada manusia." (QS. Al-A’rāf [7]:85)
 --- Page 137 ---
-Kata dan البَاخِسُ juga berarti mengurangi takaran timbangan. Sebagaimana yang difirmankan oleh Allah سُبْحَانَهُ وَتَعَالَى yang berbunyi:
+Kata البَخْسُ dan البَاخِسُ juga berarti mengurangi takaran timbangan. Sebagaimana yang difirmankan oleh Allah سُبْحَانَهُ وَتَعَالَى yang berbunyi:
 {وَشَرَوْهُ بِثَمَنٍۢ بَخْسٍ}
 "Dan mereka menjual Yusuf dengan harga yang murah." (QS. Yusuf [12]:20)
 Sebagian mengartikannya dengan harga yang kurang. Dikatakan dalam sebuah kalimat تَبَاخَسُوا artinya saling mengurangi, saling menipu, maka mereka merugi satu sama lainnya.
@@ -2006,7 +2006,7 @@ Dan mengenai ayat ini telah diriwayatkan bahwa Nabi Muhammad ditanya tentang apa
 Allah telah berfirman:
 {لَا يَنْهٰىكُمُ اللّٰهُ عَنِ الَّذِيْنَ لَمْ يُقَاتِلُوْكُمْ فِى الدِّيْنِ وَلَمْ يُخْرِجُوْكُمْ مِّنْ دِيَارِكُمْ اَنْ تَبَرُّوْهُمْ}
 "Allah tidak melarang kamu untuk berbuat baik terhadap orang-orang yang tiada memerangimu karena agama dan tidak pula mengusir kamu." (QS. Al-Mumtahanah [60]:8)
-Kata juga terkadang diartikan dengan kejujuran, karena kejujuran merupakan bagian dari kebaikan yang luas itu. seperti disebutkan dalam sebuah contoh kalimat بَرَّ فِي قَوْلِهِ artinya ia jujur dalam ucapannya, atau seperti dalam contoh kalimat بَرَّ فِي يَمِينِهِ artinya dia jujur dalam sumpahnya. Dan ucapan seorang penyair:
+Kata الْبَر juga terkadang diartikan dengan kejujuran, karena kejujuran merupakan bagian dari kebaikan yang luas itu. seperti disebutkan dalam sebuah contoh kalimat بَرَّ فِي قَوْلِهِ artinya ia jujur dalam ucapannya, atau seperti dalam contoh kalimat بَرَّ فِي يَمِينِهِ artinya dia jujur dalam sumpahnya. Dan ucapan seorang penyair:
 <أَكُونُ مَكَانَ الْبَرِّ مِنْهُ>
 aku menempati kebaikan darinya.
 Ada yang mengatakan bahwa maksud syair di atas adalah aku menempati hatinya, dan bukan seperti itu maksudnya, namun maksudnya yaitu dia mencintaiku sebagaimana ia mencintai kebaikan. Kalimat بَرَّ أَبَاهُ artinya ia berbuat baik kepada bapaknya, dan orang tersebut dinamakan بَارٌّ yaitu orang yang berbuat baik. Kata بَرٌّ sama seperti kata صَوْمٌ (puasa) di mana ia bisa mengandung makna صَائِمٌ (yang berpuasa) begitu juga dengan kata طَوْفٌ (putaran) di mana ia mengandung makna طَائِفٌ (yang berputar).
@@ -2095,7 +2095,7 @@ Allah سُبْحَانَهُ وَتَعَالَىٰ berfirman:
 {وَيُنَزِّلُ مِنَ السَّمَاۤءِ مِنْ جِبَالٍ فِيْهَا مِنْۢ بَرَدٍ}
 "Dan (Allah juga) menurunkan (butiran-butiran) es dari langit yaitu dari (gumpalan-gumpalan awan seperti) gunung-gunung." (QS. An-Nür [24]:43)
 --- Page 156 ---
-Kata الْبَرْدِيُّ artinya adalah pohon papyrus, dinamakan demikian karena ia tumbuh pada musim dingin. Ada pula yang mengatakan bahwa sumber segala penyakit adalah الْبِرْدَةُ yaitu salah pencernaan. Dinamakan demikian karena ia menyalahi pencernaan alami sehingga menyebabkannya lemah dalam mencerna. Dan الْبِرْدَةُ juga bisa dinamakan pada sesuatu yang dicerna. Ketika الْبِرْدَةُ menjadi kata kerja, terkadang ia bisa mengandung arti kata kerja yang bermakna kata subjek (fa'il) dan terkadang ia juga bisa mengandung makna kata objek (maf'ul). Contohnya seperti kalimat مَاءٌ بَرُودٌ artinya air yang mendinginkan, atau seperti kalimat ثَغْرٌ بَرُودٌ artinya gigi yang mencerna. Dan seperti ungkapan mereka (celak) untuk mengartikan kata الْكَحُولُ (kata), dan kalimat بَرَدْتُ الْحَدِيدَ artinya aku telah mengetam besi, dari kata بَرَدْتُهُ yang berarti aku telah membunuhnya. Dan kata الْبُرَادَةُ artinya sesuatu yang jatuh, sedangkan kata الْمِبْرَدُ artinya alat untuk mendinginkan. Kalimat الْبَرِيدُ artinya bercepat-cepat dalam berjalan, jamak dari الْبَرِيدُ dalam kalimat tersebut adalah الْبُرُدُ yaitu orang-orang yang mengetahui tempat tertentu. Dan dikatakan untuk setiap kecepatan disebut dengan بَرِيدٌ. Dikatakan bahwa sayap burung juga disebut dengan بَرِيدٌ diibaratkan dari perjalanan cepat seorang manusia. Dan ini berarti mengambil cabang arti dari cabangnya sesuai dengan penjelasan asal mula katanya.
+Kata الْبَرْدِيُّ artinya adalah pohon papyrus, dinamakan demikian karena ia tumbuh pada musim dingin. Ada pula yang mengatakan bahwa sumber segala penyakit adalah الْبِرْدَةُ yaitu salah pencernaan. Dinamakan demikian karena ia menyalahi pencernaan alami sehingga menyebabkannya lemah dalam mencerna. Dan الْبِرْدَةُ juga bisa dinamakan pada sesuatu yang dicerna. Ketika الْبِرْدَةُ menjadi kata kerja, terkadang ia bisa mengandung arti kata kerja yang bermakna kata subjek (fa'il) dan terkadang ia juga bisa mengandung makna kata objek (maf'ul). Contohnya seperti kalimat مَاءٌ بَرُودٌ artinya air yang mendinginkan, atau seperti kalimat ثَغْرٌ بَرُودٌ artinya gigi yang mencerna. Dan seperti ungkapan mereka (celak) untuk mengartikan kata الْكَحُولُ  dan kalimat بَرَدْتُ الْحَدِيدَ artinya aku telah mengetam besi, dari kata بَرَدْتُهُ yang berarti aku telah membunuhnya. Dan kata الْبُرَادَةُ artinya sesuatu yang jatuh, sedangkan kata الْمِبْرَدُ artinya alat untuk mendinginkan. Kalimat الْبَرِيدُ artinya bercepat-cepat dalam berjalan, jamak dari الْبَرِيدُ dalam kalimat tersebut adalah الْبُرُدُ yaitu orang-orang yang mengetahui tempat tertentu. Dan dikatakan untuk setiap kecepatan disebut dengan بَرِيدٌ. Dikatakan bahwa sayap burung juga disebut dengan بَرِيدٌ diibaratkan dari perjalanan cepat seorang manusia. Dan ini berarti mengambil cabang arti dari cabangnya sesuai dengan penjelasan asal mula katanya.
 بَرَزَ (tempat terbuka):
 Atau الْبَرَازُ artinya tempat terbuka. Dan kata بَرَزَ berarti sampai pada tempat yang terbuka, dan itu bisa dalam bentuk menampakkan zatnya seperti firman Allah سُبْحَانَهُ وَتَعَالَى yang berbunyi:
 {وَتَرَى الْاَرْضَ بَارِزَةً}
@@ -2210,7 +2210,7 @@ Dalam setiap hal, ada yang lemah dan ada yang kuat (mengikat)
 Kata الْبَرِيمُ dan الْمُبْرَمُ artinya yang menyimpul dengan ikatan. Dikatakan dalam sebuah kalimat أَبْرَمْتُهُ فَبَرِمَ artinya aku telah mengikatnya (menyimpul) maka terikatlah. Oleh karena itu seorang yang bakhil yang tidak masuk pada meja perjudian disebut juga dengan برم artinya yang terikat, terkadang disebut juga dengan istilah مَغْلُولُ الْيْدِ yaitu yang terbelenggu tangannya.
 الْمُبْرِمُ artinya yang menguliti dan mengeraskan sebuah perkara, hal ini diumpamakan dari kata إبرام الحبل yaitu menyimpulkan sebuah tali, begitu juga dengan kata الْبَرْمُ Oleh karena itu orang yang makan buah kurma dua biji-dua biji disebut dengan برم karena kecekatan dan kekerasannya dalam mengkonsumsi buah tersebut antara satu sama lainnya. Dalam menyimpul terkadang menggunakan dua warna tali yang berbeda, maka setiap yang mempunyai dua warna disebut juga dengan البريم seperti pasukan tentara yang terdiri dari dua warna hitam dan putih, atau seperti kambing yang memiliki warna campuran dan yang lainnya. Kata الْبُرْمَةُ asal arti katanya adalah الْقِدْرُ الْمُبْرَمَةُ yaitu keputusan yang sudah ditentukan, jamak dari kata tersebut adalah برام seperti kata حُضْرَةٌ jamaknya adalah حِضَارٌ . lalu kata tadi dijadikan بِنَاءُ الْمَفْعُولِ (kata) objek ( seperti kata ضحكة dan kata هُزَأَةٌ
 بَرَهَ (menjelaskan alasan):
-Atau الْبُرْهَانُ artinya adalah menjelaskan alasan, ia mengikuti صِغَةٌ )asal kata( فُعْلَانُ. Sama seperti kata الرَّجْحَانُ atau kata الثُّنْيَانُ sebagian berkata:
+Atau الْبُرْهَانُ artinya adalah menjelaskan alasan, ia mengikuti صِغَةٌ (asal kata) فُعْلَانُ. Sama seperti kata الرَّجْحَانُ atau kata الثُّنْيَانُ sebagian berkata:
 "(kata بُرْهَانٌ adalah masdar (infinitif) dari asal kata بَرِهَ يَبْرَهُ yang berarti memutih. Dikatakan dalam kalimat رَجُلٌ أَبْرَهُ artinya seorang lelaki putih. Atau seperti kalimat إمْرَأَةُ بَرْهَاءُ artinya perempuan putih, atau kalimat قَوْمٌ بُرْهٌ artinya kaum yang putih. Atau seperti kalimat
 --- Page 165 ---
 شَابَّةٌ بَرْهَرَهَةٌ artinya gadis yang putih. Adapun kata البَرَهَةُ artinya sebagian dari waktu. Maka kata الْبُرْهَانُ berarti dalil yang lebih kuat, dan ia selalu mengandung arti kebenaran selamanya, tidak mungkin tidak benar. Hal ini dikarenakan dalil ( petunjuk suatu masalah) itu mempunyai lima jenis; pertama dalil yang mengandung kebenaran selamanya, kedua dalil yang mengandung kebohongan selamanya, ketiga dalil yang mengandung lebih condong pada kebenaran, keempat dalil yang mengandung lebih condong pada kebohongan dan kelima adalah dalil yang mengandung kebenaran dan kebohongannya sama.
@@ -2361,7 +2361,7 @@ Dalam syair lain disebutkan:
 Dan jika mereka kuat, maka sesungguhnya mereka telah bertanggung jawab.
 Tempat terkuat maksudnya adalah kosong. Dikatakan bahwa orang yang pemberani juga disebut بَسْلُ yang demikian itu bisa jadi karena pemberani selalu digambarkan dengan wajah yang masam, atau bisa juga karena dirinya selalu menjadi pencegah (tameng) bagi para temannya dari ancaman tangan musuh-musuhnya karena keberaniannya. Kalimat Al-mákān artinya aku menjaga tempat tersebut. Dan kalimat جَعَلْتُهُ بَسْلًا artinya menjadikannya pemberani dihadapan orang-orang yang diinginkannya. Sedangkan kata الْبَسْلَة berarti upah bagi orang
 --- Page 175 ---
-yang melakukan ruqyah, hal ini diambil ucapan orang yang meruqyah artinya aku menjadikannya pemberani, kuat dan mampu melawan syaitan, ular atau serangga. Atau dalam kalimat lainnya artinya aku menjadikannya terhalang dari hal-hal tersebut. Dan setiap upah yang diberikan kepada orang yang melakukan ruqyah dinamakan bentuk الْجُعْلُ. Disebutkan jika memang itu benar, maka ia berarti aku telah menghilangkan kerasnya tanaman labu atau pencegahannya. Maksudnya menghilangkan pahitnya yang menyebabkannya terhalangi. Dan kata besini bermakna dan أَجَلْ.
+yang melakukan ruqyah, hal ini diambil ucapan orang yang meruqyah artinya aku menjadikannya pemberani, kuat dan mampu melawan syaitan, ular atau serangga. Atau dalam kalimat lainnya artinya aku menjadikannya terhalang dari hal-hal tersebut. Dan setiap upah yang diberikan kepada orang yang melakukan ruqyah dinamakan bentuk الْجُعْلُ. Disebutkan jika memang itu benar, maka ia berarti aku telah menghilangkan kerasnya tanaman labu atau pencegahannya. Maksudnya menghilangkan pahitnya yang menyebabkannya terhalangi. Dan kata بَسَلٌ di sini bermakna dan أَجَلْ.
 بَشَرَ (kulit luar):
 atau الْبَشَرَةُ artinya adalah kulit luar, sedangkan الْأَدَمَةُ artinya kulit dalam, demikianlah yang dikatakan oleh kebanyakan para ahli sastra. Sementara Abu Zaid mengatakan kebalikan dari yang di atas, dan hal ini disalahkan oleh Abul 'Abbas dan yang lainnya. Jamaknya adalah بَشَرٌ dan أَبْشَارٌ. Manusia juga disebut البَشَرُ dengan dilihat dari kulitnya yang lebih tampak daripada bulunya. Ini berbeda dengan binatang yang mana kulit mereka dilapisi oleh bulu atau rambut dan lapisan kulit luar yang tebal. Tidak ada perbedaan dalam penyebutan kata tunggal dan jamaknya, dan kata ini bisa dimutsanna (dwitunggal) yaitu dengan kata بَشَرَيْنِ, oleh karena itu Allah berfirman:
 {اَنُؤْمِنُ لِبَشَرَيْنِ}
@@ -2768,14 +2768,14 @@ Dikatakan dalam kalimat بَعُدَ artinya jauh apabila menjauh sehingga menja
 Firman-Nya:
 {وَمَا هِيَ مِنَ الظّٰلِمِيْنَ بِبَعِيْدٍ ࣖ}
 "Dan siksaan itu Tiadalah jauh dari orang-orang yang zalim." (QS. Hūd [11]:83)
-Dan kata juga berarti kematian, sedangkan kata banyak digunakan dalam mengartikan kebinasaan.
+Dan kata بَعْدَ juga berarti kematian, sedangkan kata اَلْبُعْدُ banyak digunakan dalam mengartikan kebinasaan.
 Seperti firman Allah yang berbunyi:
 {بَعِدَتْ ثَمُوْدُ ࣖ}
 "Sebagaimana kaum Tsamud telah binasa." (QS. Hūd [11]:95)
 An-Nabighah juga berkata:
 فِي الْأَدْنَى وَفِي الْبُعْدِ
-Dibagian terendah dan binasa
-Kata dan kata juga terkadang berarti kebalikan dari dekat.
+"Dibagian terendah dan binasa"
+Kata الْبَعْدُ dan kata الْبُعْدُ juga terkadang berarti kebalikan dari dekat.
 Allah سُبْحَانَهُ وَتَعَالَى berfirman:
 {فَبُعْدًا لِّلْقَوْمِ الظّٰلِمِيْنَ}
 "Maka kebinasaanlah bagi orang-orang yang zalim itu." (QS. Al-Mu' minūn [23]:41)
@@ -2922,7 +2922,7 @@ Allah سُبْحَانَهُ وَتَعَالَى telah berfirman:
 "Sesungguhnya Qarun adalah termasuk kaum Musa, maka ia berlaku aniaya terhadap mereka." (QS. Al-Qashash [28: 76])
 {فَاِنْۢ بَغَتْ اِحْدٰىهُمَا عَلَى الْاُخْرٰى فَقَاتِلُوا الَّتِيْ تَبْغِيْ}
 "Jika salah satu dari keduanya berbuat zalim terhadap (golongan) yang lain, maka perangilah (golongan) yang berbuat zalim itu." (QS. Al-Hujurat [49: 9]).
-Kata dalam kebanyakan kalimat berkonotasi tercela.
+Kata الْبَغِيُّ dalam kebanyakan kalimat berkonotasi tercela.
 Dan firman-Nya yang berbunyi:
 {غَيْرَ بَاغٍ وَّلَا عَادٍ}
 "Sedang Dia tidak menginginkannya dan tidak (pula) melampaui batas." (QS. Al-Baqarah [2: 173])
@@ -3499,7 +3499,7 @@ Dan firman Allah عَزَّ وَجَلَّ yang berbunyi:
 {فَمَا وَجَدْنَا فِيْهَا غَيْرَ بَيْتٍ مِّنَ الْمُسْلِمِيْنَ}
 "Dan Kami tidak mendapati negeri itu, kecuali sebuah rumah dari orang yang berserah diri." (QS. Adz-Dzāriyāt [51]:36)
 --- Page 258 ---
-Dikatakan bahwa yang dimaksud dalam ayat tersebut adalah sekumpulan rumah-rumah, namun disebut dengan satu rumah, ini sama dengan penamaan penduduk kampung dengan hanya disebutkan الْقُرْيَة dan kata الْبَيَاتُ artinya adalah menyerang musuh di malam hari. Kata dikatakan bahwa yang dimaksud dalam ayat tersebut adalah sekumpulan rumah-rumah, namun disebut dengan satu rumah, ini sama dengan penamaan penduduk kampung dengan hanya disebutkan الْبَيَاتُ artinya adalah menyerang musuh di malam hari.
+Dikatakan bahwa yang dimaksud dalam ayat tersebut adalah sekumpulan rumah-rumah, namun disebut dengan satu rumah, ini sama dengan penamaan penduduk kampung dengan hanya disebutkan الْقُرْيَة . Kata التَّبْيِيتُ dan kata الْبَيَاتُ artinya adalah menyerang musuh di malam hari. 
 Allah سُبْحَانَهُ وَتَعَالَى telah berfirman:
 {اَفَاَمِنَ اَهْلُ الْقُرٰٓى اَنْ يَّأْتِيَهُمْ بَأْسُنَا بَيَاتًا وَّهُمْ نَاۤىِٕمُوْنَ}
 "Maka Apakah penduduk negeri-negeri itu merasa aman dari kedatangan siksaan Kami kepada mereka di malam hari di waktu mereka sedang tidur?" (QS. Al-A’rāf [7]:97)
@@ -3554,7 +3554,7 @@ Dikatakan dalam sebuah kalimat رَجُلٌ حَائِرٌ بَائِرٌ artiny
 --- Page 261 ---
 {نَسُوا الذِّكْرَۚ وَكَانُوْا قَوْمًاۢ بُوْرًا}
 "Dan mereka adalah kaum yang binasa." (QS. Al-Furqān [25]:18)
-Maksudnya adalah rusak, dan kata itu adalah bentuk jamak dari kata. Dikatakan bahwa kata بُورًا dalam ayat tersebut adalah masdar (kata infinitive) untuk menggambarkan kata tunggal dan jamak, oleh karena itu dikatakan dalam kalimat رَجَلُ بُورٌ وَقَوْمٌ بُورٌ artinya laki-laki binasa dan kaum binasa.
+Maksudnya adalah rusak, dan kata itu adalah bentuk jamak dari kata بَائِرُ. Dikatakan bahwa kata بُورًا dalam ayat tersebut adalah masdar (kata infinitive) untuk menggambarkan kata tunggal dan jamak, oleh karena itu dikatakan dalam kalimat رَجَلُ بُورٌ وَقَوْمٌ بُورٌ artinya laki-laki binasa dan kaum binasa.
 Seorang penyair berkata:
 <يَارَسُولَ الْمَلِيكِ إِنَّ لِسَانِي * رَاتِيَّ مَا قَتَفَتْ إِذَاتَا بُورٌ>
 Wahai utusan raja, sesungguhnya lidabku, akan menambal atas apa yang telah aku robek apabila aku binasa.
@@ -3563,7 +3563,7 @@ Kalimat بَارَ الْغَحْلُ النَاقَةَ artinya kuda jantan men
 Allah عَنِّكَلَ berfirman:
 {وَبِئْرٍ مُّعَطَّلَةٍ وَّقَصْرٍ مَّشِيْدٍ}
 "Dan (berapa banyak pula) sumur yang telah ditinggalkan dan istana yang tinggi." (QS. Al-Hajj [22]:45)
-Asal katanya adalah menggunakan hamzah yaitu بِثِرًا atau بَارُتَ بِثِرًا yang artinya aku membuat lobang. Dari kata lahirlah kata بِثِرٌ lahirlah yang asal arti katanya adalah lobang yang bagian atasnya ditutupi supaya orang yang melewatinya bisa terjerumus masuk ke dalamnya. Yang demikian itu bisa juga disebut dengan الْيَغْوَاةَ yang berarti perangkap, lalu kata بِثِرٌ yang berarti perangkap digambarkan untuk perbuatan namimah (mengadu domba) yang menjerumuskan pelakunya pada kebinasaan. Jamak dari kata الْبِثِيْرَ adalah lah.
+Asal katanya adalah menggunakan hamzah yaitu بِثِرًا atau  بَأَرْتُ بُؤْرَةٌ yang artinya aku membuat lobang. Dari kata بِئْرٌ lahirlah kata الْمِثْبَرُ yang asal arti katanya adalah lobang yang bagian atasnya ditutupi supaya orang yang melewatinya bisa terjerumus masuk ke dalamnya. Yang demikian itu bisa juga disebut dengan الْمِغْوَاةُ yang berarti perangkap, lalu kata بِثِرٌ yang berarti perangkap digambarkan untuk perbuatan namimah (mengadu domba) yang menjerumuskan pelakunya pada kebinasaan. Jamak dari kata الْمِثْبَرُ adalah الْمَآبِرُ .
 --- Page 262 ---
 بُؤْسُ (kesengsaraan / kemiskinan / siksa):
 atau النَّبُؤْسُ atau النَّبَأْسُ atau النَّبَأْسَةُ artinya adalah kesempitan (kesengsaraan) dan sesuatu yang tidak disukai. Hanya saja kata النَّبُؤْسُ lebih banyak digunakan dalam kefakiran dan peperangan, sementara kata النَّبَأْسُ dan kata النَّبَأْسَةُ lebih banyak digunakan dalam kesengsaraan.
@@ -3693,7 +3693,7 @@ Maksudnya telah terputus hubungan atau sambungannya, dan makna hakikatnya adalah
 Dan mengenai hal ini, Allah berfirman:
 {وَلَقَدْ جِئْتُمُوْنَا فُرَادٰى}
 "Dan sesungguhnya kamu datang kepada Kami sendiri-sendiri." (QS. Al-An'ām [6]:94)
-Kata juga terkadang digunakan sebagai kata benda (الإسْمَ), dan terkadang bisa juga digunakan sebagai kata keterangan (القَرْى), ada yang membaca kalimat بِيَنْكُمْ sebagai sebuah isim, dan ada juga yang membaca kalimat بِيَنْكُمْ sebagai sebuah zharf yang tidak tetap, dan meninggalkanya terbuka. Di antara kata بِيَنْ yang mengandung arti zharf adalah firman Allah yang berbunyi:
+Kata بَيْنَ  juga terkadang digunakan sebagai kata benda (الإسْمَ), dan terkadang bisa juga digunakan sebagai kata keterangan (القَرْى), ada yang membaca kalimat بِيَنْكُمْ sebagai sebuah isim, dan ada juga yang membaca kalimat بِيَنْكُمْ sebagai sebuah zharf yang tidak tetap, dan meninggalkanya terbuka. Di antara kata بِيَنْ yang mengandung arti zharf adalah firman Allah yang berbunyi:
 {لَا تُقَدِّمُوْا بَيْنَ يَدَيِ اللّٰهِ وَرَسُوْلِهٖ}
 "Janganlah kamu mendahului Allah dan Rasul-Nya." (QS. Al-Hujurāt [49]:1)
 Dan firman-Nya yang berbunyi:
@@ -3738,12 +3738,12 @@ Firman-Nya yang berbunyi:
 "Dan bertakwalah kepada Allah serta perbaikilah hubungan di antara sesamamu." (QS. Al-Anfal [8]:1)
 Maksudnya peliharalah keadaan yang menyatukan kalian dengan mendekatinya, menyambung silaturahmi dan saling mengasihi serta tambahkanlah kelembutan.
 --- Page 274 ---
-Maka hal ini menjadikannya berada pada kedudukan ketika kata juga bisa ditambahkan kata ما atau huruf lain sehingga memiliki makna ketika, contohnya seperti kalimat كذا يُنفعل رُبد يَنبسا artinya ketika zaid melakukan hal ini, atau seperti contoh kalimat كذا وَبِنَا يُفعَل رُبد artinya ketika ia melakukan begini.
+Maka hal ini menjadikannya berada pada kedudukan ketika kata بَيْنَ juga bisa ditambahkan kata ما atau huruf lain sehingga memiliki makna ketika, contohnya seperti kalimat كذا يُنفعل رُبد يَنبسا artinya ketika zaid melakukan hal ini, atau seperti contoh kalimat كذا وَبِنَا يُفعَل رُبد artinya ketika ia melakukan begini.
 Seorang penyair berkata:
 <بَيْنَا يُعَتَقُهُ الْكَمَاءُ وَرَوْعُهُ * يَوْمَا أَتِيعَ لَهُ جَرِيءُ سَلْقُ>
 Ketika ada seorang pemberani mencelanya dengan ketakutan
 Justru pada hari dia diberikan keberanian
-Kata BAN artinya jelas, disebutkan وَتَبِيَّنَ بَانِ وَاسْتَبَانِ artinya tampak dan jelas.
+Kata بَانَ artinya jelas, disebutkan وَتَبِيَّنَ بَانِ وَاسْتَبَانِ artinya tampak dan jelas.
 Allah سَلَمَ تَعَالَى تَلَاحَتَ بَهْرَمَ
 {وَقَدْ تَّبَيَّنَ لَكُمْ مِّنْ مَّسٰكِنِهِمْۗ}
 "Dan sungguh telah nyata bagi kamu (kehancuran mereka) dari (puing-puing) tempat tinggal mereka." (QS. Al-’Ankabût [29]:38)
@@ -3884,7 +3884,7 @@ dan beberapa ayat lainnya. Dikatakan bahwa makna ayat tersebut adalah اللَّ
 "Dan Allah menghindarkan orang-orang mukmin dari peperangan." (QS. Al-Ahzāb [33]:25)
 Huruf ba dalam ayat tersebut adalah sebagai Zaidah (tambahan), kalau saja ayat tersebut bermakna seperti yang disebutkan di atas, maka ayat itu juga mestinya bisa digunakan dengan kalimat اللَّهُ الْمُؤْمِنِينَ الْقِتَالُ. karena kalimat setelah namun pada kenyataanya itu tidak benar, karena kalimat setelah huruf ba di dalam ayat tersebut adalah kalimat manshub yang berfungsi sebagai hal (kondisi) sebagaimana yang sudah disebutkan sebelumnya.
 --- Page 285 ---
-Yang benar dari kata kugi dalam ayat tersebut adalah berfungsi sebagai makna yaitu cukuplah, ini seperti ucapan mereka أحسِنَ بَرَيْدٍ (berbuat baiklah terhadap zaid) yang menempati makna kalimat (berbuat baiklah terhadap zaid) yang menempati makna kalimat (cukuplah Allah sebagai saksi).
+Yang benar dari kata كَفَى  dalam ayat tersebut adalah berfungsi sebagai makna yaitu cukuplah, ini seperti ucapan mereka أحسِنَ بَرَيْدٍ (berbuat baiklah terhadap zaid) yang menempati makna kalimat (berbuat baiklah terhadap zaid) yang menempati makna kalimat (cukuplah Allah sebagai saksi).
 Contoh dari hal ini adalah firman Allah yang berbunyi:
 {وَكَفٰى بِرَبِّكَ هَادِيًا وَّنَصِيْرًا}
 "Dan cukuplah Tuhanmu menjadi pemberi petunjuk dan penolong." (QS. Al-Furqān [25]:31)
@@ -3967,7 +3967,7 @@ Allah تنالى berfirman:
 --- Page 291 ---
 {فَاَتْبَعْنَا بَعْضَهُمْ بَعْضًا}
 "Maka Kami perikutkan sebagian mereka dengan sebagian yang lain." (QS. Al-Mu’minūn [23]:44)
-Dikatakan juga أَنْيَفَ عَلَيْهِ، yakni saya memindahkannya. الشَّيْخُ، yakni harta itu dikirimkan kepadanya. Dan kata dikhususkan untuk anak sapi ketika ia mengikuti induknya. الشَّيْخُ، artinya adalah kaki hewan. Dan penamaan seperti ini sebagaimana seorang penyair berkata:
+Dikatakan juga أَنْيَفَ عَلَيْهِ، yakni saya memindahkannya. الشَّيْخُ، yakni harta itu dikirimkan kepadanya. Dan kata التَّبِيعُ dikhususkan untuk anak sapi ketika ia mengikuti induknya. الشَّيْخُ، artinya adalah kaki hewan. Dan penamaan seperti ini sebagaimana seorang penyair berkata:
 <كَاتَبَنَا الرَّجُلَانَ وَالِيَدَانَ * طَالِبَتَا وَتَرْوَهَمَا رَبَّتَانَ>
 Seakan-akan kedua kaki dan kedua tangan itu memohon, dan kamu melihatnya menepuk
 Hewan yang dikatakan sebagai الشَّيْخُ adalah hewan yang diikuti oleh anaknya. Dan شَّيْخُ artinya adalah para pemimpin. Dinamakan demikian karena mereka diikuti dalam hal kepemimpinan dan politik. Ada yang mengatakan bahwa شَّيْخُ artinya adalah seorang raja yang diikuti kaumnya, sedangkan bentuk jamaknya adalah الكَّاتِبَةُ.
@@ -3996,7 +3996,7 @@ Allah تَعَلَى berfirman:
 "Kemudian Kami utus (kepada umat-umat itu) rasul-rasul Kami berturut-turut." (QS. Al-Mu'minūn [23]:44)
 Yakni berturut-turut. Al-Farrā' berkata: "Kata tersebut dibaca dengan ketika rafa’, dibaca dengan تَثْرِى ketika jar, dan تَثْرِى ketika nashab.
 --- Page 293 ---
-Dan huruf alif yang ada di sana merupakan pengganti dari tanwin." Tsa’lab berkata: "Kata tersebut mengikuti wazan تَفَعَلَ." Kemudian Abu Ali Al-Ghabūr berkomentar: "Itu adalah pendapat yang salah, karena tidak ada wazan تَفَعَلَ yang digunakan dalam kata sifat."
+Dan huruf alif yang ada di sana merupakan pengganti dari tanwin." Tsa’lab berkata: "Kata tersebut mengikuti wazan تَفَعَلُ." Kemudian Abu Ali Al-Ghabūr berkomentar: "Itu adalah pendapat yang salah, karena tidak ada wazan تَفَعَلُ yang digunakan dalam kata sifat."
 تِجَارَةٌ (perdagangan / perniagaan):
 Artinya adalah mempergunakan modal untuk mencari untung. Dikatakan تَجَرْ - تِجَجْرْ - تَاجِرْ - وَتَجِرْ (pedagang) - wa tajrun seperti halnya kata صَحَبْ dan صَاحِبْ (sahabat). Dalam ucapan orang Arab tidak ada kata yang didalamnya terdapat huruf ta’ yang diikuti oleh huruf Jim, kecuali kata satu ini. Adapun kata نُجَاهْ, aslinya adalah نُجَاهَ yang didatangkan huruf ta’ untuk menjadikannya fi’il mudhari. Kata tijārah yang ada dalam firman-Nya:
 {هَلْ اَدُلُّكُمْ عَلٰى تِجَارَةٍ تُنْجِيْكُمْ مِّنْ عَذَابٍ اَلِيْمٍ}
@@ -4014,7 +4014,7 @@ Allah berfirman:
 "Perdagangan tunai yang kamu jalankan di antara kamu." (QS. Al-Baqarah [2]:282)
 Ibnul Arabi berkata: Ucapan fulan يَكُذَا، artinya adalah Fulan memiliki kemampuan berdagang serta mengetahui sisi yang dapat menguntungkannya.
 تَحَت (di bawah):
-Artinya di bawah merupakan lawan dari kata (di atas).Allah تَلَ berfirman:
+Artinya di bawah merupakan lawan dari kata فَوْقَ (di atas). Allah تَلَ berfirman:
 {لَاَكَلُوْا مِنْ فَوْقِهِمْ وَمِنْ تَحْتِ اَرْجُلِهِمْ}
 "Niscaya mereka akan mendapat makanan dari atas mereka dan dari bawah kaki mereka." (QS. Al-Ma'idah [5]:66)
 {جَنّٰتٍ تَجْرِيْ مِنْ تَحْتِهَا الْاَنْهٰرُ}
@@ -4027,7 +4027,7 @@ Dan disebutkan dalam hadits:
 --- Page 295 ---
 ((لَا تَقُومُ السَّاعَةُ حَتَّى يَظْهُرُ الثَّحُوثُ))
 "Kiamat tidak akan terjadi sampai munculnya orang-orang dari golongan bawah."1
-Kata di sana artinya adalah orang-orang dari kalangan bawah. Ada juga ulama yang mengatakan bahwa hal tersebut merupakan isyarat terhadap firman Allah شيعة رَفَال:
+Kata التُّحُوتُ di sana artinya adalah orang-orang dari kalangan bawah. Ada juga ulama yang mengatakan bahwa hal tersebut merupakan isyarat terhadap firman Allah شيعة رَفَال:
 {وَاِذَا الْاَرْضُ مُدَّتْ}
 "Dan apabila bumi diratakan." (QS. Al-Insyiqāq [84]:3)
 {وَاَلْقَتْ مَا فِيْهَا وَتَخَلَّتْ}
@@ -4118,7 +4118,7 @@ Yakni mereka adalah orang-orang yang disifati dengan firman-Nya:
 Allah تَعَالَى berfirman:
 {كَلَّآ اِذَا بَلَغَتِ التَّرَاقِيَ}
 "Tidak! Apabila (nyawa) telah sampai ke kerongkongan." (QS. Al-Qiyāmah [75]:26)
-Yakni kata di sana merupakan bentuk jamak dari تَرْقُوةٌ yang artinya adalah tulang sendi yang menyambungkan antara lubang yang (penyembelihan) dengan leher.
+Yakni kata التَّرَقِ di sana merupakan bentuk jamak dari تَرْقُوةٌ yang artinya adalah tulang sendi yang menyambungkan antara lubang  نَحْرٌ (penyembelihan) dengan leher.
 تَرَك (Meninggalkan):
 Kata تَرَكَ الشَّيْءَ artinya adalah menolak sesuatu baik dengan sengaja dan kehendak sendiri atau dengan paksaan dan terdesak.
 Contoh untuk penggunaan yang pertama adalah firman-Nya:
@@ -4183,14 +4183,14 @@ Allah تَعالى berfirman:
 "Demi bulan apabila mengiringinya." (QS. Asy-Syams [91]:2)
 Yang dimaksud dari kata mengiringi di sini adalah dengan cara mengikutinya serta untuk menunjukan posisinya. Hal tersebut didasarkan pada pendapat yang mengatakan bahwa bulan mengambil/mendapat cahaya dari matahari, dan ia berposisi sebagai penggantinya. Sehingga ada yang mengatakan bahwa hal tersebut telah diisyaratkan dalam firman-Nya:
 {جَعَلَ الشَّمْسَ ضِيَاۤءً وَّالْقَمَرَ نُوْرًا}
-"Dialah yang menjadikan matahari bersinar dan bulan bercahaya." (QS. Yûnus [10]:5)
-Yakni kata (sinar) lebih tinggi kedudukannya dari pada الثُّورُ (cahaya), karena setiap sinar pasti cahaya, sedangkan tidak semua cahaya bisa dikatakan sinar.
+"Dialah yang menjadikan matahari bersinar dan bulan bercahaya." (QS. Yunus [10]:5)
+Yakni kata الضِّيَاءُ (sinar) lebih tinggi kedudukannya dari pada النُوْرُ (cahaya), karena setiap sinar pasti cahaya, sedangkan tidak semua cahaya bisa dikatakan sinar.
 --- Page 305 ---
 Firman-Nya:
 "Dan diikuti pula oleh seorang saksi (Muhammad) dari Allah." (QS. Hūd [11]:17)
 Yakni mengikuti dan mengamalkannya, sesuai dengan firman-Nya:
 "Mereka membaca ayat-ayat Allah." (QS. Ali ‘Imran [3]:113)
-Kata dikhususkan untuk makna mengikuti kitab-kitab Allah yang diturunkan, baik dengan cara membacanya ataupun mengikuti perintah, larangan, ganjaran, ancaman atau lainnya yang ada dalam kitab-kitab tersebut.
+Kata تِلَاوَهٌ dikhususkan untuk makna mengikuti kitab-kitab Allah yang diturunkan, baik dengan cara membacanya ataupun mengikuti perintah, larangan, ganjaran, ancaman atau lainnya yang ada dalam kitab-kitab tersebut.
 Maka kata tilawah lebih khusus dari pada قِرَاءَةُ (membaca), karena setiap قِرَاءَةُ pasti termasuk قِرَاءَةُ, akan tetapi tidak semua a bisa dikatakan قِرَاءَةُ. Sehingga tidak bisa dikatakan رَفَعَتَكَ (saya membaca tulisanmu). Akan tetapi ia hanya dikatakan pada ayat-ayat al-Qur'an saja, dan ketika kamu membacanya maka kamu harus mengikutinya.
 Allah تَعَالَى berfirman:
 "Di tempat itu (Padang Mabsyar), tiap-tiap diri merasakan pembalasan dari apa yang telah dikerjakannya dahulu." (QS. Yūnus [10]:30)
@@ -4284,7 +4284,7 @@ Demikian juga dengan firman-Nya:
 Dan firman-Nya:
 {فَتَابَ عَلَيْكُمْ وَعَفَا عَنْكُمْ}
 "Maka Allah menerima taubatmu dan mengampunimu." (QS. Al-Baqarah [2]:187)
-Kemudian kata alka'u'b dikatakan terhadap orang yang berusaha keras untuk bertaubat, atau terhadap Dzat yang menerima taubat. Sehingga kamu dapat berkata alla'e ثَابُ إِلَى الْعَنْدِ (hamba itu berusaha keras untuk bertaubat kepada Allah) dan berkata عَنْيْوَا (Allah menerima taubat dari hamba-Nya).
+Kemudian kata التَّائِبُ dikatakan terhadap orang yang berusaha keras untuk bertaubat, atau terhadap Dzat yang menerima taubat. Sehingga kamu dapat berkata alla'e ثَابُ إِلَى الْعَنْدِ (hamba itu berusaha keras untuk bertaubat kepada Allah) dan berkata عَنْيْوَا (Allah menerima taubat dari hamba-Nya).
 --- Page 312 ---
 Sedangkan kata اللَّمَائِم artinya adalah hamba yang banyak bertaubat, yaitu dengan menggunakan setiap waktunya untuk meninggalkan sebagian perbuatan dosa secara bertahap, sehingga akhirnya ia meninggalkan semua dosa. Dan terkadang yang dimaksud dari kata tersebut adalah Allah, karena Dia banyak menerima taubat dari hambanya dalam setiap keadaan. Dan yang terakhir, kata مَنَاب yang ada pada firman-Nya:
 {وَمَنْ تَابَ وَعَمِلَ صَالِحًا فَاِنَّهٗ يَتُوْبُ اِلَى اللّٰهِ مَتَابًا}
@@ -4321,8 +4321,8 @@ Atau berharakat kasrah, untuk menunjukan mukhathabah (kata ganti perempuan orang
 "Sesungguhnya kamu telah melakukan sesuatu yang amat mungkar." (QS. Maryam [19]:27) Wallabu a'lam.
 --- Page 315 ---
 ثَبَت (Tetap, kokoh):
-(Tetap, kokoh) merupakan lawan kata dari yang berarti ketidaktetapan. Dikatakan كِتَابًا - يَتَبَثُ - yang artinya tetap.
-Allah نتلى berfirman :
+Kata  الثَّبَاتُ merupakan lawan kata dari الزَّوَالُ yang berarti ketidaktetapan. Dikatakan ثَبَتَ - يَثْبُتُ - ثَبَاتًا yang artinya tetap.
+Allah تَعَالَ berfirman :
 {يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِذَا لَقِيْتُمْ فِئَةً فَاثْبُتُوْا}
 "Hai orang-orang yang beriman, apabila kalian berperang dengan golongan, maka berteguh hatilah" (QS. Al-Anfal [8]:45)
 (seorang laki-laki pemberani dan perkasa dalam peperangan). أَنْبِتَ السَّهْمَ (dia menguatkan panah). Kata ini dapat dikatakan terhadap hal yang bisa dilihat oleh mata fisik ataupun mata hati. Sehingga dikatakan, فَلَانَ نَايِكُ عَنْدِي، yakni si fulan adalah orang yang selalu ada disisiku. (kenabian Nabi صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ) أَنْبُوهُ الَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَايِهَ. Kata dikatakan terhadap suatu hati yang sudah tetap. Kata adalah suatu hal yang sudah tetap.
