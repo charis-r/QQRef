@@ -1,4 +1,6 @@
-# AGENT.md — QQRef Compose Project Context & Guidelines
+# AGENTS.md — QQRef Compose Project Context & Guidelines
+
+> Extends the repository root `../AGENTS.md` with Compose-specific details (`applicationId "com.michrohm.qqref.compose"`).
 
 `qqref-compose` is a modern Android application built with **Jetpack Compose** and **Kotlin**. It serves as a comprehensive Quran Reference, Word-by-Word Analyzer, Root Word Dictionary (Kata Dasar), Asmaul Husna, and Bookmark Manager.
 
@@ -68,7 +70,7 @@ graph TD
 - **Shared Database (`quran.db`):**
   - Copied at build time by Gradle task `copyQuranDb` from `../quran.db` into APK `assets/`.
   - Extracted at runtime by [QuranDb.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/QuranDb.kt) into app internal storage.
-  - Tables: `suratinfo` (114 surahs), `ayah` (6236 verses), `word` (77431 words), `dict` (1604 dictionary entries), `quranRoots` (1796 root letters).
+  - Tables: `suratinfo` (114 surahs), `ayah` (6236 verses), `word` (77431 words), `dict` (1632 dictionary entries), `quranRoots` (1796 root letters).
 - **User Database (`userdata.db`):**
   - SQLite table `bookmark` (`surahid`, `ayahnumber`, `description`) managed by `UserDb` class in `QuranDb.kt`.
 
@@ -87,5 +89,5 @@ graph TD
 ## 6. Build & Verification
 - **Gradle Tasks:**
   - Build Debug APK: `:app:assembleDebug`
-  - Shell command alternative: `cd app && ./gradlew assembleDebug`
+  - Shell command (from `qqref-compose/`, using JDK 21): `JAVA_HOME=~/.jdks/jbr-21.0.11 ./gradlew assembleDebug` (or `installDebug`)
 - **Verification:** Always verify Gradle builds after making code changes.

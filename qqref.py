@@ -15,6 +15,7 @@ import os
 import re
 import sqlite3
 import sys
+import urllib.parse
 
 from PyQt6.QtCore import QEvent, QPoint, Qt, QTimer, QUrl
 from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontMetrics, QGuiApplication, QKeySequence, QPalette
@@ -27,7 +28,11 @@ from PyQt6.QtWidgets import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR_FAMILY = "LPMQ Isep Misbah"
-FONT_FILES = [os.path.join(HERE, "lpmq.ttf"), os.path.join(HERE, "android/app/src/main/res/font/lpmq.ttf")]
+FONT_FILES = [
+    os.path.join(HERE, "lpmq.ttf"),
+    os.path.join(HERE, "app/src/main/res/font/lpmq.ttf"),
+    os.path.join(HERE, "android/app/src/main/res/font/lpmq.ttf"),
+]
 AR_PT = 20          # verse text
 AR_WORD_PT = 20     # word-by-word
 AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
@@ -639,7 +644,7 @@ p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; }}
 p.fn {{ font-size:{SMALL_PT}pt; margin-top:1px; margin-bottom:1px; }}
 p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-weight:bold; margin:0px; }}
 p.arquran, p.arhadith, p.arpoem {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT - 2}pt; margin-top:2px; margin-bottom:2px; }}
-p.trbox {{ font-size:{LATIN_PT}pt; margin-top:2px; margin-bottom:2px; }}
+p.trbox {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
 p.trpoem {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
 span.ref {{ font-size:{SMALL_PT}pt; font-weight:bold; }}
 span.arin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; }}
@@ -1335,8 +1340,27 @@ class MainWindow(QMainWindow):
             "Alt+1…5 untuk berpindah tab."))
 
 
+def parse_cli_args(args, db_default):
+    db_path = db_default
+    query = None
+    for arg in args[1:]:
+        if arg.startswith("qqref://"):
+            query = urllib.parse.unquote(arg.replace("qqref://", "").strip("/"))
+        elif os.path.exists(arg) and arg.endswith(".db"):
+            db_path = arg
+        else:
+            query = arg
+    return db_path, query
+
+
 def main():
-    db_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "quran.db")
+    db_candidates = [
+        os.path.join(HERE, "quran.db"),
+        os.path.join(HERE, "app/src/main/assets/quran.db"),
+        os.path.join(HERE, "../quran.db")
+    ]
+    default_db = next((d for d in db_candidates if os.path.exists(d)), db_candidates[0])
+    db_path, initial_query = parse_cli_args(sys.argv, default_db)
     if not os.path.exists(db_path):
         sys.exit(f"Database tidak ditemukan: {db_path}")
     app = QApplication(sys.argv)
@@ -1345,7 +1369,31 @@ def main():
             QFontDatabase.addApplicationFont(f)
     if AR_FAMILY not in QFontDatabase.families():
         QMessageBox.warning(None, "Font", f"Font '{AR_FAMILY}' tidak ditemukan; teks Arab memakai font lain.")
-    win = MainWindow(QuranDB(db_path))
+    qdb = QuranDB(db_path)
+    win = MainWindow(qdb)
+
+    if initial_query:
+        reserved_keywords = {"ayat", "ayah", "ay", "surat", "surah", "qs"}
+        word_pattern = re.compile(
+            r'(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z\'\u2019\u2018\u02BE\u02BF`\s-]{2,30}|\d{1,3})\s*(?:[([{\u06FD\u00AB]\s*\d{1,3}\s*[])}\u06FE\u00BB])?\s*[,.:/\-·•|\s~–—]*\b(?:Ayat|Ayah|Ay)\b\s*[:/,-·•|\s~–—]*\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b'
+        )
+        ref_pattern = re.compile(r'(?i)\b([a-zA-Z\'\u2019\u2018\u02BE\u02BF`\s-]{2,30}|\d{1,3})\s*[:/]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b')
+        m = word_pattern.search(initial_query) or ref_pattern.search(initial_query)
+        if m:
+            surah_str, ayah_str, word_str = m.group(1).strip(), m.group(2), m.group(3)
+            surah_str = re.sub(r'(?i)^(?:QS\.?|Surah?|Surat)\s+', '', surah_str).strip()
+            if surah_str.lower() not in reserved_keywords:
+                surah_id = int(surah_str) if surah_str.isdigit() else (qdb.most_similar_surah(surah_str) or {}).get('id')
+                if surah_id and 1 <= surah_id <= 114:
+                    ayah_num = int(ayah_str)
+                    word_id = int(word_str) if word_str else None
+                    by_word = True if word_id else None
+                    win.open_surah(surah_id, ayah_num, by_word=by_word, highlight=word_id)
+        else:
+            win.tabs.setCurrentWidget(win.t_query)
+            win.t_query.ed.setText(initial_query)
+            win.t_query.run()
+
     win.show()
     sys.exit(app.exec())
 
