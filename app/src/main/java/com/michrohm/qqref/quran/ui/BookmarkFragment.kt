@@ -76,30 +76,30 @@ class BookmarkFragment : Fragment() {
     }
 
     private fun clearBookmarks(context: QuranActivity) {
+        val b = _binding ?: return
         try {
             val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
-            binding.bookmarkListView.adapter = bookmarkAdapter
+            b.bookmarkListView.adapter = bookmarkAdapter
         } catch (ex: Exception) {
             Toast.makeText(context, "Clear Bookmark Error. " + ex.message, Toast.LENGTH_LONG).show()
         }
     }
 
     private fun displayBookmarks(context: QuranActivity) {
-        //clearBookmarks(context)
+        val b = _binding ?: return
         if (Quran.isBookmarksBlank()) {
             Quran.loadBookmarks(context)
         }
-            try {
-                val state = binding.bookmarkListView.onSaveInstanceState()
-                val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
-                binding.bookmarkListView.adapter = bookmarkAdapter
-                if(state !=null){
-                    binding.bookmarkListView.onRestoreInstanceState(state)
-                }
-            } catch (ex: Exception) {
-                println(ex.message)
-                //Toast.makeText(context, "Bookmark Error ${Quran.bookMarks}. " + ex.message, Toast.LENGTH_LONG).show()
+        try {
+            val state = b.bookmarkListView.onSaveInstanceState()
+            val bookmarkAdapter = BookmarkListAdapter(context, Quran.bookmarksList)
+            b.bookmarkListView.adapter = bookmarkAdapter
+            if (state != null) {
+                b.bookmarkListView.onRestoreInstanceState(state)
             }
+        } catch (ex: Exception) {
+            println(ex.message)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

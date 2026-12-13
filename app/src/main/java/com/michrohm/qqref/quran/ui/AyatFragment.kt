@@ -84,6 +84,7 @@ class AyatFragment : Fragment() {
         registerForContextMenu(binding.ayahsListView2)
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
 
+        binding.swPerkata2.isSaveEnabled = false
         binding.swPerkata2.setOnCheckedChangeListener { _, _ ->
             val lv = binding.ayahsListView2
             val topItem = lv.firstVisiblePosition
@@ -95,13 +96,15 @@ class AyatFragment : Fragment() {
     }
 
     fun displayAyats(q: String) {
-        val isbw: Boolean = binding.swPerkata2.isChecked
-        val context = context as QuranActivity
+        val b = _binding ?: return
+        val isbw: Boolean = b.swPerkata2.isChecked
+        val act = activity as? QuranActivity
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val sp = q.split(":")
                 val nokata = if (sp.size >= 3) sp[2].toIntOrNull() ?: -1 else -1
                 val aList = Quran.loadAyahsList(q.replace(" ", ""), isbw)
+                val currentBinding = _binding ?: return@launch
                 val ayahAdapter = AyatListAdapter(
                     requireContext(),
                     aList,
@@ -109,10 +112,12 @@ class AyatFragment : Fragment() {
                     nokata = nokata,
                     coroutineScope = viewLifecycleOwner.lifecycleScope
                 )
-                binding.ayahsListView2.adapter = ayahAdapter
+                currentBinding.ayahsListView2.adapter = ayahAdapter
                 query = q
             } catch (ex: Exception) {
-                Toast.makeText(context, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
+                if (act != null && !act.isFinishing) {
+                    Toast.makeText(act, "Query Error. " + ex.message, Toast.LENGTH_LONG).show()
+                }
             }
         }
     }

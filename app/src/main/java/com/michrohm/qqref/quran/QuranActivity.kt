@@ -42,6 +42,7 @@ class QuranActivity : AppCompatActivity() {
         val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
         val viewPager: ViewPager = binding.viewPager
         viewPager.adapter = sectionsPagerAdapter
+        viewPager.offscreenPageLimit = 3
         val tabs: TabLayout = binding.tabs
         tabs.setupWithViewPager(viewPager)
 

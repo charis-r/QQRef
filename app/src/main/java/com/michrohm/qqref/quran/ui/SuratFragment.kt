@@ -186,7 +186,13 @@ class SuratFragment : Fragment() {
         fun newInstance() = SuratFragment()
     }
 
+    override fun onPause() {
+        super.onPause()
+        saveScroll()
+    }
+
     override fun onDestroyView() {
+        saveScroll()
         super.onDestroyView()
         _binding = null
     }
