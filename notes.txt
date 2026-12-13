@@ -781,3 +781,171 @@ T.6 2026-12-14: Proofread Pages 315-400 (lines 4322-5535) against KamusAlQuranAl
     - p.396 L5464: السَّمَاءُ جَلْوَاءَ (vs جَلْوَاءُ) & "memperlihatkan pedang" (was "mengilapkan")
     - p.397 L5476: scan prints جُمَّتُ الْمَاءِ (vs جُمَّةُ) & الْحَمَّاءُ (restored to الْجَمَّاءُ)
     - p.397 L5477: "--- Page 398 ---" sits above L5478 (جَمَحَ), though L5478-5482 are at bottom of PDF p.397
+
+
+T.7 2026-12-14: Proofread Pages 401-500 (lines 5540-7015) against KamusAlQuranAll_Optimized.pdf [RESOLVED]
+  - 341 verified line fixes applied to KamusAlQuran.txt (missing/garbled inline Arabic,
+    honorifics, hadith/poetry text, dropped sentences, missing hadith numbers).
+  - Following owner approval, all actionable flagged items below (Sections A, B, C) were also
+    fixed in KamusAlQuran.txt (62 dict entries updated in scratch build):
+      * Section A: 37 Qur'an verse fixes applied in exact Kemenag spelling from quran.db (3 missing
+        verses inserted: QS 16:9, 7:138, 75:16; 2 wrong verses replaced: QS 4:31, 94:1; QS 20:97
+        moved above its translation and braced; L6636 already matched DB; L6455 kept inline).
+      * Section B: all 32 headwords/glosses fixed (including جَأَرَ gloss & حَتَّى; 0 broken roots).
+      * Section C: all remaining printed-book Arabic/harakat typos corrected to classical Al-Mufradat
+        (plus removed stray 'atau' at L6812 after checking p-0487.png).
+  - Verification: UTF-8 OK (no BOM, 36,569 lines), ends with يَاءٌ; scratch build_dict.py reports
+    1632 entries (exact 1404, variant 133, wordtable 64, override 11, none 19, no-root 1), 0 empty
+    bodies, 20 NULL roots.
+  - Pending owner go-ahead: commit Pages 401-500 checkpoint and/or proceed to Pages 501-600.
+  - Resolved item log (144 items):
+
+  A. Missing, truncated, unbraced, or non-Kemenag Qur'an verses (39 items):
+    - p.405 L5601: QS. Al-A'rāf [7]:40 {يَلِجَ الْجَمَلُ فِيْ سَمِّ الْخِيَاطِ} is truncated at the start compared to the scanned book (حَتَّىٰ يَلِجَ الْجَمَلُ فِي سَمِّ الْخِيَاطِ) and the Indonesian translation ('Hingga unta masuk...'). Missing leading حَتّٰى; full Kemenag substring from quran.db is {حَتّٰى يَلِجَ الْجَمَلُ فِيْ سَمِّ الْخِيَاطِ}.
+    - p.406 L5616: QS. Al-An'ām [6]:76 {فَلَمَّا جَنَّ عَلَيْهِ اللَّيْلُ رَأَى كَوْكَبًا} uses non-Kemenag/imla'i orthography (اللَّيْلُ رَأَى). Kemenag text from quran.db is {فَلَمَّا جَنَّ عَلَيْهِ الَّيْلُ رَاٰ كَوْكَبًا}.
+    - p.409 L5656: QS. Al-Jinn [72]:14 {وَأَنَّا مِنَّا الْمُسْلِمُونَ وَمِنَّا الْقَاسِطُونَ} uses non-Kemenag/imla'i orthography. Kemenag text from quran.db is {وَّاَنَّا مِنَّا الْمُسْلِمُوْنَ وَمِنَّا الْقَاسِطُوْنَ} (or standalone without initial shadda: {وَاَنَّا مِنَّا الْمُسْلِمُوْنَ وَمِنَّا الْقَاسِطُوْنَ}).
+    - p.411 L5694: QS. As-Sajdah [32]:16 {جُنُوْبُهُمْ عَنِ الْمَضَاجِعِ} is truncated: missing initial word تَتَجَافٰى (scan has تَتَجَافَى جُنُوبُهُمْ عَنِ الْمَضَاجِعِ; Kemenag: {تَتَجَافٰى جُنُوْبُهُمْ عَنِ الْمَضَاجِعِ}).
+    - p.412 L5705: QS. An-Nisā' [4]:36 وَالصَّاحِبِ بِالْجَنْبِ (n) is unbraced, has OCR garbage '(n)' from ayah number ornament, and uses non-Kemenag spelling (Kemenag: {وَالصَّاحِبِ بِالْجَنْۢبِ}).
+    - p.413 L5720: Wrong Qur'an verse! Scan quotes QS. An-Nisā' [4]:31 (إِنْ تَجْتَنِبُوا كَبَائِرَ مَا تُنْهَوْنَ عَنْهُ), whereas KamusAlQuran.txt has {اَلَّذِيْنَ يَجْتَنِبُوْنَ كَبٰۤىِٕرَ الْاِثْمِ وَالْفَوَاحِشَ} (QS. 53:32/42:37). Needs Kemenag 4:31: {اِنْ تَجْتَنِبُوْا كَبَاۤىِٕرَ مَا تُنْهَوْنَ عَنْهُ}.
+    - p.413 L5722: QS. An-Najm [53]:32 {الَّذِينَ يَجْتَنِبُونَ كَبَائِرَ الْإِثْمِ} uses non-Kemenag orthography (Kemenag: {اَلَّذِيْنَ يَجْتَنِبُوْنَ كَبٰۤىِٕرَ الْاِثْمِ}).
+    - p.417 L5785: QS. Ash-Shāffāt [37]:173 وَإِنَّ جُنْدَنَا لَهُمُ الْغَالِبُونَ is unbraced and uses non-Kemenag orthography (Kemenag: {وَاِنَّ جُنْدَنَا لَهُمُ الْغٰلِبُوْنَ}).
+    - p.419 L5811: QS. Maryam [19]:25 {تُسٰقِطْ عَلَيْكِ رُطَبًاجَنِيًّا} is missing a space between رُطَبًا and جَنِيًّا (Kemenag: {تُسٰقِطْ عَلَيْكِ رُطَبًا جَنِيًّا}). Note: scan omitted جَنِيًّا, which belongs to the verse and illustrates the root.
+    - p.419 L5814: QS. Ar-Rahmān [55]:54 {وَجَنَى الْجَنَّتَيْنِ دَانٍ} uses non-Kemenag وَجَنَى instead of Kemenag وَجَنَا ({وَجَنَا الْجَنَّتَيْنِ دَانٍ}).
+    - p.420 L5824: QS. Al-An'ām [6]:109 {وَأَقْسَمُوا بِاللَّهِ جَهْدَ أَيْمَانِهِمْ} uses non-Kemenag orthography (Kemenag: {وَاَقْسَمُوْا بِاللّٰهِ جَهْدَ اَيْمَانِهِمْ}).
+    - p.428 L5955: QS. Thāhā [20]:50 — `{ الَّذِ يْٓاَعْطٰى كُلَّ شَيْءٍ خَلْقَهٗ ثُمَّ هَدٰى}` has garbled spacing (leading space after `{`, space inside `الَّذِيْٓ`, and missing space before `اَعْطٰى`). Should be `{الَّذِيْٓ اَعْطٰى كُلَّ شَيْءٍ خَلْقَهٗ ثُمَّ هَدٰى}` (matching Kemenag and classical Al-Mufradat; note the printed Indonesian book omits `الَّذِيْٓ` and prints only `أَعْطَىٰ كُلَّ شَيْءٍ خَلْقَهُ ثُمَّ هَدَىٰ`).
+    - p.431 L5990: Missing Qur'an verse QS. An-Nahl [16]:9 between lines 5989 and 5990. Scan shows ﴿ وَمِنْهَا جَائِرٌ ٩ ﴾; Kemenag text from quran.db: {وَمِنْهَا جَاۤىِٕرٌ}
+    - p.431 L5994: QS. Al-Baqarah [2]:249 span differs from scan: text has {جَاوَزَهٗ هُوَ وَالَّذِيْنَ} (missing فَلَمَّا at start and adding وَالَّذِيْنَ at end), whereas scan shows ﴿ فَلَمَّا جَاوَزَهُ هُوَ ٢٤٩ ﴾ (Kemenag: {فَلَمَّا جَاوَزَهٗ هُوَ})
+    - p.431 L5998: Missing Qur'an verse QS. Al-A'raf [7]:138 between lines 5997 and 5998. Scan shows ﴿ وَجَاوَزْنَا بِبَنِي إِسْرَائِيلَ الْبَحْرَ ١٣٨ ﴾; Kemenag text from quran.db: {وَجَاوَزْنَا بِبَنِيْٓ اِسْرَاۤءِيْلَ الْبَحْرَ}
+    - p.438 L6099: QS. At-Taubah [9]:23 {إِنِ اسْتَحَبُّوا الْكُفْرَ عَلَى الْإِيمَانِ} is in non-Kemenag orthography; Kemenag text from quran.db: {اِنِ اسْتَحَبُّوا الْكُفْرَ عَلَى الْاِيْمَانِ}
+    - p.447 L6228: QS. Al-Qadr [97]:5 `حَتَّى مَطْلَعِ الْفَجْرِ` is unbraced and non-Kemenag. Full ayah in quran.db is `سَلٰمٌ ۛهِيَ حَتّٰى مَطْلَعِ الْفَجْرِ ࣖ`; should be braced in Kemenag orthography as `{حَتّٰى مَطْلَعِ الْفَجْرِ ࣖ}` (or `{حَتّٰى مَطْلَعِ الْفَجْرِ}`).
+    - p.452 L6308: QS. Shād [38]:32 is truncated: missing initial word حَتّٰى (scan has حَتَّىٰ تَوَارَتْ بِالْحِجَابِ; full Kemenag excerpt should be {حَتّٰى تَوَارَتْ بِالْحِجَابِ}).
+    - p.460 L6410: QS. Al-Kahfi [18]:70 is truncated: missing initial word حَتّٰى (scan has حَتَّىٰ أُحْدِثَ لَكَ مِنْهُ ذِكْرًا; full Kemenag excerpt should be {حَتّٰىٓ اُحْدِثَ لَكَ مِنْهُ ذِكْرًا ࣖ}).
+    - p.461 L6438: QS. An-Nisā' [4]:140 is truncated: missing حَتّٰى at the start ({يَخُوْضُوْا فِيْ حَدِيْثٍ غَيْرِهٖٓ} instead of {حَتّٰى يَخُوْضُوْا فِيْ حَدِيْثٍ غَيْرِهٖٓ}); scan has حَتَّىٰ يَخُوضُوا فِي حَدِيثٍ غَيْرِهِ matching the Indonesian 'Sehingga...'.
+    - p.462 L6455: Inline unbraced Qur'an fragment from QS. An-Naml [27]:60 (حَدَائِقَ ذَاتَ بَهْجَةٍ; printed inline in the scan as حَدَائِقَ ذَاتُ بَهْجَةٍ).
+    - p.464 L6478: QS. At-Taghābun [64]:14 is truncated: missing اِنَّ at the start ({مِنْ اَزْوَاجِكُمْ...} instead of {اِنَّ مِنْ اَزْوَاجِكُمْ...}); scan has إِنَّ مِنْ أَزْوَاجِكُمْ... matching the Indonesian 'Sesungguhnya...'.
+    - p.467 L6524: QS. Al-Hajj [22]:23 (وَلِبَاسُهُمْ فِيهَا حَرِيرٌ) is unbraced and non-Kemenag; should be braced Kemenag orthography from quran.db ({وَلِبَاسُهُمْ فِيْهَا حَرِيْرٌ}).
+    - p.471 L6573: QS. Al-An'ām [6]:125 is non-Kemenag orthography: currently {يَجْعَلْ صَدْرَهُ ضَيِّقًا حَرَجًا}, Kemenag quran.db is {يَجْعَلْ صَدْرَهٗ ضَيِّقًا حَرَجًا}.
+    - p.471 L6584: WRONG VERSE for QS. Al-Insyirāh [94]:1: currently {اَفَمَنْ شَرَحَ اللّٰهُ صَدْرَهٗ} (which is QS. Az-Zumar [39]:22); scan and translation quote QS. Al-Insyirāh [94]:1 (Kemenag quran.db: {اَلَمْ نَشْرَحْ لَكَ صَدْرَكَ}).
+    - p.474 L6622: Truncated QS. Yusuf [12]:85: currently {تَكُوْنَ حَرَضًا}, missing حَتّٰى at the start; scan has {حَتَّى تَكُونَ حَرَضًا} (Kemenag quran.db: {حَتّٰى تَكُوْنَ حَرَضًا}).
+    - p.475 L6636: QS. Al-Hajj [22]:11 {فَاِنْ اَصَابَهٗ خَيْرُ} lacks tanwin compared to scan {فَإِنْ أَصَابَهُ خَيْرٌ} because Kemenag quran.db separates tanwin as خَيْرُ ِۨاطْمَـَٔنَّ; exact DB substring matches as-is, flagged for awareness.
+    - p.477 L6668: Unbraced and non-Kemenag QS. Thāhā [20]:97: currently plain line لَنُحَرِّقَنَّهُ; scan quotes {لَنُحَرِّقَنَّهُ (97)} (Kemenag quran.db: {لَنُحَرِّقَنَّهٗ}).
+    - p.478 L6676: MISSING Qur'an verse line for QS. Al-Qiyāmah [75]:16 between line 6675 ('Allah تَعَالَى berfirman:') and line 6676! Scan has {لَا تُحَرِّكْ بِهِ لِسَانَكَ (16)} (Kemenag quran.db: {لَا تُحَرِّكْ بِهٖ لِسَانَكَ}).
+    - p.480 L6704: Truncated QS. Al-An'ām [6]:145: currently {لَّآ اَجِدُ فِيْ مَآ اُوْحِيَ اِلَيَّ مُحَرَّمًا عَلٰى طَاعِمٍ يَّطْعَمُهٗٓ}, missing قُلْ at the start; scan has {قُلْ لَا أَجِدُ ...} (Kemenag quran.db: {قُلْ لَّآ اَجِدُ فِيْ مَآ اُوْحِيَ اِلَيَّ مُحَرَّمًا عَلٰى طَاعِمٍ يَّطْعَمُهٗٓ}).
+    - p.480 L6707: Truncated QS. Al-An'ām [6]:146: currently {وَعَلَى الَّذِيْنَ هَادُوْا حَرَّمْنَا كُلَّ ذِيْ}, missing ظُفُرٍ at the end; scan has {وَعَلَى الَّذِينَ هَادُوا حَرَّمْنَا كُلَّ ذِي ظُفُرٍ} (Kemenag quran.db: {وَعَلَى الَّذِيْنَ هَادُوْا حَرَّمْنَا كُلَّ ذِيْ ظُفُرٍ}).
+    - p.490 L6856: QS. An-Naba' [78]:36 is truncated: line has {مِّنْ رَّبِّكَ عَطَاۤءً حِسَابًا}, missing the opening word جَزَاۤءً (scan has the complete verse جَزَاۤءً مِّنْ رَّبِّكَ عَطَاۤءً حِسَابًا).
+    - p.493 L6903: QS. An-Nisā’ [4]:6 uses non-Kemenag orthography '{وَكَفَى بِاللَّهِ حَسِيبًا}'; Kemenag text in quran.db is 'وَكَفٰى بِاللّٰهِ حَسِيْبًا'.
+    - p.493 L6910: QS. Al-Mā’idah [5]:105 uses non-Kemenag orthography '{عَلَيْكُمْ أَنْفُسَكُمْ لَا يَضُرُّكُمْ مَنْ ضَلَّ إِذَا اهْتَدَيْتُمْ}'; Kemenag text in quran.db is 'عَلَيْكُمْ اَنْفُسَكُمْ ۚ لَا يَضُرُّكُمْ مَّنْ ضَلَّ اِذَا اهْتَدَيْتُمْ'.
+    - p.494 L6914: QS. Asy-Syu'arā' [26]:112-113 uses non-Kemenag orthography '{وَمَا عِلْمِي بِمَا كَانُوا يَعْمَلُونَ إِنْ حِسَابُهُمْ إِلَّا عَلَى رَبِّي}'; Kemenag text in quran.db is 'وَمَا عِلْمِيْ بِمَا كَانُوْا يَعْمَلُوْنَ ۚ' (26:112) + 'اِنْ حِسَابُهُمْ اِلَّا عَلٰى رَبِّيْ' (26:113).
+    - p.494 L6923: QS. Al-'Ankabūt [29]:4 uses non-Kemenag orthography '{أَمْ حَسِبَ الَّذِينَ يَعْمَلُونَ السَّيِّئَاتِ}'; Kemenag text in quran.db is 'اَمْ حَسِبَ الَّذِيْنَ يَعْمَلُوْنَ السَّيِّاٰتِ'.
+    - p.496 L6943: QS. Al-Baqarah [2]:109 uses non-Kemenag orthography '{حَسَدًا مِنْ عِنْدِ أَنْفُسِهِمْ}'; Kemenag text in quran.db is 'حَسَدًا مِّنْ عِنْدِ اَنْفُسِهِمْ'.
+    - p.496 L6945: QS. Al-Falaq [113]:5 uses non-Kemenag orthography '{وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ}'; Kemenag text in quran.db is 'وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ'.
+    - p.496 L6949: QS. Al-Mulk [67]:4 uses non-Kemenag orthography '{يَنْقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ}'; Kemenag text in quran.db is 'يَنْقَلِبْ اِلَيْكَ الْبَصَرُ خَاسِئًا وَّهُوَ حَسِيْرٌ'.
+
+  B. Headword & gloss discrepancies (32 items):
+    - p.411 L5688: Scan headword is جَنَبَ (fathah on ن), whereas KamusAlQuran.txt has جَنْبَ (sukun on ن).
+    - p.417 L5781: Scan headword is جُنْدٌ (tanwin dhammah on د), whereas KamusAlQuran.txt has جُنْدُ (single dhammah).
+    - p.419 L5817: Scan headword is جَهَدَ (fathah on ه and د), whereas KamusAlQuran.txt has جَهْد (sukun on ه, no harakat on د).
+    - p.421 L5842: Headword `جهر` is missing harakat; scan prints `جَهَرَ`.
+    - p.423 L5870: Headword `جَهْزَ` has sukun on ha; scan prints Form II `جَهَّزَ` (shadda + fatha on ha).
+    - p.423 L5875: Headword `جَهْلَ` has sukun on ha; scan prints `جَهِلَ` (kasra under ha).
+    - p.424 L5890: Headword `جَهَنَمَ` is missing shadda on nun; scan prints `جَهَنَّمَ`.
+    - p.424 L5892: Headword `جَيْبَ` has fatha on ba; scan prints `جَيْبٌ` (dammatain).
+    - p.425 L5898: Headword `جَوْبُ` has single damma; scan prints `جَوْبٌ` (dammatain).
+    - p.429 L5958: Headword `جَأَرَ (tetangga / melindungi / menyimpang):` has the WRONG Indonesian gloss (accidentally copied from `جَارَ` on line 5968); `جَأَرَ` means 'memekik / merintih meminta pertolongan / berdoa dengan suara keras'.
+    - p.432 L6006: Headword جُوْعَ (lapar / kelaparan): has wrong final harakat (fathah عَ); scan has جُوْعٌ (dammatain عٌ, noun jū'un)
+    - p.435 L6056: Headword جَوّ (udara): is missing final tanwin dammatain; scan has جَوٌّ
+    - p.436 L6064: Headword حَبّ (biji, benih): is missing final tanwin dammatain; scan has حَبٌّ
+    - p.444 L6183: Headword is `حَبْكَ` (sukun on ب); scan and classical Al-Mufradat have `حَبَكَ` (fathah on ب).
+    - p.445 L6194: Headword is `حَبْلُ` (single dammah); scan prints `حَبْلٌ` (tanwin dammah).
+    - p.446 L6217: Headword is `حَتَّم` (shaddah on ت and missing fathah on م); scan and classical Al-Mufradat have `حَتَمَ`.
+    - p.446 L6219: Headword is `حَتَّيَ` (dotted ya `ي` with fathah); scan and classical Al-Mufradat have `حَتَّى` (alif maqsurah `ى`).
+    - p.451 L6293: Headword has damma حَجَبُ instead of fatha حَجَبَ as printed in scan.
+    - p.453 L6318: Headword حجرَ is missing fathas on ح and ج compared to scan حَجَرَ.
+    - p.462 L6454: Headword in text is حَدَّق (spurious shaddah on د, missing fathah on ق); scan has حَدَقَ.
+    - p.467 L6526: Headword in text is حَرْبٌ (noun); scan has حَرَبَ (verb with fathah on ح، ر، ب).
+    - p.468 L6535: Headword in text is حَرَّثَ (spurious shaddah on ر); scan has حَرَثَ.
+    - p.472 L6588: Scan headword is حَرِدَ (kasra on ر, fatha on د); txt has حَرَد (fatha on ر, no final harakat).
+    - p.472 L6594: Scan headword is حَرَسَ (with final fatha on س); txt has حَرَس (missing final fatha).
+    - p.473 L6605: Scan headword is Form I حَرَصَ (no shadda on ر); txt has erroneous shadda حَرَّصَ.
+    - p.474 L6619: Scan headword is verb حَرَضَ (fatha on ض); txt has noun حَرَضٌ (dammatain on ض).
+    - p.477 L6658: Scan headword is حَرَقَ (with final fatha on ق); txt has حَرَق (missing final fatha).
+    - p.478 L6678: Scan headword is حَرَمَ (fatha on ر); txt has حَرُمَ (damma on ر).
+    - p.484 L6761: Headword is 'حَزْن (sedih / kesedihan):' in KamusAlQuran.txt, whereas the scanned book prints 'حَزَنَ' (verb form with fathah on zay and nun).
+    - p.487 L6811: Headword is 'حَسِبَ (menghitung):' in KamusAlQuran.txt, whereas the scanned book prints 'حَسَبَ' (fathah on sin, which is the correct verb form for 'menghitung' / الحِسَاب).
+    - p.498 L6976: Headword in KamusAlQuran.txt is 'حُسُم (berturut-turut / terus-menerus):', whereas the scanned book prints 'حَسَمَ' (fatha-fatha-fatha; 'حَسَمَ : الْحَسْمُ').
+    - p.498 L6982: Headword in KamusAlQuran.txt is 'حُسُن (baik, bagus):', whereas the scanned book prints 'حَسُنَ' (fatha-damma-fatha; 'حَسُنَ : الْحُسْنُ').
+
+  C. Printed-book Arabic typos / harakat vs classical Al-Mufradat (73 items):
+    - p.401 L5547: Printed book has نَهْبٌ مُجْمِعٌ (kasra on mim), whereas classical Al-Mufradat (and the Indonesian explanation 'sesuatu yang dicapai dengan perencanaan dan pemikiran') has passive نَهْبٌ مُجْمَعٌ (fatha on mim). Kept نَهْبٌ مُجْمَعٌ in edits.
+    - p.406 L5612: Printed book prints العَفَافَةُ (fatha on ain), a harakat slip for classical Al-Mufradat الْعُفَافَةُ (damma on ain, meaning remaining/small amount of milk). Used الْعُفَافَةُ in edits.
+    - p.407 L5637: Printed book prints سَحِقًا (fatha-kasra) in <مِنَ النَّوَاضِحِ تَسْقِيْ جَنَّةً سَحِقًا>, a harakat slip for classical Al-Mufradat (Zuhayr ibn Abi Sulma) سُحُقًا (damma-damma, plural of سَحُوق = tall palm trees). Used سُحُقًا in edits.
+    - p.410 L5669: Printed book (top of p. 410) prints لُقِيَ وَهُمَّ (misprinting حُمَّ with ha ه as هُمَّ, and not separately glossing لُقِيَ). Classical Al-Mufradat has زُكِمَ، وَلُقِيَ، وَحُمَّ (لُقِيَ = facial paralysis/laqwah, حُمَّ = fever). Restored لُقِيَ وَحُمَّ in edits.
+    - p.410 L5678: Printed book prints جُنَّ التَّلَاعُ وَالْأَفَاقُ (hamza+fatha الْأَفَاقُ), a print slip for classical Al-Mufradat جُنَّ التَّلَاعُ وَالْآفَاقُ (alif madda الْآفَاقُ, plural of أُفُق). Used جُنَّ التَّلَاعُ وَالْآفَاقُ in edits.
+    - p.412 L5712: Scan typesets the 4th form as جَنَا بِيَتَهُ (with a space after جَنَا and no/faint shaddah on ي); classical Al-Mufradat has جَنَابِيَّتَهُ / جَنَابِيَتَهُ (put جَنَابِيَّتَهُ in edits).
+    - p.412 L5717: Scan prints تَحْرِمْنِيْ (breaks Tawil meter), whereas classical Al-Mufradat and KamusAlQuran.txt have تَحْرِمَنِّي (retained in txt).
+    - p.413 L5719: Scan prints رَجُلٌ جَنِبٌ, whereas classical Al-Mufradat and KamusAlQuran.txt have رَجُلٌ جُنُبٌ (retained in txt).
+    - p.413 L5733: Scan prints أُتْرُكُوْهُ with hamzat al-qat' (corrected to اتْرُكُوهُ in edits), and جَنَّبَ بَنُوْ فُلَانٍ / جَنَّبَ فُلَانٌ خَيْرًا / جَنَبَ شَرًّا; classical Al-Mufradat has جَنِبَ بَنُو فُلَانٍ and passive جُنِبَ فُلَانٌ خَيْرًا / جُنِبَ شَرًّا (or جُنِّبَ).
+    - p.414 L5739: Scan prints active جَنَبَ فُلَانٌ, whereas classical Al-Mufradat has passive جُنِبَ فُلَانٌ / جُنِّبَ فُلَانٌ (matching the Indonesian translation 'fulan telah dijauhkan dari kebaikan').
+    - p.414 L5743: Scan prints الرَّوْحُ فِيْ الرِّجْلَيْنِ (restored in edits from OCR-garbled الرَّفْعُ); classical lexicography / Al-Mufradat reads الرَّوَحُ (or الرَّوْحُ, meaning wide spacing/splaying between the legs; the printed book glossed it as 'mengangkat kedua kaki').
+    - p.415 L5753: Scan prints active جَنَحَ الطَّائِرُ, whereas classical Al-Mufradat and KamusAlQuran.txt have passive جُنِحَ الطَّائِرُ (retained in txt).
+    - p.418 L5804: Scan prints غَيْرُ مُتَجَانِفٍ (dhammah on ر), whereas QS. Al-Māidah [5]:3, classical Al-Mufradat, and KamusAlQuran.txt have غَيْرَ مُتَجَانِفٍ (retained in txt).
+    - p.419 L5818: Scan prints الْوَاسِعُ (mampu), whereas classical Al-Mufradat has الْوُسْعُ (retained الْوُسْعُ (mampu/keluasan) in edits).
+    - p.421 L5849: Scan prints `جَهَرَ الْبِئْرُ dan إِجْتَهَرَهَا,` (dammah on الْبِئْرُ and hamzat qat' on إِجْتَهَرَهَا). Classical Al-Mufradat reads `جَهَرَ الْبِئْرَ وَاجْتَهَرَهَا` (transitive accusative الْبِئْرَ and Form VIII hamzat wasl اجْتَهَرَهَا; edit uses `جَهَرَ الْبِئْرَ dan اجْتَهَرَهَا,`).
+    - p.421 L5850: Scan prints `فَوْعِلٌ` (kasrah under ain, obvious print typo); text retains classical Al-Mufradat morphological pattern `فَوْعَلٌ`.
+    - p.422 L5868: Scan prints `كَلَامٌ جَوْهَرِيٌّ` (metathesis typo in printed book); text retains classical Al-Mufradat reading `كَلَامٌ جَهْوَرِيٌّ` (loud/resonant speech).
+    - p.423 L5874: Scan prints `ضَرَبَ الْبَعِيرُ بِجَاهِزِهِ,` (transposed alif/ha typo in `بِجَاهِزِهِ`); classical Al-Mufradat reads `ضَرَبَ الْبَعِيرُ بِجِهَازِهِ` (used in edit). Also scan prints tanwin `جَهِيزَةٌ` whereas `جَهِيزَةُ` (proper noun) is diptote in classical Arabic.
+    - p.424 L5889: Scan prints `الْمُجَهَّلُ` (passive participle harakat); classical Al-Mufradat reads `الْمَجْهَلُ` (noun of place/cause of ignorance, used in edit).
+    - p.426 L5921: Scan prints `الْإِسْتِجَابَةُ` with hamzat qat'; classical Al-Mufradat / standard Arabic Form X masdar uses hamzat wasl `الِاسْتِجَابَةُ` (used in edit).
+    - p.428 L5954: Scan prints `جُوْدٌ جَادَ الشَّيْءُ (sesuatu itu menjadi baik) - فَهُوَ جَيِّدٌ - حَوْدَةً (maka ia adalah sesuatu yang baik)` (missing period after جُوْدٌ, dotless حَوْدَةً for جَوْدَةً, and BiDi-reordered فَهُوَ جَيِّدٌ - جَوْدَةً). Classical Al-Mufradat reads `وَفِي الْمَالِ جُودٌ، وَجَادَ الشَّيْءُ جَوْدَةً فَهُوَ جَيِّدٌ` (used in edit).
+    - p.430 L5980: Scan prints `جَارَهُ` (fatha on ra, translated as verb 'dia berdekatan dengannya'); classical Al-Mufradat reads `جَارُهُ، وَجَاوَرَهُ، وَتَجَاوَرَ` (noun `جَارُهُ` 'tetangganya' with damma on ra). Edit matches scan `جَارَهُ` to stay consistent with the Indonesian gloss `(dia berdekatan dengannya)`.
+    - p.430 L5987: Scan prints `الْجُوْرُ` (damma on jim, print typo); text retains classical Al-Mufradat reading `الْجَوْرُ` (fatha on jim, kezhaliman/injustice).
+    - p.432 L6005: Printed scan has typo جَاسُوْا ('Dan kata tersebut mendekati kata جَاسُوْا (mereka berputar-putar)...'), repeating the entry word itself; classical Al-Mufradat (and KamusAlQuran.txt) has حَاسُوا (kept حَاسُوا)
+    - p.441 L6135: Printed scan shows `حُبِرَ فُلَانٌ` (dammah on ح); kept classical Al-Mufradat reading `حَبِرَ فُلَانٌ` (fathah on ح, kasrah on ب).
+    - p.443 L6172: Printed scan omits `بِهِ` in hadith (`فَيُؤْمَرُ إِلَى النَّارِ`); text already has the complete classical Al-Mufradat / Sahih Muslim (1905) reading `فَيُؤْمَرُ بِهِ إِلَى النَّارِ` (kept unchanged).
+    - p.444 L6182: Printed scan has a dot misprint under ح (`الْجَبِطُ`); text already has the correct classical Al-Mufradat reading `الْحَبِطُ` (kept unchanged).
+    - p.444 L6190: Printed scan has `بَعِيْرٌ مَحْبُوْكُ الْقَرْيِ (yang jauh serta kuat tarikannya)`; text already has the corrected classical Al-Mufradat reading `بَعِيرٌ مَحْبُوكُ الْقَرَى (unta yang kuat punggungnya)` (kept unchanged).
+    - p.446 L6216: Printed scan has `الْحَبَلَةُ` (fathah on ح and ب, restored in edit); classical Al-Mufradat / Lisan al-Arab has `الْحُبْلَةُ` (dammah on ح, sukun on ب) for an ornament placed on a necklace.
+    - p.447 L6230: Printed scan has `مَشَيْتُ حَتَّى أَدْخُلَ الْبَصْرَةَ` (fathah on ل); corrected in edit to `أَدْخُلُ` (dammah on ل) because this example illustrates `حَتَّى` making the fi'il mudhari' rafa'.
+    - p.447 L6230: Printed scan has `مَرِضَ حَتَّى لَا يَرْخُوْنَ` (dot misprint `خ` for `ج` and missing pronoun `هُ`); kept classical Al-Mufradat reading `مَرِضَ حَتَّى لَا يَرْجُونَهُ`.
+    - p.448 L6246: Printed scan has `الزِّبْرَقَانِ` (fathah on ر); text already has classical Arabic `الزِّبْرِقَانِ` (kasrah on ر, kept unchanged).
+    - p.448 L6248: Printed scan has `يَوْمُ الْحَجَّ الْأَكْبَرِ` (fathah on ج); corrected in edit to `يَوْمُ الْحَجِّ الْأَكْبَرِ` (kasrah on ج, mudhaf ilaih, matching QS. 9:3 and classical Al-Mufradat).
+    - p.451 L6294: Printed scan has لْحِجَابُ (missing initial alif) and وَحَجَابًا (fatha on ح instead of kasra); corrected in edits to classical Al-Mufradat الْحِجَابُ and وَحِجَابًا.
+    - p.453 L6326: Printed scan has accusative فَهُوَ مُحَجَّرًا instead of nominative فَهُوَ مُحَجَّرٌ as in classical Al-Mufradat; corrected to فَهُوَ مُحَجَّرٌ in edits.
+    - p.455 L6351: Printed scan has حُجِرَتْ عَيْنُ الْفَرَسِ (without shadda on ج, kept in edits), while classical Al-Mufradat has form II passive حُجِّرَتْ عَيْنُ الْفَرَسِ (parallel to حُجِّرَ الْقَمَرُ).
+    - p.456 L6363: Printed scan has minor harakat slips: الْجَمْعَ (fatha on ع instead of nominative damma الْجَمْعُ), اِحَتَجَزَ (fatha on ح instead of sukun احْتَجَزَ), and الْمُنَاجَزَةَ (fatha on ة instead of genitive kasra الْمُنَاجَزَةِ); corrected to classical Al-Mufradat readings in edits.
+    - p.458 L6387: Printed scan has form II حَدَّدْتُ السِّكِّينَ (with shadda on first د), whereas classical Al-Mufradat has form I حَدَدْتُ السِّكِّينَ (contrasting with form IV أَحْدَدْتُهُ); used classical حَدَدْتُ السِّكِّينَ in edits.
+    - p.459 L6398: Printed scan has حَدَبَ الرَّجُلُ (fatha on د) instead of classical Al-Mufradat حَدِبَ الرَّجُلُ (kasra on د); kept classical حَدِبَ الرَّجُلُ in edits.
+    - p.462 L6453: Scan prints صَارَ أَحْدُوثَةً (fathah on hamza); kept classical Al-Mufradat صَارَ أُحْدُوثَةً (dammah on hamza).
+    - p.462 L6455: Scan prints حَدَائِقَ ذَاتُ بَهْجَةٍ (print typo dammah on ت for Qur'an 27:60 ذَاتَ); kept ذَاتَ. Scan also prints nominative حَدَقَةُ الْعَيْنِ and الْحَدَقَةُ whereas text has genitive حَدَقَةِ الْعَيْنِ and الْحَدَقَةِ.
+    - p.463 L6459: Scan prints حَذَرَ (3rd person, fathah on ذ) with gloss '(saya bersikap hati-hati)'; kept classical Al-Mufradat حَذِرْتُ which matches the 1st-person gloss.
+    - p.463 L6465: Scan swaps the two qira'at of QS. Asy-Syu'arā' [26]:56: it prints حَذِرُونَ in the verse (line 6463) and حَاذِرُونَ on line 6465. Since line 6463 uses Kemenag/Hafs حٰذِرُوْنَ, put classical Al-Mufradat's alternative qira'ah حَذِرُونَ on line 6465 in edits.
+    - p.464 L6480: Scan prints مَنَاعُ (dammah on ع); put classical Al-Mufradat مَنَاعِ (mabni 'ala al-kasr on pattern فَعَالِ like حَذَارِ) in edits.
+    - p.464 L6484: Scan prints حَرَّ الرِّيحُ (missing feminine تِ) and active حَرَّ يَوْمُنَا - فَهُوَ مَحْرُورٌ; put classical Al-Mufradat حَرَّتِ الرِّيحُ and passive حُرَّ يَوْمُنَا - فَهُوَ مَحْرُورٌ in edits.
+    - p.465 L6493: (1) Scan prints الْحَرَرُ for dryness in the belly from thirst — obvious print typo for classical Al-Mufradat الْحِرَّةُ (or الْحَرَّةُ); put الْحِرَّةُ in edits. (2) Scan prints حَرَّ الْعَمَلُ (verb; classical Al-Mufradat also allows idafah حَرُّ الْعَمَلِ matching the gloss 'puncaknya pekerjaan itu'); put scan's حَرَّ الْعَمَلُ in edits.
+    - p.467 L6527: Scan prints wazan فَعَالَةٌ for حَرْبَةٌ; classical Al-Mufradat has فَعْلَةٌ. Put scan reading فَعَالَةٌ in edits for verification.
+    - p.470 L6563: Scan prints الْحَرَجُ dan الْحَرَاجُ; critical editions of classical Al-Mufradat (e.g. Dawudi) read الْحَرَجُ وَالْحَرَجَةُ (or plural الْحِرَاجُ). Put scan reading الْحَرَاجُ in edits for verification.
+    - p.471 L6571: Printed book has harakat slip قَدْ حَرَجَ صَدْرُهُ (fatha on ر); classical Al-Mufradat and txt have قَدْ حَرِجَ صَدْرُهُ (kasra on ر). Kept classical reading.
+    - p.471 L6575: Printed book has harakat slip حَرْجًا (sukun on ر); classical Al-Mufradat qira'ah and txt have حَرِجًا (kasra on ر). Kept classical reading.
+    - p.472 L6587: Printed book has typo الْمُنْحَرِجُ وَالْمُنْحَوِبُ (ت misprinted as ن) translated as 'orang yang dijauhkan dari kesempitan dan perbuatan dosa'; classical Al-Mufradat has الْمُتَحَرِّجُ وَالْمُتَحَوِّبُ ('orang yang menjauhkan diri dari kesempitan dan dosa'). Put الْمُتَحَرِّجُ وَالْمُتَحَوِّبُ with scan Indonesian in edits; verify if 'dijauhkan' should also be changed to 'menjauhkan diri'.
+    - p.472 L6598: Printed book has typo الْحَرَلسُ (ا misprinted as ل); classical Al-Mufradat and txt have الْحُرَّاسُ. Kept الْحُرَّاسُ.
+    - p.474 L6618: Printed book prints الْحَرْصُ (fatha on ح) and duplicate 'Asal kata kata'; classical Al-Mufradat and txt have الْحِرْصُ (kasra on ح). Kept الْحِرْصُ.
+    - p.474 L6620: Printed book has حَرِضَ at the end ('dikatakan dengan حَرِضَ'); classical Al-Mufradat and txt have noun حَرَضٌ. Kept حَرَضٌ.
+    - p.476 L6643: Printed book has Arabic typos: إِنْحَرَفَ (hamzat qat' for اِنْحَرَفَ), تَحَرَّافَ (extra alif for classical Al-Mufradat تَحَرَّفَ), إِحْتَرَفُ (damma on ف for اِحْتَرَفَ), الإِحْتِرَافَ (fatha on ف for الِاحْتِرَافُ), and الْمُحَارِفُ (kasra on ر; classical Al-Mufradat passive participle is usually الْمُحَارَفُ = المحروم). Fixed the four clear typos in edits; left الْمُحَارِفُ for verification.
+    - p.477 L6653: Scan and txt have الْحِرْفُ (kasra on ح); classical Al-Mufradat often vocalizes الْحُرْفُ (damma on ح) for the pungent herb/substance. Flagged for verification.
+    - p.478 L6673: Printed book has several Arabic slips vs classical Al-Mufradat: لَنُحْرِقَنَّهُ (Form IV damma on ن vs classical Form I qira'ah لَنَحْرِقَنَّهُ/لَنَحْرُقَنَّهُ explained in the following sentences), حَرْفُ الشَّيْءِ (ف for ق; classical حَرْقُ الشَّيْءِ), يَحْرِقُ عَلَى الْأَرَمِ (classical يَحْرِقُ عَلَيْهِ الْأَرَمَ), حَرَقَ الشَّعْرُ (classical حَرِقَ الشَّعَرُ). Kept existing classical readings in txt and restored dropped ending أَحْرَقَنِي بِلَوْمِهِ.
+    - p.480 L6709: Printed book prints only سَوْطٌ (rendering مُحَرَّمٌ into Indonesian 'yang diharamkan'), whereas classical Al-Mufradat has سَوْطٌ مُحَرَّمٌ. Kept سَوْطٌ مُحَرَّمٌ in edits and removed duplicated Indonesian 'yang diharamkan'.
+    - p.482 L6732: Scan prints اِسْتَحْرَمَتْ الْمَاعِزُ (sukun before hamzat al-wasl, corrected to اِسْتَحْرَمَتِ in edits) and translates الفحل as 'kuda jantan' (classical Al-Mufradat: اسْتَحْرَمَتِ الشَّاةُ / المِعْزَى، أرادت الفحل = pejantan).
+    - p.482 L6734: Scan prints حَرَى الشَّيْءُ - يَحْرِيْ (dammah on الشَّيْءُ), whereas classical Al-Mufradat has حَرَى الشَّيْءَ يَحْرِي (fathah on الشَّيْءَ as direct object of حَرَى = قَصَدَ حَرَاهُ). The printed book swapped the dammah/fathah on الشَّيْءُ/الشَّيْءَ between line 6734 and line 6738.
+    - p.482 L6738: Scan prints حَرَى الشَّيْءَ - يَحْرِيْ (fathah on الشَّيْءَ), whereas classical Al-Mufradat has حَرَى الشَّيْءُ يَحْرِي (dammah on الشَّيْءُ as intransitive subject = نَقَصَ). Swapped with line 6734 in the printed book.
+    - p.484 L6762: Scan prints خَشَنْتُ بِصَدْرِهِ (Form I fathah on ش), whereas classical Al-Mufradat has خَشُنَتْ بِصَدْرِهِ or خَشَّنْتُ بِصَدْرِهِ (Form II with shaddah on ش, or Form I with dammah).
+    - p.485 L6785: Scan prints الْحَوَاسُ without shaddah on sin (classical Arabic / Al-Mufradat: الْحَوَاسُّ; restored with shaddah in edits).
+    - p.486 L6792: Scan omits the predicate مَحَسَّةٌ in الْبَرْدُ لِلنَّبْتِ (classical Al-Mufradat: البَرْدُ مَحَسَّةٌ لِلنَّبْتِ). Also scan prints hamzat al-qat' إِنْحَسَّتْ instead of hamzat al-wasl اِنْحَسَّتْ (normalized to اِنْحَسَّتْ in edits).
+    - p.487 L6812: Scan prints حَسَبْتُ - أَحْسَبْتُ and حِسَابٌ - حُسْبَانًا, whereas classical Al-Mufradat has حَسَبْتُ أَحْسُبُ حِسَابًا وَحُسْبَانًا (imperfect أَحْسُبُ, not أَحْسَبْتُ, and accusative حِسَابًا).
+    - p.489 L6834: Scan prints ((مَنْ نُوْقِشَ فِيْ الْحِسَابَ عُذِّبَ)) with فِيْ before accusative الْحِسَابَ; kept existing ((مَنْ نُوقِشَ الْحِسَابَ عُذِّبَ)) which matches classical Al-Mufradat and Sahih al-Bukhari/Muslim.
+    - p.491 L6871: Printed book scan has typo 'حَاسَسْتُهُ إِذَا ضَايَقْتُهُ (saya mempergauilinya jika saya mempersempitnya)'; classical Al-Mufradat (under ح س ب) reads 'حَاسَبْتُهُ إِذَا ضَايَقْتُهُ'. Kept classical 'حَاسَبْتُهُ' with scan/classical 'إِذَا ضَايَقْتُهُ' in edits.
+    - p.494 L6920: Printed book scan prints 'اِحْتَسَبَ اِبْنَالَهُ' (joined without space or tanwin) and indefinite 'حِسْبَةٌ' (with literal Indonesian 'dia menganggap anaknya di sisi Allah' / 'diharapkan/disangkakan'); classical Al-Mufradat reads 'احْتَسَبَ ابْنًا لَهُ' and definite 'الْحِسْبَةُ'. Used 'احْتَسَبَ ابْنًا لَهُ' and kept 'الْحِسْبَةُ' and clearer Indonesian in edits.
+    - p.495 L6935: Printed book scan prints 'الْحَسَدَ' (fatha on د); classical Al-Mufradat has nominative 'الْحَسَدُ' (damma on د), which was applied in edits.
+    - p.496 L6948: Both the printed book scan and classical Al-Mufradat read 'حَسَرْتُ عَنِ الذِّرَاعِ' (meaning 'I bared the forearm'), whereas the Indonesian book mistranslates it as '(saya melepas [baju] baju pelindung yang sedang dipakai)' as if reading 'الدِّرْعِ'. Restored scan/classical 'حَسَرْتُ عَنِ الذِّرَاعِ' in edits.
+    - p.498 L6977: Printed book scan reads 'نَالَهُ حُسُوْمٌ'; classical Al-Mufradat (under ح س م) reads 'وَقِيلَ لِلنَّحْسِ القَاطِعِ لِأَثَرِهِ: حُسُومٌ' (without 'نَالَهُ', which may be a book misprint or alternate edition wording). Put scan reading 'نَالَهُ حُسُوْمٌ' in edits for verification.
+    - p.500 L7000: Printed book scan prints 'إِمْرَأَةٌ حَسْنَاءُ atau حُسَانَةٌ' with hamzat qat' on 'إِمْرَأَةٌ'; classical Arabic/Al-Mufradat uses hamzat wasl 'امْرَأَةٌ' (kept in edits).
+    - p.500 L7005: Printed book scan prints '((إِذَا شَكَكْتَ فِي شَيْءٍ فَدَعْ))' (missing pronoun 'هُ'); classical Al-Mufradat reads 'إِذَا شَكَكْتَ فِي شَيْءٍ فَدَعْهُ' (kept 'فَدَعْهُ' with restored '((...))' delimiters in edits).
