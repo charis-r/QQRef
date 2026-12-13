@@ -688,3 +688,96 @@ T.5 2026-11-27: txt repaired and owner's correction rounds (NOT REBUILT since 20
       18881 ضَلَّ?  19859 طَوَعَ ("Kata . الْقُدْرَةُ")  22996 غَدَا   28710 كَفَلَ
       28804 كَلَبَ  28982 كَلَأَ (2x: "disebut dengan ." and "Dan kata berarti")  31821 نَحَرَ
     ("?" = may be fine as is.) Line numbers shift once the headings above are fixed.
+
+
+T.6 2026-12-14: Proofread Pages 315-400 (lines 4322-5535) against KamusAlQuranAll_Optimized.pdf [RESOLVED]
+  - 332 verified line fixes applied to KamusAlQuran.txt (missing/garbled inline Arabic, honorifics,
+    hadith/poetry text, dropped sentences, missing hadith numbers).
+  - Following owner evaluation & approval, ALL 70 flagged items below (Sections A, B, C) were also
+    fixed in KamusAlQuran.txt (total 85 dict entries updated in scratch build):
+      * Section A: all 23 Qur'an verses repaired/inserted in exact Kemenag spelling from quran.db.
+      * Section B: all 9 headwords/glosses fixed; notably rowid 218 جَبَة -> جَبَهَ corrected its
+        auto-matched root from ج ب ب to ج ب ه!
+      * Section C: all printed-book Arabic/harakat typos corrected to classical Al-Mufradat/grammar,
+        and "--- Page 398 ---" moved after the completed جَمَحَ sentence.
+  - Verification: UTF-8 OK (no BOM, 36,566 lines), ends with يَاءٌ; scratch build_dict.py reports
+    1632 entries (exact 1402, variant 136, wordtable 63, override 11, none 19, no-root 1), 0 empty
+    bodies, 20 NULL roots.
+  - Pending owner go-ahead: rebuild quran.db (+ web artifacts / Compose APK) and commit.
+  - Resolved item log (70 items):
+
+  A. Missing, truncated, or unbraced Qur'an verses (23 items, left untouched; can repair from quran.db):
+    - p.317 L4362: QS. Al-Furqan [25]:13-14 missing {...} and OCR-garbled -> {دَعَوْا هُنَالِكَ ثُبُوْرًا ۗ لَا تَدْعُوا الْيَوْمَ ثُبُوْرًا وَّاحِدًا وَّادْعُوْا ثُبُوْرًا كَثِيْرًا}
+    - p.320 L4401: QS. Muhammad [47]:4 omits leading حَتّٰٓى
+    - p.324 L4466: QS. An-Nahl [16]:7 truncated at end, missing بَلَدٍ
+    - p.332 L4569: QS. Yunus [10]:51 omits leading اَثُمَّ (the target word for ثُمَّ)
+    - p.335 L4619: QS. At-Taubah [9]:40 missing {...} AND quotes wrong snippet (scan: {ثَانِيَ اثْنَيْنِ})
+    - p.336 L4639: QS. Hud [11]:5 missing {...} delimiters
+    - p.336 L4643: QS. Al-Hajj [22]:9 missing {...} delimiters
+    - p.340 L4682: QS. Al-Ahzab [33]:33 missing final word تَطْهِيْرًا
+    - p.342 L4720: QS. At-Tahrim [66]:5 missing opening word ثَيِّبٰتٍ (target word)
+    - p.353 L4850: QS. An-Naba' [78]:6-7 missing opening words اَلَمْ نَجْعَلِ
+    - p.357 L4908: QS. Al-Qashash [28]:57 missing opening word يُجْبٰىٓ
+    - p.362 L4984: QS. Fathir [35]:27 missing final word بِيْضٌ
+    - p.363 L4988: Missing verse {وَاَنَّهٗ تَعٰلٰى جَدُّ رَبِّنَا} (QS. Al-Jinn [72]:3) between L4988 and L4989
+    - p.374 L5151 (+ L5154): Uses standard Arabic orthography instead of Kemenag spelling
+    - p.376 L5180: Missing verse {لَا جَرَمَ} (QS. Hud [11]:22) between L5179 and L5180
+    - p.376 L5182: Missing verse {لَآ اُقْسِمُ} (QS. Al-Qiyamah [75]:1) between L5181 and L5182
+    - p.377 L5189: Missing verse {اَنَّ لَهُمُ النَّارَ} (QS. An-Nahl [16]:62) between L5188 and L5189
+    - p.377 L5192: Missing verse {وَمَنْ اَسَاۤءَ فَعَلَيْهَا} (QS. Fushshilat [41]:46) between L5191 and L5192
+    - p.381 L5256: QS. Al-Baqarah [2]:260 missing final word جُزْءًا
+    - p.384 L5298: QS. At-Taubah [9]:29 missing opening word حَتّٰى
+    - p.387 L5348: QS. Az-Zukhruf [43]:10 has سُبْلًا (sukun) instead of سُبُلًا (damma)
+    - p.393 L5427: QS. Az-Zumar [39]:23 missing {...} and uses non-Kemenag spelling
+    - p.394 L5433: QS. Fushshilat [41]:20 missing opening word حَتّٰىٓ
+
+  B. Headword discrepancies (9 items, left untouched):
+    - p.330 L4544: ثَمُدَ vs scan ثَمَدَ
+    - p.355 L4883: جبَن vs scan جَبُنَ
+    - p.356 L4889: جَبَة (ta marbutah) vs scan جَبَهَ (ha)
+    - p.361 L4972: جَدَّ (saja) -> Indonesian gloss "(saja)" looks wrong
+    - p.369 L5080: جِذْعٌ vs scan جَذَعَ
+    - p.373 L5137: جَرْفَ vs scan جَرَفَ
+    - p.386 L5322: جَسْمُ vs scan جِسْمٌ
+    - p.392 L5404: جَلَبُ vs scan جَلَبَ
+    - p.393 L5416: جَلَت (mencambuk / mendera) -> scan جَلَتَ, entry is actually about Jalut (QS 2:250)
+
+  C. Printed-book Arabic typos / harakat vs classical Al-Mufradat (38 items, check if keeping PDF or fixing):
+    - p.319 L4383: ثُبْتُ عَلَى فُلَانٍ (Mufradat: ثَبَّيْتُ) & ثُبَيِّتٌ (Mufradat: ثُبَيَّةٌ)
+    - p.320 L4409: hadith prints زَانَتْ (std: زَنَتْ); harakah on ب in يُثَرِّبْهَا faint
+    - p.322 L4433: ثَقِبْتُ النَّارَ (std: ثَقَبْتُ)
+    - p.322 L4435: رَمْحٌ مُثَقَّفٌ (std: رُمْحٌ)
+    - p.327 L4505: ثَلَاثَةُ آلَافِ (without tanwin آلَافٍ)
+    - p.329 L4539: الثُّلَّةُ (wool classically الثَّلَّةُ)
+    - p.329 L4542: ثَلَّ عَرْشُهُ (active/passive harakat: ثُلَّ عَرْشُهُ or ثَلَّ عَرْشَهُ)
+    - p.330 L4547: plural printed as ثِمَارٌ dan ثَمَرَةٌ (Mufradat: ثِمَارٌ وَثُمُرٌ)
+    - p.335 L4627: الثَّنِي (Mufradat: الثِّنَى)
+    - p.343 L4726: الثَّوْبَاءُ (Mufradat: الثُّوَبَاءُ)
+    - p.343 L4736: ثُوْرًا - ثُوَرَانًا (note T.2 already settled keeping PDF dhammah on ثُوْرًا)
+    - p.344 L4744: سَقَطَ ثَوْرُ الثَّقَفِ (Mufradat: سَقَطَ ثَوْرُ الشَّفَقِ)
+    - p.351 L4824: hadith prints وَأَرْبَعُوْنَ (gloss says "empat puluh dua")
+    - p.352 L4842: شَقِيَّهَا alongside وَسَعِيْدِهَا
+    - p.353 L4846: جِبَارٌ vs جُبَارٌ
+    - p.355 L4875: fourth variant جِبِلًا vs جِبْلًا/جِبِلًّا
+    - p.359 L4938: جَسَسْتُهُ فَاجْتَسَّ (book typo for جَثَثْتُهُ فَاجْتَثَّ)
+    - p.359 L4947: scan prints الْحُثْمَانُ (corrected to الْجُثْمَانُ)
+    - p.360 L4950: normalized bidi-reversed جُثُوًّا وَجَثِيًّا - فَهُوَ جَاثٍ
+    - p.362 L4981: kept text خَلَقٌ (scan prints خِلْقٌ)
+    - p.362 L4986: جَدَّ ثَدْيَ أُمِّهِ (classical passive: جُدَّ ثَدْيُ أُمِّهِ)
+    - p.366 L5038: أُجْدِرْ بِهِ (scan أُجْدِرْ بِهَ; ta'ajjub: أَجْدِرْ بِهِ)
+    - p.369 L5085: جَذْعٌ vs جَذَعٌ at end of paragraph
+    - p.370 L5098: scan prints جَارِحٌ وَمَجْرُوْحٌ (gloss matches جَرِيحٌ وَمَجْرُوحٌ)
+    - p.371 L5109: scan prints قَرَفَ الْقَرْجَةُ (Mufradat: قَرَفَ الْقُرْحَةَ)
+    - p.371 L5121: ثَوْبٌ جَرْدٌ خَلْقٌ (std: خَلَقٌ)
+    - p.372 L5129: scan prints الْجَرَازُ (Mufradat: الْجَرْزُ)
+    - p.373 L5136: scan prints مَجَارِيْحُ (kept correct مَجَارِيعُ)
+    - p.373 L5141: رَجُلٌ جِرَافٌ نُكَحَةٌ (std: جُرَافٌ)
+    - p.374 L5147: scan prints نَامِضٍ (kept correct نَاهِضٍ)
+    - p.379 L5232: scan prints جَرْيَةٌ (kept جِرَايَةٌ) & قَدْ جَرَيْتُ جَرْيًا (Mufradat: جَرَّيْتُ جَرِيًّا)
+    - p.382 L5267: جَزَأَ الْإِبِلُ مَجْزَأً وَجَزْءًا (verify vs Mufradat)
+    - p.384 L5300: scan typo جَازَى/جَازَى fixed to جَزَى/جَازَى; kept مُجَازَاةٌ
+    - p.386 L5321: scan typesetting quirk "الْجَسَدُ, الْجَسِدُ dan الْجَاسِدُ. Dan الْجَسِدُ adalah darah yang telah kering."
+    - p.396 L5459: poem prints بِالْأَيَّامِ / ثَبَاتٌ (Mufradat: بِالْإِيَامِ)
+    - p.396 L5464: السَّمَاءُ جَلْوَاءَ (vs جَلْوَاءُ) & "memperlihatkan pedang" (was "mengilapkan")
+    - p.397 L5476: scan prints جُمَّتُ الْمَاءِ (vs جُمَّةُ) & الْحَمَّاءُ (restored to الْجَمَّاءُ)
+    - p.397 L5477: "--- Page 398 ---" sits above L5478 (جَمَحَ), though L5478-5482 are at bottom of PDF p.397
