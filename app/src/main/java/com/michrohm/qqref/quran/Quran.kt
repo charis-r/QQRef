@@ -18,7 +18,7 @@ import kotlin.math.min
 class Quran private constructor() {
 
     companion object {
-        val SURAH_COUNT = 114
+        const val SURAH_COUNT = 114
         private var suratInfos: List<SuratInfo>? = null
 
         var bookmarksList = Bookmarks(ArrayList())
@@ -101,7 +101,7 @@ class Quran private constructor() {
 
         /**
          * Candidate roots for a word in Indonesian Latin spelling ("ramadhan", "sholat"),
-         * best first. Same ranking as qqref.py `latin_roots`. Call off the UI thread.
+         * the best first. Same ranking as qqref.py `latin_roots`. Call off the UI thread.
          */
         fun latinRootCandidates(text: String, limit: Int = 10): List<LatinRoots.Candidate> =
             latinRoots.candidates(text, limit)
@@ -208,7 +208,7 @@ class Quran private constructor() {
                 else throw Exception("Nama surat $sStr tidak ditemukan")
             } else {
                 noSurat = sStr.toInt()
-                if (noSurat < 1 || noSurat > 114)
+                if (noSurat !in 1..114)
                     throw Exception("Nomor surat $sStr. Nomor surat harus antara 1- 114")
             }
 
@@ -368,9 +368,9 @@ class Quran private constructor() {
             try {
                 importOldBookmarks(context)
                 val list = ArrayList<Bookmark>()
-                for (r in userDb.all()) {
-                    val ayat = getAyat(r.surahId, r.ayahNumber) ?: continue
-                    list.add(Bookmark(r.description, ayat))
+                for ((surahId, ayahNumber, description) in userDb.all()) {
+                    val ayat = getAyat(surahId, ayahNumber) ?: continue
+                    list.add(Bookmark(description, ayat))
                 }
                 bookmarksList = Bookmarks(list)
             } catch (ex: Exception) {
@@ -388,11 +388,14 @@ class Quran private constructor() {
             if (!file.exists() || !userDb.isEmpty()) return
             val json = Json { ignoreUnknownKeys = true }
             val old = json.decodeFromString<Bookmarks>(file.readText())
-            for (b in old.data) userDb.insert(b.ayat.suraID, b.ayat.ayaNumber, b.description)
+            for ((description, ayat) in old.data) userDb.insert(
+                ayat.suraID, ayat.ayaNumber,
+                description
+            )
             file.renameTo(context.getFileStreamPath("$OLD_BOOKMARKFILE.imported"))
         }
 
-        fun addBookmark(context: Context, bookmark: Bookmark): Boolean {
+        fun addBookmark(bookmark: Bookmark): Boolean {
             val ayat = bookmark.ayat
             if (!userDb.insert(ayat.suraID, ayat.ayaNumber, bookmark.description)) return false
             // Re-read the ayah so a bookmark made from the by-word view still has its text.
@@ -401,12 +404,12 @@ class Quran private constructor() {
             return true
         }
 
-        fun clearBookmarks(context: Context) {
+        fun clearBookmarks() {
             bookmarksList.data.clear()
             userDb.clear()
         }
 
-        fun deleteBookmark(context: Context, ayat: Ayat) {
+        fun deleteBookmark(ayat: Ayat) {
             val bm = bookmarksList.data.find { x ->
                 x.ayat.suraID == ayat.suraID && x.ayat.ayaNumber == ayat.ayaNumber
             }
@@ -414,7 +417,7 @@ class Quran private constructor() {
             userDb.delete(ayat.suraID, ayat.ayaNumber)
         }
 
-        fun editBookmark(context: Context, bm: Bookmark): Boolean {
+        fun editBookmark(bm: Bookmark): Boolean {
             val theBm = bookmarksList.data.find { x ->
                 x.ayat.suraID == bm.ayat.suraID && x.ayat.ayaNumber == bm.ayat.ayaNumber
             }

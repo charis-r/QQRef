@@ -76,6 +76,7 @@ class SuratFragment : Fragment() {
                 quietSwitch = false
                 noKata = t.word
                 val target = rowOf(t.sura, t.ayah)
+                Log.d("SuratFragment", "target sura=${t.sura}, ayah=${t.ayah}, row=$target")
                 isNavigatingToTarget = true
                 displaySurat(t.sura, target, 0, target)
             }

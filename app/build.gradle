@@ -68,6 +68,16 @@ android {
     }
 }
 
+tasks.register('copyMasterQuranDb', Copy) {
+    def masterDb = file('/media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/quran.db')
+    if (masterDb.exists()) {
+        from masterDb
+        into 'src/main/assets'
+    }
+}
+
+preBuild.dependsOn copyMasterQuranDb
+
 
 dependencies {
     implementation 'androidx.core:core-ktx:1.15.0'

@@ -58,7 +58,7 @@ class BookmarkFragment : Fragment() {
             builder.setMessage("Anda yakin hapus semua bookmarks?")
                 .setCancelable(false)
                 .setPositiveButton("Ya") { _, _ ->
-                    Quran.clearBookmarks(context)
+                    Quran.clearBookmarks()
                     clearBookmarks(context)
                     Toast.makeText(context, "Bookmarks deleted.", Toast.LENGTH_LONG).show()
                 }
@@ -129,7 +129,7 @@ class BookmarkFragment : Fragment() {
             val ayat = bm.ayat
             val ayatStr = "${ayat.suraID}:${ayat.ayaNumber}"
             if (item.itemId == R.id.miHapusBookmark) {
-                Quran.deleteBookmark(context, ayat)
+                Quran.deleteBookmark(ayat)
                 clearBookmarks(context)
                 displayBookmarks(context)
                 Toast.makeText(context, "Bookmark $ayatStr deleted", Toast.LENGTH_LONG).show()

@@ -644,7 +644,7 @@ p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; }}
 p.fn {{ font-size:{SMALL_PT}pt; margin-top:1px; margin-bottom:1px; }}
 p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-weight:bold; margin:0px; }}
 p.arquran, p.arhadith, p.arpoem {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT - 2}pt; margin-top:2px; margin-bottom:2px; }}
-p.trbox {{ font-size:{LATIN_PT}pt; margin-top:2px; margin-bottom:2px; }}
+p.trbox {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
 p.trpoem {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
 span.ref {{ font-size:{SMALL_PT}pt; font-weight:bold; }}
 span.arin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; }}
@@ -1355,6 +1355,7 @@ def parse_cli_args(args, db_default):
 
 def main():
     db_candidates = [
+        "/media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/quran.db",
         os.path.join(HERE, "quran.db"),
         os.path.join(HERE, "app/src/main/assets/quran.db"),
         os.path.join(HERE, "../quran.db")

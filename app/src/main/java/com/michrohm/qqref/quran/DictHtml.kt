@@ -317,7 +317,7 @@ object DictHtml {
         p.arquran, p.arhadith, p.arpoem { font-family:'LPMQ', serif; font-size:22px; text-align:right;
                line-height:1.9; }
         div.poem p.arpoem { text-align:center; }
-        p.trpoem { font-style:italic; }
+        p.trbox, p.trpoem { font-style:italic; }
         span.ref { font-size:13px; font-weight:bold; }
         span.arin, span.qin, span.hin { font-family:'LPMQ', serif; font-size:19px; }
         span.qin { background:var(--qbg); }
