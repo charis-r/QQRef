@@ -7,6 +7,7 @@ import android.view.View
 import android.webkit.WebView
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -21,11 +22,14 @@ import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.*
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
+import com.michrohm.qqref.quran.DictEntry
 import com.michrohm.qqref.quran.DictHtml
 import com.michrohm.qqref.quran.LatinRoots
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.Word
+
+private data class Quadruple<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
 
 class RootLettersActivity : AppCompatActivity() {
     lateinit var btnRootLettersQ: Button
@@ -37,6 +41,10 @@ class RootLettersActivity : AppCompatActivity() {
     lateinit var llRootCandidates: LinearLayout
     lateinit var tvRootCandidatesLabel: TextView
     lateinit var lvRootCandidates: ListView
+    lateinit var btnToggleMode: ImageButton
+
+    private var isReadingMode = false
+    private var allDictEntries: List<DictEntry> = emptyList()
     var qry: String? = null
 
     // Back goes from a root picked out of the Latin candidate list back to that list.
@@ -54,7 +62,6 @@ class RootLettersActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        //val context = context as RootLettersActivity
         btnRootLettersQ = findViewById<Button>(R.id.btnRootLettersQ)
         etRootLetersQ = findViewById<EditText>(R.id.etRootLetersQ)
         txtRootLettersHeader = findViewById<TextView>(R.id.txtRootLettersHeader)
@@ -64,6 +71,15 @@ class RootLettersActivity : AppCompatActivity() {
         llRootCandidates = findViewById(R.id.llRootCandidates)
         tvRootCandidatesLabel = findViewById(R.id.tvRootCandidatesLabel)
         lvRootCandidates = findViewById(R.id.lvRootCandidates)
+        btnToggleMode = findViewById(R.id.btnToggleMode)
+
+        wvRootLettersGeneralMeaning.settings.javaScriptEnabled = true
+
+        btnToggleMode.setOnClickListener {
+            isReadingMode = !isReadingMode
+            applyMode()
+        }
+
         onBackPressedDispatcher.addCallback(this, backToCandidates)
         lvRootCandidates.setOnItemClickListener { parent, _, position, _ ->
             val cand = parent.adapter.getItem(position) as LatinRoots.Candidate
@@ -123,7 +139,38 @@ class RootLettersActivity : AppCompatActivity() {
 
     fun loadRootAyahsList(qry: String) {
         val text = qry.trim()
+        if (text.isEmpty()) return
+
+        if (isReadingMode) {
+            // In Reading Mode: search all entries and jump to anchor
+            jumpToHeadword(text)
+            return
+        }
+
         if (LatinRoots.isLatin(text)) loadLatinCandidates(text) else showRoot(text)
+    }
+
+    private fun jumpToHeadword(text: String) {
+        val lowerText = text.lowercase()
+        if (allDictEntries.isEmpty()) {
+            allDictEntries = Quran.getAllDictEntries()
+        }
+        val idx = allDictEntries.indexOfFirst {
+            it.headword.lowercase().contains(lowerText) ||
+            it.idTrans.lowercase().contains(lowerText) ||
+            it.root.lowercase().contains(lowerText)
+        }
+        if (idx != -1) {
+            val entry = allDictEntries[idx]
+            txtRootLettersHeader.text = entry.root.ifEmpty { entry.headword }
+            wvRootLettersGeneralMeaning.evaluateJavascript(
+                "var el = document.getElementById('entry-$idx'); if (el) el.scrollIntoView({behavior:'smooth'});",
+                null
+            )
+        } else {
+            // Fallback: try candidate search
+            showRoot(text)
+        }
     }
 
     /** Latin word (Indonesian spelling, e.g. "ramadhan"): list candidate roots to tap. */
@@ -143,22 +190,50 @@ class RootLettersActivity : AppCompatActivity() {
         val rootViews = if (show) View.GONE else View.VISIBLE
         llRootCandidates.visibility = if (show) View.VISIBLE else View.GONE
         wvRootLettersGeneralMeaning.visibility = rootViews
-        txtRootLettersCount.visibility = rootViews
-        lvRootLettersAyahs.visibility = rootViews
+        txtRootLettersCount.visibility = if (isReadingMode) View.GONE else rootViews
+        lvRootLettersAyahs.visibility = if (isReadingMode) View.GONE else rootViews
         // INVISIBLE, not GONE: the header stays in the layout so nothing shifts.
         txtRootLettersHeader.visibility = if (show) View.INVISIBLE else View.VISIBLE
         backToCandidates.isEnabled = false
+    }
+
+    private fun applyMode() {
+        if (isReadingMode) {
+            btnToggleMode.setImageResource(android.R.drawable.ic_menu_search)
+            txtRootLettersCount.visibility = View.GONE
+            lvRootLettersAyahs.visibility = View.GONE
+
+            CoroutineScope(Dispatchers.Main).launch {
+                val (entries, fullHtml) = withContext(Dispatchers.IO) {
+                    Quran.getAllDictEntries() to Quran.getFullDictHtml()
+                }
+                allDictEntries = entries
+                wvRootLettersGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, fullHtml, "text/html", "UTF-8", null)
+                val currentText = etRootLetersQ.text.toString().trim()
+                if (currentText.isNotEmpty()) {
+                    jumpToHeadword(currentText)
+                }
+            }
+        } else {
+            btnToggleMode.setImageResource(android.R.drawable.ic_menu_agenda)
+            txtRootLettersCount.visibility = View.VISIBLE
+            lvRootLettersAyahs.visibility = View.VISIBLE
+            loadRootAyahsList(etRootLetersQ.text.toString())
+        }
     }
 
     /** Root (Arabic, any spelling) or dictionary headword: show its detail and occurrences. */
     private fun showRoot(text: String) {
         showCandidateList(false)
         CoroutineScope(Dispatchers.Main).launch {
-            // Show loading indicator if needed
+            val (root, entries, html, occs) = withContext(Dispatchers.IO) {
+                val r = Quran.resolveRoot(text) ?: return@withContext Quadruple(null, emptyList(), null, emptyList<Word>())
+                val e = Quran.getDictEntries(r)
+                val h = Quran.getRootDictHtml(r)
+                val o = Quran.getRootOccurrences(r)
+                Quadruple(r, e, h, o)
+            }
 
-            // All queries run on a background thread; the database must not be read on the UI thread.
-            // resolveRoot accepts "رحم", "رَحِمَ", "ر ح م" or a dictionary headword like "أَبَى".
-            val root = withContext(Dispatchers.IO) { Quran.resolveRoot(text) }
             if (root == null) {
                 txtRootLettersHeader.text = text
                 wvRootLettersGeneralMeaning.loadDataWithBaseURL(
@@ -168,18 +243,25 @@ class RootLettersActivity : AppCompatActivity() {
                 lvRootLettersAyahs.adapter = null
                 return@launch
             }
-            val (html, occs) = withContext(Dispatchers.IO) {
-                Quran.getRootDictHtml(root) to Quran.getRootOccurrences(root)
-            }
 
-            // Update UI with loaded data. Detail text comes from table `dict` (KamusAlQuran.txt).
             txtRootLettersHeader.text = root
-            wvRootLettersGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html, "text/html", "UTF-8", null)
-            txtRootLettersCount.text = getString(R.string.found_label, occs.size)
-            lvRootLettersAyahs.adapter =
-                if (occs.isNotEmpty()) RootWordListAdapter(this@RootLettersActivity, occs) else null
-
-            // Hide loading indicator if needed
+            if (!isReadingMode) {
+                wvRootLettersGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html ?: "", "text/html", "UTF-8", null)
+                txtRootLettersCount.text = getString(R.string.found_label, occs.size)
+                lvRootLettersAyahs.adapter =
+                    if (occs.isNotEmpty()) RootWordListAdapter(this@RootLettersActivity, occs.toMutableList()) else null
+            } else {
+                if (allDictEntries.isEmpty()) {
+                    allDictEntries = withContext(Dispatchers.IO) { Quran.getAllDictEntries() }
+                }
+                val matchIdx = allDictEntries.indexOfFirst { it.root == root }
+                if (matchIdx != -1) {
+                    wvRootLettersGeneralMeaning.evaluateJavascript(
+                        "var el = document.getElementById('entry-$matchIdx'); if (el) el.scrollIntoView({behavior:'smooth'});",
+                        null
+                    )
+                }
+            }
         }
     }
 

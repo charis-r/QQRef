@@ -10,7 +10,7 @@ import android.webkit.WebViewClient
 data class AyahWord(val id: Int, val keys: Set<String>, val root: String?)
 
 /** One row of the `dict` table (built from KamusAlQuran.txt by tools/build_dict.py). */
-data class DictEntry(val headword: String, val idTrans: String, val body: String)
+data class DictEntry(val headword: String, val idTrans: String, val body: String, val root: String = "")
 
 /**
  * Turns `dict` entries into an HTML page for a WebView.
@@ -252,10 +252,33 @@ object DictHtml {
             }
             entries.forEachIndexed { n, e ->
                 if (n > 0) sb.append("<hr/>")
+                sb.append("<div id=\"headword-$n\" class=\"entry-section\">")
                 sb.append("<p dir=\"rtl\" class=\"headword\">${esc(e.headword)}</p>")
                 sb.append("<p class=\"idtrans\">${esc(e.idTrans)}</p>")
                 sb.append(bodyToHtml(e.body, linker))
+                sb.append("</div>")
             }
+        }
+        return wrap(sb.toString())
+    }
+
+    /** Full continuous HTML page for ALL dictionary entries in reading mode. */
+    fun fullPage(entries: List<DictEntry>): String {
+        val sb = StringBuilder()
+        var lastRoot = ""
+        entries.forEachIndexed { n, e ->
+            if (e.root.isNotBlank() && e.root != lastRoot) {
+                if (n > 0) sb.append("<hr class=\"root-hr\"/>")
+                sb.append("<div class=\"root-header\"><span class=\"root-badge\">Akar: ${esc(e.root)}</span></div>")
+                lastRoot = e.root
+            } else if (n > 0) {
+                sb.append("<hr/>")
+            }
+            sb.append("<div id=\"entry-$n\" class=\"entry-section\">")
+            sb.append("<p dir=\"rtl\" class=\"headword\">${esc(e.headword)}</p>")
+            sb.append("<p class=\"idtrans\">${esc(e.idTrans)}</p>")
+            sb.append(bodyToHtml(e.body, null))
+            sb.append("</div>")
         }
         return wrap(sb.toString())
     }
@@ -301,6 +324,11 @@ object DictHtml {
           :root { --text:#fff; --bg:#121212; --qbar:#4caf75; --qbg:#1d3527; --hbar:#d6a54a; --hbg:#3a2f1a;
                   --pbar:#a58ad6; --pbg:#2c2540; --rlink:#ff6b6b; }
         }
+        html { scroll-behavior: smooth; }
+        .entry-section { scroll-margin-top: 8px; }
+        div.root-header { margin: 12px 0 6px 0; text-align: center; }
+        span.root-badge { background: var(--qbar); color: #fff; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 13px; }
+        hr.root-hr { border: 0; border-top: 2px solid var(--qbar); margin: 16px 0; }
         body { color:var(--text); background:var(--bg); font-family:sans-serif; font-size:15px;
                margin:4px; line-height:1.4; }
         hr { border:0; border-top:1px solid #8884; }

@@ -256,11 +256,6 @@ class AyatListAdapter(
             }
         }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
-        btnRootGo.setOnClickListener {
-            val intent = Intent(this.context, RootLettersActivity::class.java)
-            intent.putExtra("qry", rootLetters)
-            this.context.startActivity(intent)
-        }
         tvRootLetters.text = rootLetters
 
         // Pre-render HTML and load into WebView before showing the dialog to avoid a blank frame
@@ -269,6 +264,12 @@ class AyatListAdapter(
 
         builder.setView(dialogLayout)
         val dlg = builder.show()
+        btnRootGo.setOnClickListener {
+            dlg.dismiss()
+            val intent = Intent(this.context, RootLettersActivity::class.java)
+            intent.putExtra("qry", rootLetters)
+            this.context.startActivity(intent)
+        }
         DictHtml.handleWordLinks(wvGeneralMeaning, context) { dlg.dismiss() }
     }
 
