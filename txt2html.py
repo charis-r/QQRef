@@ -117,13 +117,89 @@ def is_entry(line: str) -> bool:
 
 def render_wrapped(text: str, regex: re.Pattern, css: str, open_s: str, close_s: str, mark=esc) -> str:
     m = regex.match(text.strip())
-    #opener, inner, closer = "m.group(1)", m.group(2), m.group(3) or ""
-    opener, inner, closer = "", m.group(2), "" or ""
+    opener, inner, closer = "", m.group(2), ""
     return (
-        f'<p class="ar-block {css}" lang="ar" dir="rtl">'
+        f'<p class="ar-text" lang="ar" dir="rtl">'
         f'<span class="wrap">{esc(opener)}</span>{mark(inner)}'
         f'<span class="wrap">{esc(closer)}</span></p>'
     )
+
+
+POETRY_NON_TR_RE = re.compile(
+    r"^(?:Yakni|Artinya|Maksudnya|Allah|Dan\s+Dia|Dan\s+Allah|Dan\s+firman|Dan\s+dikatakan|"
+    r"Sedangkan|Kata\s|Dikatakan|Firman|Adapun|Bentuk\s|Makna\s|-----|\d+\s+Hadits)",
+    re.I,
+)
+
+
+def _is_quote_translation(s: str, kind: str) -> bool:
+    """Return True if line `s` is the Indonesian translation of the preceding quote block."""
+    if not s or PAGE_RE.match(s) or s.startswith(("{", "((", "<", "-----")):
+        return False
+    if is_entry(s) or arabic_ratio(s) >= PLAIN_AR_RATIO:
+        return False
+    if s[0] in '"\u201c\u2018\'':
+        return True
+    if "(QS." in s or "( QS." in s:
+        return True
+    if kind == "ar-poetry" and not POETRY_NON_TR_RE.match(s):
+        return True
+    return False
+
+
+def _consume_translations(lines, i: int, kind: str) -> tuple[list[str], list[str], int]:
+    """Consume translation line(s) immediately following a quote block.
+    Returns (tr_html_list, deferred_page_markers, new_i).
+    """
+    n = len(lines)
+    trs: list[str] = []
+    deferred_pages: list[str] = []
+    j = i
+    # Skip blank lines and at most one page marker before the translation
+    while j < n:
+        s = lines[j].strip()
+        if not s:
+            j += 1
+            continue
+        pm = PAGE_RE.match(s)
+        if pm and not deferred_pages:
+            deferred_pages.append(f'<p class="page">Page {pm.group(1)}</p>')
+            j += 1
+            continue
+        break
+
+    if j < n:
+        s = lines[j].strip()
+        if _is_quote_translation(s, kind):
+            trs.append(f'<p class="q-tr" dir="ltr">{render_inline(s)}</p>')
+            j += 1
+            # If opening quote wasn't closed on the same line, absorb continuation line(s)
+            if s[0] in '"\u201c' and s.count('"') == 1 and "\u201d" not in s:
+                while j < n:
+                    nxt = lines[j].strip()
+                    if not nxt:
+                        j += 1
+                        continue
+                    pm = PAGE_RE.match(nxt)
+                    if pm:
+                        deferred_pages.append(f'<p class="page">Page {pm.group(1)}</p>')
+                        j += 1
+                        continue
+                    if nxt.startswith(("{", "((", "<", "-----")) or is_entry(nxt):
+                        break
+                    trs.append(f'<p class="q-tr" dir="ltr">{render_inline(nxt)}</p>')
+                    j += 1
+                    if '"' in nxt or "\u201d" in nxt or "(QS." in nxt:
+                        break
+            return trs, deferred_pages, j
+
+    # No translation found: don't consume the page marker
+    return [], [], i
+
+
+def _wrap_quote_box(css: str, ar_parts: list[str], tr_parts: list[str]) -> str:
+    inner = "".join(ar_parts + tr_parts)
+    return f'<div class="quote-box {css}">{inner}</div>'
 
 
 # --------------------------------------------------------------------------- #
@@ -270,7 +346,10 @@ def convert(lines, roots=None):
             if roots:
                 tr = verse_translation(lines, i)
                 vmark = lambda ar: roots.mark_verse(ar, tr)
-            paras.append(render_wrapped(line, BRACE_RE, "ar-brace", "{", "}", vmark))
+            ar_parts = [render_wrapped(line, BRACE_RE, "ar-brace", "{", "}", vmark)]
+            tr_parts, def_pages, i = _consume_translations(lines, i, "ar-brace")
+            paras.append(_wrap_quote_box("ar-brace", ar_parts, tr_parts))
+            paras.extend(def_pages)
             continue
 
         # Hadith / quote block (( ... )), closer possibly a few lines later
@@ -285,15 +364,27 @@ def convert(lines, roots=None):
                         if nxt.endswith("))"):
                             line, i = " ".join(parts), j
                             break
-            paras.append(render_wrapped(line, PAREN_RE, "ar-paren", "((", "))", mark))
+            ar_parts = [render_wrapped(line, PAREN_RE, "ar-paren", "((", "))", mark)]
+            tr_parts, def_pages, i = _consume_translations(lines, i, "ar-paren")
+            paras.append(_wrap_quote_box("ar-paren", ar_parts, tr_parts))
+            paras.extend(def_pages)
             continue
 
-        # Poetry: literal <...> (angle brackets removed)
+        # Poetry: literal <...> (angle brackets removed); group consecutive poetry lines
         m = ANGLE_POETRY_RE.match(line)
         if m:
-            paras.append(
-                f'<p class="ar-block ar-poetry" lang="ar" dir="rtl">{mark(m.group(1).strip())}</p>'
-            )
+            ar_parts = [f'<p class="ar-text" lang="ar" dir="rtl">{mark(m.group(1).strip())}</p>']
+            while i < n:
+                nxt = lines[i].strip()
+                m2 = ANGLE_POETRY_RE.match(nxt) if nxt else None
+                if m2:
+                    ar_parts.append(f'<p class="ar-text" lang="ar" dir="rtl">{mark(m2.group(1).strip())}</p>')
+                    i += 1
+                else:
+                    break
+            tr_parts, def_pages, i = _consume_translations(lines, i, "ar-poetry")
+            paras.append(_wrap_quote_box("ar-poetry", ar_parts, tr_parts))
+            paras.extend(def_pages)
             continue
 
         # Dictionary entry: detected headword line
@@ -303,7 +394,10 @@ def convert(lines, roots=None):
 
         # Unwrapped Arabic block (standalone Arabic lines)
         if arabic_ratio(line) >= PLAIN_AR_RATIO:
-            paras.append(f'<p class="ar-block ar-plain" lang="ar" dir="rtl">{mark(line)}</p>')
+            ar_parts = [f'<p class="ar-text" lang="ar" dir="rtl">{mark(line)}</p>']
+            tr_parts, def_pages, i = _consume_translations(lines, i, "ar-plain")
+            paras.append(_wrap_quote_box("ar-plain", ar_parts, tr_parts))
+            paras.extend(def_pages)
             continue
 
         # Normal paragraph with inline Arabic
@@ -371,54 +465,63 @@ p { margin: 0 0 .7em; overflow-wrap: break-word; }
   unicode-bidi: isolate;
 }
 
- .ar-block {
-   font-family: var(--ar-font);
-   padding: .55em 1em;
-   margin: .9em 0;
-   border-radius: 4px;
-   line-height: 1.5;
-   /* Keeps the box normal width and right-aligned */
-   direction: rtl;
-   text-align: right;
-   overflow-x: hidden;
-   /* Prevents long stretched lines from spilling out of the box */
- }
- /* Stretch ONLY the Arabic text inside a block */
- .ar-block .ar,
- .ar-block>* {
-   display: inline-block;
-   transform: scaleX(1.25);
-   transform-origin: right center;
-   /* Anchors the right edge to your border-right */
-   max-width: 80%;
-   /* Optional: keeps multi-line text from overflowing the left edge (100% / 1.25 = 80%) */
- }
+.quote-box {
+  padding: .55em 1em;
+  margin: .9em 0;
+  border-radius: 4px;
+  overflow-x: hidden;
+}
+.quote-box .ar-text {
+  font-family: var(--ar-font);
+  line-height: 1.5;
+  direction: rtl;
+  text-align: right;
+  margin: 0 0 .25em;
+}
+.quote-box .ar-text:last-child { margin-bottom: 0; }
+/* Stretch ONLY the Arabic text inside a quote box */
+.quote-box .ar-text > * {
+  display: inline-block;
+  transform: scaleX(1.25);
+  transform-origin: right center;
+  max-width: 80%;
+}
+.quote-box .q-tr {
+  font-family: var(--text-font);
+  font-size: 0.98rem;
+  font-style: italic;
+  direction: ltr;
+  text-align: left;
+  margin: .45em 0 0;
+  line-height: 1.45;
+}
+.quote-box .q-tr + .q-tr { margin-top: .25em; }
 /* { ... } : Qur'anic verse */
 .ar-brace {
-  font-size: 1.3rem;
   background: var(--verse-bg);
   border-right: 2px solid var(--verse-edge);
 }
+.ar-brace .ar-text { font-size: 1.3rem; }
 /* (( ... )) : hadith / quoted narration */
 .ar-paren {
-  font-size: 1.0rem;
   background: var(--hadith-bg);
   border-right: 2px double var(--hadith-edge);
 }
+.ar-paren .ar-text { font-size: 1.0rem; }
 /* no wrapper : standalone Arabic lines */
 .ar-plain {
-  font-size: 1.0rem;
-  padding: .2em 1em;
-  margin: .4em 0;
+  padding: .35em 1em;
+  margin: .5em 0;
   border-right: 2px solid var(--plain-edge);
 }
+.ar-plain .ar-text { font-size: 1.0rem; }
 /* < ... > : poetry */
 .ar-poetry {
-  font-size: 1.0em;
-  padding: .2em 1em;
-  margin: .4em 0;
+  padding: .35em 1em;
+  margin: .5em 0;
   border-right: 2px solid var(--plain-edge);
 }
+.ar-poetry .ar-text { font-size: 1.0rem; }
 /* words from the headword's root, inside quotes */
 .rw { color: var(--root-fg); }
 .wrap { color: var(--muted); font-weight: normal; }
