@@ -9,10 +9,9 @@
         android:id="@+id/tvRootLettersLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:text="@string/root"
-        android:textSize="24sp"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
         app:layout_constraintEnd_toStartOf="@+id/tvRootLetters"
         app:layout_constraintTop_toTopOf="@+id/tvRootLetters" />
 
@@ -24,7 +23,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginEnd="10dp"
         android:text="@string/rootLettersDummy"
-        android:textSize="34sp"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

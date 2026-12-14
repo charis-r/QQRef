@@ -266,7 +266,10 @@ class AyatListAdapter(
                 "-6" -> "Pembuka Surah:"
                 else -> "Kunci:"
             }
-            tvRootLetters.text = particleCat.headword.substringBefore(" ")
+            //tvRootLetters.text = particleCat.headword.substringBefore(" ")
+            val regex = Regex("""\p{IsArabic}[\s\S]*\p{IsArabic}|\p{IsArabic}""")
+            val result = regex.find(particleCat.grammarType)?.value
+            tvRootLetters.text = result
         } else {
             tvRootLettersLabel.text = "Akar:"
             tvRootLetters.text = if (rootLetters.startsWith("-")) "-" else rootLetters
