@@ -59,7 +59,9 @@ function makeQQCore(D) {
     return out;
   }
   function resolveRoot(text) {
-    const k = arabicKey(text);
+    const trimmed = String(text || "").trim();
+    if (trimmed.startsWith("-")) return trimmed;
+    const k = arabicKey(trimmed);
     return own(D.byKey, k) || own(D.byHead, k) || null;
   }
 
@@ -498,7 +500,59 @@ function makeQQCore(D) {
       return markRootWords(ar, test);
     };
   }
+  const PARTICLE_CATEGORIES = {
+    "-1": {
+      code: "-1",
+      label: "Seruan:",
+      arabic: "أَيُّهَا / أَيَّتُهَا",
+      headword: "Wahai / Hai (Seruan)",
+      grammarType: "Kata Panggil / Seruan (Nida': أَيُّهَا / أَيَّتُهَا)",
+      explanation: "Partikel tata bahasa seruan untuk memanggil atau menyeru seseorang / kelompok (contoh: أَيُّهَا = wahai, أَيَّتُهَا = wahai).",
+    },
+    "-2": {
+      code: "-2",
+      label: "Kata Ganti:",
+      arabic: "إِيَّاكَ / إِيَّاهُ",
+      headword: "Hanya Kepada (Dia / Kamu / Kami)",
+      grammarType: "Kata Ganti Objek Mandiri (Dhamir Munfasil: إِيَّاكَ / إِيَّاهُ)",
+      explanation: "Kata ganti penegas objek khusus (contoh: إِيَّاكَ = hanya kepada-Mu, إِيَّاهُ = hanya kepada-Nya, إِيَّاكُمْ = hanya kepada kamu).",
+    },
+    "-3": {
+      code: "-3",
+      label: "Kata Tanya:",
+      arabic: "أَىُّ / بِأَىِّ",
+      headword: "Manakah / Yang Mana / Apakah",
+      grammarType: "Kata Tanya (Isim Istifham: أَىُّ / بِأَىِّ)",
+      explanation: "Kata tanya atau kata penjelas pilihan (contoh: أَىُّ = yang manakah / siapakah, بِأَىِّ = dengan yang manakah).",
+    },
+    "-6": {
+      code: "-6",
+      label: "Pembuka Surah:",
+      arabic: "الٓمٓ",
+      headword: "Alif Lam Mim (Huruf Pembuka Surah)",
+      grammarType: "Huruf Terpotong / Pembuka Surah (Fawatih as-Suwar: الٓمٓ)",
+      explanation: "Huruf-huruf terpotong di awal sebagian surah Al-Qur'an (Mutashabihat) yang rahasia maknanya diserahkan kepada Allah SWT.",
+    },
+    "-7": {
+      code: "-7",
+      label: "Seruan:",
+      arabic: "يَٰٓأَيُّهَا",
+      headword: "Wahai / Hai Orang-Orang Yang...",
+      grammarType: "Kata Seruan Kombinasi (Harf Nida' Ya + Ayyuha: يَٰٓأَيُّهَا)",
+      explanation: "Kombinasi partikel seruan Ya + Ayyuha untuk panggilan kehormatan/perhatian (contoh: يَٰٓأَيُّهَا = Wahai orang-orang yang...).",
+    },
+  };
+  function getParticleCategory(code) {
+    return own(PARTICLE_CATEGORIES, String(code || "").trim()) || null;
+  }
+  function particleHtml(cat) {
+    return `<p class="headword" dir="ltr" style="text-align:left">${esc(cat.headword)}</p>` +
+      `<p class="idtrans">${esc(cat.grammarType)}</p>` +
+      `<p class="txt">${esc(cat.explanation)}</p>`;
+  }
   function entriesHtml(entries, root, withGlosses = false) {
+    const cat = getParticleCategory(root);
+    if (cat) return particleHtml(cat);
     if (!entries.length) {
       if (root) {
         const old = oldMeaning(root);
@@ -525,7 +579,7 @@ function makeQQCore(D) {
   return Object.assign(core, {
     surahs, surah, mostSimilarSurah, similarity, ayahs, runQuery, word, ayahWords, rootForms,
     spellingRoots, dictEntries, oldMeaning, occurrences, linkQuote, rootWordTest, rootLettersFit, markRootWords,
-    textHtml, parseBody, bodyToHtml, rootLinker, entriesHtml, toInt,
+    textHtml, parseBody, bodyToHtml, rootLinker, entriesHtml, getParticleCategory, particleHtml, toInt,
   });
 }
 if (typeof module !== "undefined") module.exports = {makeQQCore};

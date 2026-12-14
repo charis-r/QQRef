@@ -217,6 +217,67 @@ object DictHtml {
         return wrap(sb.toString(), isDark)
     }
 
+    data class ParticleCategory(
+        val code: String,
+        val label: String,
+        val arabic: String,
+        val headword: String,
+        val grammarType: String,
+        val explanation: String
+    )
+
+    fun getParticleCategory(code: String): ParticleCategory? = when (code.trim()) {
+        "-1" -> ParticleCategory(
+            code = "-1",
+            label = "Seruan:",
+            arabic = "أَيُّهَا / أَيَّتُهَا",
+            headword = "Wahai / Hai (Seruan)",
+            grammarType = "Kata Panggil / Seruan (Nida': أَيُّهَا / أَيَّتُهَا)",
+            explanation = "Partikel tata bahasa seruan untuk memanggil atau menyeru seseorang / kelompok (contoh: أَيُّهَا = wahai, أَيَّتُهَا = wahai)."
+        )
+        "-2" -> ParticleCategory(
+            code = "-2",
+            label = "Kata Ganti:",
+            arabic = "إِيَّاكَ / إِيَّاهُ",
+            headword = "Hanya Kepada (Dia / Kamu / Kami)",
+            grammarType = "Kata Ganti Objek Mandiri (Dhamir Munfasil: إِيَّاكَ / إِيَّاهُ)",
+            explanation = "Kata ganti penegas objek khusus (contoh: إِيَّاكَ = hanya kepada-Mu, إِيَّاهُ = hanya kepada-Nya, إِيَّاكُمْ = hanya kepada kamu)."
+        )
+        "-3" -> ParticleCategory(
+            code = "-3",
+            label = "Kata Tanya:",
+            arabic = "أَىُّ / بِأَىِّ",
+            headword = "Manakah / Yang Mana / Apakah",
+            grammarType = "Kata Tanya (Isim Istifham: أَىُّ / بِأَىِّ)",
+            explanation = "Kata tanya atau kata penjelas pilihan (contoh: أَىُّ = yang manakah / siapakah, بِأَىِّ = dengan yang manakah)."
+        )
+        "-6" -> ParticleCategory(
+            code = "-6",
+            label = "Pembuka Surah:",
+            arabic = "الٓمٓ",
+            headword = "Alif Lam Mim (Huruf Pembuka Surah)",
+            grammarType = "Huruf Terpotong / Pembuka Surah (Fawatih as-Suwar: الٓمٓ)",
+            explanation = "Huruf-huruf terpotong di awal sebagian surah Al-Qur'an (Mutashabihat) yang rahasia maknanya diserahkan kepada Allah SWT."
+        )
+        "-7" -> ParticleCategory(
+            code = "-7",
+            label = "Seruan:",
+            arabic = "يَٰٓأَيُّهَا",
+            headword = "Wahai / Hai Orang-Orang Yang...",
+            grammarType = "Kata Seruan Kombinasi (Harf Nida' Ya + Ayyuha: يَٰٓأَيُّهَا)",
+            explanation = "Kombinasi partikel seruan Ya + Ayyuha untuk panggilan kehormatan/perhatian (contoh: يَٰٓأَيُّهَا = Wahai orang-orang yang...)."
+        )
+        else -> null
+    }
+
+    fun particlePage(cat: ParticleCategory, isDark: Boolean = false): String {
+        val sb = StringBuilder()
+        sb.append("<p class=\"headword\" style=\"text-align:left; font-family:sans-serif; font-size:20px;\">${esc(cat.headword)}</p>")
+        sb.append("<p class=\"idtrans\">${esc(cat.grammarType)}</p>")
+        sb.append("<p class=\"txt\">${esc(cat.explanation)}</p>")
+        return wrap(sb.toString(), isDark)
+    }
+
     fun oldMeaningPage(root: String, oldHtml: String, withGlosses: Boolean = false, isDark: Boolean = false): String {
         val sb = StringBuilder()
         if (!withGlosses) {

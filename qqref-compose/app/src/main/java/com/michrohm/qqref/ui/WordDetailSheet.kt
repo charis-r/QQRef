@@ -99,14 +99,19 @@ fun WordDetailSheet(
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            val particleCat = DictHtml.getParticleCategory(root)
+            val keyLabel = particleCat?.label ?: "Akar Kata:"
+            val keyValue = particleCat?.arabic
+                ?: if (root.startsWith("-")) "-" else if (root.isNotEmpty()) root else "(tidak ada)"
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Akar Kata: ",
+                    text = "$keyLabel ",
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
-                    text = if (root.isNotEmpty()) root else "(tidak ada)",
+                    text = keyValue,
                     fontFamily = LpmqFontFamily,
                     fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.secondary

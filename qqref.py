@@ -325,7 +325,10 @@ class QuranDB:
         return dict(id=r[0], surah=r[1], ayah=r[2], pos=r[3], ar=r[4], tr=r[5], root=r[6]) if r else None
 
     def resolve_root(self, text):
-        k = arabic_key(text)
+        trimmed = (text or "").strip()
+        if trimmed.startswith("-"):
+            return trimmed
+        k = arabic_key(trimmed)
         return self.root_by_key.get(k) or self.root_by_headword.get(k)
 
     def latin_roots(self, text, limit=10):
@@ -608,7 +611,66 @@ def body_to_html(body, linker=None):
     return "\n".join(out)
 
 
+PARTICLE_CATEGORIES = {
+    "-1": {
+        "code": "-1",
+        "label": "Seruan:",
+        "arabic": "أَيُّهَا / أَيَّتُهَا",
+        "headword": "Wahai / Hai (Seruan)",
+        "grammar_type": "Kata Panggil / Seruan (Nida': أَيُّهَا / أَيَّتُهَا)",
+        "explanation": "Partikel tata bahasa seruan untuk memanggil atau menyeru seseorang / kelompok (contoh: أَيُّهَا = wahai, أَيَّتُهَا = wahai).",
+    },
+    "-2": {
+        "code": "-2",
+        "label": "Kata Ganti:",
+        "arabic": "إِيَّاكَ / إِيَّاهُ",
+        "headword": "Hanya Kepada (Dia / Kamu / Kami)",
+        "grammar_type": "Kata Ganti Objek Mandiri (Dhamir Munfasil: إِيَّاكَ / إِيَّاهُ)",
+        "explanation": "Kata ganti penegas objek khusus (contoh: إِيَّاكَ = hanya kepada-Mu, إِيَّاهُ = hanya kepada-Nya, إِيَّاكُمْ = hanya kepada kamu).",
+    },
+    "-3": {
+        "code": "-3",
+        "label": "Kata Tanya:",
+        "arabic": "أَىُّ / بِأَىِّ",
+        "headword": "Manakah / Yang Mana / Apakah",
+        "grammar_type": "Kata Tanya (Isim Istifham: أَىُّ / بِأَىِّ)",
+        "explanation": "Kata tanya atau kata penjelas pilihan (contoh: أَىُّ = yang manakah / siapakah, بِأَىِّ = dengan yang manakah).",
+    },
+    "-6": {
+        "code": "-6",
+        "label": "Pembuka Surah:",
+        "arabic": "الٓمٓ",
+        "headword": "Alif Lam Mim (Huruf Pembuka Surah)",
+        "grammar_type": "Huruf Terpotong / Pembuka Surah (Fawatih as-Suwar: الٓمٓ)",
+        "explanation": "Huruf-huruf terpotong di awal sebagian surah Al-Qur'an (Mutashabihat) yang rahasia maknanya diserahkan kepada Allah SWT.",
+    },
+    "-7": {
+        "code": "-7",
+        "label": "Seruan:",
+        "arabic": "يَٰٓأَيُّهَا",
+        "headword": "Wahai / Hai Orang-Orang Yang...",
+        "grammar_type": "Kata Seruan Kombinasi (Harf Nida' Ya + Ayyuha: يَٰٓأَيُّهَا)",
+        "explanation": "Kombinasi partikel seruan Ya + Ayyuha untuk panggilan kehormatan/perhatian (contoh: يَٰٓأَيُّهَا = Wahai orang-orang yang...).",
+    },
+}
+
+
+def get_particle_category(code):
+    return PARTICLE_CATEGORIES.get((code or "").strip())
+
+
+def particle_html(cat):
+    return (
+        f'<p class="headword" dir="ltr" align="left">{esc(cat["headword"])}</p>'
+        f'<p class="idtrans">{esc(cat["grammar_type"])}</p>'
+        f'<p class="txt">{esc(cat["explanation"])}</p>'
+    )
+
+
 def entries_html(entries, root=None, db=None, with_glosses=False):
+    cat = get_particle_category(root)
+    if cat:
+        return particle_html(cat)
     if not entries:
         if db and root:
             old = db.old_meaning(root)
@@ -1130,8 +1192,8 @@ class RootTab(QWidget):
 
     def search(self, text=None):
         text = text if isinstance(text, str) else self.ed.text()
-        self.ed.setText(text)
-        if text.strip() and not HAS_AR.search(text):
+        self.ed.setText("-" if text.strip().startswith("-") else text)
+        if text.strip() and not text.strip().startswith("-") and not HAS_AR.search(text):
             self._latin_search(text)
             return
         self.cand.hide()
@@ -1186,7 +1248,8 @@ class RootTab(QWidget):
             self.table.setRowCount(0)
             self.count.setText("Ditemukan: 0")
             return
-        self.header.setText(root)
+        cat = get_particle_category(root)
+        self.header.setText(cat["headword"].split()[0] if cat else ("-" if root.startswith("-") else root))
         entries = self.main.db.dict_entries(root)
         self.browser.set_content(lambda: entries_html(entries, root, self.main.db))
         self._rows = self.main.db.occurrences(root)
@@ -1217,10 +1280,16 @@ class RootDialog(QDialog):
         self.resize(640, 560)
         lay = QVBoxLayout(self)
         root = word["root"]
+        cat = get_particle_category(root)
+        if cat:
+            key_label, key_val = cat["label"], cat["arabic"]
+        else:
+            key_label = "Akar kata:"
+            key_val = "-" if (root and root.startswith("-")) else (root or "(tidak ada)")
         head = QLabel(f'Kata {word["surah"]}:{word["ayah"]}:{word["pos"]} &nbsp; '
                       f'<span style="font-family:\'{AR_FAMILY}\'; font-size:24pt">{esc(word["ar"])}</span>'
-                      f' &nbsp; <b>{esc(word["tr"])}</b><br/>Akar kata: '
-                      f'<span style="font-family:\'{AR_FAMILY}\'; font-size:18pt">{esc(root) or "(tidak ada)"}</span>')
+                      f' &nbsp; <b>{esc(word["tr"])}</b><br/>{esc(key_label)} '
+                      f'<span style="font-family:\'{AR_FAMILY}\'; font-size:18pt">{esc(key_val)}</span>')
         head.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         lay.addWidget(head)
         b = dict_browser()

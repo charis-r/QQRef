@@ -103,7 +103,11 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
 
     private val rootIndex by lazy { RootIndex(db) }
 
-    fun resolveRoot(text: String): String? = rootIndex.resolve(text)
+    fun resolveRoot(text: String): String? {
+        val trimmed = text.trim()
+        if (trimmed.startsWith("-")) return trimmed
+        return rootIndex.resolve(trimmed)
+    }
 
     private val latinRoots by lazy { LatinRoots.fromDb(db) }
 
@@ -125,6 +129,10 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
 
     fun getRootDictHtml(rootLetters: String, withGlosses: Boolean = false, isDark: Boolean = false): String {
         val root = rootLetters.trim()
+        val particleCat = DictHtml.getParticleCategory(root)
+        if (particleCat != null) {
+            return DictHtml.particlePage(particleCat, isDark)
+        }
         val entries = getDictEntries(root)
         if (entries.isEmpty()) {
             val old = getOldMeaning(root)

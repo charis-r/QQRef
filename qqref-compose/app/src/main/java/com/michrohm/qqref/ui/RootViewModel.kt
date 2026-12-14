@@ -42,11 +42,11 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
 
     fun search(text: String, isDark: Boolean = false) {
         val q = text.trim()
-        _query.value = q
+        _query.value = if (q.startsWith("-")) "-" else q
         if (q.isEmpty()) return
 
         viewModelScope.launch(Dispatchers.IO) {
-            if (LatinRoots.isLatin(q)) {
+            if (!q.startsWith("-") && LatinRoots.isLatin(q)) {
                 val cands = quran.latinRootCandidates(q)
                 withContext(Dispatchers.Main) {
                     _candidates.value = cands

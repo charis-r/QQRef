@@ -336,12 +336,12 @@
         rCount = $("r-count"), rOcc = $("r-occ").tBodies[0];
   let cands = [], occRows = [];
   function rootSearch(text) {
-    if (typeof text === "string") rIn.value = text;
-    text = rIn.value;
-    if (text.trim() && !C.HAS_AR.test(text)) { latinSearch(text); return; }
+    const qText = typeof text === "string" ? text : rIn.value;
+    rIn.value = qText.trim().startsWith("-") ? "-" : qText;
+    if (qText.trim() && !qText.trim().startsWith("-") && !C.HAS_AR.test(qText)) { latinSearch(qText); return; }
     cands = [];
     rCand.innerHTML = "";
-    showRoot(text);
+    showRoot(qText);
   }
   function candHtml(picked) {
     const word = `"${esc(rIn.value.trim())}"`;
@@ -380,7 +380,8 @@
       rCount.textContent = "Ditemukan: 0";
       return;
     }
-    rHead.textContent = root;
+    const cat = C.getParticleCategory(root);
+    rHead.textContent = cat ? cat.headword.split(" ")[0] : (root.startsWith("-") ? "-" : root);
     rDict.innerHTML = C.entriesHtml(C.dictEntries(root), root);
     occRows = C.occurrences(root);
     rCount.textContent = `Ditemukan: ${occRows.length}`;
@@ -404,8 +405,11 @@
     const w = C.word(wid);
     if (!w) return;
     const root = w.root;
+    const cat = C.getParticleCategory(root);
+    const keyLabel = cat ? cat.label : "Akar kata:";
+    const keyVal = cat ? cat.arabic : (root && root.startsWith("-") ? "-" : (root || "(tidak ada)"));
     const head = `Kata ${w.surah}:${w.ayah}:${w.pos} &nbsp; <span class="ar" style="font-size:24pt">${esc(w.ar)}</span>` +
-      ` &nbsp; <b>${esc(w.tr)}</b><br/>Akar kata: <span class="ar" style="font-size:18pt">${esc(root) || "(tidak ada)"}</span>`;
+      ` &nbsp; <b>${esc(w.tr)}</b><br/>${esc(keyLabel)} <span class="ar" style="font-size:18pt">${esc(keyVal)}</span>`;
     let body;
     if (root) {
       const entries = C.dictEntries(root);
