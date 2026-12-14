@@ -94,7 +94,11 @@ class Quran private constructor() {
          * Root as stored in quran.db for what the user typed: a root with or without spaces and
          * harakat, or a dictionary headword. Null when not found. Call off the UI thread.
          */
-        fun resolveRoot(text: String): String? = rootIndex.resolve(text)
+        fun resolveRoot(text: String): String? {
+            val trimmed = text.trim()
+            if (trimmed.startsWith("-")) return trimmed
+            return rootIndex.resolve(trimmed)
+        }
 
         // Built on first Latin search (root frequencies over the whole `word` table).
         private val latinRoots by lazy { LatinRoots.fromDb(db) }
@@ -166,6 +170,10 @@ class Quran private constructor() {
          */
         fun getRootDictHtml(rootLetters: String, withGlosses: Boolean = false): String {
             val root = rootLetters.trim()
+            val particleCat = DictHtml.getParticleCategory(root)
+            if (particleCat != null) {
+                return DictHtml.particlePage(particleCat)
+            }
             val entries = getDictEntries(root)
             if (entries.isEmpty()) {
                 val old = getOldMeaning(root)

@@ -105,7 +105,8 @@ class RootLettersActivity : AppCompatActivity() {
         } else if (qry.isNullOrEmpty()) {
             qry = "ا د م"
         }
-        etRootLetersQ.setText(qry)
+        val displayQry = if (qry?.startsWith("-") == true) "-" else qry
+        etRootLetersQ.setText(displayQry)
         loadRootAyahsList(qry!!)
 
         btnRootLettersQ.setOnClickListener {
@@ -142,12 +143,15 @@ class RootLettersActivity : AppCompatActivity() {
         if (text.isEmpty()) return
 
         if (isReadingMode) {
-            // In Reading Mode: search all entries and jump to anchor
             jumpToHeadword(text)
             return
         }
 
-        if (LatinRoots.isLatin(text)) loadLatinCandidates(text) else showRoot(text)
+        if (text.startsWith("-") || !LatinRoots.isLatin(text)) {
+            showRoot(text)
+        } else {
+            loadLatinCandidates(text)
+        }
     }
 
     private fun jumpToHeadword(text: String) {
@@ -162,7 +166,8 @@ class RootLettersActivity : AppCompatActivity() {
         }
         if (idx != -1) {
             val entry = allDictEntries[idx]
-            txtRootLettersHeader.text = entry.root.ifEmpty { entry.headword }
+            val displayRoot = if (entry.root.startsWith("-")) "-" else entry.root
+            txtRootLettersHeader.text = displayRoot.ifEmpty { entry.headword }
             wvRootLettersGeneralMeaning.evaluateJavascript(
                 "var el = document.getElementById('entry-$idx'); if (el) el.scrollIntoView({behavior:'smooth'});",
                 null
@@ -235,7 +240,7 @@ class RootLettersActivity : AppCompatActivity() {
             }
 
             if (root == null) {
-                txtRootLettersHeader.text = text
+                txtRootLettersHeader.text = if (text.startsWith("-")) "-" else text
                 wvRootLettersGeneralMeaning.loadDataWithBaseURL(
                     DictHtml.BASE_URL, DictHtml.notFoundPage(text), "text/html", "UTF-8", null
                 )
@@ -244,7 +249,7 @@ class RootLettersActivity : AppCompatActivity() {
                 return@launch
             }
 
-            txtRootLettersHeader.text = root
+            txtRootLettersHeader.text = if (root.startsWith("-")) "-" else root
             if (!isReadingMode) {
                 wvRootLettersGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html ?: "", "text/html", "UTF-8", null)
                 txtRootLettersCount.text = getString(R.string.found_label, occs.size)

@@ -256,7 +256,7 @@ class AyatListAdapter(
             }
         }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
-        tvRootLetters.text = rootLetters
+        tvRootLetters.text = if (rootLetters.startsWith("-")) "-" else rootLetters
 
         // Pre-render HTML and load into WebView before showing the dialog to avoid a blank frame
         val html = Quran.getRootDictHtml(rootLetters, withGlosses = true)

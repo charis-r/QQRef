@@ -267,10 +267,11 @@ object DictHtml {
         val sb = StringBuilder()
         var lastRoot = ""
         entries.forEachIndexed { n, e ->
-            if (e.root.isNotBlank() && e.root != lastRoot) {
+            val displayRoot = if (e.root.startsWith("-")) "-" else e.root
+            if (displayRoot.isNotBlank() && displayRoot != lastRoot) {
                 if (n > 0) sb.append("<hr class=\"root-hr\"/>")
-                sb.append("<div class=\"root-header\"><span class=\"root-badge\">Akar: ${esc(e.root)}</span></div>")
-                lastRoot = e.root
+                sb.append("<div class=\"root-header\"><span class=\"root-badge\">Akar: ${esc(displayRoot)}</span></div>")
+                lastRoot = displayRoot
             } else if (n > 0) {
                 sb.append("<hr/>")
             }
@@ -280,6 +281,57 @@ object DictHtml {
             sb.append(bodyToHtml(e.body, null))
             sb.append("</div>")
         }
+        return wrap(sb.toString())
+    }
+
+    data class ParticleCategory(
+        val code: String,
+        val headword: String,
+        val grammarType: String,
+        val explanation: String
+    )
+
+    fun getParticleCategory(code: String): ParticleCategory? = when (code.trim()) {
+        "-1" -> ParticleCategory(
+            code = "-1",
+            headword = "Wahai / Hai (Seruan)",
+            grammarType = "Kata Panggil / Seruan (Nida': أَيُّهَا / أَيَّتُهَا)",
+            explanation = "Partikel tata bahasa seruan untuk memanggil atau menyeru seseorang / kelompok (contoh: أَيُّهَا = wahai, أَيَّتُهَا = wahai)."
+        )
+        "-2" -> ParticleCategory(
+            code = "-2",
+            headword = "Hanya Kepada (Dia / Kamu / Kami)",
+            grammarType = "Kata Ganti Objek Mandiri (Dhamir Munfasil: إِيَّاكَ / إِيَّاهُ)",
+            explanation = "Kata ganti penegas objek khusus (contoh: إِيَّاكَ = hanya kepada-Mu, إِيَّاهُ = hanya kepada-Nya, إِيَّاكُمْ = hanya kepada kamu)."
+        )
+        "-3" -> ParticleCategory(
+            code = "-3",
+            headword = "Manakah / Yang Mana / Apakah",
+            grammarType = "Kata Tanya (Isim Istifham: أَىُّ / بِأَىِّ)",
+            explanation = "Kata tanya atau kata penjelas pilihan (contoh: أَىُّ = yang manakah / siapakah, بِأَىِّ = dengan yang manakah)."
+        )
+        "-6" -> ParticleCategory(
+            code = "-6",
+            headword = "Alif Lam Mim (Huruf Pembuka Surah)",
+            grammarType = "Huruf Terpotong / Pembuka Surah (Fawatih as-Suwar: الٓمٓ)",
+            explanation = "Huruf-huruf terpotong di awal sebagian surah Al-Qur'an (Mutashabihat) yang rahasia maknanya diserahkan kepada Allah SWT."
+        )
+        "-7" -> ParticleCategory(
+            code = "-7",
+            headword = "Wahai / Hai Orang-Orang Yang...",
+            grammarType = "Kata Seruan Kombinasi (Harf Nida' Ya + Ayyuha: يَٰٓأَيُّهَا)",
+            explanation = "Kombinasi partikel seruan Ya + Ayyuha untuk panggilan kehormatan/perhatian (contoh: يَٰٓأَيُّهَا = Wahai orang-orang yang...)."
+        )
+        else -> null
+    }
+
+    fun particlePage(cat: ParticleCategory): String {
+        val sb = StringBuilder()
+        sb.append("<div class=\"entry-section\">")
+        sb.append("<p class=\"headword\">${esc(cat.headword)}</p>")
+        sb.append("<p class=\"idtrans\">${esc(cat.grammarType)}</p>")
+        sb.append("<p class=\"txt\">${esc(cat.explanation)}</p>")
+        sb.append("</div>")
         return wrap(sb.toString())
     }
 
