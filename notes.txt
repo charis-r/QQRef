@@ -1133,3 +1133,136 @@ T.9 2026-12-14: Proofread Pages 101-200 (lines 1385-2717) against KamusAlQuranAl
     - p.192 L2622: The scan (p. 202) prints يَدٌ بَاطِشٌ (masculine adjective for feminine يَدٌ); classical Al-Mufradat has وَيَدٌ بَاطِشَةٌ. Scan reading put in edits.
     - p.193 L2637: The scan (p. 203) prints لِأَوَّلُ بُطْلٍ with kasrah under lam; classical Al-Mufradat has لَأَوَّلُ بُطْلٍ (lam al-ibtida with fathah). Scan reading put in edits.
     - p.200 L2717: The scan (p. 210) prints بَعْثُ الْبَشَرِيِّ (anomalous idafah of noun to nisbah adjective; classical Al-Mufradat has البعث البشري / بعث البشر). Scan reading put in edits.
+
+
+T.10 2026-12-14: Proofread Pages 201-314 (lines 2718-4326) against KamusAlQuranAll_Optimized.pdf [flash, 110 DPI gray] [RESOLVED]
+  - 314 verified line fixes applied to KamusAlQuran.txt (missing/garbled inline Arabic,
+    honorifics, hadith/poetry text, dropped sentences, missing hadith numbers).
+  - Following owner approval, all actionable flagged items below (Sections A, B, C) were also
+    fixed in KamusAlQuran.txt (27 Qur'an verses repaired/inserted in Kemenag spelling, 27 headwords
+    & glosses fixed including بِيَع -> بَيْعٌ (jual beli) and بُكْمٌ (bisu), and remaining classical
+    Al-Mufradat Arabic/harakat typos corrected).
+  - UTF-8 OK (36,576 lines), ends with يَاءٌ, build_dict.py: 1632 entries (exact 1406), 0 empty bodies, 20 NULL roots.
+  - Resolved item log (116 items):
+
+  A. Missing, truncated, unbraced, or non-Kemenag Qur'an verses (30 items):
+    - p.210 L2860: Missing Qur'an verse {لَا تَأْتِيْكُمْ اِلَّا بَغْتَةً ۗ} (QS. Al-A'rāf [7]:187) between line 2859 and line 2860; clearly present in scan p-0210.png.
+    - p.227 L3077: QS. Al-Infithar [82]:6-9 is non-Kemenag and OCR-garbled: مَا غَرَكَ missing shadda (غَرَّكَ), فَسَوَّنَكَ garbled (Kemenag فَسَوّٰىكَ), فَعَدَ لَكَ split (فَعَدَلَكَ), أَي missing shadda (اَيِّ), رَكَبَكَ missing shadda (رَكَّبَكَ), plus non-Kemenag orthography/separators (and verse 6 starts at مَا غَرَّكَ omitting يٰٓاَيُّهَا الْاِنْسَانُ as in the scan; scan line 3078 also misprints [84] instead of [82]).
+    - p.234 L3165: QS. Al-Anbiya' [21]:106 is truncated: missing عٰبِدِيْنَ at the end (scan has إِنَّ فِي هَذَا لَبَلَاغًا لِّقَوْمٍ عَابِدِينَ).
+    - p.234 L3168: QS. Al-Ma'idah [5]:67 mismatch: text quotes first clause ({يٰٓاَيُّهَا الرَّسُوْلُ بَلِّغْ مَآ اُنْزِلَ اِلَيْكَ مِنْ رَّبِّكَ}) matching the Indonesian translation in line 3169, whereas the scanned book Arabic (and line 3170 commentary) quotes the continuation (وَاِنْ لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهٗ).
+    - p.239 L3223: QS. Al-Anfal [8]:17 is truncated: missing وَلِيُبْلِيَ at the beginning (scan has وَلِيُبْلِيَ الْمُؤْمِنِينَ مِنْهُ بَلَاءً حَسَنًا).
+    - p.239 L3232: QS. Ad-Dukhan [44]:33 is truncated: missing مُّبِيْنٌ at the end (scan has وَآتَيْنَاهُم مِّنَ الْآيَاتِ مَا فِيهِ بَلَاءٌ مُّبِينٌ).
+    - p.246 L3333: QS. Yusuf [12]:67 '{يٰبَنِيَّ لَا تَدْخُلُوْا مِنْۢ بَابٍ}' is truncated; missing 'وَّاحِدٍ' at the end (scan prints 'يَبَنِيَّ لَا تَدْخُلُواْ مِنْ بَابٍ وَّاحِدٍ', matching the translation 'dari satu pintu').
+    - p.247 L3345: QS. Hūd [11]:79 '{لَقَدْ عَلِمْتَ مَا لَنَا فِيْ بَنٰتِكَ مِنْ}' is truncated; missing 'حَقٍّ' at the end (scan prints 'لَقَدْ عَلِمْتَ مَا لَنَا فِي بَنَاتِكَ مِنْ حَقٍّ').
+    - p.253 L3434: QS. Az-Zumar [39]:73 — line 3434 `{اِذَا جَاۤءُوْهَا وَفُتِحَتْ اَبْوَابُهَا وَقَالَ لَهُمْ خَزَنَتُهَا سَلٰمٌ عَلَيْكُمْ}` is missing `حَتّٰى` (`حَتَّىٰ`) at the beginning (scan p. 253 / book p. 263 prints `حَتَّىٰ إِذَا جَاءُوهَا فُتِحَتْ أَبْوَابُهَا...`, omitting `وَ`, while Kemenag mushaf has `حَتّٰىٓ اِذَا جَاۤءُوْهَا وَفُتِحَتْ اَبْوَابُهَا`).
+    - p.256 L3479: QS. Al-Ahzāb [33]:53 — line 3479 `{لَا تَدْخُلُوْا بُيُوْتَ النَّبِيِّ اِلَّآ اَنْ يُّؤْذَنَ}` is truncated, missing `لَكُمْ` at the end (scan p. 256 / book p. 266 prints `لَا تَدْخُلُوا بُيُوتَ النَّبِيِّ إِلَّا أَن يُؤْذَنَ لَكُمْ`).
+    - p.256 L3481: QS. An-Nūr [24]:36 — line 3481 `berbunyi: "di rumah-rumah." (QS. An-Nur [24]:36)` is missing the inline Qur'an quote `{فِيْ بُيُوْتٍ}` (scan p. 256 / book p. 266 prints `﴿ فِي بُيُوتٍ ﴾`) before `"di rumah-rumah."`.
+    - p.259 L3524: QS. Al-Kahfi [18]:35 — line 3524 `{اَنْ تَبِيْدَ هٰذِهٖٓ اَبَدًا}` is truncated, missing `مَآ اَظُنُّ` (`مَا أَظُنُّ`) at the beginning (scan p. 259 / book p. 269 prints `مَا أَظُنُّ أَن تَبِيدَ هَٰذِهِ أَبَدًا`).
+    - p.260 L3542: QS. Fāthir [35]:29 — line 3542 `{لَّنْ تَبُوْرَ}` is truncated, missing `تِجَارَةً` at the beginning (scan p. 260 / book p. 270 prints `تِجَارَةً لَّن تَبُورَ`).
+    - p.261 L3556: QS. Al-Furqān [25]:18 is missing the opening word حَتّٰى (`حَتَّىٰ نَسُواْ الذِّكْرَ وَكَانُواْ قَوْماً بُوراً` in scan).
+    - p.265 L3615: Reference says `(QS. Al-Qiyāmah [75]:22-23)` while the quoted verse `{وُجُوْهٌ يَّوْمَىِٕذٍ نَّاضِرَةٌ}` and scan only cover ayah `[75]: 22`.
+    - p.273 L3726: QS. Yāsīn [36]:9 is truncated at the end: '{وَجَعَلْنَا مِنْۢ بَيْنِ اَيْدِيْهِمْ سَدًّا وَّمِنْ خَلْفِهِمْ سَدًّ}' is missing the final alif on سَدًّ (both scan and quran.db Kemenag text have سَدًّا).
+    - p.273 L3738: QS. Al-Anfāl [8]:1 uses non-Kemenag Imla'i orthography: '{فَاتَّقُوا اللَّهَ وَأَصْلِحُوا ذَاتَ بَيْنِكُمْ}' instead of quran.db Kemenag '{فَاتَّقُوا اللّٰهَ وَاَصْلِحُوْا ذَاتَ بَيْنِكُمْ}'.
+    - p.287 L3913: Unbraced partial inline Qur'an quote from QS. Al-Masad [111]:1 (تَبَّتْ يَدَا أَبِي لَهَبٍ); full verse is {تَبَّتْ يَدَآ اَبِيْ لَهَبٍ وَّتَبَّۗ}.
+    - p.288 L3934: QS. Yāsīn [36]:20-21: KamusAlQuran.txt has {الْمَدِيْنَةِ رَجُلٌ يَّسْعٰى قَالَ يٰقَوْمِ اتَّبِعُوا الْمُرْسَلِيْنَ}, which starts mid-verse (الْمَدِيْنَةِ رَجُلٌ يَّسْعٰى is not in the scan, which starts at قَالَ يٰقَوْمِ اتَّبِعُوا الْمُرْسَلِيْنَ) AND omits the continuation QS. Yāsīn [36]:21 ({اتَّبِعُوْا مَنْ لَّا يَسْـَٔلُكُمْ اَجْرًا}) which appears in the scan and in the translation on line 3935.
+    - p.291 L3976: QS. Ad-Dukhān [44]:37 — truncated in text as {اَهُمْ خَيْرٌ اَمْ قَوْمُ}; missing final word تُبَّعٍ (تُبَّعٍۙ in Kemenag).
+    - p.292 L3985: QS. Al-Furqān [25]:39 — truncated in text as {وَكُلًّا تَبَّرْنَا}; missing final word تَتْبِيْرًا.
+    - p.298 L4086: QS. Ath-Thāriq [86]:7 — truncated in text as {مِنْۢ بَيْنِ الصُّلْبِ وَالتَّرَاۤىِٕبِ}; missing initial word يَخْرُجُ.
+    - p.301 L4133: QS. Ad-Dukhān [44]:25 is garbled/non-Kemenag: `{كَمَتَرَكُوا مِن جَنَتٍ}` should be `{كَمْ تَرَكُوْا مِنْ جَنّٰتٍ}` in Kemenag orthography.
+    - p.305 L4191: Missing Arabic Qur'an verse before translation for QS. Hūd [11]:17: `{وَيَتْلُوْهُ شَاهِدٌ مِّنْهُ}` (Kemenag).
+    - p.305 L4193: Missing Arabic Qur'an verse before translation for QS. Ali ‘Imran [3]:113: `{يَتْلُوْنَ اٰيٰتِ اللّٰهِ}` (Kemenag).
+    - p.305 L4197: Missing Arabic Qur'an verse before translation for QS. Yūnus [10]:30: `{هُنَالِكَ تَبْلُوْا كُلُّ نَفْسٍ مَّآ اَسْلَفَتْ}` (Kemenag).
+    - p.305 L4198: Missing Arabic Qur'an verse before translation for QS. Al-Anfāl [8]:31: `{وَاِذَا تُتْلٰى عَلَيْهِمْ اٰيٰتُنَا}` (Kemenag).
+    - p.309 L4260: Unbraced partial Qur'an verse phrase `نُخْرِجُكُمْ تَارَةً أُخْرَى` from QS. Thāhā [20]:55 (Kemenag: `نُخْرِجُكُمْ تَارَةً اُخْرٰى`).
+    - p.310 L4271: Missing Arabic Qur'an verse before translation for QS. An-Nūr [24]:31: `{وَتُوْبُوْٓا اِلَى اللّٰهِ جَمِيْعًا}` (Kemenag).
+    - p.312 L4300: Missing inline/quoted Qur'an verse QS. Al-Māidah [5]:26 ({اَرْبَعِيْنَ سَنَةً ۚيَتِيْهُوْنَ فِى الْاَرْضِ}; printed in p-0312.png as أَرْبَعِيْنَ سَنَةً يَتِيْهُوْنَ فِي الْأَرْضِ) between 'Disebutkan dalam kisah bani Israil:' and '"selama empat puluh tahun, (selama itu) mereka akan berputar-putar kebingungan di bumi."'
+
+  B. Headword & gloss discrepancies (36 items):
+    - p.203 L2754: Headword in txt is بَعْثَر (missing final fatha); scan p-0203.png prints بَعْثَرَ.
+    - p.203 L2759: Headword gloss in txt is بَعُدَ (setelah / sesudah / jauh), mixing بَعْدَ (setelah) from line 2794 with بَعُدَ (jauh). Scan p-0203.png only defines بَعُدَ / الْبُعْدُ as jauh.
+    - p.205 L2796: Headword in txt is بَعْرَ; scan p-0205.png prints بَعَرَ (while the noun meaning dung is الْبَعْرُ).
+    - p.209 L2836: Headword in txt is بَعْل; scan p-0209.png prints بَعَلَ (though the noun meaning husband is الْبَعْلُ).
+    - p.212 L2885: Scan prints بَغْلٌ (dammatan); text has بَغْلُ (single damma).
+    - p.217 L2946: Scan prints بَقَرَ (fatha on ra); text has بَقَرٌ (dammatan on ra).
+    - p.218 L2963: Scan prints بَقَلَ (fatha on lam); text has بَقَل (unvocalized lam).
+    - p.221 L2998: Scan prints headword بَكَّتُ (print typo for بَكَّةُ); KamusAlQuran.txt already has بَكَّةُ (Mekah):.
+    - p.223 L3025: Headword gloss بُكْمٌ (tuli): is inaccurate; بُكْمٌ means bisu (mute/dumb), whereas صُمٌّ means tuli. Scan shows بُكْمٌ : without gloss.
+    - p.224 L3035: Scan headword line includes conjugation/masdar: بَكَى يَبْكِي - بُكًا - وَبُكَاءً : (restored يَبْكِي - بُكًا - وَبُكَاءً: at start of line 3036 to leave headword line untouched).
+    - p.229 L3090: Scan headword is بَلَدٌ : whereas KamusAlQuran.txt has بَلْدَةٌ (wilayah/negara):.
+    - p.242 L3269: Headword in KamusAlQuran.txt is 'بَنَانٌ (ujung jari):', whereas the scanned page prints 'بَنَّ' (followed by 'atau الْبَنَانُ artinya adalah jari jemari.').
+    - p.248 L3366: Headword in KamusAlQuran.txt is 'بَهِجَ (indah / menyenangkan / gembira):', whereas the scanned page prints 'بَهَجَ' (fatha on Ha). Classical Al-Mufradat uses 'بَهِجَ' (kasra on Ha).
+    - p.249 L3380: Headword in KamusAlQuran.txt is 'بَهْلَ (melaknat / berdoa dengan sungguh-sungguh):', whereas the scanned page prints 'بَهَلَ' (fatha on Ha).
+    - p.250 L3391: Headword in KamusAlQuran.txt is 'الْبُهْمَةُ (binatang ternak):', whereas the scanned page prints 'بَهم' (followed by 'atau الْبُهْمَةُ artinya batu yang keras.').
+    - p.259 L3522: Headword mismatch: txt has `بَادَ (binasa / hancur):`, whereas scan p. 259 (book p. 269) prints `بَيْدُ` (probably intended as `بَيْدٌ`, cf. root `ب ي د`).
+    - p.260 L3539: Headword mismatch: txt has `بَارَ (rugi / binasa / sia-sia):`, whereas scan p. 260 (book p. 270) prints `بُورٌ`.
+    - p.261 L3563: Headword `بِئرٌ (sumur):` is missing sukun on hamzah (`بِئْرٌ` in scan).
+    - p.262 L3569: Headword `بُؤْسُ (kesengsaraan / kemiskinan / siksa):` has single damma instead of dammatan (`بُؤْسٌ` in scan).
+    - p.267 L3633: Headword `بِيَع (gereja / tempat ibadah):` does not match the scan headword `بَيْعٌ` (jual beli) or the entry body (which is entirely about `بَيْعٌ`, selling/buying).
+    - p.279 L3823: Headword 'بَوَاءُ (kembali / seimbang / menanggung):' has single dammah on hamza instead of dammatan 'بَوَاءٌ' as printed in the scan (p-0279.png).
+    - p.288 L3923: Headword in KamusAlQuran.txt is تَأْبُوتُ (with hamza on alif), whereas the scan has تَابُوْتُ (alif madd without hamza; classical Arabic التَّابُوتُ / تَابُوتٌ).
+    - p.288 L3929: Headword in KamusAlQuran.txt is تَبَع (without harakat), whereas the scan has تَبِعَ (fatha-kasra-fatha).
+    - p.294 L4017: Headword تَحَت is missing harakat — scan has تَحْتَ (sukūn on ح, fatḥah on ت).
+    - p.296 L4061: Headword تَفَّثَ has spurious shaddah on ف — scan has تَفَثَ (ta fatḥah, fā fatḥah, thā fatḥah).
+    - p.299 L4099: Headword in text is تَرَفَ (matching the root ت ر ف), whereas the printed scan has تَرَفَّهَ (a book typo).
+    - p.300 L4118: Headword تَرْقُوةٌ is missing fatḥah on و — scan has تَرْقُوَةٌ.
+    - p.300 L4123: Headword تَرَك is missing fatḥah on ك — scan has تَرَكَ.
+    - p.301 L4136: Headword tashkil mismatch: `تَسَعَةٌ` in text vs `تِسْعَةٌ` on scan.
+    - p.302 L4150: Headword tashkil mismatch: `تَعْسَ` in text vs `تَعِسَ` on scan.
+    - p.302 L4157: Headword spelling/tashkil mismatch: `مَتَّكَاُ` in text vs `مُتَّكَأٌ` on scan.
+    - p.303 L4173: Headword tashkil mismatch: `تَلَّ` in text vs `تَلٌّ` on scan.
+    - p.304 L4180: Scan prints headword as `تَلَى` (matching text), while classical Al-Mufradat / root ت-ل-و lemma is `تَلَا`.
+    - p.308 L4236: Headword tashkil mismatch: `تَمَامُ` in text vs `تَمَامٌ` on scan.
+    - p.309 L4259: Headword tashkil mismatch: `تَارَةٌ` in text vs `تَارَةً` on scan.
+    - p.310 L4267: Headword tashkil mismatch: `تَوْبُ` in text vs `تَوْبٌ` on scan.
+
+  C. Printed-book Arabic typos / harakat vs classical Al-Mufradat (50 items):
+    - p.201 L2719: Scan p-0201.png omits the definite article on the first word (بَعْثُ الْإِلٰهِيُّ); KamusAlQuran.txt already has the classical Al-Mufradat reading الْبَعْثُ الْإِلٰهِيُّ, kept unchanged.
+    - p.203 L2760: Scan p-0203.png prints بَعُدَ (edited from بَعْدَ); classical Al-Mufradat reads الْبُعْدُ ("distance").
+    - p.204 L2772: Scan p-0204.png prints بَعَدَ (edited from بَعْدَ); classical Al-Mufradat has الْبَعَدُ / بَعِدَ (as in بَعِدَتْ ثَمُودُ on line 2774).
+    - p.208 L2834: Scan p-0208.png prints غُرْبَانًا with damma; kept غِرْبَانًا in txt as the classical plural of غُرَاب is غِرْبَان with kasra.
+    - p.210 L2856: Removed بَاعِلٌ from مَا هُوَ إِلَّا شَجَرٌ بَاعِلٌ to match scan p-0210.png (مَا هُوَ إِلَّا شَجَرٌ); some classical editions of Al-Mufradat/lexicons mention بَاعِلٌ or بَعْلٌ.
+    - p.211 L2870: Printed book prints تَعْتَدَهَا without shadda on dal; classical Al-Mufradat has تَعْتَدَّهَا (jussive Form VIII of ع-د-د). Scan reading kept in edits.
+    - p.212 L2882: Printed book prints يَبْغَضُ; KamusAlQuran.txt already has the correct classical reading يُبْغِضُ (Form IV), left intact.
+    - p.213 L2902: Printed book (and Indonesian translation on line 2903) reads الْحَقُّ بَيِّنٌ وَالْبَاطِلُ بَيِّنٌ; Sahih al-Bukhari (52)/Muslim (1599) and some Al-Mufradat editions read الْحَلَالُ بَيِّنٌ وَالْحَرَامُ بَيِّنٌ. Scan reading put in edits to match book and translation.
+    - p.217 L2956: Printed book prints الْحَمْلُ and حَامِلٌ (without dots on ح); classical Al-Mufradat has الْجَمَلُ and جَامِلٌ. Scan reading put in edits.
+    - p.217 L2957: Printed book prints يَبْقَرُ الرَّجُلُ and يَبْقَرَ فِي سَفَرِهِ; KamusAlQuran.txt already has the classical Al-Mufradat readings بَقِرَ الرَّجُلُ and بَيْقَرَ فِي سَفَرِهِ, left intact.
+    - p.218 L2960: Printed book prints يَهْلَكَ (garbled); KamusAlQuran.txt already has the classical Al-Mufradat reading بْنَ تَمْلِيكَ, left intact.
+    - p.221 L2999: Scan prints بَكَّتُ atau بَكَّةُ (book typo for بَكَّةُ atau مَكَّةُ; KamusAlQuran.txt retains مَكَّةُ) and وَضَرْبُهُ لَازِبٌ (book typo for classical Al-Mufradat ضَرْبٌ لَازِبٌ; KamusAlQuran.txt retains ضَرْبٌ لَازِبٌ).
+    - p.222 L3010: Scan prints disebut بِكْرٌ in both occurrences; KamusAlQuran.txt previously had أَبَوَا بِكْرٍ in the first occurrence (matching some editions of classical Al-Mufradat أبوا بكر). Edits aligned to scan بِكْرٌ for verification.
+    - p.222 L3014: Scan prints يَا بِكْرَ بِكْرَيْنِ وَيَا خَلْبَ الْكَبِدِ with fatha on خَلْبَ and kasra on الْكَبِدِ; classical Al-Mufradat poetry reading has خِلْبَ (with kasra) and الْكَبِدْ (with sukun).
+    - p.223 L3029: Scan swaps the terms ('Jamak dari kata بُكْمٌ adalah أَبْكَمُ'); KamusAlQuran.txt preserves the factually correct Arabic order ('Jamak dari kata أَبْكَمُ adalah بُكْمٌ').
+    - p.223 L3033: Scan prints بَكَمَ عَنِ الْكَلَامِ; classical Al-Mufradat has بَكِمَ عن الكلام / تَبَكَّمَ عن الكلام.
+    - p.224 L3036: Scan prints بُكًا (with alif) in 'maka ia disebut dengan بُكًا'; KamusAlQuran.txt retains classical maqsur spelling بُكًى matching 'tidak memanjangkan huruf kaf'.
+    - p.224 L3040: Scan prints بُكِيٌّ in the last two sentences ('kata بُكِيٌّ digunakan...' and '...bisa disebut بُكِيٌّ.'); obvious book typo for classical Al-Mufradat بُكًى.
+    - p.230 L3110: Scan prints وَفِي النُّجُومِ كُلُومٌ ذَاتُ أَبْلَادِ (matching the Indonesian translation 'bintang-bintang'), whereas classical Al-Mufradat has وَفِي التُّخُومِ كُلُومٌ ذَاتُ أَبْلَادِ.
+    - p.231 L3117: Scan has رَجُلٌ أَبْلَدَ (fatha on dal), whereas text already has the grammatically correct classical Al-Mufradat reading رَجُلٌ أَبْلَدُ (damma on dal).
+    - p.232 L3133: Scan has print typo أَبْلَسَةِ النَّاقَةُ (ta marbuta), whereas text already has the correct classical Al-Mufradat reading أَبْلَسَتِ النَّاقَةُ (open ta).
+    - p.232 L3138: Scan has بَلَعَ (text has classical Al-Mufradat الْبَلْعُ) and print typo الْبَلُوْعَةُ (missing alif, whereas text already has correct الْبَالُوعَةُ).
+    - p.235 L3175: Scan has بَلَّغْتُهُ خَبَرَ (missing alif tanwin), whereas text already has the correct classical Al-Mufradat reading بَلَّغْتُهُ خَبَرًا.
+    - p.249 L3372: Scan prints 'قَدْ بَهَجَ' (fatha on Ha), whereas line 3372 and classical Al-Mufradat have 'قَدْ بَهِجَ' (kasra on Ha).
+    - p.249 L3377: Scan prints 'ذَاتُ خَلْقٍ بَهْجٍ' (sukun on Ha, matching 'بَهْجٌ' on line 3376); in classical Al-Mufradat editions this poetry word also appears as 'بَهِجٍ'.
+    - p.250 L3388: Scan prints 'فَابْتَهَلَ' (fatha on Lam), whereas line 3388 has 'فَابْتَهَلْ' (sukun on Lam for metrical pause/rhyme).
+    - p.250 L3396: Scan prints 'مَفْعِلٌ' (fatha on Mim) in 'dia bermakna مَفْعِلٌ'; classical Al-Mufradat has 'مُفْعِلٌ' (damma on Mim, active participle of Form IV أَبْهَمَ / أَفْعَلَ).
+    - p.253 L3436: Two printed-book discrepancies vs classical Al-Mufradat on scan p. 253 (book p. 263): (1) Scan has only `Jamak dari kata بَابٌ adalah بَابَاتٌ.` whereas classical Al-Mufradat (and original txt) has `أَبْوَابٌ وبيبان، نحو: جار وجيران، وبابات`; (2) Scan prints `بَابَةٌ فِي الْحُدُودِ وَبَوَّبْتُ بَابًا` where classical Al-Mufradat has `وَتَبَوَّبْتُ بَابًا`.
+    - p.254 L3448: Scan p. 254 (book p. 264) prints `maka kata بَيْتٌ diserupakan dengan bait syair`, whereas classical Al-Mufradat (and original txt) has `بَيْتُ الشِّعْرِ` (`وبهِ شُبِّهَ بَيْتُ الشِّعْرِ`).
+    - p.255 L3455: Scan p. 255 (book p. 265) misprints `مَوْلَى الْقَوْمِ مِنْهُمْ وَابْنُهُ مِنْ أَنْفُسِهِمْ` (and line 3456 translates `sedangkan anaknya`), whereas txt `((مَوْلَى الْقَوْمِ مِنْهُمْ وَابْنُ أُخْتِهِمْ مِنْ أَنْفُسِهِمْ))` matches the authentic hadith (An-Nasa'i 2612) and classical Al-Mufradat. Kept txt reading.
+    - p.257 L3487: Scan p. 257 (book p. 267) prints `كَلَّبٌ فُلَانٌ` (or `كَلِبٌ`), which is a harakat/print slip for classical Al-Mufradat `كَلِبَ فُلَانٌ` (kept `كَلِبَ فُلَانٌ` in txt).
+    - p.259 L3529: Scan p. 259 (book p. 269) footnote 19 prints `مَنْ لَمْ يَجْمَعِ الصِّيَامَ`, whereas standard Abu Dawud 2454 / Tirmidzi 730 (and txt) has `مَنْ لَمْ يُجْمِعِ الصِّيَامَ`. Kept txt reading.
+    - p.259 L3535: Scan p. 259 (book p. 269) footnote 19 prints `مَنْ لَمْ يُفْرِضْهُ`, whereas standard Ibn Majah 1700 (and txt) has `مَنْ لَمْ يَفْرِضْهُ`. Kept txt reading.
+    - p.261 L3560: Scan prints `مَأْ` (with hamza+sukun) instead of `مَا`; classical Al-Mufradat reading is `يَا رَسُولَ الْمَلِيكِ إِنَّ لِسَانِي * رَاتِقٌ مَا فَتَقْتُ إِذْ أَنَا بُورُ`.
+    - p.262 L3581: Scan prints `بَؤْسَ` (in `Kata بَؤْسَ dalam ayat tersebut...` referring to `بَأْسُهُمْ بَيْنَهُمْ شَدِيْدٌ`); classical Al-Mufradat has `وَالْبَأْسُ فِي قَوْلِهِ: بَأْسُهُمْ بَيْنَهُمْ شَدِيدٌ`.
+    - p.263 L3584: Scan prints `أَنَّ عَلَيْهِ السَّلَامُ يَكْرَهُ...` without `النَّبِيَّ` or pronoun `أَنَّهُ`; classical Al-Mufradat has `أَنَّهُ عَلَيْهِ السَّلَامُ كَانَ يَكْرَهُ الْبُؤْسَ وَالتَّبَاؤُسَ`.
+    - p.264 L3597: Scan prints `Asal kata بَئِيْسُ adalah بَئِسَ...`; classical Al-Mufradat has `وَبِئْسَ أَصْلُهُ بَئِسَ وَهُوَ مِنَ الْبُؤْسِ` (`بِئْسَ` rather than `بَئِيْسُ`).
+    - p.266 L3631: Scan prints shadda+damma on ya in `دَجَاجٌ بُيُّضٌ`; classical Al-Mufradat has `بُيُضٌ` without shadda.
+    - p.267 L3644: Scan prints `الْمُشَارَةُ`; classical Al-Mufradat has `الْمُشَارَاةُ` (`فَالْمُشَارَاةُ وَالْمُبَايَعَةُ`).
+    - p.271 L3697: Printed scan uses fathah on nun for both occurrences of بَيْنَكُمْ ('ada yang membaca kalimat بَيْنَكُمْ sebagai sebuah isim, dan ada juga yang membaca kalimat بَيْنَكُمْ sebagai sebuah zharf...'). Classical Al-Mufradat (commenting on the qira'at of QS 6:94) has بَيْنُكُمْ (dammah on nun, marfu' as isim) for the first reading and بَيْنَكُمْ (fathah on nun, mansub as zharf) for the second.
+    - p.291 L3974: Printed book has التَّتَابِعَةُ (with two tā's); classical Al-Mufradat / standard plural of تُبَّع is التَّبَابِعَةُ.
+    - p.292 L3994: Printed book has تُرَثٌ dan تُجَاهُ (missing alif in تُرَثٌ); classical Al-Mufradat has تُرَاثٌ وَتُجَاهٌ (and note the book prose also mistranslated فَقُلِبَتِ الْوَاوُ تَاءً as "diganti dengan alif").
+    - p.292 L3998: Printed book has تَتْرَى for all three cases (rafa', jar, nashab); classical Al-Mufradat has تَتْرًا (or تَتْرًى) in nashab.
+    - p.295 L4039: Printed book has * فَحَوْصُ الْقَطَاةِ الْمُطَوِّقِ (missing نَسِيفًا كَأُفْحُوصِ before الْقَطَاةِ, and printing الْمُطَوِّقِ instead of الْمُطَرَّقِ); classical Al-Mufradat reading is: وَقَدْ تَخِذَتْ رِجْلِي إِلَى جَنْبِ غَرْزِهَا * نَسِيفًا كَأُفْحُوصِ الْقَطَاةِ الْمُطَرَّقِ.
+    - p.297 L4079: Printed book has رِيْحٌ تُرَّبَةٌ (with ḍammah on ت and shaddah on ر); classical Al-Mufradat reading is رِيحٌ تَرِبَةٌ.
+    - p.299 L4100: Printed book has التَّرَفُّهُ (matching its headword typo تَرَفَّهَ); classical Al-Mufradat under ت ر ف has التَّرَفُ.
+    - p.303 L4162: Printed book has `إِتَّكَأَ` with hamzah qat' under alif, whereas classical Al-Mufradat / standard Arabic uses hamzat wasl `اتَّكَأَ`.
+    - p.303 L4174: Printed book has `التَّلِيْلُ` glossed as 'kuno atau antik' (which corresponds to `التَّلِيْدُ` in Arabic, whereas in classical Al-Mufradat `التَّلِيلُ` means 'leher' / 'yang dijatuhkan'). Scan reading `التَّلِيْلُ` kept in edits.
+    - p.305 L4195: Printed book has `رِقْعَتَكَ` with kasrah on ra, whereas classical Al-Mufradat has `رُقْعَتَكَ` with dammah on ra. Scan reading `رِقْعَتَكَ` kept in edits.
+    - p.309 L4252: Printed book has `الوَرَى` (classical Al-Mufradat: `الْوَرْيُ` / `الْوَرْيِ`) and `تَفْعَلُ` / `تَتْفَلُ` (classical Al-Mufradat: `تَفْعُلُ` / `تُتْفُلُ` or `تَتْفُلُ`). Scan readings kept in edits.
