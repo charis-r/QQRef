@@ -166,8 +166,8 @@ class RootLettersActivity : AppCompatActivity() {
         }
         if (idx != -1) {
             val entry = allDictEntries[idx]
-            val displayRoot = if (entry.root.startsWith("-")) "-" else entry.root
-            txtRootLettersHeader.text = displayRoot.ifEmpty { entry.headword }
+            val particleCat = DictHtml.getParticleCategory(entry.root)
+            txtRootLettersHeader.text = particleCat?.headword?.substringBefore(" ") ?: entry.root.ifEmpty { entry.headword }
             wvRootLettersGeneralMeaning.evaluateJavascript(
                 "var el = document.getElementById('entry-$idx'); if (el) el.scrollIntoView({behavior:'smooth'});",
                 null
@@ -240,7 +240,7 @@ class RootLettersActivity : AppCompatActivity() {
             }
 
             if (root == null) {
-                txtRootLettersHeader.text = if (text.startsWith("-")) "-" else text
+                txtRootLettersHeader.text = text
                 wvRootLettersGeneralMeaning.loadDataWithBaseURL(
                     DictHtml.BASE_URL, DictHtml.notFoundPage(text), "text/html", "UTF-8", null
                 )
@@ -249,7 +249,8 @@ class RootLettersActivity : AppCompatActivity() {
                 return@launch
             }
 
-            txtRootLettersHeader.text = if (root.startsWith("-")) "-" else root
+            val particleCat = DictHtml.getParticleCategory(root)
+            txtRootLettersHeader.text = particleCat?.headword?.substringBefore(" ") ?: root
             if (!isReadingMode) {
                 wvRootLettersGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html ?: "", "text/html", "UTF-8", null)
                 txtRootLettersCount.text = getString(R.string.found_label, occs.size)

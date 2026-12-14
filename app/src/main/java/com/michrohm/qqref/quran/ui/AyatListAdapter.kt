@@ -243,6 +243,7 @@ class AyatListAdapter(
     private fun showRootDlg(rootLetters: String) {
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
+        val tvRootLettersLabel = dialogLayout.findViewById<TextView>(R.id.tvRootLettersLabel)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
         val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
 
@@ -256,7 +257,20 @@ class AyatListAdapter(
             }
         }
         val btnRootGo = dialogLayout.findViewById<TextView>(R.id.btnRootGo)
-        tvRootLetters.text = if (rootLetters.startsWith("-")) "-" else rootLetters
+        val particleCat = DictHtml.getParticleCategory(rootLetters)
+        if (particleCat != null) {
+            tvRootLettersLabel.text = when (particleCat.code) {
+                "-1", "-7" -> "Seruan:"
+                "-2" -> "Kata Ganti:"
+                "-3" -> "Kata Tanya:"
+                "-6" -> "Pembuka Surah:"
+                else -> "Kunci:"
+            }
+            tvRootLetters.text = particleCat.headword.substringBefore(" ")
+        } else {
+            tvRootLettersLabel.text = "Akar:"
+            tvRootLetters.text = if (rootLetters.startsWith("-")) "-" else rootLetters
+        }
 
         // Pre-render HTML and load into WebView before showing the dialog to avoid a blank frame
         val html = Quran.getRootDictHtml(rootLetters, withGlosses = true)

@@ -270,7 +270,8 @@ object DictHtml {
             val displayRoot = if (e.root.startsWith("-")) "-" else e.root
             if (displayRoot.isNotBlank() && displayRoot != lastRoot) {
                 if (n > 0) sb.append("<hr class=\"root-hr\"/>")
-                sb.append("<div class=\"root-header\"><span class=\"root-badge\">Akar: ${esc(displayRoot)}</span></div>")
+                val rootLabel = if (e.root.startsWith("-")) "Tata Bahasa" else "Akar: ${esc(displayRoot)}"
+                sb.append("<div class=\"root-header\"><span class=\"root-badge\">$rootLabel</span></div>")
                 lastRoot = displayRoot
             } else if (n > 0) {
                 sb.append("<hr/>")

@@ -42,13 +42,21 @@
     <string name="root_letters_dummy">ا د م</string>
     <string name="btnGo_label">Go</string>
     <string name="found_dummy">Ditemukan: 0</string>
-    <string name="root">Root:</string>
+    <string name="root">Kunci:</string>
     <string name="explore">Explore</string>
     <string name="sura_aya_wordPos">2:31:2</string>
     <string name="found_label">Ditemukan: %1$d</string>
-    <string name="latin_candidates_label">Kemungkinan akar kata untuk \"%1$s\" (ketuk untuk membuka):</string>
-    <string name="latin_no_match">Tidak ada akar kata yang cocok untuk \"%1$s\".</string>
-    <string name="root_letters_akar_kata">Root Letters (Akar Kata)</string>
+    <string name="latin_candidates_label">Kemungkinan kata untuk \"%1$s\" (ketuk untuk membuka):</string>
+    <string name="latin_no_match">Tidak ada kata yang cocok untuk \"%1$s\".</string>
+    <string name="root_letters_akar_kata">Pencarian Kata (Lookup Key)</string>
+    <string name="lookup_key_root">Akar Kata (Root)</string>
+    <string name="lookup_key_headword">Entri Kamus (Headword)</string>
+    <string name="lookup_key_latin">Pencarian Transliterasi</string>
+    <string name="grammar_nida">Kata Panggil / Seruan (Harf Nida\')</string>
+    <string name="grammar_dhamir">Kata Ganti Objek Mandiri (Dhamir Munfasil)</string>
+    <string name="grammar_istifham">Kata Tanya / Pilihan (Isim Istifham)</string>
+    <string name="grammar_muqattaat">Pembuka Surah (Huruf Muqatta\'at)</string>
+    <string name="grammar_nida_complex">Seruan Kompleks (Harf Nida\' + Ayyuha)</string>
     <string name="basmallah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</string>
     <string name="basmallah_translate">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</string>
 </resources>
