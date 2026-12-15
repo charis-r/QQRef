@@ -36,14 +36,77 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
     private val _isCandidatesVisible = MutableStateFlow(false)
     val isCandidatesVisible: StateFlow<Boolean> = _isCandidatesVisible.asStateFlow()
 
+    private val _isReadingMode = MutableStateFlow(false)
+    val isReadingMode: StateFlow<Boolean> = _isReadingMode.asStateFlow()
+
+    private val _scrollToEntryIndex = MutableStateFlow<Int?>(null)
+    val scrollToEntryIndex: StateFlow<Int?> = _scrollToEntryIndex.asStateFlow()
+
     init {
         search("ر ح م")
+    }
+
+    fun toggleReadingMode(isDark: Boolean = false) {
+        val next = !_isReadingMode.value
+        _isReadingMode.value = next
+        if (next) {
+            _isCandidatesVisible.value = false
+            viewModelScope.launch(Dispatchers.IO) {
+                val entries = quran.getAllDictEntries()
+                val fullHtml = quran.getFullDictHtml(isDark = isDark)
+                val target = findEntryIndex(entries, _currentRoot.value ?: _query.value)
+                withContext(Dispatchers.Main) {
+                    _htmlContent.value = fullHtml
+                    _scrollToEntryIndex.value = target
+                }
+            }
+        } else {
+            _scrollToEntryIndex.value = null
+            val q = _currentRoot.value?.takeIf { it.isNotBlank() } ?: _query.value
+            if (q.isNotBlank()) {
+                loadRoot(q, isDark = isDark)
+            }
+        }
+    }
+
+    fun clearScrollTarget() {
+        _scrollToEntryIndex.value = null
+    }
+
+    private fun findEntryIndex(entries: List<com.michrohm.qqref.DictEntry>, query: String): Int? {
+        val q = query.trim()
+        if (q.isEmpty()) return null
+        val lower = q.lowercase()
+        val direct = entries.indexOfFirst {
+            it.headword.lowercase().contains(lower) ||
+                it.idTrans.lowercase().contains(lower) ||
+                it.root.lowercase().contains(lower)
+        }
+        if (direct != -1) return direct
+        val resolved = quran.resolveRoot(q) ?: return null
+        val byRoot = entries.indexOfFirst { it.root == resolved }
+        return if (byRoot != -1) byRoot else null
     }
 
     fun search(text: String, isDark: Boolean = false) {
         val q = text.trim()
         _query.value = if (q.startsWith("-")) "-" else q
         if (q.isEmpty()) return
+
+        if (_isReadingMode.value) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val entries = quran.getAllDictEntries()
+                val idx = findEntryIndex(entries, q)
+                withContext(Dispatchers.Main) {
+                    if (idx != null) {
+                        val e = entries[idx]
+                        _currentRoot.value = e.root.ifEmpty { e.headword }
+                        _scrollToEntryIndex.value = idx
+                    }
+                }
+            }
+            return
+        }
 
         viewModelScope.launch(Dispatchers.IO) {
             if (!q.startsWith("-") && LatinRoots.isLatin(q)) {
@@ -75,6 +138,15 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun updateDarkTheme(isDark: Boolean) {
+        if (_isReadingMode.value) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val html = quran.getFullDictHtml(isDark = isDark)
+                withContext(Dispatchers.Main) {
+                    _htmlContent.value = html
+                }
+            }
+            return
+        }
         val root = _currentRoot.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
             val html = quran.getRootDictHtml(root, isDark = isDark)

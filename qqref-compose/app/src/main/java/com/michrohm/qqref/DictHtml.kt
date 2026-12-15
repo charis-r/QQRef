@@ -21,6 +21,7 @@ object DictHtml {
     private val FN_REF = Regex("(?<=[”\".,;:)a-z])(\\d{1,2})(?=[\\s,.;:]|$)")
     private val INLINE_Q = Regex("\\{([^{}]+)\\}")
     private val INLINE_H = Regex("\\(\\(([^()]+)\\)\\)")
+    private val INLINE_TR = Regex("""(</span>[ \t]*)((?:"[^"\n]+"|\u201c[^\u201d\n]+\u201d))""")
 
     private val VERSE_REF = Regex("\\[(\\d+)\\]\\s*:\\s*(\\d+)(?:\\s*-\\s*(\\d+))?")
     private val SPACES = Regex("(?<=\\s)(?=\\S)|(?<=\\S)(?=\\s)")
@@ -40,6 +41,7 @@ object DictHtml {
         t = INLINE_Q.replace(t) { "<span class=\"qin\">﴿${it.groupValues[1]}﴾</span>" }
         t = INLINE_H.replace(t) { "<span class=\"hin\">((${it.groupValues[1]}))</span>" }
         t = AR_RUN.replace(t) { "<span class=\"arin\">${it.value}</span>" }
+        t = INLINE_TR.replace(t) { "${it.groupValues[1]}<i>${it.groupValues[2]}</i>" }
         t = QS_REF.replace(t) { "<span class=\"ref\">${it.value}</span>" }
         return FN_REF.replace(t) { "<sup>${it.value}</sup>" }
     }
@@ -270,6 +272,27 @@ object DictHtml {
         else -> null
     }
 
+    /** Full continuous HTML page for ALL dictionary entries in Reading Mode. */
+    fun fullPage(entries: List<DictEntry>, isDark: Boolean = false): String {
+        val sb = StringBuilder()
+        var lastRoot = ""
+        entries.forEachIndexed { n, e ->
+            if (e.root.isNotBlank() && e.root != lastRoot) {
+                if (n > 0) sb.append("<hr class=\"root-hr\"/>")
+                sb.append("<div class=\"root-header\"><span class=\"root-badge\">Akar: ${esc(e.root)}</span></div>")
+                lastRoot = e.root
+            } else if (n > 0) {
+                sb.append("<hr/>")
+            }
+            sb.append("<div id=\"entry-$n\" class=\"entry-section\">")
+            sb.append("<p dir=\"rtl\" class=\"headword\">${esc(e.headword)}</p>")
+            sb.append("<p class=\"idtrans\">${esc(e.idTrans)}</p>")
+            sb.append(bodyToHtml(e.body, null))
+            sb.append("</div>")
+        }
+        return wrap(sb.toString(), isDark)
+    }
+
     fun particlePage(cat: ParticleCategory, isDark: Boolean = false): String {
         val sb = StringBuilder()
         sb.append("<p class=\"headword\" style=\"text-align:left; font-family:sans-serif; font-size:20px;\">${esc(cat.headword)}</p>")
@@ -302,6 +325,11 @@ object DictHtml {
 
     private val CSS_LIGHT = """
         @font-face { font-family: 'LPMQ'; src: url('font/lpmq.ttf'); }
+        html { scroll-behavior: smooth; }
+        .entry-section { scroll-margin-top: 8px; }
+        div.root-header { margin: 12px 0 6px 0; text-align: center; }
+        span.root-badge { background: #3c8d5a; color: #ffffff !important; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 13px; }
+        hr.root-hr { border: 0; border-top: 2px solid #3c8d5a; margin: 16px 0; }
         body { color: #193022 !important; background: #ffffff !important; font-family: sans-serif; font-size: 15px; margin: 8px; line-height: 1.5; }
         hr { border: 0; border-top: 1px solid rgba(0, 0, 0, 0.15); }
         p, div, span, body { color: #193022 !important; }
@@ -317,7 +345,7 @@ object DictHtml {
         p.boxlabel { font-size: 12px; font-weight: bold; margin: 0 0 4px 0; opacity: 0.9; color: #193022 !important; }
         p.arquran, p.arhadith, p.arpoem { font-family: 'LPMQ', serif; font-size: 22px; text-align: right; line-height: 1.9; color: #193022 !important; }
         div.poem p.arpoem { text-align: center; }
-        p.trpoem { font-style: italic; color: #193022 !important; }
+        p.trbox, p.trpoem { font-style: italic; color: #193022 !important; }
         span.ref { font-size: 13px; font-weight: bold; color: #193022 !important; }
         span.arin, span.qin, span.hin { font-family: 'LPMQ', serif; font-size: 19px; }
         span.qin { background: #e3f2e7; padding: 0 3px; border-radius: 4px; }
@@ -328,6 +356,11 @@ object DictHtml {
 
     private val CSS_DARK = """
         @font-face { font-family: 'LPMQ'; src: url('font/lpmq.ttf'); }
+        html { scroll-behavior: smooth; }
+        .entry-section { scroll-margin-top: 8px; }
+        div.root-header { margin: 12px 0 6px 0; text-align: center; }
+        span.root-badge { background: #4caf75; color: #ffffff !important; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 13px; }
+        hr.root-hr { border: 0; border-top: 2px solid #4caf75; margin: 16px 0; }
         body { color: #ffffff !important; background: #000000 !important; font-family: sans-serif; font-size: 15px; margin: 8px; line-height: 1.5; }
         hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
         p, div, span, body { color: #ffffff !important; }
@@ -343,7 +376,7 @@ object DictHtml {
         p.boxlabel { font-size: 12px; font-weight: bold; margin: 0 0 4px 0; opacity: 0.9; color: #ffffff !important; }
         p.arquran, p.arhadith, p.arpoem { font-family: 'LPMQ', serif; font-size: 22px; text-align: right; line-height: 1.9; color: #ffffff !important; }
         div.poem p.arpoem { text-align: center; }
-        p.trpoem { font-style: italic; color: #ffffff !important; }
+        p.trbox, p.trpoem { font-style: italic; color: #ffffff !important; }
         span.ref { font-size: 13px; font-weight: bold; color: #ffffff !important; }
         span.arin, span.qin, span.hin { font-family: 'LPMQ', serif; font-size: 19px; }
         span.qin { background: #1d3527; padding: 0 3px; border-radius: 4px; }

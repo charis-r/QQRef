@@ -423,6 +423,7 @@ _QS_REF = re.compile(r"(\(QS\.[^)]*\)?)")
 _FN_REF = re.compile(r"(?<=[”\".,;:)a-z])(\d{1,2})(?=[\s,.;:]|$)")
 _INLINE_Q = re.compile(r"\{([^{}]+)\}")
 _INLINE_H = re.compile(r"\(\(([^()]+)\)\)")
+_INLINE_TR = re.compile(r'(</span>[ \t]*)((?:"[^"\n]+"|\u201c[^\u201d\n]+\u201d))')
 
 
 def _text_html(line):
@@ -430,6 +431,7 @@ def _text_html(line):
     t = _INLINE_Q.sub(lambda m: f'<span class="qin">﴿{m.group(1)}﴾</span>', t)
     t = _INLINE_H.sub(lambda m: f'<span class="hin">(({m.group(1)}))</span>', t)
     t = wrap_arabic(t)
+    t = _INLINE_TR.sub(r"\1<i>\2</i>", t)
     t = _QS_REF.sub(r'<span class="ref">\1</span>', t)
     return _FN_REF.sub(r"<sup>\1</sup>", t)
 

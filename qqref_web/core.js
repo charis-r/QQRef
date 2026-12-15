@@ -418,6 +418,7 @@ function makeQQCore(D) {
   const QS_REF = /(\(QS\.[^)]*\)?)/g;
   const FN_REF = /(?<=[”".,;:)a-z])(\p{Nd}{1,2})(?=[\s,.;:]|$)/gu;
   const INLINE_Q = /\{([^{}]+)\}/g, INLINE_H = /\(\(([^()]+)\)\)/g;
+  const INLINE_TR = /(<\/span>[ \t]*)((?:"[^"\n]+"|\u201c[^\u201d\n]+\u201d))/g;
   const POEM_ONLY_AR = new RegExp("[" + AR + "\\s*.,]", "g");
 
   function textHtml(line) {
@@ -425,6 +426,7 @@ function makeQQCore(D) {
     t = t.replace(INLINE_Q, (_, x) => `<span class="qin">﴿${x}﴾</span>`);
     t = t.replace(INLINE_H, (_, x) => `<span class="hin">((${x}))</span>`);
     t = t.replace(AR_RUN, m => `<span class="arin">${m}</span>`);
+    t = t.replace(INLINE_TR, "$1<i>$2</i>");
     t = t.replace(QS_REF, '<span class="ref">$1</span>');
     return t.replace(FN_REF, "<sup>$1</sup>");
   }

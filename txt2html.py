@@ -78,15 +78,18 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
+INLINE_TR_RE = re.compile(r'(</span>(?:\}|\)\)|>)?[ \t]*)((?:"[^"\n]+"|\u201c[^\u201d\n]+\u201d))')
+
+
 def render_inline(text: str) -> str:
-    """Escape text and wrap every Arabic run in <span class="ar">."""
+    """Escape text, wrap every Arabic run in <span class="ar">, and italicize inline quote translations."""
     out, pos = [], 0
     for m in AR_RUN.finditer(text):
         out.append(esc(text[pos:m.start()]))
         out.append(f'<span class="ar" lang="ar" dir="rtl">{esc(m.group())}</span>')
         pos = m.end()
     out.append(esc(text[pos:]))
-    return "".join(out)
+    return INLINE_TR_RE.sub(r"\1<i>\2</i>", "".join(out))
 
 
 def arabic_ratio(text: str) -> float:

@@ -127,7 +127,7 @@ p.vtr { font-size: 13pt; margin: 2px 0 14px; }
 .dict p.boxlabel { font-size: 10pt; font-weight: bold; margin: 0; }
 .dict p.arquran, .dict p.arhadith, .dict p.arpoem { font-family: var(--ar); font-size: 16pt; margin: 2px 0; line-height: 1.8; text-align: right; }
 .dict p.arpoem { text-align: center; }
-.dict p.trbox { font-size: 13pt; margin: 2px 0; }
+.dict p.trbox { font-size: 13pt; font-style: italic; margin: 2px 0; }
 .dict p.trpoem { font-size: 13pt; font-style: italic; margin: 2px 0; text-align: center; }
 .dict span.ref { font-size: 11pt; font-weight: bold; }
 .dict span.arin, .dict span.qin, .dict span.hin { font-family: var(--ar); font-size: 13pt; }

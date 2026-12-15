@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         if (savedInstanceState == null) {
-            handleIncomingIntent(intent)
+            handleIncomingIntent(intent, isColdStart = true)
         }
 
         setContent {
@@ -36,11 +36,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleIncomingIntent(intent)
+        handleIncomingIntent(intent, isColdStart = false)
     }
 
-    private fun handleIncomingIntent(intent: Intent?) {
+    private fun handleIncomingIntent(intent: Intent?, isColdStart: Boolean) {
         if (intent == null) return
+        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
 
         val isFromShare = Intent.ACTION_SEND == intent.action || Intent.ACTION_PROCESS_TEXT == intent.action
 
@@ -55,6 +56,11 @@ class MainActivity : ComponentActivity() {
 
         if (rawText.isNullOrBlank()) return
 
+        // Clear consumed share/process-text intent so Recents or recreation won't replay it
+        if (isFromShare) {
+            setIntent(Intent(this, MainActivity::class.java))
+        }
+
         val ref = parseReference(rawText, this)
 
         if (ref == null) {
@@ -64,7 +70,7 @@ class MainActivity : ComponentActivity() {
                     "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)",
                     Toast.LENGTH_SHORT
                 ).show()
-                if (isTaskRoot) finish()
+                if (isColdStart) finish()
             }
             return
         }

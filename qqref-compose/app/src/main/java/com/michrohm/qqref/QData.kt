@@ -35,7 +35,8 @@ data class SurahInfo(
 data class DictEntry(
     val headword: String,
     val idTrans: String,
-    val body: String
+    val body: String,
+    val root: String = ""
 )
 
 data class Bookmark(

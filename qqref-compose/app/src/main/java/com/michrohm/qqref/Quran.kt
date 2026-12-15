@@ -116,14 +116,57 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
 
     fun getDictEntries(rootLetters: String): List<DictEntry> {
         return db.rawQuery(
-            "SELECT headword, id_trans, body FROM dict WHERE root = ? ORDER BY rowid",
+            "SELECT headword, id_trans, body, root FROM dict WHERE root = ? ORDER BY rowid",
             arrayOf(rootLetters.trim())
         ).use { c ->
             val list = ArrayList<DictEntry>(c.count)
             while (c.moveToNext()) {
-                list.add(DictEntry(c.getString(0) ?: "", c.getString(1) ?: "", c.getString(2) ?: ""))
+                list.add(DictEntry(c.getString(0) ?: "", c.getString(1) ?: "", c.getString(2) ?: "", c.getString(3) ?: ""))
             }
             list
+        }
+    }
+
+    @Volatile
+    private var cachedAllDictEntries: List<DictEntry>? = null
+
+    @Volatile
+    private var cachedFullDictHtmlLight: String? = null
+
+    @Volatile
+    private var cachedFullDictHtmlDark: String? = null
+
+    fun getAllDictEntries(): List<DictEntry> {
+        cachedAllDictEntries?.let { return it }
+        synchronized(this) {
+            cachedAllDictEntries?.let { return it }
+            val list = ArrayList<DictEntry>(1650)
+            db.rawQuery("SELECT headword, id_trans, body, root FROM dict ORDER BY rowid", null).use { c ->
+                while (c.moveToNext()) {
+                    list.add(
+                        DictEntry(
+                            c.getString(0) ?: "",
+                            c.getString(1) ?: "",
+                            c.getString(2) ?: "",
+                            c.getString(3) ?: ""
+                        )
+                    )
+                }
+            }
+            cachedAllDictEntries = list
+            return list
+        }
+    }
+
+    fun getFullDictHtml(isDark: Boolean = false): String {
+        if (isDark) cachedFullDictHtmlDark?.let { return it }
+        else cachedFullDictHtmlLight?.let { return it }
+        synchronized(this) {
+            if (isDark) cachedFullDictHtmlDark?.let { return it }
+            else cachedFullDictHtmlLight?.let { return it }
+            val html = DictHtml.fullPage(getAllDictEntries(), isDark = isDark)
+            if (isDark) cachedFullDictHtmlDark = html else cachedFullDictHtmlLight = html
+            return html
         }
     }
 

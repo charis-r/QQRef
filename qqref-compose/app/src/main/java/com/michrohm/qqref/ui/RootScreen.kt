@@ -18,8 +18,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +52,8 @@ fun RootScreen(
     val htmlContent by viewModel.htmlContent.collectAsState()
     val occurrences by viewModel.occurrences.collectAsState()
     val isCandidatesVisible by viewModel.isCandidatesVisible.collectAsState()
+    val isReadingMode by viewModel.isReadingMode.collectAsState()
+    val scrollToEntryIndex by viewModel.scrollToEntryIndex.collectAsState()
     val isDark = isSystemInDarkTheme()
 
     androidx.compose.runtime.LaunchedEffect(isDark) {
@@ -61,21 +65,37 @@ fun RootScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { viewModel.search(it, isDark = isDark) },
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Akar kata (mis. ر ح م), kata kamus, atau Latin (ramadhan)...") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { viewModel.search("", isDark = isDark) }) {
-                        Icon(Icons.Default.Clear, contentDescription = "Clear")
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { viewModel.search(it, isDark = isDark) },
+                modifier = Modifier.weight(1f),
+                placeholder = {
+                    Text(
+                        if (isReadingMode) "Loncat ke kata/akar..."
+                        else "Akar kata (mis. ر ح م), kata kamus, atau Latin..."
+                    )
+                },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.search("", isDark = isDark) }) {
+                            Icon(Icons.Default.Clear, contentDescription = "Clear")
+                        }
                     }
-                }
-            },
-            singleLine = true
-        )
+                },
+                singleLine = true
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            FilterChip(
+                selected = isReadingMode,
+                onClick = { viewModel.toggleReadingMode(isDark = isDark) },
+                label = { Text("Mode Baca") }
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -140,9 +160,15 @@ fun RootScreen(
             val isDark = isSystemInDarkTheme()
 
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(280.dp),
+                modifier = if (isReadingMode) {
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                } else {
+                    Modifier
+                        .fillMaxWidth()
+                        .height(280.dp)
+                },
                 shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isDark) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White
@@ -153,6 +179,7 @@ fun RootScreen(
                     factory = { ctx ->
                         WebView(ctx).apply {
                             setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                            settings.javaScriptEnabled = true
                             layoutParams = ViewGroup.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT,
                                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -175,7 +202,9 @@ fun RootScreen(
                             @Suppress("DEPRECATION")
                             WebSettingsCompat.setForceDark(webView.settings, if (isDark) WebSettingsCompat.FORCE_DARK_ON else WebSettingsCompat.FORCE_DARK_OFF)
                         }
-                        if (htmlContent.isNotEmpty()) {
+                        var reloaded = false
+                        if (htmlContent.isNotEmpty() && webView.tag != htmlContent) {
+                            webView.tag = htmlContent
                             webView.loadDataWithBaseURL(
                                 DictHtml.BASE_URL,
                                 htmlContent,
@@ -183,60 +212,73 @@ fun RootScreen(
                                 "UTF-8",
                                 null
                             )
+                            reloaded = true
+                        }
+                        val targetIdx = scrollToEntryIndex
+                        if (isReadingMode && targetIdx != null) {
+                            val js = "var el = document.getElementById('entry-$targetIdx'); if (el) el.scrollIntoView({behavior:'smooth'});"
+                            if (reloaded) {
+                                webView.postDelayed({ webView.evaluateJavascript(js, null) }, 350)
+                            } else {
+                                webView.evaluateJavascript(js, null)
+                            }
+                            viewModel.clearScrollTarget()
                         }
                     }
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            if (!isReadingMode) {
+                Spacer(modifier = Modifier.height(12.dp))
 
-            Text(
-                text = "Ditemukan: ${occurrences.size} kali di Al-Qur'an",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold
-            )
+                Text(
+                    text = "Ditemukan: ${occurrences.size} kali di Al-Qur'an",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(occurrences, key = { it.id }) { word ->
-                    Card(
-                        onClick = { onNavigateToAyah(word.suraID, word.verseNumber, word.id) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .padding(12.dp)
-                                .fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(occurrences, key = { it.id }) { word ->
+                        Card(
+                            onClick = { onNavigateToAyah(word.suraID, word.verseNumber, word.id) },
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Card(
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                            Row(
+                                modifier = Modifier
+                                    .padding(12.dp)
+                                    .fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "${word.suraID}:${word.verseNumber}:${word.wordPos}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
+                                Card(
+                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                                ) {
+                                    Text(
+                                        text = "${word.suraID}:${word.verseNumber}:${word.wordPos}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
 
-                            Spacer(modifier = Modifier.weight(1f))
+                                Spacer(modifier = Modifier.weight(1f))
 
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text = word.wordAr ?: "",
-                                    fontFamily = LpmqFontFamily,
-                                    fontSize = 22.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = word.translateIndo ?: "",
-                                    style = MaterialTheme.typography.bodySmall
-                                )
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text(
+                                        text = word.wordAr ?: "",
+                                        fontFamily = LpmqFontFamily,
+                                        fontSize = 22.sp,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        text = word.translateIndo ?: "",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
                             }
                         }
                     }
