@@ -11,6 +11,7 @@ import android.widget.AbsListView
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.FragmentSuratBinding
@@ -21,6 +22,7 @@ import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.QuranViewModel
 import com.michrohm.qqref.quran.SuratScroll
 import com.michrohm.qqref.quran.Word
+import com.michrohm.qqref.quran.slm.SlmParserViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -46,6 +48,16 @@ class SuratFragment : Fragment() {
 
         registerForContextMenu(binding.ayahsListView)
         binding.ayahsListView.setOnCreateContextMenuListener(this)
+        binding.swSlm1.isSaveEnabled = false
+        binding.swSlm1.isChecked = vm.isSlmEnabled
+        binding.swSlm1.setOnCheckedChangeListener { _, isChecked ->
+            vm.isSlmEnabled = isChecked
+            if (isChecked) {
+                val slmViewModel: SlmParserViewModel by viewModels()
+                slmViewModel.checkModelFile()
+            }
+        }
+
         // The switch state lives in vm.suratScroll; without this Android would also restore it
         // after a view rebuild, firing the listener below on a list that is still loading.
         binding.swPerkata1.isSaveEnabled = false

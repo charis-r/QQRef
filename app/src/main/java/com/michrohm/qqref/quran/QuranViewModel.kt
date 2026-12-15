@@ -68,10 +68,15 @@ class QuranViewModel(private val state: SavedStateHandle) : ViewModel() {
         tabs.trySend(TAB_BOOKMARKS)
     }
 
+    var isSlmEnabled: Boolean
+        get() = state.get<Boolean>(KEY_SLM_ENABLED) ?: false
+        set(v) { state[KEY_SLM_ENABLED] = v }
+
     companion object {
         const val TAB_SURAT = 1
         const val TAB_BOOKMARKS = 3
         private const val KEY_TARGET = "target"
         private const val KEY_SCROLL = "suratScroll"
+        private const val KEY_SLM_ENABLED = "isSlmEnabled"
     }
 }

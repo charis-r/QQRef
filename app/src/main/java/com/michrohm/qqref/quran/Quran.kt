@@ -245,6 +245,24 @@ class Quran private constructor() {
         private fun processSurat(s: String, isbw: Boolean): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
+            if (end == -1) {
+                if (s.isEmpty()) return emptyList()
+                val surahInfo = if (s[0].isLetter()) getMostSimilar(s) else null
+                val noSurat = surahInfo?.id ?: s.toIntOrNull()
+                if (noSurat != null && noSurat in 1..114) {
+                    val ayats = loadSurahAyahs(noSurat)
+                    if (isbw && ayats.isNotEmpty()) {
+                        fillWords(noSurat, ayats)
+                        for (a in ayats) {
+                            a.ayaText = ""
+                            a.translationAyaText = ""
+                        }
+                    }
+                    return ayats
+                }
+                throw Exception("Format query '$s' tidak valid. Gunakan format 'Surah:Ayat' (contoh: 2:183)")
+            }
+
             val sStr = s.substring(0, end)
             val sAyat = s.substring(end + 1)
             val noSurat: Int

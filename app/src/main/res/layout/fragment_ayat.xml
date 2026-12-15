@@ -42,6 +42,15 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/sw_slm2"
+        android:layout_width="90dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:text="SLM"
+        app:layout_constraintEnd_toStartOf="@+id/sw_perkata2"
+        app:layout_constraintTop_toBottomOf="@+id/btnGo" />
+
+    <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/sw_perkata2"
         android:layout_width="112dp"
         android:layout_height="40dp"

@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.michrohm.qqref.R
 import com.michrohm.qqref.custom.onDrawableEndClick
@@ -20,6 +21,7 @@ import com.michrohm.qqref.quran.Ayat
 import com.michrohm.qqref.quran.Quran
 import com.michrohm.qqref.quran.QuranActivity
 import com.michrohm.qqref.quran.QuranViewModel
+import com.michrohm.qqref.quran.slm.SlmParserViewModel
 import kotlinx.coroutines.launch
 
 
@@ -84,6 +86,16 @@ class AyatFragment : Fragment() {
         registerForContextMenu(binding.ayahsListView2)
         binding.ayahsListView2.setOnCreateContextMenuListener(this)
 
+        binding.swSlm2.isSaveEnabled = false
+        binding.swSlm2.isChecked = vm.isSlmEnabled
+        binding.swSlm2.setOnCheckedChangeListener { _, isChecked ->
+            vm.isSlmEnabled = isChecked
+            if (isChecked) {
+                val slmViewModel: SlmParserViewModel by viewModels()
+                slmViewModel.checkModelFile()
+            }
+        }
+
         binding.swPerkata2.isSaveEnabled = false
         binding.swPerkata2.setOnCheckedChangeListener { _, _ ->
             val lv = binding.ayahsListView2
@@ -97,8 +109,22 @@ class AyatFragment : Fragment() {
 
     fun displayAyats(q: String) {
         val b = _binding ?: return
+        if (q.isBlank()) return
         val isbw: Boolean = b.swPerkata2.isChecked
         val act = activity as? QuranActivity
+
+        if (vm.isSlmEnabled) {
+            val slmViewModel: SlmParserViewModel by viewModels()
+            slmViewModel.parseQuery(q) { target ->
+                if (target != null) {
+                    vm.openAyah(target)
+                } else if (act != null && !act.isFinishing) {
+                    Toast.makeText(act, "Query Error. Format query '$q' tidak valid", Toast.LENGTH_LONG).show()
+                }
+            }
+            return
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val sp = q.split(":")

@@ -1,6 +1,7 @@
 package com.michrohm.qqref.quran.slm
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.michrohm.qqref.quran.AyahTarget
@@ -60,22 +61,27 @@ class SlmParserViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun parseQuery(query: String, onComplete: (AyahTarget?) -> Unit) {
-        val modelFile = SlmModelManager.getModelFile(getApplication())
-        if (modelFile == null) {
-            onComplete(null)
-            return
-        }
-
-        if (!engine.isReady) {
-            engine.initializeAsync(modelFile) { success ->
-                if (success) {
-                    executeParse(query, onComplete)
-                } else {
-                    onComplete(null)
-                }
+        val TAG = "MainActivity"
+        try {
+            val modelFile = SlmModelManager.getModelFile(getApplication())
+            if (modelFile == null) {
+                onComplete(null)
+                return
             }
-        } else {
-            executeParse(query, onComplete)
+
+            if (!engine.isReady) {
+                engine.initializeAsync(modelFile) { success ->
+                    if (success) {
+                        executeParse(query, onComplete)
+                    } else {
+                        onComplete(null)
+                    }
+                }
+            } else {
+                executeParse(query, onComplete)
+            }
+        } catch (ex: Exception) {
+            Log.e(TAG,"parseQuery: "+ex.message)
         }
     }
 

@@ -156,19 +156,10 @@ class SlmParserEngine(private val context: Context) {
             val jsonStr = replyText.substring(start, end + 1)
             val json = JSONObject(jsonStr)
 
-            var surah = json.optInt("surah", -1)
+            val surah = json.optInt("surah", -1)
             val ayah = json.optInt("ayah", -1)
             val word = json.optInt("word", -1)
             val byWord = if (json.has("byWord")) json.optBoolean("byWord") else null
-
-            if (surah !in 1..114) {
-                val surahStr = json.optString("surah_name", "").ifEmpty { json.optString("surah", "") }
-                if (surahStr.isNotBlank()) {
-                    Quran.getMostSimilar(surahStr)?.let {
-                        surah = it.id
-                    }
-                }
-            }
 
             if (surah in 1..114 && ayah >= 1) {
                 return AyahTarget(surah, ayah, word, byWord)

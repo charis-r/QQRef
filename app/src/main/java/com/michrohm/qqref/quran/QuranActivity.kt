@@ -21,6 +21,7 @@ import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.ActivityQuranBinding
+import com.michrohm.qqref.quran.slm.IntentClassifierViewModel
 import com.michrohm.qqref.quran.slm.SlmModelManager
 import com.michrohm.qqref.quran.slm.SlmParserViewModel
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
@@ -98,10 +99,9 @@ class QuranActivity : AppCompatActivity() {
 
         if (rawText.isNullOrBlank()) return
 
-        val ref = parseReference(rawText)
-        android.util.Log.d("QuranActivity", "rawText='$rawText' -> parsedRef=$ref")
+        val isSlmOn = vm.isSlmEnabled
 
-        if (ref == null) {
+        if (isSlmOn) {
             val slmViewModel: SlmParserViewModel by viewModels()
             val modelFile = SlmModelManager.getModelFile(this)
             if (modelFile != null) {
@@ -110,16 +110,27 @@ class QuranActivity : AppCompatActivity() {
                         if (target != null) {
                             vm.openAyah(target)
                         } else if (isFromShare) {
-                            Toast.makeText(this@QuranActivity, "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@QuranActivity, "Teks tidak memuat referensi ayat", Toast.LENGTH_SHORT).show()
                             if (isTaskRoot) finish()
                         }
                     }
                 }
                 return
             }
-            if (isFromShare) {
-                Toast.makeText(this, "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)", Toast.LENGTH_SHORT).show()
-                if (isTaskRoot) finish()
+        }
+
+        val ref = parseReference(rawText)
+        android.util.Log.d("QuranActivity", "rawText='$rawText' -> parsedRef=$ref")
+
+        if (ref == null) {
+            val classifierViewModel: IntentClassifierViewModel by viewModels()
+            classifierViewModel.classifyQuery(rawText) { target ->
+                if (target != null) {
+                    vm.openAyah(target)
+                } else if (isFromShare) {
+                    Toast.makeText(this@QuranActivity, "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)", Toast.LENGTH_SHORT).show()
+                    if (isTaskRoot) finish()
+                }
             }
             return
         }
