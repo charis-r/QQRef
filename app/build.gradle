@@ -22,6 +22,7 @@ android {
 
     defaultConfig {
         applicationId 'com.michrohm.qqref'
+        applicationIdSuffix '.slm'
         //noinspection OldTargetApi
         targetSdkVersion 34
         minSdk 24
@@ -30,7 +31,8 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.debug
-        versionNameSuffix '3'
+        versionNameSuffix '-slm'
+        resValue "string", "app_name", "QQRef (SLM)"
     }
 
     buildTypes {
@@ -45,6 +47,7 @@ android {
     }
     kotlinOptions {
         jvmTarget = '17'
+        freeCompilerArgs += ['-Xskip-metadata-version-check']
     }
     buildFeatures {
         viewBinding true
@@ -79,6 +82,15 @@ tasks.register('copyMasterQuranDb', Copy) {
 preBuild.dependsOn copyMasterQuranDb
 
 
+configurations.all {
+    resolutionStrategy.force 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    resolutionStrategy.force 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+    resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib:2.1.0'
+    resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0'
+    resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.0'
+    resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-reflect:2.1.0'
+}
+
 dependencies {
     implementation 'androidx.core:core-ktx:1.15.0'
     implementation 'androidx.appcompat:appcompat:1.7.0'
@@ -98,6 +110,9 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'com.google.ai.edge.litertlm:litertlm-android:0.18.0'
+    compileOnly 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21'
+    implementation 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21'
 }
 
 java {

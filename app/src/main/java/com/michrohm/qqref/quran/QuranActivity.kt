@@ -21,6 +21,8 @@ import com.google.android.material.tabs.TabLayout
 import com.michrohm.qqref.CrashHandler
 import com.michrohm.qqref.R
 import com.michrohm.qqref.databinding.ActivityQuranBinding
+import com.michrohm.qqref.quran.slm.SlmModelManager
+import com.michrohm.qqref.quran.slm.SlmParserViewModel
 import com.michrohm.qqref.quran.ui.SectionsPagerAdapter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -100,6 +102,21 @@ class QuranActivity : AppCompatActivity() {
         android.util.Log.d("QuranActivity", "rawText='$rawText' -> parsedRef=$ref")
 
         if (ref == null) {
+            val slmViewModel: SlmParserViewModel by viewModels()
+            val modelFile = SlmModelManager.getModelFile(this)
+            if (modelFile != null) {
+                slmViewModel.parseQuery(rawText) { target ->
+                    lifecycleScope.launch {
+                        if (target != null) {
+                            vm.openAyah(target)
+                        } else if (isFromShare) {
+                            Toast.makeText(this@QuranActivity, "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)", Toast.LENGTH_SHORT).show()
+                            if (isTaskRoot) finish()
+                        }
+                    }
+                }
+                return
+            }
             if (isFromShare) {
                 Toast.makeText(this, "Teks tidak memuat referensi ayat (contoh: 4:56 atau An-Nisa:56)", Toast.LENGTH_SHORT).show()
                 if (isTaskRoot) finish()
@@ -107,7 +124,12 @@ class QuranActivity : AppCompatActivity() {
             return
         }
 
-        val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry")
+        val containsPerKata = rawText.contains("per kata", ignoreCase = true) ||
+                              rawText.contains("perkata", ignoreCase = true) ||
+                              rawText.contains("by word", ignoreCase = true) ||
+                              rawText.contains("byword", ignoreCase = true)
+
+        val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry") || containsPerKata
         vm.openAyah(AyahTarget(ref.surahId, ref.ayahNum, ref.wordNum, byWord = if (isByWord) true else null))
     }
 

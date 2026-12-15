@@ -5,6 +5,7 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
         <application
             android:name=".QQRef"
@@ -19,13 +20,20 @@
             android:theme="@style/Theme.qqref"
             tools:targetApi="33">
 
+            <uses-native-library
+                android:name="libvndksupport.so"
+                android:required="false" />
+            <uses-native-library
+                android:name="libOpenCL.so"
+                android:required="false" />
+
         <activity
             android:name=".MenuActivity"
             android:icon="@mipmap/qqref2"
             android:background="@color/qqref2_background"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:launchMode="singleInstance"
-            android:taskAffinity="com.michrohm.qqref"
+            android:taskAffinity="com.michrohm.qqref.slm"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
             <intent-filter>
@@ -38,7 +46,7 @@
             android:icon="@mipmap/qqref2"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:launchMode="singleInstance"
-            android:taskAffinity="com.michrohm.qqref"
+            android:taskAffinity="com.michrohm.qqref.slm"
             android:documentLaunchMode="never"
             android:exported="true"
             android:theme="@style/Theme.qqref.NoActionBar">
