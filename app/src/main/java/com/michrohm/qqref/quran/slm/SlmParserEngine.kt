@@ -8,6 +8,7 @@ import com.google.ai.edge.litertlm.Conversation
 import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.SamplerConfig
 import com.michrohm.qqref.quran.AyahTarget
 import com.michrohm.qqref.quran.Quran
 import kotlinx.coroutines.CoroutineScope
@@ -21,6 +22,28 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.Executors
+
+private const val SYSTEM_PROMPT = """You are an intelligent Quran reference intent parser. Extract user queries (including typos or conversational words like 'tamplikan', 'tampilkan', 'buka', 'bacakan', 'carikan', 'tolong') into JSON: {"surah": int (1-114) or string surah name, "ayah": int (>=1), "word": int (-1 if none), "byWord": boolean}.
+
+RULES:
+1. Ignore conversational prefix words ('buka', 'tampilkan', 'tamplikan', 'carikan', 'tolong', 'bacakan'). Pay attention ONLY to words that resemble surah names and verse numbers.
+2. Surah ID mapping: 1=Al-Fatihah, 2=Al-Baqarah, 3=Ali Imran, 4=An-Nisa, 5=Al-Ma'idah, 6=Al-An'am, 7=Al-A'raf, 36=Yasin, 55=Ar-Rahman, 67=Al-Mulk, 112=Al-Ikhlas, 113=Al-Falaq, 114=An-Nas.
+3. Set "byWord": true if the query contains 'per kata', 'perkata', 'by word', 'byword', or 'kata'.
+
+EXAMPLES:
+Input: "tamplikan al baqarah 255 per kata"
+Output: {"surah": 2, "ayah": 255, "word": -1, "byWord": true}
+
+Input: "buka ali imran ayat 183 per kata"
+Output: {"surah": 3, "ayah": 183, "word": -1, "byWord": true}
+
+Input: "tolong carikan surah al baqarah verse 255"
+Output: {"surah": 2, "ayah": 255, "word": -1, "byWord": false}
+
+Input: "yasin 12:2"
+Output: {"surah": 36, "ayah": 12, "word": 2, "byWord": true}
+
+Reply ONLY with valid JSON."""
 
 class SlmParserEngine(private val context: Context) {
     private val executor = Executors.newSingleThreadExecutor()
@@ -51,7 +74,7 @@ class SlmParserEngine(private val context: Context) {
                     newEngine.initialize()
                     engine = newEngine
 
-                    val systemInstruction = "You are a Quran reference parser. Extract Quran reference into JSON format: {\"surah\": integer 1-114 or surah name, \"ayah\": integer, \"word\": integer (-1 if none), \"byWord\": boolean}. Reply with ONLY valid JSON."
+                    val systemInstruction = SYSTEM_PROMPT
                     conversation = newEngine.createConversation(
                         ConversationConfig(systemInstruction = Contents.of(systemInstruction))
                     )
@@ -70,7 +93,7 @@ class SlmParserEngine(private val context: Context) {
                         newEngine.initialize()
                         engine = newEngine
 
-                        val systemInstruction = "You are a Quran reference parser. Extract Quran reference into JSON format: {\"surah\": integer 1-114 or surah name, \"ayah\": integer, \"word\": integer (-1 if none), \"byWord\": boolean}. Reply with ONLY valid JSON."
+                        val systemInstruction = SYSTEM_PROMPT
                         conversation = newEngine.createConversation(
                             ConversationConfig(systemInstruction = Contents.of(systemInstruction))
                         )
@@ -90,13 +113,29 @@ class SlmParserEngine(private val context: Context) {
     fun parseQueryAsync(query: String, onResult: (AyahTarget?) -> Unit) {
         scope.launch {
             val resultTarget = mutex.withLock {
-                if (!isReady || conversation == null) {
+                val currentEngine = engine
+                if (!isReady || currentEngine == null) {
                     return@withLock null
                 }
                 try {
-                    val prompt = "User input: \"$query\"\nExtract Quran reference JSON: {\"surah\": integer 1-114 or surah name, \"ayah\": integer, \"word\": integer (-1 if none), \"byWord\": boolean}. Example: 'al baqarah 183' -> {\"surah\": 2, \"ayah\": 183, \"byWord\": false}. Reply ONLY with JSON."
-                    val reply = conversation!!.sendMessage(prompt).toString().trim()
-                    Log.d("SlmParserEngine", "SLM reply for '$query': $reply")
+                    val startTime = System.currentTimeMillis()
+                    // Single-turn conversation per query prevents prompt history accumulation latency
+                    val conv = currentEngine.createConversation(
+                        ConversationConfig(
+                            systemInstruction = Contents.of(SYSTEM_PROMPT),
+                            samplerConfig = SamplerConfig(
+                                topK = 1,
+                                topP = 0.9,
+                                temperature = 0.1
+                            )
+                        )
+                    )
+                    val prompt = "User query: \"$query\"\nExtract Quran reference JSON."
+                    val reply = conv.sendMessage(prompt).toString().trim()
+                    try { conv.close() } catch (_: Exception) {}
+                    val elapsed = System.currentTimeMillis() - startTime
+                    Log.d("SlmParserEngine", "SLM reply in ${elapsed}ms for '$query': $reply")
+                    Log.i("SLM_JSON", reply)
                     parseJsonReply(reply)
                 } catch (e: Exception) {
                     Log.e("SlmParserEngine", "Error parsing SLM query", e)

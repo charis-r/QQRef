@@ -76,6 +76,14 @@
             android:theme="@style/Theme.qqref.NoActionBar">
         </activity>
 
+        <receiver
+            android:name=".quran.slm.SlmBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.michrohm.qqref.PARSE_SLM" />
+            </intent-filter>
+        </receiver>
+
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
