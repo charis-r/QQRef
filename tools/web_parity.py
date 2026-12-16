@@ -71,8 +71,8 @@ def py_blocks(body):
     finally:
         qqref._box, qqref._text_html = saved
     out = []
-    for part in re.findall(r"\x02(.*?)\x02|<p class=\"fn\"><sup>(.*?)</sup> \x01(.*?)\x01</p>|"
-                           r"<p class=\"txt\">\x01(.*?)\x01</p>", html, re.S):
+    for part in re.findall(r"\x02(.*?)\x02|<p class=\"fn\"[^>]*><sup>(.*?)</sup> \x01(.*?)\x01</p>|"
+                           r"<p class=\"txt\"[^>]*>\x01(.*?)\x01</p>", html, re.S):
         if part[0]:
             out.append(json.loads(part[0]))
         elif part[2]:

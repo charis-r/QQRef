@@ -35,7 +35,7 @@ FONT_FILES = [
 ]
 AR_PT = 20          # verse text
 AR_WORD_PT = 20     # word-by-word
-AR_INLINE_PT = 13   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
+AR_INLINE_PT = 12   # Arabic inside Indonesian text (LPMQ is tall; larger sizes spread the lines)
 LATIN_PT = 13       # translations and dictionary text
 WTR_PT = 11         # word meaning under each word (per kata)
 SMALL_PT = 11       # footnotes, references
@@ -380,6 +380,13 @@ class QuranDB:
         return self.con.execute("SELECT headword, id_trans, body FROM dict WHERE root=? ORDER BY rowid",
                                 (root,)).fetchall()
 
+    def all_dict_entries(self):
+        if not hasattr(self, "_all_dict_entries"):
+            self._all_dict_entries = self.con.execute(
+                "SELECT headword, id_trans, body, COALESCE(root, '') FROM dict ORDER BY rowid"
+            ).fetchall()
+        return self._all_dict_entries
+
     def old_meaning(self, root):
         r = self.con.execute("SELECT generalmeaningindo FROM quranRoots WHERE rootletters=? LIMIT 1",
                              (root,)).fetchone()
@@ -606,9 +613,9 @@ def body_to_html(body, linker=None):
             flush()
             m = _FOOTNOTE.match(s)
             if m:
-                out.append(f'<p class="fn"><sup>{m.group(1)}</sup> {_text_html(s[m.end():])}</p>')
+                out.append(f'<p class="fn" dir="ltr" align="left"><sup>{m.group(1)}</sup> {_text_html(s[m.end():])}</p>')
             else:
-                out.append(f'<p class="txt">{_text_html(s)}</p>')
+                out.append(f'<p class="txt" dir="ltr" align="left">{_text_html(s)}</p>')
     flush()
     return "\n".join(out)
 
@@ -699,23 +706,44 @@ def entries_html(entries, root=None, db=None, with_glosses=False):
     return "\n".join(parts)
 
 
+def full_dict_html(entries):
+    """Full continuous HTML page for ALL dictionary entries in Reading Mode."""
+    parts = []
+    last_root = ""
+    for n, (hw, trans, body, root) in enumerate(entries):
+        if root and root != last_root:
+            if n:
+                parts.append("<hr/>")
+            parts.append(f'<p class="rootheader" align="center"><span class="rootbadge">&nbsp;Akar: {esc(root)}&nbsp;</span></p>')
+            last_root = root
+        elif n:
+            parts.append("<hr/>")
+        parts.append(f'<a name="entry-{n}"></a>')
+        parts.append(f'<p dir="rtl" align="right"><span class="headword">{esc(hw)}</span></p>'
+                     f'<p class="idtrans">{esc(trans)}</p>')
+        parts.append(body_to_html(body, None))
+    return "\n".join(parts)
+
+
 def dict_css():
     t = theme()
     return f"""
-p, td, span, a, sup {{ color:{t['text']}; }}
-p.txt {{ font-size:{LATIN_PT}pt; margin-top:3px; margin-bottom:3px; line-height:140%; }}
-p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; }}
-p.fn {{ font-size:{SMALL_PT}pt; margin-top:1px; margin-bottom:1px; }}
-p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-weight:bold; margin:0px; }}
+p, td, span, a, sup {{ color:{t['text']}; font-family:Georgia, 'Times New Roman', serif; }}
+p.rootheader {{ margin-top:12px; margin-bottom:4px; }}
+span.rootbadge {{ background-color:{t['quran'][0]}; color:#ffffff; font-family:sans-serif; font-weight:bold; font-size:{SMALL_PT}pt; }}
+p.txt {{ font-size:{LATIN_PT}pt; margin-top:0px; margin-bottom:8px; line-height:24px; }}
+p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; margin-bottom:6px; }}
+p.fn {{ font-size:{SMALL_PT}pt; margin-top:2px; margin-bottom:2px; line-height:20px; }}
+p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-family:sans-serif; font-weight:bold; margin:0px; }}
 p.arquran, p.arhadith, p.arpoem {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT - 2}pt; margin-top:2px; margin-bottom:2px; }}
-p.trbox {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
-p.trpoem {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:2px; margin-bottom:2px; }}
+p.trbox {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:4px; margin-bottom:2px; line-height:22px; }}
+p.trpoem {{ font-size:{LATIN_PT}pt; font-style:italic; margin-top:4px; margin-bottom:2px; line-height:22px; }}
 span.ref {{ font-size:{SMALL_PT}pt; font-weight:bold; }}
 span.arin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; }}
 span.qin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; background-color:{t['quran'][1]}; }}
 span.hin {{ font-family:'{AR_FAMILY}'; font-size:{AR_INLINE_PT}pt; background-color:{t['hadith'][1]}; }}
 span.headword {{ font-family:'{AR_FAMILY}'; font-size:{AR_PT + 4}pt; }}
-p.idtrans {{ font-weight:bold; font-size:{LATIN_PT + 2}pt; margin-top:0px; }}
+p.idtrans {{ font-weight:bold; font-size:{LATIN_PT + 2}pt; margin-top:0px; margin-bottom:8px; }}
 """
 
 
@@ -1136,7 +1164,9 @@ class RootTab(QWidget):
         self.ed.setFont(QFont(AR_FAMILY, 16))
         self.ed.setPlaceholderText("akar kata (mis. ر ح م), kata kamus (mis. أَبَى), atau kata Latin (mis. ramadhan)")
         btn = QPushButton("Cari")
-        for w in (QLabel("Kata dasar:"), self.ed, btn):
+        self.btn_read_mode = QPushButton("Mode Baca")
+        self.btn_read_mode.setCheckable(True)
+        for w in (QLabel("Kata dasar:"), self.ed, btn, self.btn_read_mode):
             top.addWidget(w)
         lay.addLayout(top)
         lay.setSpacing(2)
@@ -1168,6 +1198,7 @@ class RootTab(QWidget):
         self.browser.on_word = main.open_word
         split.addWidget(self.browser)
         occ = QWidget()
+        self.occ = occ
         ol = QVBoxLayout(occ)
         ol.setContentsMargins(0, 0, 0, 0)
         self.count = QLabel()
@@ -1188,13 +1219,60 @@ class RootTab(QWidget):
         lay.addWidget(outer)
         self.ed.returnPressed.connect(self.search)
         btn.clicked.connect(self.search)
+        self.btn_read_mode.toggled.connect(self._toggle_reading_mode)
         self.table.cellDoubleClicked.connect(self._open)
         self._rows = []
         self._cands = []
+        self._is_reading_mode = False
+        self._full_html = None
+
+    def _find_entry_index(self, entries, query):
+        q = query.strip()
+        if not q:
+            return None
+        low = q.lower()
+        for i, (hw, trans, _body, root) in enumerate(entries):
+            if low in hw.lower() or low in trans.lower() or low in root.lower():
+                return i
+        resolved = self.main.db.resolve_root(q)
+        if resolved:
+            for i, (_hw, _trans, _body, root) in enumerate(entries):
+                if root == resolved:
+                    return i
+        return None
+
+    def _toggle_reading_mode(self, checked):
+        self._is_reading_mode = checked
+        if checked:
+            self.cand.hide()
+            self.occ.hide()
+            self.header.show()
+            entries = self.main.db.all_dict_entries()
+            if self._full_html is None:
+                self._full_html = full_dict_html(entries)
+            self.browser.set_content(lambda: self._full_html)
+            q = self.ed.text().strip()
+            if q:
+                idx = self._find_entry_index(entries, q)
+                if idx is not None:
+                    hw, _trans, _body, root = entries[idx]
+                    self.header.setText(root or hw)
+                    self.browser.scrollToAnchor(f"entry-{idx}")
+        else:
+            self.occ.show()
+            self.search()
 
     def search(self, text=None):
         text = text if isinstance(text, str) else self.ed.text()
         self.ed.setText("-" if text.strip().startswith("-") else text)
+        if self._is_reading_mode:
+            entries = self.main.db.all_dict_entries()
+            idx = self._find_entry_index(entries, text)
+            if idx is not None:
+                hw, _trans, _body, root = entries[idx]
+                self.header.setText(root or hw)
+                self.browser.scrollToAnchor(f"entry-{idx}")
+            return
         if text.strip() and not text.strip().startswith("-") and not HAS_AR.search(text):
             self._latin_search(text)
             return
