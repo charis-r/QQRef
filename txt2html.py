@@ -479,16 +479,12 @@ p { margin: 0 0 .7em; overflow-wrap: break-word; }
   line-height: 1.5;
   direction: rtl;
   text-align: right;
-  margin: 0 0 .25em;
-}
-.quote-box .ar-text:last-child { margin-bottom: 0; }
-/* Stretch ONLY the Arabic text inside a quote box */
-.quote-box .ar-text > * {
-  display: inline-block;
+  margin: 0 0 .25em auto;
+  width: 80%;
   transform: scaleX(1.25);
   transform-origin: right center;
-  max-width: 80%;
 }
+.quote-box .ar-text:last-child { margin-bottom: 0; }
 .quote-box .q-tr {
   font-family: var(--text-font);
   font-size: 0.98rem;
