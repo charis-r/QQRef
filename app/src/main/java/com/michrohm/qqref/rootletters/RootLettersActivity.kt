@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ListView
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -41,7 +42,7 @@ class RootLettersActivity : AppCompatActivity() {
     lateinit var llRootCandidates: LinearLayout
     lateinit var tvRootCandidatesLabel: TextView
     lateinit var lvRootCandidates: ListView
-    lateinit var btnToggleMode: ImageButton
+    lateinit var swReadingMode: Switch
 
     private var isReadingMode = false
     private var allDictEntries: List<DictEntry> = emptyList()
@@ -71,12 +72,13 @@ class RootLettersActivity : AppCompatActivity() {
         llRootCandidates = findViewById(R.id.llRootCandidates)
         tvRootCandidatesLabel = findViewById(R.id.tvRootCandidatesLabel)
         lvRootCandidates = findViewById(R.id.lvRootCandidates)
-        btnToggleMode = findViewById(R.id.btnToggleMode)
+        swReadingMode = findViewById(R.id.swReadingMode)
 
         wvRootLettersGeneralMeaning.settings.javaScriptEnabled = true
 
-        btnToggleMode.setOnClickListener {
-            isReadingMode = !isReadingMode
+        swReadingMode.isChecked = isReadingMode
+        swReadingMode.setOnCheckedChangeListener { _, isChecked ->
+            isReadingMode = isChecked
             applyMode()
         }
 
@@ -155,15 +157,38 @@ class RootLettersActivity : AppCompatActivity() {
     }
 
     private fun jumpToHeadword(text: String) {
-        val lowerText = text.lowercase()
+        val q = text.trim()
+        if (q.isEmpty()) return
+        val lowerText = q.lowercase()
+
         if (allDictEntries.isEmpty()) {
             allDictEntries = Quran.getAllDictEntries()
         }
-        val idx = allDictEntries.indexOfFirst {
+
+        // 1. Direct match on headword, idTrans, or root string
+        var idx = allDictEntries.indexOfFirst {
             it.headword.lowercase().contains(lowerText) ||
             it.idTrans.lowercase().contains(lowerText) ||
             it.root.lowercase().contains(lowerText)
         }
+
+        // 2. Flexible Latin root candidate match (e.g. "ramadhan" -> "ر م ض", "sholat" -> "ص ل و")
+        if (idx == -1 && LatinRoots.isLatin(q)) {
+            val cands = Quran.latinRootCandidates(q)
+            if (cands.isNotEmpty()) {
+                val bestRoot = cands.first().root
+                idx = allDictEntries.indexOfFirst { it.root == bestRoot }
+            }
+        }
+
+        // 3. Resolved root match (e.g. Arabic query or spelled root)
+        if (idx == -1) {
+            val resolved = Quran.resolveRoot(q)
+            if (resolved != null) {
+                idx = allDictEntries.indexOfFirst { it.root == resolved }
+            }
+        }
+
         if (idx != -1) {
             val entry = allDictEntries[idx]
             val particleCat = DictHtml.getParticleCategory(entry.root)
@@ -173,8 +198,7 @@ class RootLettersActivity : AppCompatActivity() {
                 null
             )
         } else {
-            // Fallback: try candidate search
-            showRoot(text)
+            showRoot(q)
         }
     }
 
@@ -204,7 +228,6 @@ class RootLettersActivity : AppCompatActivity() {
 
     private fun applyMode() {
         if (isReadingMode) {
-            btnToggleMode.setImageResource(android.R.drawable.ic_menu_search)
             txtRootLettersCount.visibility = View.GONE
             lvRootLettersAyahs.visibility = View.GONE
 
@@ -220,7 +243,6 @@ class RootLettersActivity : AppCompatActivity() {
                 }
             }
         } else {
-            btnToggleMode.setImageResource(android.R.drawable.ic_menu_agenda)
             txtRootLettersCount.visibility = View.VISIBLE
             lvRootLettersAyahs.visibility = View.VISIBLE
             loadRootAyahsList(etRootLetersQ.text.toString())
