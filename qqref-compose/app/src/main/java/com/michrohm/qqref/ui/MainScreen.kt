@@ -97,7 +97,13 @@ fun MainScreen(
                     viewModel = quranViewModel,
                     onGoToRoot = { root ->
                         rootViewModel.search(root)
-                        navController.navigate(Screen.Root.route)
+                        navController.navigate(Screen.Root.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
@@ -107,7 +113,6 @@ fun MainScreen(
                     viewModel = rootViewModel,
                     onNavigateToAyah = { surahId, ayahNumber, wordId ->
                         quranViewModel.openAyahTarget(surahId, ayahNumber, wordId, isPerKata = true)
-                        navController.navigate(Screen.Surah.route)
                     }
                 )
             }
@@ -121,7 +126,6 @@ fun MainScreen(
                     viewModel = quranViewModel,
                     onNavigateToAyah = { surahId, ayahNumber ->
                         quranViewModel.openAyahTarget(surahId, ayahNumber, isPerKata = false)
-                        navController.navigate(Screen.Surah.route)
                     }
                 )
             }

@@ -731,7 +731,7 @@ def dict_css():
 p, td, span, a, sup {{ color:{t['text']}; font-family:Georgia, 'Times New Roman', serif; }}
 p.rootheader {{ margin-top:12px; margin-bottom:4px; }}
 span.rootbadge {{ background-color:{t['quran'][0]}; color:#ffffff; font-family:sans-serif; font-weight:bold; font-size:{SMALL_PT}pt; }}
-p.txt {{ font-size:{LATIN_PT}pt; margin-top:0px; margin-bottom:8px; line-height:24px; }}
+p.txt {{ font-size:{LATIN_PT}pt; margin-top:0px; margin-bottom:0px; line-height:16px; }}
 p.src {{ font-size:{SMALL_PT}pt; font-style:italic; opacity:0.7; margin-bottom:6px; }}
 p.fn {{ font-size:{SMALL_PT}pt; margin-top:2px; margin-bottom:2px; line-height:20px; }}
 p.boxlabel {{ font-size:{SMALL_PT - 1}pt; font-family:sans-serif; font-weight:bold; margin:0px; }}

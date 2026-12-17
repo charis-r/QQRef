@@ -90,19 +90,22 @@ fun RootScreen(
                 singleLine = true
             )
             Spacer(modifier = Modifier.width(8.dp))
-            FilterChip(
-                selected = isReadingMode,
-                onClick = { viewModel.toggleReadingMode(isDark = isDark) },
-                label = { Text("Mode Baca") }
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Reading Mode", style = MaterialTheme.typography.labelSmall)
+                Spacer(modifier = Modifier.width(4.dp))
+                androidx.compose.material3.Switch(
+                    checked = isReadingMode,
+                    onCheckedChange = { viewModel.toggleReadingMode(isDark = isDark) }
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         if (isCandidatesVisible) {
             Text(
-                text = if (candidates.isEmpty()) "Tidak ada akar kata yang cocok untuk \"$query\"."
-                else "Kemungkinan akar kata untuk \"$query\" (ketuk untuk membuka):",
+                text = if (candidates.isEmpty()) "Tidak ada kata yang cocok untuk \"$query\"."
+                else "Kemungkinan kata untuk \"$query\" (ketuk untuk membuka):",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -147,12 +150,20 @@ fun RootScreen(
             }
         } else {
             if (!currentRoot.isNullOrEmpty()) {
+                val particleCat = DictHtml.getParticleCategory(currentRoot!!)
+                val headerText = if (particleCat != null) {
+                    "${particleCat.label} ${particleCat.arabic}"
+                } else if (currentRoot!!.startsWith("-")) {
+                    "Tata Bahasa: -"
+                } else {
+                    "Akar Kata: $currentRoot"
+                }
                 Text(
-                    text = "Akar Kata: $currentRoot",
+                    text = headerText,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     fontFamily = LpmqFontFamily,
-                    fontSize = 24.sp
+                    fontSize = 22.sp
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }

@@ -1,0 +1,1 @@
+\bkata\b(?!\s*[\u0600-\u06FF])  kata tidak diikuti text arab

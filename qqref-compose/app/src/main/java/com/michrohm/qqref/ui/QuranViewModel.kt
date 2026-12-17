@@ -105,6 +105,11 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
         _navigateToSurahEvent.value = false
     }
 
+    fun searchAyat(queryFormatted: String) {
+        _pilihAyatQuery.value = queryFormatted
+        executePilihAyatQuery(queryFormatted)
+    }
+
     fun executePilihAyatQuery(queryText: String) {
         _pilihAyatQuery.value = queryText
         if (queryText.isBlank()) return

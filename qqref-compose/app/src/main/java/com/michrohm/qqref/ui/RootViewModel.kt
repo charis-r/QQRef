@@ -77,15 +77,32 @@ class RootViewModel(application: Application) : AndroidViewModel(application) {
         val q = query.trim()
         if (q.isEmpty()) return null
         val lower = q.lowercase()
-        val direct = entries.indexOfFirst {
+
+        // 1. Direct match on headword, translation, or root
+        var idx = entries.indexOfFirst {
             it.headword.lowercase().contains(lower) ||
                 it.idTrans.lowercase().contains(lower) ||
                 it.root.lowercase().contains(lower)
         }
-        if (direct != -1) return direct
-        val resolved = quran.resolveRoot(q) ?: return null
-        val byRoot = entries.indexOfFirst { it.root == resolved }
-        return if (byRoot != -1) byRoot else null
+
+        // 2. Flexible Latin root candidate match (e.g. "ramadhan" -> "ر م ض", "sholat" -> "ص ل و")
+        if (idx == -1 && !q.startsWith("-") && LatinRoots.isLatin(q)) {
+            val cands = quran.latinRootCandidates(q)
+            if (cands.isNotEmpty()) {
+                val bestRoot = cands.first().root
+                idx = entries.indexOfFirst { it.root == bestRoot }
+            }
+        }
+
+        // 3. Resolved Arabic root match
+        if (idx == -1) {
+            val resolved = quran.resolveRoot(q)
+            if (resolved != null) {
+                idx = entries.indexOfFirst { it.root == resolved }
+            }
+        }
+
+        return if (idx != -1) idx else null
     }
 
     fun search(text: String, isDark: Boolean = false) {
