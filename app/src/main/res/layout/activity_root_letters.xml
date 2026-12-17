@@ -69,7 +69,6 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:scrollIndicators="bottom|end"
-        app:layout_constraintBottom_toTopOf="@+id/txtRootLettersCount"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etRootLetersQ" />
@@ -79,11 +78,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="6dp"
         android:text="@string/found_dummy"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:layout_constraintBottom_toTopOf="@+id/lvRootLettersAyahs"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/wvRootLettersGeneralMeaning" />
 
     <ListView
         android:id="@+id/lvRootLettersAyahs"
@@ -98,10 +96,10 @@
         android:scrollbarAlwaysDrawHorizontalTrack="true"
         android:scrollbarStyle="outsideInset"
         android:smoothScrollbar="true"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.45"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRootLettersCount" />
 
     <!-- Latin word (e.g. "ramadhan"): candidate roots to pick from. Replaces the detail
          and occurrence views while shown (see RootLettersActivity.showCandidates). -->

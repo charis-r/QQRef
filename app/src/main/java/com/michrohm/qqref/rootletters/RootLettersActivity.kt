@@ -2,12 +2,12 @@ package com.michrohm.qqref.rootletters
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebView
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Switch
@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
@@ -46,7 +47,31 @@ class RootLettersActivity : AppCompatActivity() {
 
     private var isReadingMode = false
     private var allDictEntries: List<DictEntry> = emptyList()
+    private var savedReadingScrollY: Int = 0
     var qry: String? = null
+
+    private fun saveReadingScrollPosition() {
+        if (isReadingMode && ::wvRootLettersGeneralMeaning.isInitialized) {
+            val y = wvRootLettersGeneralMeaning.scrollY
+            if (y > 0) {
+                savedReadingScrollY = y
+                getSharedPreferences("root_prefs", MODE_PRIVATE).edit()
+                    .putInt("READING_SCROLL_Y", y)
+                    .apply()
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        saveReadingScrollPosition()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        saveReadingScrollPosition()
+        outState.putInt("READING_SCROLL_Y", savedReadingScrollY)
+    }
 
     // Back goes from a root picked out of the Latin candidate list back to that list.
     // Enabled only while such a root is shown; otherwise Back leaves the screen as usual.
@@ -58,6 +83,8 @@ class RootLettersActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_root_letters)
+        savedReadingScrollY = savedInstanceState?.getInt("READING_SCROLL_Y", 0)
+            ?: getSharedPreferences("root_prefs", MODE_PRIVATE).getInt("READING_SCROLL_Y", 0)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -81,6 +108,7 @@ class RootLettersActivity : AppCompatActivity() {
             isReadingMode = isChecked
             applyMode()
         }
+        applyMode()
 
         onBackPressedDispatcher.addCallback(this, backToCandidates)
         lvRootCandidates.setOnItemClickListener { parent, _, position, _ ->
@@ -227,9 +255,20 @@ class RootLettersActivity : AppCompatActivity() {
     }
 
     private fun applyMode() {
+        val params = wvRootLettersGeneralMeaning.layoutParams as ConstraintLayout.LayoutParams
+
+        params.topToTop = ConstraintLayout.LayoutParams.UNSET
+        params.topToBottom = R.id.etRootLetersQ
+
         if (isReadingMode) {
             txtRootLettersCount.visibility = View.GONE
             lvRootLettersAyahs.visibility = View.GONE
+
+            params.height = 0
+            params.matchConstraintPercentHeight = 1.0f
+            params.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+            params.bottomToTop = ConstraintLayout.LayoutParams.UNSET
+            wvRootLettersGeneralMeaning.layoutParams = params
 
             CoroutineScope(Dispatchers.Main).launch {
                 val (entries, fullHtml) = withContext(Dispatchers.IO) {
@@ -240,13 +279,32 @@ class RootLettersActivity : AppCompatActivity() {
                 val currentText = etRootLetersQ.text.toString().trim()
                 if (currentText.isNotEmpty()) {
                     jumpToHeadword(currentText)
+                } else if (savedReadingScrollY > 0) {
+                    wvRootLettersGeneralMeaning.postDelayed({
+                        if (isReadingMode) {
+                            wvRootLettersGeneralMeaning.scrollTo(0, savedReadingScrollY)
+                        }
+                    }, 300)
                 }
             }
         } else {
+            saveReadingScrollPosition()
             txtRootLettersCount.visibility = View.VISIBLE
             lvRootLettersAyahs.visibility = View.VISIBLE
+
+            params.height = 0
+            params.matchConstraintPercentHeight = 0.666f
+            params.bottomToBottom = ConstraintLayout.LayoutParams.UNSET
+            params.bottomToTop = R.id.txtRootLettersCount
+            wvRootLettersGeneralMeaning.layoutParams = params
+
             loadRootAyahsList(etRootLetersQ.text.toString())
         }
+
+        etRootLetersQ.bringToFront()
+        btnRootLettersQ.bringToFront()
+        swReadingMode.bringToFront()
+        txtRootLettersHeader.bringToFront()
     }
 
     /** Root (Arabic, any spelling) or dictionary headword: show its detail and occurrences. */
