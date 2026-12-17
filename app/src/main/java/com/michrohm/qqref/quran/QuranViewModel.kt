@@ -49,10 +49,14 @@ class QuranViewModel(private val state: SavedStateHandle) : ViewModel() {
             else state[KEY_SCROLL] = intArrayOf(v.sura, v.row, v.offset, if (v.byWord) 1 else 0)
         }
 
-    fun openAyah(t: AyahTarget) {
+    fun updateTargetData(t: AyahTarget) {
         suratScroll = null
         val bw = when (t.byWord) { null -> -1; true -> 1; false -> 0 }
         state[KEY_TARGET] = intArrayOf(t.sura, t.ayah, t.word, bw)
+    }
+
+    fun openAyah(t: AyahTarget) {
+        updateTargetData(t)
         tabs.trySend(TAB_SURAT)
     }
 
@@ -68,10 +72,20 @@ class QuranViewModel(private val state: SavedStateHandle) : ViewModel() {
         tabs.trySend(TAB_BOOKMARKS)
     }
 
+    /** Active formatted query text for the Pilih Ayat tab search box. */
+    val queryText: StateFlow<String> = state.getStateFlow(KEY_QUERY_TEXT, "")
+
+    fun searchAyat(queryFormatted: String) {
+        state[KEY_QUERY_TEXT] = queryFormatted
+        tabs.trySend(TAB_AYAT)
+    }
+
     companion object {
         const val TAB_SURAT = 1
+        const val TAB_AYAT = 2
         const val TAB_BOOKMARKS = 3
         private const val KEY_TARGET = "target"
         private const val KEY_SCROLL = "suratScroll"
+        private const val KEY_QUERY_TEXT = "queryText"
     }
 }

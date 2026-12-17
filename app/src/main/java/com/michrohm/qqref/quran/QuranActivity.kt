@@ -78,7 +78,17 @@ class QuranActivity : AppCompatActivity() {
         handleIncomingIntent(intent)
     }
 
-    private data class ParsedRef(val surahId: Int, val ayahNum: Int, val wordNum: Int)
+    private data class ParsedRef(val surahId: Int, val ayahNum: Int, val wordNum: Int = -1, val endAyahNum: Int = -1)
+
+    private fun formatStandardQuery(ref: ParsedRef): String {
+        return if (ref.wordNum != -1) {
+            "${ref.surahId}:${ref.ayahNum}:${ref.wordNum}"
+        } else if (ref.endAyahNum != -1 && ref.endAyahNum > ref.ayahNum) {
+            "${ref.surahId}:${ref.ayahNum}-${ref.endAyahNum}"
+        } else {
+            "${ref.surahId}:${ref.ayahNum}"
+        }
+    }
 
     private fun handleIncomingIntent(intent: Intent?) {
         if (intent == null) return
@@ -107,13 +117,42 @@ class QuranActivity : AppCompatActivity() {
             return
         }
 
+        val formattedQuery = formatStandardQuery(ref)
         val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry")
-        vm.openAyah(AyahTarget(ref.surahId, ref.ayahNum, ref.wordNum, byWord = if (isByWord) true else null))
+
+        // 1. Prepare target data for Surat tab
+        vm.updateTargetData(AyahTarget(ref.surahId, ref.ayahNum, ref.wordNum, byWord = if (isByWord) true else null))
+
+        // 2. Feed formatted query to Pilih Ayat search box AND select TAB_AYAT (Tab 2)!
+        vm.searchAyat(formattedQuery)
     }
 
     private fun parseReference(text: String): ParsedRef? {
         val clean = text.replace("''", "'").replace("’", "'").replace("‘", "'").replace("`", "'").trim()
         val reservedKeywords = setOf("ayat", "ayah", "ay", "surat", "surah", "qs")
+
+        // 0. Matches Range Formats with Surah Name or Surah ID:
+        // "Al-mu'minun:12-13", "Al-Baqarah 183-185", "Surah 11:4-5", "11:4-5", "4/56-60"
+        val nameRangePattern = Regex("""(?i)(?:QS\.?|Surah?|Surat)?\s*([a-zA-Z'\u2019\u2018\u02BE\u02BF`\s-]{2,30}|\d{1,3})\s*(?:[\(\[\{\u06FD\u00AB]\s*(\d{1,3})\s*[\)\]\}\u06FE\u00BB])?\s*[:/]?\s*(\d{1,3})\s*[-–—~]\s*(\d{1,3})(?:\s*[:/]\s*(\d{1,6}))?\b""")
+        val nameRangeMatch = nameRangePattern.find(clean)
+        if (nameRangeMatch != null) {
+            var surahCand = nameRangeMatch.groupValues[1].trim()
+            surahCand = surahCand.replace(Regex("""(?i)^(?:QS\.?|Surah?|Surat)\s+"""), "").trim()
+            val bracketNum = nameRangeMatch.groupValues[2].toIntOrNull()
+            val a1 = nameRangeMatch.groupValues[3].toIntOrNull() ?: return null
+            val a2 = nameRangeMatch.groupValues[4].toIntOrNull() ?: return null
+            val w = nameRangeMatch.groupValues[5].toIntOrNull() ?: -1
+
+            val surahId = bracketNum ?: if (surahCand.all { it.isDigit() }) {
+                surahCand.toIntOrNull()
+            } else if (surahCand.lowercase() !in reservedKeywords) {
+                Quran.getMostSimilar(surahCand)?.id
+            } else null
+
+            if (surahId != null && surahId in 1..114) {
+                return ParsedRef(surahId, a1, w, endAyahNum = a2)
+            }
+        }
 
         // 1. Matches explicit word references with various separators like "·", "•", "-", "|", ":", "/":
         // "Al-Baqarah · Ayat 30", "Surat Al-Baqarah Ayat 30", "QS. Al-An'am Ayat 165", "Surah 2 Ayah 30", "QS Al-Baqarah, Ayat 30:2"

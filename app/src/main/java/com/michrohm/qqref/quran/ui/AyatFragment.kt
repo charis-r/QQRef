@@ -77,8 +77,16 @@ class AyatFragment : Fragment() {
         }
 
         if (query != "") {
-            //Toast.makeText(context, "Query: $query", Toast.LENGTH_LONG).show()
             displayAyats(query)
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.queryText.collect { q ->
+                if (q.isNotBlank()) {
+                    etPencarian.setText(q)
+                    displayAyats(q)
+                }
+            }
         }
 
         registerForContextMenu(binding.ayahsListView2)
