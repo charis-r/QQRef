@@ -93,12 +93,16 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun openAyahTarget(surahId: Int, ayahNumber: Int, wordId: Int = -1, isPerKata: Boolean = true) {
+    fun updateTargetData(surahId: Int, ayahNumber: Int, wordId: Int = -1, isPerKata: Boolean = true) {
         _isPerKata.value = isPerKata
         _targetWordId.value = wordId
+        selectSurah(surahId, ayahNumber)
+    }
+
+    fun openAyahTarget(surahId: Int, ayahNumber: Int, wordId: Int = -1, isPerKata: Boolean = true) {
+        updateTargetData(surahId, ayahNumber, wordId, isPerKata)
         _selectedSurahTab.value = 1 // Switch directly to Tab 1 (Surat View)
         _navigateToSurahEvent.value = true
-        selectSurah(surahId, ayahNumber)
     }
 
     fun onSurahNavigated() {
@@ -107,6 +111,8 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
 
     fun searchAyat(queryFormatted: String) {
         _pilihAyatQuery.value = queryFormatted
+        _selectedSurahTab.value = 2 // Switch directly to Tab 2 (Pilih Ayat)
+        _navigateToSurahEvent.value = true
         executePilihAyatQuery(queryFormatted)
     }
 

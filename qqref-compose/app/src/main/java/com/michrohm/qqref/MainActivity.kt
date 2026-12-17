@@ -88,7 +88,7 @@ class MainActivity : ComponentActivity() {
         val formattedQuery = formatStandardQuery(ref)
         val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry")
 
-        quranViewModel.openAyahTarget(
+        quranViewModel.updateTargetData(
             surahId = ref.surahId,
             ayahNumber = ref.ayahNum,
             wordId = ref.wordNum,
