@@ -48,6 +48,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,6 +60,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -587,40 +590,44 @@ fun AyahCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             } else {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    ayah.words.forEach { word ->
-                        val isTargetWord = (targetWordId > 0 && word.id == targetWordId)
-                        Card(
-                            modifier = Modifier
-                                .padding(horizontal = 4.dp, vertical = 2.dp)
-                                .combinedClickable(
-                                    onClick = { onWordClick(word) },
-                                    onLongClick = { onWordClick(word) }
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        ayah.words.forEach { word ->
+                            val isTargetWord = (targetWordId > 0 && word.id == targetWordId)
+                            Card(
+                                modifier = Modifier
+                                    .padding(horizontal = 4.dp, vertical = 2.dp)
+                                    .combinedClickable(
+                                        onClick = { onWordClick(word) },
+                                        onLongClick = { onWordClick(word) }
+                                    ),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = if (isTargetWord) GoldPrimary.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant
                                 ),
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isTargetWord) GoldPrimary.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant
-                            ),
-                            border = if (isTargetWord) BorderStroke(2.dp, GoldPrimary) else null
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
+                                border = if (isTargetWord) BorderStroke(2.dp, GoldPrimary) else null
                             ) {
-                                Text(
-                                    text = word.wordAr ?: "",
-                                    fontFamily = LpmqFontFamily,
-                                    fontSize = 22.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = word.translateIndo ?: "",
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(
+                                            text = word.wordAr ?: "",
+                                            fontFamily = LpmqFontFamily,
+                                            fontSize = 22.sp,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                        Text(
+                                            text = word.translateIndo ?: "",
+                                            fontSize = 11.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
