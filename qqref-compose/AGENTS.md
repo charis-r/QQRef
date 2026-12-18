@@ -30,8 +30,8 @@ graph TD
     B --> C[SurahScreen / QuranViewModel]
     B --> D[RootScreen / RootViewModel]
     B --> E[AsmaScreen / AsmaViewModel]
-    B --> F[BookmarkScreen / UserDb]
     
+    C --> F[BookmarkScreen / UserDb]
     C --> G[QuranDb - Assets Copy]
     D --> G
     C --> H[WordDetailSheet]
@@ -39,16 +39,15 @@ graph TD
 ```
 
 ### Main Navigation ([MainScreen.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/MainScreen.kt))
-- Uses Material 3 `Scaffold` and `NavigationBar` managing 4 main screens:
+- Uses Material 3 `Scaffold` and `NavigationBar` managing 3 primary section tabs:
   - 📖 **Al-Qur'an / Surah** (`"surah"`)
   - 🔍 **Kata Dasar / Root Words** (`"root"`)
   - ✨ **Asmaul Husna** (`"asma"`)
-  - 🔖 **Bookmark** (`"bookmark"`)
 
 ### Al-Qur'an Screen ([SurahScreen.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/SurahScreen.kt) & [QuranViewModel.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/QuranViewModel.kt))
-- 3 Tabs: **Daftar Surat**, **Surat View**, and **Pilih Ayat** (Search).
+- 4 Top Tabs: **Daftar Surat**, **Surat View**, **Pilih Ayat** (Search), and **Bookmark**.
 - Supports **Per Ayah** and **Per Kata** (word-by-word) viewing modes.
-- Tapping any Ayah card in Pilih Ayat view navigates to Surat View and scrolls directly to that verse in context.
+- Tapping any Ayah card in Pilih Ayat or Bookmark view navigates to Surat View and scrolls directly to that verse in context.
 
 ### Root Word Dictionary ([RootScreen.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/RootScreen.kt) & [RootViewModel.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/ui/RootViewModel.kt))
 - Search Quranic root words via Arabic letters or Latin transliteration ([LatinRoots.kt](file:///media/Data/Dads/OTHER_PRJ/Quran/ClaudeAssisted/qqref-compose/app/src/main/java/com/michrohm/qqref/LatinRoots.kt)).

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -28,7 +27,6 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Surah : Screen("surah", "Al-Qur'an", Icons.Default.Book)
     object Root : Screen("root", "Kata Dasar", Icons.Default.Search)
     object Asma : Screen("asma", "Asmaul Husna", Icons.Default.AutoAwesome)
-    object Bookmark : Screen("bookmark", "Bookmark", Icons.Default.Bookmark)
 }
 
 @Composable
@@ -56,8 +54,7 @@ fun MainScreen(
     val screens = listOf(
         Screen.Surah,
         Screen.Root,
-        Screen.Asma,
-        Screen.Bookmark
+        Screen.Asma
     )
 
     Scaffold(
@@ -119,15 +116,6 @@ fun MainScreen(
 
             composable(Screen.Asma.route) {
                 AsmaScreen(viewModel = asmaViewModel)
-            }
-
-            composable(Screen.Bookmark.route) {
-                BookmarkScreen(
-                    viewModel = quranViewModel,
-                    onNavigateToAyah = { surahId, ayahNumber ->
-                        quranViewModel.openAyahTarget(surahId, ayahNumber, isPerKata = false)
-                    }
-                )
             }
         }
     }

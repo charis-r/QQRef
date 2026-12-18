@@ -43,6 +43,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -138,21 +139,29 @@ fun SurahScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        PrimaryTabRow(selectedTabIndex = selectedTabIndex) {
+        ScrollableTabRow(
+            selectedTabIndex = selectedTabIndex,
+            edgePadding = 8.dp
+        ) {
             Tab(
                 selected = selectedTabIndex == 0,
                 onClick = { viewModel.setSurahTab(0) },
-                text = { Text("Daftar Surat") }
+                text = { Text("Daftar Surat", maxLines = 1, softWrap = false) }
             )
             Tab(
                 selected = selectedTabIndex == 1,
                 onClick = { viewModel.setSurahTab(1) },
-                text = { Text(selectedSurah?.name ?: "Surat") }
+                text = { Text(selectedSurah?.name ?: "Surat", maxLines = 1, softWrap = false) }
             )
             Tab(
                 selected = selectedTabIndex == 2,
                 onClick = { viewModel.setSurahTab(2) },
-                text = { Text("Pilih Ayat") }
+                text = { Text("Pilih Ayat", maxLines = 1, softWrap = false) }
+            )
+            Tab(
+                selected = selectedTabIndex == 3,
+                onClick = { viewModel.setSurahTab(3) },
+                text = { Text("Bookmark", maxLines = 1, softWrap = false) }
             )
         }
 
@@ -444,6 +453,15 @@ fun SurahScreen(
                         }
                     }
                 }
+            }
+            3 -> {
+                // Tab 4: Bookmark
+                BookmarkScreen(
+                    viewModel = viewModel,
+                    onNavigateToAyah = { surahId, ayahNumber ->
+                        viewModel.openAyahTarget(surahId, ayahNumber, isPerKata = false)
+                    }
+                )
             }
         }
     }
