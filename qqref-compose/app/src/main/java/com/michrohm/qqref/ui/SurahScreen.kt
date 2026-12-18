@@ -255,16 +255,17 @@ fun SurahScreen(
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(8.dp),
+                                .padding(2.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
                         ) {
                             Row(
                                 modifier = Modifier
-                                    .padding(12.dp)
+                                    .padding(2.dp)
                                     .fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
+                                /*
                                 Column {
                                     Text(
                                         text = "Surat ${surah.id}. ${surah.name}",
@@ -276,6 +277,7 @@ fun SurahScreen(
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 }
+                                 */
 
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("Per kata", style = MaterialTheme.typography.bodySmall)
@@ -291,20 +293,20 @@ fun SurahScreen(
                             state = listState,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                                .padding(horizontal = 2.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             if (surah.id != 1 && surah.id != 9) {
                                 item(key = "basmallah_header") {
                                     Card(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(vertical = 4.dp)
+                                            .padding(vertical = 2.dp)
                                     ) {
                                         Column(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(12.dp),
+                                                .padding(2.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
@@ -527,18 +529,18 @@ fun AyahCard(
             ),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(2.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(2.dp),
                     color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 2.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -548,7 +550,7 @@ fun AyahCard(
                             color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         if (onHeaderClick != null) {
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(2.dp))
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                                 contentDescription = "Buka di Surat",
@@ -577,7 +579,7 @@ fun AyahCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(2.dp))
 
             if (!isPerKata) {
                 Text(
@@ -594,13 +596,13 @@ fun AyahCard(
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Start,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         ayah.words.forEach { word ->
                             val isTargetWord = (targetWordId > 0 && word.id == targetWordId)
                             Card(
                                 modifier = Modifier
-                                    .padding(horizontal = 4.dp, vertical = 2.dp)
+                                    .padding(horizontal = 2.dp, vertical = 2.dp)
                                     .combinedClickable(
                                         onClick = { onWordClick(word) },
                                         onLongClick = { onWordClick(word) }
