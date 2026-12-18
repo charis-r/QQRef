@@ -1,6 +1,7 @@
 package com.michrohm.qqref.ui
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.michrohm.qqref.Ayah
@@ -9,6 +10,7 @@ import com.michrohm.qqref.Quran
 import com.michrohm.qqref.SurahInfo
 import com.michrohm.qqref.Word
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,13 +60,17 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     private val _navigateToSurahEvent = MutableStateFlow(false)
     val navigateToSurahEvent: StateFlow<Boolean> = _navigateToSurahEvent.asStateFlow()
 
+    private var searchJob: Job? = null
+
     init {
         viewModelScope.launch(Dispatchers.IO) {
             quran.prewarm()
         }
         loadSurahs()
         loadBookmarks()
-        executePilihAyatQuery("2:255")
+        if (_pilihAyatQuery.value.isBlank()) {
+            executePilihAyatQuery("2:255")
+        }
     }
 
     private fun loadSurahs() {
@@ -110,6 +116,7 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun searchAyat(queryFormatted: String) {
+        Log.d("QQRefIntent", "searchAyat called with queryFormatted: '$queryFormatted'")
         _pilihAyatQuery.value = queryFormatted
         _selectedSurahTab.value = 2 // Switch directly to Tab 2 (Pilih Ayat)
         _navigateToSurahEvent.value = true
@@ -117,12 +124,18 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun executePilihAyatQuery(queryText: String) {
+        Log.d("QQRefIntent", "executePilihAyatQuery queryText: '$queryText'")
         _pilihAyatQuery.value = queryText
-        if (queryText.isBlank()) return
+        if (queryText.isBlank()) {
+            _pilihAyatResults.value = emptyList()
+            return
+        }
 
-        viewModelScope.launch(Dispatchers.IO) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch(Dispatchers.IO) {
             val list = quran.loadAyahsList(queryText)
             withContext(Dispatchers.Main) {
+                Log.d("QQRefIntent", "executePilihAyatQuery loaded ${list.size} ayahs for query '$queryText'")
                 _pilihAyatResults.value = list
             }
         }

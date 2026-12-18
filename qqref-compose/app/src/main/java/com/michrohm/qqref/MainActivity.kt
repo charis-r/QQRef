@@ -3,6 +3,7 @@ package com.michrohm.qqref
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -32,6 +33,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        Log.d("QQRefIntent", "onCreate intent: action=${intent?.action}, isColdStart=true")
+
         if (savedInstanceState == null) {
             handleIncomingIntent(intent, isColdStart = true)
         }
@@ -46,23 +49,30 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        Log.d("QQRefIntent", "onNewIntent intent: action=${intent.action}")
         handleIncomingIntent(intent, isColdStart = false)
     }
 
     private fun handleIncomingIntent(intent: Intent?, isColdStart: Boolean) {
         if (intent == null) return
-        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
+        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) {
+            Log.d("QQRefIntent", "Ignoring intent launched from history")
+            return
+        }
 
-        val isFromShare = Intent.ACTION_SEND == intent.action || Intent.ACTION_PROCESS_TEXT == intent.action
+        val action = intent.action
+        val isFromShare = Intent.ACTION_SEND == action || Intent.ACTION_PROCESS_TEXT == action
 
         var rawText: String? = null
-        if (Intent.ACTION_SEND == intent.action && intent.type?.startsWith("text/") == true) {
+        if (Intent.ACTION_SEND == action && intent.type?.startsWith("text/") == true) {
             rawText = intent.getStringExtra(Intent.EXTRA_TEXT)
-        } else if (Intent.ACTION_PROCESS_TEXT == intent.action && intent.type?.startsWith("text/") == true) {
+        } else if (Intent.ACTION_PROCESS_TEXT == action) {
             rawText = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
         } else if (intent.hasExtra("qry")) {
             rawText = intent.getStringExtra("qry")
         }
+
+        Log.d("QQRefIntent", "handleIncomingIntent: action=$action, rawText='$rawText'")
 
         if (rawText.isNullOrBlank()) return
 
@@ -72,6 +82,7 @@ class MainActivity : ComponentActivity() {
         }
 
         val ref = parseReference(rawText, this)
+        Log.d("QQRefIntent", "parseReference result: $ref")
 
         if (ref == null) {
             if (isFromShare) {
@@ -86,6 +97,8 @@ class MainActivity : ComponentActivity() {
         }
 
         val formattedQuery = formatStandardQuery(ref)
+        Log.d("QQRefIntent", "formattedQuery: '$formattedQuery'")
+
         val isByWord = (ref.wordNum != -1) || intent.hasExtra("qry")
 
         quranViewModel.updateTargetData(

@@ -26,6 +26,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -55,7 +57,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -92,6 +96,7 @@ fun SurahScreen(
     onGoToRoot: (String) -> Unit
 ) {
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
     val surahs by viewModel.surahs.collectAsState()
     val selectedSurah by viewModel.selectedSurah.collectAsState()
     val selectedTabIndex by viewModel.selectedSurahTab.collectAsState()
@@ -105,7 +110,7 @@ fun SurahScreen(
     val bookmarks by viewModel.bookmarks.collectAsState()
 
     var searchQuery by remember { mutableStateOf("") }
-    var pilihAyatInput by remember { mutableStateOf(pilihAyatQuery) }
+    var pilihAyatInput by remember(pilihAyatQuery) { mutableStateOf(pilihAyatQuery) }
     var bookmarkTarget by remember { mutableStateOf<BookmarkTargetInfo?>(null) }
 
     val filteredSurahs = remember(surahs, searchQuery) {
@@ -370,7 +375,14 @@ fun SurahScreen(
                                 }
                             }
                         },
-                        singleLine = true
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(
+                            onSearch = {
+                                focusManager.clearFocus()
+                                viewModel.executePilihAyatQuery(pilihAyatInput)
+                            }
+                        )
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
