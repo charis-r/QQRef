@@ -218,7 +218,7 @@ class AyatListAdapter(
             }
             tvAr.setTextColor(ContextCompat.getColor(context, R.color.red))
             activeRedTv = tvAr
-            showRootDlg(w.rootLetters.toString())
+            showRootDlg(w)
             true
         }
 
@@ -240,12 +240,18 @@ class AyatListAdapter(
         return wordv
     }
 
-    private fun showRootDlg(rootLetters: String) {
+    private fun showRootDlg(w: Word) {
+        val rootLetters = w.rootLetters.toString()
         val builder = AlertDialog.Builder(this.context)
         val dialogLayout = LayoutInflater.from(this.context).inflate(R.layout.dialog_root, null)
+        val tvDialogWordAr = dialogLayout.findViewById<TextView>(R.id.tvDialogWordAr)
+        val tvDialogWordIna = dialogLayout.findViewById<TextView>(R.id.tvDialogWordIna)
         val tvRootLettersLabel = dialogLayout.findViewById<TextView>(R.id.tvRootLettersLabel)
         val tvRootLetters = dialogLayout.findViewById<TextView>(R.id.tvRootLetters)
         val wvGeneralMeaning = dialogLayout.findViewById<WebView>(R.id.wvGeneralMeaning)
+
+        tvDialogWordAr?.text = w.wordAr
+        tvDialogWordIna?.text = "${w.translateIndo} ${w.suraID}:${w.verseNumber}:${w.wordPosition}"
 
         wvGeneralMeaning.setBackgroundColor(android.graphics.Color.TRANSPARENT)
         // Half the screen height. Done in code because a dialog's content has no fixed-size
