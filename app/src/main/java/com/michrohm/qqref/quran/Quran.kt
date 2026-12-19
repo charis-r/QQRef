@@ -8,6 +8,8 @@ import java.util.*
 import kotlin.math.max
 import kotlin.math.min
 
+data class MorphSegment(val seg: Int, val form: String, val pos: String, val features: String)
+
 /**
  * Data access for the Qur'an screens. All Qur'an data comes from quran.db (see [QuranDb]).
  *
@@ -161,6 +163,31 @@ class Quran private constructor() {
                 val html = DictHtml.fullPage(entries)
                 cachedFullDictHtml = html
                 return html
+            }
+        }
+
+        fun getWordMorphology(surahId: Int, ayahNumber: Int, wordPos: Int): List<MorphSegment> {
+            return try {
+                db.rawQuery(
+                    "SELECT seg, form, pos, features FROM morphology " +
+                        "WHERE surahid = ? AND ayahnumber = ? AND position = ? ORDER BY seg",
+                    arrayOf(surahId.toString(), ayahNumber.toString(), wordPos.toString())
+                ).use { c ->
+                    val list = ArrayList<MorphSegment>(c.count)
+                    while (c.moveToNext()) {
+                        list.add(
+                            MorphSegment(
+                                seg = c.getInt(0),
+                                form = c.getString(1) ?: "",
+                                pos = c.getString(2) ?: "",
+                                features = c.getString(3) ?: ""
+                            )
+                        )
+                    }
+                    list
+                }
+            } catch (_: Exception) {
+                emptyList()
             }
         }
 

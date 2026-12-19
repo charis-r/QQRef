@@ -282,7 +282,11 @@ class AyatListAdapter(
         }
 
         // Pre-render HTML and load into WebView before showing the dialog to avoid a blank frame
-        val html = Quran.getRootDictHtml(rootLetters, withGlosses = true)
+        val morphSegments = Quran.getWordMorphology(w.suraID, w.verseNumber, w.wordPosition)
+        var html = Quran.getRootDictHtml(rootLetters, withGlosses = true)
+        if (morphSegments.isNotEmpty()) {
+            html = DictHtml.prependMorphology(html, morphSegments)
+        }
         wvGeneralMeaning.loadDataWithBaseURL(DictHtml.BASE_URL, html, "text/html", "UTF-8", null)
 
         builder.setView(dialogLayout)

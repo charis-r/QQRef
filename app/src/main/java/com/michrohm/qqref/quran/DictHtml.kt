@@ -336,6 +336,92 @@ object DictHtml {
         return wrap(sb.toString())
     }
 
+    private val MORPH_POS = mapOf("N" to "Isim", "V" to "Fi'il", "P" to "Harf")
+    private val MORPH_WAZAN = mapOf(
+        "1" to "Wazan I (فَعَلَ)", "2" to "Wazan II (فَعَّلَ)", "3" to "Wazan III (فَاعَلَ)",
+        "4" to "Wazan IV (أَفْعَلَ)", "5" to "Wazan V (تَفَعَّلَ)", "6" to "Wazan VI (تَفَاعَلَ)",
+        "7" to "Wazan VII (انْفَعَلَ)", "8" to "Wazan VIII (افْتَعَلَ)", "9" to "Wazan IX (افْعَلَّ)",
+        "10" to "Wazan X (اسْتَفْعَلَ)", "11" to "Wazan XI", "12" to "Wazan XII"
+    )
+    private val MORPH_TAGS = mapOf(
+        "PREF" to "Awalan", "SUFF" to "Akhiran",
+        "PERF" to "Fi'il Madhi", "IMPF" to "Fi'il Mudhari'", "IMPV" to "Fi'il Amr",
+        "PASS" to "Majhul (Pasif)", "ACT_PCPL" to "Isim Fa'il", "PASS_PCPL" to "Isim Maf'ul",
+        "NOM" to "Marfu'", "ACC" to "Manshub", "GEN" to "Majrur", "INDEF" to "Nakirah",
+        "PN" to "Isim 'Alam (Nama)", "PRON" to "Dhamir", "REL" to "Isim Maushul",
+        "DEM" to "Isim Isyarah", "ADJ" to "Sifat", "DET" to "Al-Ta'rif (ال)",
+        "CONJ" to "Huruf 'Athaf", "NEG" to "Nafi", "INTG" to "Istifham",
+        "COND" to "Syarth", "EMPH" to "Taukid", "VOC" to "Nida'", "REM" to "Isti'naf",
+        "RES" to "Hashr", "CERT" to "Tahqiq", "FUT" to "Istiqbal", "PRO" to "Nahi",
+        "T" to "Zharaf Zaman", "LOC" to "Zharaf Makan", "P" to "Harf Jar",
+        "M" to "Muzakkar", "F" to "Muannats", "MS" to "Mufrad Muzakkar", "FS" to "Mufrad Muannats",
+        "MD" to "Mutsanna Muzakkar", "FD" to "Mutsanna Muannats", "MP" to "Jama' Muzakkar", "FP" to "Jama' Muannats",
+        "1S" to "Orang ke-1 Tunggal", "1P" to "Orang ke-1 Jamak",
+        "2MS" to "Orang ke-2 Tunggal Muzakkar", "2FS" to "Orang ke-2 Tunggal Muannats",
+        "2D" to "Orang ke-2 Mutsanna", "2MP" to "Orang ke-2 Jamak Muzakkar", "2FP" to "Orang ke-2 Jamak Muannats",
+        "3MS" to "Orang ke-3 Tunggal Muzakkar", "3FS" to "Orang ke-3 Tunggal Muannats",
+        "3MD" to "Orang ke-3 Mutsanna Muzakkar", "3FD" to "Orang ke-3 Mutsanna Muannats", "3D" to "Orang ke-3 Mutsanna",
+        "3MP" to "Orang ke-3 Jamak Muzakkar", "3FP" to "Orang ke-3 Jamak Muannats"
+    )
+    private val MORPH_MOOD = mapOf("IND" to "Marfu'", "SUBJ" to "Manshub", "JUS" to "Majzum")
+
+    private fun describeMorphFeatures(pos: String, features: String): String {
+        val labels = ArrayList<String>()
+        var lemma: String? = null
+        for (tok in features.split("|")) {
+            if (tok.isEmpty() || tok.startsWith("ROOT:") || tok.startsWith("FAM")) continue
+            when {
+                tok.startsWith("LEM:") -> lemma = tok.substring(4)
+                tok.startsWith("VF:") -> {
+                    val v = tok.substring(3)
+                    labels.add(MORPH_WAZAN[v] ?: "Wazan $v")
+                }
+                tok.startsWith("MOOD:") -> MORPH_MOOD[tok.substring(5)]?.let { labels.add(it) }
+                MORPH_TAGS.containsKey(tok) -> {
+                    if (tok == "P" && pos != "P") continue
+                    labels.add(MORPH_TAGS[tok]!!)
+                }
+            }
+        }
+        if (!lemma.isNullOrEmpty()) {
+            labels.add("Lema: <span class=\"arin\">${esc(lemma)}</span>")
+        }
+        return labels.joinToString(" · ")
+    }
+
+    fun morphologyBoxHtml(segments: List<MorphSegment>): String {
+        if (segments.isEmpty()) return ""
+        val posColors = mapOf("N" to "#3c8d5a", "V" to "#c8952e", "P" to "#8a6cbf")
+        val sb = StringBuilder()
+        sb.append("<div class=\"box quran\"><p class=\"boxlabel\">Analisis Kata (Sharaf &amp; Nahwu)</p>")
+        sb.append("<table style=\"width:100%; border-collapse:collapse;\">")
+        for (s in segments) {
+            val posLabel = MORPH_POS[s.pos] ?: s.pos
+            val color = posColors[s.pos] ?: "#3c8d5a"
+            val desc = describeMorphFeatures(s.pos, s.features)
+            sb.append("<tr>")
+            sb.append("<td dir=\"rtl\" style=\"text-align:right; white-space:nowrap; padding:2px 6px 2px 0; font-family:'LPMQ',serif; font-size:20px; color:$color !important;\">${esc(s.form)}</td>")
+            sb.append("<td style=\"white-space:nowrap; padding:2px 6px;\"><span style=\"background:$color; color:#ffffff !important; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:bold;\">${esc(posLabel)}</span></td>")
+            sb.append("<td style=\"padding:2px 0; font-size:13px;\">$desc</td>")
+            sb.append("</tr>")
+        }
+        sb.append("</table></div>")
+        return sb.toString()
+    }
+
+    fun prependMorphology(html: String, segments: List<MorphSegment>): String {
+        val box = morphologyBoxHtml(segments)
+        if (box.isEmpty()) return html
+        if (html.isBlank()) return wrap(box)
+        val marker = "<body>"
+        val idx = html.indexOf(marker)
+        return if (idx != -1) {
+            html.substring(0, idx + marker.length) + box + html.substring(idx + marker.length)
+        } else {
+            wrap(box + html)
+        }
+    }
+
     /**
      * Fallback page: no `dict` entry, so show the old quranRoots general meaning.
      * [oldHtml] is inserted as HTML on purpose: the old app loaded it the same way.
