@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.webkit.WebView
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,8 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -27,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -38,8 +43,6 @@ import com.michrohm.qqref.DictHtml
 import com.michrohm.qqref.Quran
 import com.michrohm.qqref.Word
 import com.michrohm.qqref.ui.theme.LpmqFontFamily
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 @SuppressLint("ClickableViewAccessibility")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,9 +59,12 @@ fun WordDetailSheet(
     val isDark = isSystemInDarkTheme()
 
     val initialHtml = remember(word, isDark) {
-        if (root.isNotEmpty()) {
-            Quran.getInstance(context).getRootDictHtml(root, withGlosses = true, isDark = isDark)
+        val q = Quran.getInstance(context)
+        val morph = q.getWordMorphology(word.suraID, word.verseNumber, word.wordPos)
+        val base = if (root.isNotEmpty()) {
+            q.getRootDictHtml(root, withGlosses = true, isDark = isDark)
         } else ""
+        DictHtml.prependMorphology(base, morph, isDark)
     }
     var htmlContent by remember(word, isDark) { mutableStateOf(initialHtml) }
 
@@ -72,57 +78,70 @@ fun WordDetailSheet(
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState())
         ) {
+            val particleCat = DictHtml.getParticleCategory(root)
+            val keyLabel = particleCat?.label ?: "Akar:"
+            val keyValue = particleCat?.arabic
+                ?: if (root.startsWith("-")) "-" else if (root.isNotEmpty()) root else "(tidak ada)"
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = word.wordAr ?: "",
-                    fontFamily = LpmqFontFamily,
-                    fontSize = 28.sp,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Column {
-                    Text(
-                        text = "Surah ${word.suraID}:${word.verseNumber} (Kata ${word.wordPos})",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = word.translateIndo ?: "",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                // Left side: Selected word info (Arabic word + translation + reference surahId:verseNum:wordPos)
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = word.wordAr ?: "",
+                            fontFamily = LpmqFontFamily,
+                            fontSize = 26.sp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "${word.suraID}:${word.verseNumber}:${word.wordPos}",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                    val tr = word.translateIndo
+                    if (!tr.isNullOrBlank()) {
+                        Text(
+                            text = tr,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
-            val particleCat = DictHtml.getParticleCategory(root)
-            val keyLabel = particleCat?.label ?: "Akar Kata:"
-            val keyValue = particleCat?.arabic
-                ?: if (root.startsWith("-")) "-" else if (root.isNotEmpty()) root else "(tidak ada)"
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "$keyLabel ",
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Text(
-                    text = keyValue,
-                    fontFamily = LpmqFontFamily,
-                    fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                if (root.isNotEmpty()) {
-                    Button(onClick = {
-                        onDismiss()
-                        onGoToRoot(root)
-                    }) {
-                        Text("Buka di Kata Dasar")
+                // Right side: Akar: [keyValue] + Buka di Kata Dasar button
+                Column(horizontalAlignment = Alignment.End) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "$keyLabel ",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Text(
+                            text = keyValue,
+                            fontFamily = LpmqFontFamily,
+                            fontSize = 18.sp,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                    if (root.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Button(
+                            onClick = {
+                                onDismiss()
+                                onGoToRoot(root)
+                            },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                        ) {
+                            Text("Buka di Kata Dasar", fontSize = 12.sp)
+                        }
                     }
                 }
             }
@@ -130,13 +149,11 @@ fun WordDetailSheet(
             Spacer(modifier = Modifier.height(12.dp))
 
             if (root.isNotEmpty() && htmlContent.isNotEmpty()) {
-                val isDark = isSystemInDarkTheme()
-
-                androidx.compose.material3.Card(
+                Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-                    colors = androidx.compose.material3.CardDefaults.cardColors(
-                        containerColor = if (isDark) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isDark) Color.Black else Color.White
                     )
                 ) {
                     AndroidView(

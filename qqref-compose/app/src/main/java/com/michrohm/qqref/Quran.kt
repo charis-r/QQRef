@@ -170,6 +170,31 @@ class Quran private constructor(private val db: SQLiteDatabase, context: Context
         }
     }
 
+    fun getWordMorphology(surahId: Int, ayahNumber: Int, wordPos: Int): List<MorphSegment> {
+        return try {
+            db.rawQuery(
+                "SELECT seg, form, pos, features FROM morphology " +
+                    "WHERE surahid = ? AND ayahnumber = ? AND position = ? ORDER BY seg",
+                arrayOf(surahId.toString(), ayahNumber.toString(), wordPos.toString())
+            ).use { c ->
+                val list = ArrayList<MorphSegment>(c.count)
+                while (c.moveToNext()) {
+                    list.add(
+                        MorphSegment(
+                            seg = c.getInt(0),
+                            form = c.getString(1) ?: "",
+                            pos = c.getString(2) ?: "",
+                            features = c.getString(3) ?: ""
+                        )
+                    )
+                }
+                list
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
     fun getRootDictHtml(rootLetters: String, withGlosses: Boolean = false, isDark: Boolean = false): String {
         val root = rootLetters.trim()
         val particleCat = DictHtml.getParticleCategory(root)

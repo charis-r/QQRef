@@ -387,6 +387,16 @@ class QuranDB:
             ).fetchall()
         return self._all_dict_entries
 
+    def word_morphology(self, surah, ayah, pos):
+        try:
+            return self.con.execute(
+                "SELECT seg, form, pos, features FROM morphology "
+                "WHERE surahid=? AND ayahnumber=? AND position=? ORDER BY seg",
+                (surah, ayah, pos),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            return []
+
     def old_meaning(self, root):
         r = self.con.execute("SELECT generalmeaningindo FROM quranRoots WHERE rootletters=? LIMIT 1",
                              (root,)).fetchone()
@@ -673,6 +683,90 @@ def particle_html(cat):
         f'<p class="headword" dir="ltr" align="left">{esc(cat["headword"])}</p>'
         f'<p class="idtrans">{esc(cat["grammar_type"])}</p>'
         f'<p class="txt">{esc(cat["explanation"])}</p>'
+    )
+
+
+_MORPH_POS = {"N": "Isim", "V": "Fi'il", "P": "Harf"}
+_MORPH_WAZAN = {
+    "1": "Wazan I (فَعَلَ)", "2": "Wazan II (فَعَّلَ)", "3": "Wazan III (فَاعَلَ)",
+    "4": "Wazan IV (أَفْعَلَ)", "5": "Wazan V (تَفَعَّلَ)", "6": "Wazan VI (تَفَاعَلَ)",
+    "7": "Wazan VII (انْفَعَلَ)", "8": "Wazan VIII (افْتَعَلَ)", "9": "Wazan IX (افْعَلَّ)",
+    "10": "Wazan X (اسْتَفْعَلَ)", "11": "Wazan XI", "12": "Wazan XII",
+}
+_MORPH_TAGS = {
+    "PREF": "Awalan", "SUFF": "Akhiran",
+    "PERF": "Fi'il Madhi", "IMPF": "Fi'il Mudhari'", "IMPV": "Fi'il Amr",
+    "PASS": "Majhul (Pasif)", "ACT_PCPL": "Isim Fa'il", "PASS_PCPL": "Isim Maf'ul",
+    "NOM": "Marfu'", "ACC": "Manshub", "GEN": "Majrur", "INDEF": "Nakirah",
+    "PN": "Isim 'Alam (Nama)", "PRON": "Dhamir", "REL": "Isim Maushul",
+    "DEM": "Isim Isyarah", "ADJ": "Sifat", "DET": "Al-Ta'rif (ال)",
+    "CONJ": "Huruf 'Athaf", "NEG": "Nafi", "INTG": "Istifham",
+    "COND": "Syarth", "EMPH": "Taukid", "VOC": "Nida'", "REM": "Isti'naf",
+    "RES": "Hashr", "CERT": "Tahqiq", "FUT": "Istiqbal", "PRO": "Nahi",
+    "T": "Zharaf Zaman", "LOC": "Zharaf Makan", "P": "Harf Jar",
+    "M": "Muzakkar", "F": "Muannats", "MS": "Mufrad Muzakkar", "FS": "Mufrad Muannats",
+    "MD": "Mutsanna Muzakkar", "FD": "Mutsanna Muannats", "MP": "Jama' Muzakkar", "FP": "Jama' Muannats",
+    "1S": "Orang ke-1 Tunggal", "1P": "Orang ke-1 Jamak",
+    "2MS": "Orang ke-2 Tunggal Muzakkar", "2FS": "Orang ke-2 Tunggal Muannats",
+    "2D": "Orang ke-2 Mutsanna", "2MP": "Orang ke-2 Jamak Muzakkar", "2FP": "Orang ke-2 Jamak Muannats",
+    "3MS": "Orang ke-3 Tunggal Muzakkar", "3FS": "Orang ke-3 Tunggal Muannats",
+    "3MD": "Orang ke-3 Mutsanna Muzakkar", "3FD": "Orang ke-3 Mutsanna Muannats", "3D": "Orang ke-3 Mutsanna",
+    "3MP": "Orang ke-3 Jamak Muzakkar", "3FP": "Orang ke-3 Jamak Muannats",
+}
+_MORPH_MOOD = {"IND": "Marfu'", "SUBJ": "Manshub", "JUS": "Majzum"}
+
+
+def _describe_morph_features(pos, features):
+    labels = []
+    lemma = None
+    for tok in (features or "").split("|"):
+        if not tok or tok.startswith("ROOT:") or tok.startswith("FAM"):
+            continue
+        if tok.startswith("LEM:"):
+            lemma = tok[4:]
+        elif tok.startswith("VF:"):
+            labels.append(_MORPH_WAZAN.get(tok[3:], f"Wazan {tok[3:]}"))
+        elif tok.startswith("MOOD:"):
+            m = _MORPH_MOOD.get(tok[5:])
+            if m:
+                labels.append(m)
+        elif tok in _MORPH_TAGS:
+            if tok == "P" and pos != "P":
+                continue
+            labels.append(_MORPH_TAGS[tok])
+    if lemma:
+        labels.append(f'Lema: <span class="arin">{esc(lemma)}</span>')
+    return " · ".join(labels)
+
+
+def morphology_html(segments):
+    """Compact Sharaf & Nahwu breakdown box for a single word."""
+    if not segments:
+        return ""
+    t = theme()
+    pos_colors = {"N": t["quran"][0], "V": t["hadith"][0], "P": t["poem"][0]}
+    bar, bg = t["quran"]
+    rows = []
+    for _seg, form, pos, feats in segments:
+        pos_label = _MORPH_POS.get(pos, pos)
+        color = pos_colors.get(pos, bar)
+        desc = _describe_morph_features(pos, feats)
+        rows.append(
+            f'<tr>'
+            f'<td style="padding:2px 6px 2px 0; white-space:nowrap;" align="right" dir="rtl">'
+            f'<span style="font-family:\'{AR_FAMILY}\'; font-size:{AR_INLINE_PT + 3}pt; color:{color};">{esc(form)}</span></td>'
+            f'<td style="padding:2px 6px; white-space:nowrap;">'
+            f'<span style="background-color:{color}; color:#ffffff; font-family:sans-serif; font-size:{SMALL_PT - 1}pt; font-weight:bold;">&nbsp;{esc(pos_label)}&nbsp;</span></td>'
+            f'<td style="padding:2px 0;" dir="ltr" align="left"><span style="font-size:{SMALL_PT}pt;">{desc}</span></td>'
+            f'</tr>'
+        )
+    return (
+        f'<table width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:8px;">'
+        f'<tr><td width="4" style="background-color:{bar};"></td>'
+        f'<td style="background-color:{bg}; padding:5px 8px;">'
+        f'<p class="boxlabel" dir="ltr" align="left">Analisis Kata (Sharaf &amp; Nahwu)</p>'
+        f'<table cellspacing="0" cellpadding="0">{"".join(rows)}</table>'
+        f'</td></tr></table>'
     )
 
 
@@ -1374,11 +1468,12 @@ class RootDialog(QDialog):
         lay.addWidget(head)
         b = dict_browser()
         b.on_word = lambda wid: (self.accept(), main.open_word(wid))
+        morph = main.db.word_morphology(word["surah"], word["ayah"], word["pos"])
         if root:
             entries = main.db.dict_entries(root)
-            b.set_content(lambda: entries_html(entries, root, main.db, with_glosses=True))
+            b.set_content(lambda: morphology_html(morph) + entries_html(entries, root, main.db, with_glosses=True))
         else:
-            b.set_content(lambda: '<p class="txt"><i>Kata ini tidak memiliki akar kata.</i></p>')
+            b.set_content(lambda: morphology_html(morph) + '<p class="txt" dir="ltr" align="left"><i>Kata ini tidak memiliki akar kata.</i></p>')
         lay.addWidget(b)
         btns = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         btns.button(QDialogButtonBox.StandardButton.Close).setText("Tutup")

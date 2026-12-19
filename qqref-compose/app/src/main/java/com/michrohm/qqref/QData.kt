@@ -39,6 +39,13 @@ data class DictEntry(
     val root: String = ""
 )
 
+data class MorphSegment(
+    val seg: Int,
+    val form: String,
+    val pos: String,
+    val features: String
+)
+
 data class Bookmark(
     val surahId: Int,
     val ayahNumber: Int,
