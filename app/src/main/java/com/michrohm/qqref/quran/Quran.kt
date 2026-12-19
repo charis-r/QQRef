@@ -240,7 +240,7 @@ class Quran private constructor() {
         @Synchronized
         fun getAyahWords(s: Int, a: Int): List<AyahWord> = ayahWordsCache.getOrPut(s * 1000L + a) {
             db.rawQuery(
-                "SELECT id, wordar, COALESCE(wordar_kemenag, wordar), rootletters FROM word " +
+                "SELECT position, wordar, COALESCE(wordar_kemenag, wordar), rootletters FROM word " +
                     "WHERE surahid = ? AND ayahnumber = ? ORDER BY position",
                 arrayOf(s.toString(), a.toString())
             ).use { c ->
@@ -272,8 +272,35 @@ class Quran private constructor() {
         private fun processSurat(s: String, isbw: Boolean): List<Ayat> {
             val aList = ArrayList<Ayat>()
             val end = s.indexOf(':')
+            if (end == -1) {
+                if (s.isEmpty()) return emptyList()
+                val surahInfo = if (s[0].isLetter()) getMostSimilar(s) else null
+                val noSurat = surahInfo?.id ?: s.toIntOrNull()
+                if (noSurat != null && noSurat in 1..114) {
+                    val ayats = loadSurahAyahs(noSurat)
+                    if (isbw && ayats.isNotEmpty()) {
+                        fillWords(noSurat, ayats)
+                        for (a in ayats) {
+                            a.ayaText = ""
+                            a.translationAyaText = ""
+                        }
+                    }
+                    return ayats
+                }
+                throw Exception("Format query '$s' tidak valid. Gunakan format 'Surah:Ayat' (contoh: 2:183)")
+            }
+
             val sStr = s.substring(0, end)
-            val sAyat = s.substring(end + 1)
+            var sAyat = s.substring(end + 1)
+
+            // If sAyat contains a second colon (e.g. "196:14" for word position 14), strip the second colon!
+            val secondColonIdx = sAyat.indexOf(':')
+            val wordPosFromColon = if (secondColonIdx != -1) {
+                val posStr = sAyat.substring(secondColonIdx + 1)
+                sAyat = sAyat.substring(0, secondColonIdx)
+                posStr.toIntOrNull() ?: -1
+            } else -1
+
             val noSurat: Int
 
             if (sStr[0].isLetter()) {
@@ -301,12 +328,14 @@ class Quran private constructor() {
                 } else aList.add(ayats[a.toInt() - 1])
             }
 
-            if (isbw && aList.isNotEmpty()) {
+            if ((isbw || wordPosFromColon != -1) && aList.isNotEmpty()) {
                 // Only fetch words for the ayahs actually asked for.
                 fillWords(noSurat, aList)
-                for (a in aList) {
-                    a.ayaText = ""
-                    a.translationAyaText = ""
+                if (isbw) {
+                    for (a in aList) {
+                        a.ayaText = ""
+                        a.translationAyaText = ""
+                    }
                 }
             }
             return aList
